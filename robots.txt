@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pcgger.github.io/alinkgram-guide/sitemap.xml
