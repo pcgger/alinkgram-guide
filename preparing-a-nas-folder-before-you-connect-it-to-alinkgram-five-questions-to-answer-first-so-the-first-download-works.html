@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preparing a NAS folder before you connect it to ALinkgram: five questions to answer first so the first download works</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/preparing-a-nas-folder-before-you-connect-it-to-alinkgram-five-questions-to-answer-first-so-the-first-download-works.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Preparing a NAS folder before you connect it to ALinkgram: five questions to answer first so the first download works</h1>
+<p>The ALinkgram product page describes storing downloads on your own NAS over WebDAV or SMB. The app does not provide the NAS, so most first-time problems are about the NAS side, not the app. Here are five questions I would answer before typing any address into the app. This is a planning checklist of my own, not an official procedure.</p>
+<p>>
+<li>Which protocol does my NAS actually offer? Look in the NAS administration pages for WebDAV or SMB, and note whether each is turned on. Many devices ship with one or both disabled.</li>
+<</p>
+<p>>
+<li>What is the address I will use, and from where? At home, a local address may work. Away from home you need some secure route to reach it, and the page mentions a built-in Tailscale option, so decide whether you will use that or another method you already trust. Test from outside your home network before relying on it.</li>
+<</p>
+<p>>
+<li>Which account will the app use? Create a dedicated user for this purpose rather than your administrator account, and give it access to one share only. If the credentials are ever exposed, the damage is limited.</li>
+<</p>
+<p>>
+<li>Where will files go? Make an empty folder with a clear name, such as Telegram Downloads, and decide whether you want subfolders. A tidy target folder makes later cleanup easier.</li>
+<</p>
+<p>>
+<li>How much room is there? Videos can be large, so check free space and how you will notice when it runs low.</li>
+<</p>
+<p>After answering those, enter the details in the app and test with one small file before downloading anything big. If it fails, change one thing at a time: the address, then the protocol, then the account.</p>
+<p>One more point worth remembering: whether a file is kept on the phone and whether it is saved to the NAS are separate decisions, so read the options carefully.</p>
+<p>I have not tested every NAS model, and steps differ between vendors, so use your NAS documentation for its own settings.</p>
+<p>Product page: <a href="https://alinkgram.com">alinkgram.com</a>. App Store: <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">ALinkgram</a>.</p>
+<p>ALinkgram is an unofficial third-party Telegram client for iPhone and is not affiliated with Telegram.</p>
+</article>
+<footer>
+<p>ALinkgram is an unofficial third-party Telegram client for iPhone and is not affiliated with Telegram FZ-LLC.</p>
+<p>Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
