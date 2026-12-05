@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading a subnet calculator result: network, broadcast, usable hosts, and the /31 and /32 edge cases in the IP Subnet Calculator from ALink Tools</title>
+<meta name="description" content="How to read the output of the IP Subnet Calculator in ALink Tools, including wildcard masks, /31 and /32 prefixes and IPv6.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/reading-a-subnet-calculator-result-network-broadcast-usable-hosts-and-the-31-and-32-edge-cases-in-the-ip-subnet-calculator-from-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Reading a subnet calculator result: network, broadcast, usable hosts, and the /31 and /32 edge cases in the IP Subnet Calculator from ALink Tools</h1>
+<p>A subnet calculator gives you a block of numbers, and it helps to know what each one means. The IP Subnet Calculator in ALink Tools runs in the browser tab and reports the network block, usable hosts and, if you ask, the overlap with a second address. This note follows the tool page.</p>
+<h2>What you type</h2>
+<p>Enter an IPv4 or IPv6 address with a prefix, such as <code>192.0.2.10/24</code> or <code>2001:db8::1/64</code>. For IPv4 you can use a dotted mask like 255.255.255.0 instead. If you fill the mask field, it overrides a prefix typed in the address. The page says dotted masks must be contiguous, so 255.0.255.0 is rejected.</p>
+<h2>Reading the IPv4 result</h2>
+<ul>
+<li><strong>Network address:</strong> the input address combined with the mask bit by bit.</li>
+<li><strong>Broadcast address:</strong> the last address in the block, for prefixes from /0 to /30.</li>
+<li><strong>Usable hosts:</strong> the range between those two. For a /24 the page's FAQ says there are 256 addresses and 254 usable hosts.</li>
+<li><strong>Wildcard mask:</strong> the inverse of the subnet mask, the form access lists often use.</li>
+</ul>
+<h2>The edge cases</h2>
+<p>A /31 is treated as a point-to-point link: both addresses are usable and there is no broadcast address (RFC 3021). A /32 is a single-host route. These are the two cases where the "subtract two" rule does not apply.</p>
+<h2>IPv6</h2>
+<p>IPv6 has no broadcast address, so the page reports the first and last address in the prefix and the total number of addresses. It also notes /127 as the point-to-point prefix (RFC 6164) and uses documentation ranges for its examples.</p>
+<h2>What it is not</h2>
+<p>The page says this is CIDR arithmetic only. It is not a DNS, WHOIS or geolocation lookup, and nothing is sent to a server. For who an address belongs to, ALink Tools has separate IP Lookup and IP Whois pages.</p>
+<h2>A short routine</h2>
+<ol>
+<li>Enter the address and prefix.</li>
+<li>Check the network and broadcast addresses against your plan.</li>
+<li>Use the optional second field to see whether another block overlaps.</li>
+<li>Copy the wildcard mask only if your device actually asks for one.</li>
+</ol>
+<p>Try it at <a href="https://tools.alinkgram.com/subnet-calculator/">tools.alinkgram.com/subnet-calculator/</a>. More browser tools: <a href="https://tools.alinkgram.com">tools.alinkgram.com</a>.</p>
+<p><em>Disclosure: I work on ALink Tools. The description above follows the public tool page.</em></p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
