@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Putting your own arm64 Linux program into ALink Apps through the Files app: a short routine</title>
+<meta name="description" content="A short routine for bringing your own arm64 Linux program into ALink Apps on iPhone or iPad, based on the App Store listing.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/putting-your-own-arm64-linux-program-into-alink-apps-through-the-files-app-a-short-routine.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Putting your own arm64 Linux program into ALink Apps through the Files app: a short routine</h1>
+<p>Free for a limited time: according to the App Store release notes for version 1.1.2, the lifetime purchase for the Android app platform on iPhone is free right now, and the Linux terminal is free.</p>
+<p>ALink Apps does not come with a package manager, so the way to run something that is not among its roughly 240 built-in commands is to bring it yourself. The App Store listing describes the route: put the program in through the Files app. Here is a routine I would follow, with the limits stated up front.</p>
+<h2>Check the program first</h2>
+<p>The app runs programs written for arm64 Linux. The listing says they run as they are when they are statically linked or linked against glibc, and the app includes glibc 2.39 and libstdc++. A program built for another processor, or a program that needs a graphical interface, will not work. A tool you built yourself, a script or a test binary are the examples the listing gives.</p>
+<h2>Bring it in</h2>
+<ol>
+<li>Build or download the arm64 Linux program on your computer, and make sure it is something you are allowed to run.</li>
+<li>Move it to your iPhone or iPad however you normally move files, then put it in the ALink Apps folder in the Files app. The listing says your files sit in one folder shared with Files.</li>
+<li>Open ALink Apps. The listing says a program you drop in appears on the first page, ready to run.</li>
+<li>Open it. If it needs arguments, environment variables or a different starting folder, the per-program settings are where to set them.</li>
+<li>If you will run it often, make a shortcut for it, which can be started from the Shortcuts app or the Home Screen.</li>
+</ol>
+<p>The product page also links a small sample arm64 Linux program and its source, which is a safe first thing to try before your own: <a href="https://alinkgram.com/apps/">alinkgram.com/apps</a>.</p>
+<h2>What to expect</h2>
+<ul>
+<li>Programs are interpreted, so they run slower than on a Linux machine. I will not quote speeds. Test your own workload.</li>
+<li>The system has a fixed set of tools. If your program calls another tool that is not there, you need to bring that too.</li>
+<li>The terminal is command-line only. There is no graphical desktop.</li>
+<li>Programs run inside this app only and cannot see other apps or the rest of the device.</li>
+</ul>
+<p>This note describes the published listing and product page. It does not promise that any particular program will run.</p>
+<p>The app is on the App Store as ALink Apps (Developer Tools, iPhone and iPad, 22 languages, iOS 15 or later): <a href="https://apps.apple.com/us/app/alink-apps/id6838159719">https://apps.apple.com/us/app/alink-apps/id6838159719</a>. The product page is <a href="https://alinkgram.com/apps/">alinkgram.com/apps</a>. Questions: support@alinkgram.com.</p>
+<p>Linux is a registered trademark of Linus Torvalds. Android is a trademark of Google LLC. Both names are used here only to describe what the app runs. ALink Apps is not affiliated with or endorsed by Linus Torvalds, the Linux Foundation or Google.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
