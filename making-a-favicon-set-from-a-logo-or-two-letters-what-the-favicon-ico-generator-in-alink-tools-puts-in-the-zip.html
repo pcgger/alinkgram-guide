@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Making a favicon set from a logo or two letters: what the Favicon &amp; ICO Generator in ALink Tools puts in the ZIP</title>
+<meta name="description" content="What the Favicon &amp; ICO Generator in ALink Tools puts in its ZIP, a short install routine, and the limits listed on the tool page.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/making-a-favicon-set-from-a-logo-or-two-letters-what-the-favicon-ico-generator-in-alink-tools-puts-in-the-zip.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Making a favicon set from a logo or two letters: what the Favicon &amp; ICO Generator in ALink Tools puts in the ZIP</h1>
+<p>A website needs more icons than favicon.ico. Browsers, iPhones, Android home screens and installed web apps each look for different files. The Favicon &amp; ICO Generator in ALink Tools builds the whole set in your browser from an image or a few characters, and gives you the HTML to paste into your page head.</p>
+<h2>What is in the package</h2>
+<p>According to the tool page, it creates:</p>
+<ul>
+<li>favicon.ico with 16, 32 and 48 px images inside, stored as PNG</li>
+<li>PNG icons from 16 to 512 px</li>
+<li>a 180 px Apple touch icon</li>
+<li>a maskable 512 px icon, padded so Android can crop it into a circle or another shape without cutting off your logo</li>
+<li>a site.webmanifest</li>
+</ul>
+<p>At minimum you need favicon.ico in your site root. For phones and installable web apps, the page recommends also adding apple-touch-icon.png, the 192 and 512 px PNGs and site.webmanifest. The ZIP includes them all.</p>
+<h2>A short routine</h2>
+<ol>
+<li>Drop a square image or SVG, or switch to text mode and type one to three characters or an emoji.</li>
+<li>Set padding, corner radius and background color, and watch the small previews. Thin details disappear at 16 px, so simple, bold shapes work best.</li>
+<li>Download the ZIP, upload the files to your site root and paste the snippet into the head of your pages.</li>
+<li>Clear your browser cache before deciding the new icon did not take; browsers hold on to old favicons.</li>
+</ol>
+<h2>Things to check first</h2>
+<ul>
+<li>Non-square images are centered and padded, not cropped. Crop first if you want a tight fit.</li>
+<li>Text mode uses fonts installed on your device, so the same letters can look different on another computer. If consistency matters, make the icon once and keep the ZIP.</li>
+</ul>
+<p>All drawing and ICO encoding happen in the browser, so an unreleased logo is not uploaded anywhere.</p>
+<p>Try it at <a href="https://tools.alinkgram.com/favicon-generator/">tools.alinkgram.com/favicon-generator/</a>. More browser tools: <a href="https://tools.alinkgram.com">tools.alinkgram.com</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
