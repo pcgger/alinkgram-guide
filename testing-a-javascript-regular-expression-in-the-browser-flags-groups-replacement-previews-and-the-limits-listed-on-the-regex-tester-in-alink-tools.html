@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testing a JavaScript regular expression in the browser: flags, groups, replacement previews and the limits listed on the Regex Tester in ALink Tools</title>
+<meta name="description" content="How the Regex Tester in ALink Tools runs patterns with the JavaScript RegExp engine, which flags it accepts and what limits the page lists.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/testing-a-javascript-regular-expression-in-the-browser-flags-groups-replacement-previews-and-the-limits-listed-on-the-regex-tester-in-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Testing a JavaScript regular expression in the browser: flags, groups, replacement previews and the limits listed on the Regex Tester in ALink Tools</h1>
+<p>A regular expression that works in one tool can behave differently in another because engines differ. The Regex Tester in ALink Tools says up front that it uses JavaScript's own RegExp engine, run in the browser tab. This note follows the tool page and its FAQ.</p>
+<h2>What you enter</h2>
+<p>Type the pattern without surrounding slashes. The page says slashes would be treated as literal characters. Set flags separately. The accepted flags are g, i, m, s, u, v and y, and u and v cannot be combined.</p>
+<h2>What you see</h2>
+<ul>
+<li>Matches are highlighted in the sample text and listed with their capture groups and positions.</li>
+<li>A replacement preview follows JavaScript rules, so $1 and $&amp; work as they do in code. It does not support Perl-style options such as /e.</li>
+</ul>
+<h2>Engine notes</h2>
+<p>The page says the pattern is compiled with new RegExp, so syntax, flags and Unicode handling are whatever your browser implements. Look-behind, named groups and the v flag depend on the browser. It also lists features that are not supported because they belong to other engines, including possessive quantifiers, recursion and inline flags such as (?i). The FAQ explains that results may differ from tools using another regex flavor, because this page is deliberately JavaScript-only, which is what front-end code will use.</p>
+<h2>Limits to know first</h2>
+<ul>
+<li>Input is limited to 2 MB of text, or 8 MB if you load a file. Larger files can run out of memory in a phone browser tab.</li>
+<li>At most 10,000 matches are listed.</li>
+<li>Very slow patterns can freeze the tab, because there is no separate timeout worker. The page warns about catastrophic backtracking from heavily nested quantifiers on large inputs.</li>
+</ul>
+<h2>A short routine</h2>
+<ol>
+<li>Start with a short sample and a simple pattern.</li>
+<li>Add flags one at a time and watch the match list.</li>
+<li>Check the replacement preview before pasting it into code.</li>
+<li>Re-test in the runtime your code will actually use.</li>
+</ol>
+<p>Nothing you type is uploaded, according to the page. Try it at <a href="https://tools.alinkgram.com/regex-tester/">tools.alinkgram.com/regex-tester/</a>. More browser tools: <a href="https://tools.alinkgram.com">tools.alinkgram.com</a>.</p>
+<p><em>Disclosure: I work on ALink Tools. The description above follows the public tool page.</em></p></article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
