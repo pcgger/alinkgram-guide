@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WebDAV or SMB for ALinkgram's NAS downloads: how I would pick between the two options the product page lists</title>
+<meta name="description" content="ALinkgram can save Telegram downloads to your own NAS over WebDAV or SMB. What the product page says, and a practical way to choose between the two.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/webdav-or-smb-for-alinkgrams-nas-downloads-how-i-would-pick-between-the-two-options-the-product-page-lists.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>WebDAV or SMB for ALinkgram's NAS downloads: how I would pick between the two options the product page lists</h1>
+<p>ALinkgram, a third-party Telegram client for iPhone, can send downloads straight to your own NAS. The product page lists two ways to connect, WebDAV and SMB, and does not say one is better. This note is my own way of choosing, plus what the page does say.</p>
+<h2>What the page says</h2>
+<ul>
+<li>Connect over WebDAV or SMB.</li>
+<li>Downloads land on the NAS automatically, and videos can play while they download.</li>
+<li>Built-in Tailscale is described as a way to reach the NAS from anywhere without an extra app.</li>
+</ul>
+<h2>When I would try SMB first</h2>
+<p>SMB is the file-sharing protocol most home NAS systems enable for Windows and Mac computers, so a share often already exists. If you mostly download at home on the same Wi-Fi as the NAS, reusing that share keeps setup short. Check that the account you use can write to the target folder.</p>
+<h2>When I would try WebDAV first</h2>
+<p>WebDAV runs over HTTP or HTTPS. Many NAS systems offer it as a separate service you switch on, sometimes on its own port. If your NAS already exposes WebDAV over HTTPS for other apps, it can be the simpler option. Note the full address, port and path before you enter it.</p>
+<h2>Away from home</h2>
+<p>Either protocol still needs a route to the NAS. With the built-in Tailscale, the NAS side still has to be set up on your tailnet. Test once on mobile data before relying on it during a trip.</p>
+<h2>Short checklist</h2>
+<ol>
+<li>Create a dedicated folder and user for Telegram downloads.</li>
+<li>Confirm write access from another device.</li>
+<li>Download one small file, then one video.</li>
+</ol>
+<p>ALinkgram is an unofficial third-party Telegram client for iPhone. It is not an official Telegram app and is not affiliated with Telegram FZ-LLC. You sign in with your own Telegram account.</p>
+<p>App Store: <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">ALinkgram on the App Store</a>. Website: <a href="https://alinkgram.com/">alinkgram.com</a>. Free browser utilities: <a href="https://tools.alinkgram.com">tools.alinkgram.com</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
