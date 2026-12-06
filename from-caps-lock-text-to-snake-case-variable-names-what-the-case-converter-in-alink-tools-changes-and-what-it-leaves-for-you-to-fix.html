@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Caps Lock text to snake_case variable names: what the Case Converter in ALink Tools changes, and what it leaves for you to fix</title>
+<meta name="description" content="Which writing and code cases the Case Converter in ALink Tools offers, how it treats each line, and the Title Case and Sentence case limits stated on the page.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/from-caps-lock-text-to-snake-case-variable-names-what-the-case-converter-in-alink-tools-changes-and-what-it-leaves-for-you-to-fix.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>From Caps Lock text to snake_case variable names: what the Case Converter in ALink Tools changes, and what it leaves for you to fix</h1>
+<p>Changing letter case sounds trivial until you have a paragraph typed with Caps Lock on, or a list of labels that must become variable names. The Case Converter in ALink Tools handles both in the browser tab. This note follows the tool page and its FAQ.</p>
+<h2>Two families of cases</h2>
+<p>The page separates writing styles from code styles.</p>
+<ul>
+<li>Writing styles change capital letters only: UPPERCASE, lowercase, Title Case, Sentence case, Capitalize Each Word, aLtErNaTiNg and iNVERSE cASE.</li>
+<li>Code styles also remove spaces and punctuation: camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE and dot.case.</li>
+</ul>
+<p>The FAQ spells out the difference between the two most often confused: camelCase starts lower case (myVariableName), while PascalCase starts with a capital (MyVariableName).</p>
+<h2>Line by line</h2>
+<p>Each line is converted separately, so a pasted list of names becomes a list of identifiers rather than one long string. The result updates as soon as you pick a style, and you can copy it, download it as a .txt file, or use it as the input for another conversion.</p>
+<h2>Limits the page states</h2>
+<ul>
+<li>Title Case follows a simple English rule set: short articles, conjunctions and prepositions stay lower case unless they start the title. It does not know style-guide exceptions or proper nouns.</li>
+<li>Sentence case lower-cases everything except sentence starts and the word I, so names and acronyms must be fixed by hand.</li>
+<li>Case changes use the browser's Unicode rules. Accented letters such as é, ß and ç, and Cyrillic or Greek letters, convert, while languages without letter case, such as Chinese, Japanese and Arabic, are unchanged.</li>
+</ul>
+<h2>The Caps Lock fix</h2>
+<p>The FAQ suggests pasting the text, choosing Sentence case, then correcting names and acronyms. That last step matters, because the tool cannot know that a word was meant to stay in capitals.</p>
+<h2>A short routine for code names</h2>
+<ol>
+<li>Paste one label per line.</li>
+<li>Pick the code style your project uses, such as snake_case for Python or kebab-case for URLs and CSS classes.</li>
+<li>Scan the result for words that lost meaning when punctuation was removed.</li>
+<li>Copy or download the list.</li>
+</ol>
+<p>The page says everything runs in the browser and nothing you paste is uploaded, logged or stored. Try it at <a href="https://tools.alinkgram.com/case-converter/">tools.alinkgram.com/case-converter/</a>. More browser tools: <a href="https://tools.alinkgram.com">tools.alinkgram.com</a>.</p>
+<p><em>Disclosure: I work on ALink Tools. The description above follows the public tool page.</em></p></article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

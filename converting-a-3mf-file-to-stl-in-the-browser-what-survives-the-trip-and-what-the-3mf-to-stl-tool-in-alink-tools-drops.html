@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Converting a 3MF file to STL in the browser: what survives the trip, and what the 3MF to STL tool in ALink Tools drops</title>
+<meta name="description" content="How the 3MF to STL converter in ALink Tools reads a 3MF package locally, what the preview shows, and which 3MF features an STL file cannot keep.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/converting-a-3mf-file-to-stl-in-the-browser-what-survives-the-trip-and-what-the-3mf-to-stl-tool-in-alink-tools-drops.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Converting a 3MF file to STL in the browser: what survives the trip, and what the 3MF to STL tool in ALink Tools drops</h1>
+<p>Many slicers save projects as 3MF, but some older software and print services still ask for STL. The 3MF to STL tool in ALink Tools converts one file in the browser tab. This note follows the tool page and its FAQ.</p>
+<h2>Why the formats differ</h2>
+<p>The page explains that a 3MF package can store much more than a mesh: materials, textures, beams, slicer settings and build plates. STL can only store triangles. So the conversion keeps the surface and drops everything else.</p>
+<h2>What the tool does</h2>
+<ul>
+<li>You add one .3mf file of up to 40 MB. Only the mesh parts are loaded.</li>
+<li>The file is read locally with a three.js 3MF loader, and nothing is sent to a server, according to the page.</li>
+<li>A preview lets you orbit, zoom and pan, with wireframe and auto-rotate options, and shows the vertex, triangle and mesh counts plus the bounding box in model units.</li>
+<li>You choose binary STL, which the page recommends as smaller, or ASCII STL, which is human-readable text.</li>
+<li>An option converts between Z-up and Y-up. The page notes that CAD and 3D-printing files are usually Z-up, while glTF and most game engines are Y-up.</li>
+</ul>
+<h2>What is not kept</h2>
+<p>The FAQ is direct: colours, textures and multiple materials are not kept, because STL has no standard way to store them. Beams, supports and printer metadata are not written either. If you need colour, the page suggests keeping the original 3MF or using a format such as GLB.</p>
+<h2>When conversion stops</h2>
+<p>If a package has no mesh vertices, or uses features the loader cannot represent as triangles, the page says conversion stops with a clear error rather than inventing geometry. That is useful to know before assuming a file is broken.</p>
+<h2>A short routine</h2>
+<ol>
+<li>Keep the original 3MF as your master copy.</li>
+<li>Add it and compare the preview and triangle count with what you expect.</li>
+<li>Check the bounding box, since units are model units.</li>
+<li>Download binary STL unless a service asks for ASCII.</li>
+<li>Re-apply print settings in the slicer, because they are not carried over.</li>
+</ol>
+<p>Try it at <a href="https://tools.alinkgram.com/3mf-to-stl/">tools.alinkgram.com/3mf-to-stl/</a>. More browser tools: <a href="https://tools.alinkgram.com">tools.alinkgram.com</a>.</p>
+<p><em>Disclosure: I work on ALink Tools. The description above follows the public tool page.</em></p></article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
