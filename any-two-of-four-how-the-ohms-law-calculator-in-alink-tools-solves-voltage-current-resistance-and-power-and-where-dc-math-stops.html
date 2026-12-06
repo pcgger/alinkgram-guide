@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Any two of four: how the Ohm's Law Calculator in ALink Tools solves voltage, current, resistance and power, and where DC math stops</title>
+<meta name="description" content="How the Ohm's Law Calculator in ALink Tools works out the missing two of V, I, R and P, the formulas it uses, and the DC-only limits on the page.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/any-two-of-four-how-the-ohms-law-calculator-in-alink-tools-solves-voltage-current-resistance-and-power-and-where-dc-math-stops.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Any two of four: how the Ohm's Law Calculator in ALink Tools solves voltage, current, resistance and power, and where DC math stops</h1>
+<p>Hobby electronics often starts with one question: if I know two of these numbers, what are the other two? The Ohm's Law Calculator in ALink Tools answers it for a single ideal resistor on direct current. This note follows the tool page and its FAQ.</p>
+<h2>Fill exactly two fields</h2>
+<p>The page has four inputs: voltage in volts, current in amperes, resistance in ohms and power in watts. You fill exactly two and leave the other two blank. The results panel then shows all four quantities, and the values can be copied or reset.</p>
+<h2>The formulas used</h2>
+<p>The page lists the relationships it uses: V = I x R, P = V x I, P = I squared x R, and P = V squared / R. Any consistent pair determines the other two. A quick example by hand: 12 V across 6 ohms gives 2 A, and 12 V x 2 A gives 24 W.</p>
+<h2>Why not three fields?</h2>
+<p>The FAQ explains that asking for exactly two keeps it clear which values were measured and which were computed. If three values disagree, there is no single consistent answer, so the page does not try to pick one.</p>
+<h2>Where DC math stops</h2>
+<p>The page is direct about its scope:</p>
+<ul>
+<li>Direct current and an ideal resistor only.</li>
+<li>No AC impedance, reactance or power factor, no three-phase power, no RMS versus peak handling, and no temperature-dependent resistance.</li>
+<li>For AC mains, the FAQ says it applies only if you already have compatible RMS values for a purely resistive load.</li>
+<li>It is not a safety, wiring or code calculation, not professional engineering advice, and not a substitute for a circuit design review.</li>
+<li>Values are not uploaded.</li>
+</ul>
+<h2>A short routine for a bench check</h2>
+<ol>
+<li>Measure or look up the supply voltage.</li>
+<li>Enter it with the resistor value and read the current.</li>
+<li>Read the power and compare it with the resistor's rated wattage on its datasheet.</li>
+<li>For anything connected to mains, follow local rules and get a qualified review.</li>
+</ol>
+<p>The same page is handy for checking an LED series resistor or the heat in a load resistor, as long as the circuit really is a simple resistive DC case.</p>
+<p>Try it at <a href="https://tools.alinkgram.com/ohms-law-calculator/">tools.alinkgram.com/ohms-law-calculator/</a>. More browser tools: <a href="https://tools.alinkgram.com">tools.alinkgram.com</a>.</p>
+<p><em>Disclosure: I work on ALink Tools. The description above follows the public tool page.</em></p></article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
