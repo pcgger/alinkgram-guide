@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drafting a Content-Security-Policy header: what the CSP Generator in ALink Tools builds, warns about, and leaves to you</title>
+<meta name="description" content="How the CSP Generator in ALink Tools builds CSP Level 3 headers, meta tags and Nginx or Apache snippets, the warnings it shows, and the limits on the page.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/drafting-a-content-security-policy-header-what-the-csp-generator-in-alink-tools-builds-warns-about-and-leaves-to-you.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Drafting a Content-Security-Policy header: what the CSP Generator in ALink Tools builds, warns about, and leaves to you</h1>
+<p>A Content-Security-Policy header tells the browser which sources a page may load scripts, styles, images and frames from. Writing one by hand is easy to get slightly wrong. The CSP Generator in ALink Tools lets you assemble a policy in the browser tab. This note follows the tool page.</p>
+<h2>Starting points and directives</h2>
+<p>You can begin from a strict policy or a balanced policy, then turn individual directives on or off and edit their source lists. The page groups them as fetch directives (default-src, script-src, style-src, img-src, connect-src and others), document directives (base-uri, sandbox), navigation directives (form-action, frame-ancestors), reporting directives (report-to, report-uri) and others such as upgrade-insecure-requests and trusted-types. The list follows CSP Level 3 as published by the W3C.</p>
+<h2>Output formats</h2>
+<ul>
+<li>An HTTP header, the policy value alone, and a report-only header.</li>
+<li>An HTML meta tag.</li>
+<li>Nginx and Apache snippets.</li>
+</ul>
+<h2>Checks and warnings</h2>
+<ul>
+<li>Keyword sources such as 'self', 'none' and 'unsafe-inline' must be in single quotes; host and scheme sources are not.</li>
+<li>'none' must be the only source in its directive, and duplicate directives are rejected.</li>
+<li>It warns when default-src or script-src includes 'unsafe-inline', 'unsafe-eval', http: or *.</li>
+<li>It notes that report-uri is deprecated in favor of report-to.</li>
+<li>The meta tag version leaves out frame-ancestors, sandbox, report-uri and report-to, which browsers do not honor in a meta tag.</li>
+</ul>
+<h2>Limits stated on the page</h2>
+<ul>
+<li>At most 40 directives and 8,192 characters.</li>
+<li>It does not fetch your site, crawl scripts, or create nonces or hashes for you.</li>
+<li>A generated policy is not a guarantee against cross-site scripting; the page calls CSP defense in depth.</li>
+<li>Server snippets are templates: you still place them in the right context and reload the server.</li>
+</ul>
+<h2>A cautious rollout</h2>
+<ol>
+<li>Start from the strict policy and add only the hosts your pages really use.</li>
+<li>Deploy the report-only header first and watch for violations.</li>
+<li>Switch to the enforcing header once reports are clean.</li>
+<li>Check the live result with the site's Security Headers Checker.</li>
+</ol>
+<p>Try it at <a href="https://tools.alinkgram.com/csp-generator/">tools.alinkgram.com/csp-generator/</a>. More browser tools: <a href="https://tools.alinkgram.com">tools.alinkgram.com</a>.</p>
+<p><em>Disclosure: I work on ALink Tools. The description above follows the public tool page.</em></p></article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
