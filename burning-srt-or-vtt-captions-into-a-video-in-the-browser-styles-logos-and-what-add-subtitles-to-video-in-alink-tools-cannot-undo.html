@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Burning SRT or VTT captions into a video in the browser: styles, logos, and what Add Subtitles to Video in ALink Tools cannot undo</title>
+<meta name="description" content="How Add Subtitles to Video in ALink Tools burns captions and overlays into a video with WebCodecs, which formats and styles it supports, and its limits.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/burning-srt-or-vtt-captions-into-a-video-in-the-browser-styles-logos-and-what-add-subtitles-to-video-in-alink-tools-cannot-undo.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Burning SRT or VTT captions into a video in the browser: styles, logos, and what Add Subtitles to Video in ALink Tools cannot undo</h1>
+<p>Many social apps ignore separate subtitle files, and many viewers watch with the sound off. Burned-in captions are part of the picture, so they show everywhere. Add Subtitles to Video in ALink Tools does this in the browser. This note follows the tool page and its FAQ.</p>
+<h2>What you can add</h2>
+<ul>
+<li>A subtitle file in SubRip (.srt) or WebVTT (.vtt), or pasted text in either format.</li>
+<li>A free text overlay with position, size, colour and optional start and end times.</li>
+<li>A PNG or JPEG logo in one corner for the full video, up to 8 MiB and 4 megapixels, with size and opacity settings.</li>
+</ul>
+<p>Caption style can be an outline, a background box or a shadow only, placed at the top or bottom, with text size set as a percentage of video height. Quality presets run from very high to low. Accepted videos include MP4, MOV, M4V, MKV and WebM.</p>
+<h2>How it is processed</h2>
+<p>The page says each frame is decoded, the active cue is drawn with your style, and the frame is re-encoded in the browser with WebCodecs. Long lines wrap automatically. The FAQ says nothing is sent to a server. Encoding usually runs at or faster than real time on a modern laptop with hardware acceleration, while older phones and 4K sources are slower, so keep the tab open.</p>
+<h2>Limits to read first</h2>
+<ul>
+<li>Burned-in subtitles cannot be turned off or edited later, so keep the original video and subtitle file.</li>
+<li>Styling tags inside cues, such as bold tags or ASS/SSA effects, are removed and plain text is drawn.</li>
+<li>Right-to-left and complex scripts depend on fonts installed on your device.</li>
+<li>It needs a browser with WebCodecs: Chrome or Edge 94+, Safari 26+ or Firefox 130+ on desktop. Some mobile browsers cannot encode video.</li>
+</ul>
+<h2>A separate repair section</h2>
+<p>The page also has a region repair option for small marks with a similar background around them, for up to 2 minutes, 160 MiB and 1080p, covering at most 30% of the frame. The fill estimates hidden pixels.</p>
+<h2>A short routine</h2>
+<ol>
+<li>Check the subtitle timing in a player first.</li>
+<li>Load the video and subtitles, then pick size and style in the preview.</li>
+<li>Export at high quality and play the result through once.</li>
+</ol>
+<p>Try it at <a href="https://tools.alinkgram.com/add-subtitles-to-video/">tools.alinkgram.com/add-subtitles-to-video/</a>. More browser tools: <a href="https://tools.alinkgram.com">tools.alinkgram.com</a>.</p>
+<p><em>Disclosure: I work on ALink Tools. The description above follows the public tool page.</em></p></article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
