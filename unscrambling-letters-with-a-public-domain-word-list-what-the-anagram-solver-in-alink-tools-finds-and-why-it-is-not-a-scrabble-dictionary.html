@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unscrambling letters with a public-domain word list: what the Anagram Solver in ALink Tools finds, and why it is not a Scrabble dictionary</title>
+<meta name="description" content="How the Anagram Solver in ALink Tools finds exact anagrams and shorter words from the ENABLE word list, and the limits stated on the page.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/unscrambling-letters-with-a-public-domain-word-list-what-the-anagram-solver-in-alink-tools-finds-and-why-it-is-not-a-scrabble-dictionary.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Unscrambling letters with a public-domain word list: what the Anagram Solver in ALink Tools finds, and why it is not a Scrabble dictionary</h1>
+<p>Word puzzles often come down to one question: which words can these letters make? The Anagram Solver in ALink Tools answers it in the browser tab. This note follows the tool page and its FAQ.</p>
+<h2>Two lists from one set of letters</h2>
+<p>You type or paste between 2 and 28 English letters. Spaces and ordinary punctuation are ignored. The page then shows two lists.</p>
+<ul>
+<li>Exact anagrams use every letter once. The default example, listen, gives silent, enlist, inlets, tinsel and elints.</li>
+<li>Words from these letters lists shorter words whose letters are a subset of the pool, so no letter is used more often than it appears.</li>
+</ul>
+<p>A minimum length setting hides the shortest matches, and at most 500 words are shown, starting from the longest. Results can be copied.</p>
+<h2>The word list</h2>
+<p>The page uses the ENABLE master word list, compiled by Alan Beale and M. Cooper and released into the public domain. It is an unmodified copy of 172,823 lowercase words, stored compressed and loaded only on the first search. The FAQ explains the first search can take a moment because the list is about half a megabyte compressed, after which it stays in the tab. The page asks users to credit the list's originators and links its notice.</p>
+<h2>Not an official dictionary</h2>
+<p>The page is direct that ENABLE is not the Official Scrabble Players Dictionary, the Tournament Word List or Collins Scrabble Words, and that some words will differ from club or tournament play. If you are settling a game under official rules, check that list.</p>
+<h2>Limits stated on the page</h2>
+<ul>
+<li>English only.</li>
+<li>No blank tiles, no hyphenated words and no multi-word anagrams.</li>
+<li>The browser must be able to decode gzip to read the list.</li>
+<li>Nothing you type is uploaded.</li>
+</ul>
+<h2>A short routine</h2>
+<ol>
+<li>Type the letters you have.</li>
+<li>Check the exact anagrams first.</li>
+<li>Raise the minimum length if the second list is long.</li>
+<li>Confirm a doubtful word against the dictionary your game uses.</li>
+</ol>
+<p>Try it at <a href="https://tools.alinkgram.com/anagram-solver/">tools.alinkgram.com/anagram-solver/</a>. More browser tools: <a href="https://tools.alinkgram.com">tools.alinkgram.com</a>.</p>
+<p><em>Disclosure: I work on ALink Tools. The description above follows the public tool page.</em></p></article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

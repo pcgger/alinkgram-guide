@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From sticker price to amount financed: how the Car Loan Calculator in ALink Tools handles trade-ins, sales tax, fees and extra payments</title>
+<meta name="description" content="How the Car Loan Calculator in ALink Tools builds the amount financed, estimates sales tax, computes the payment, and the caveats stated on the page.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/from-sticker-price-to-amount-financed-how-the-car-loan-calculator-in-alink-tools-handles-trade-ins-sales-tax-fees-and-extra-payments.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>From sticker price to amount financed: how the Car Loan Calculator in ALink Tools handles trade-ins, sales tax, fees and extra payments</h1>
+<p>A car payment depends on more than the price and the rate. Down payment, trade-in, tax and fees all change the balance. The Car Loan Calculator in ALink Tools starts from the vehicle price and builds the loan from there. This note follows the tool page and its FAQ.</p>
+<h2>What you enter</h2>
+<ul>
+<li>Vehicle price, down payment and trade-in value.</li>
+<li>A sales tax rate, and title, registration and other fees.</li>
+<li>Whether the fees are financed (added to the loan) or paid upfront.</li>
+<li>The annual interest rate, the term in months, and an optional extra monthly payment.</li>
+</ul>
+<h2>How the numbers are built</h2>
+<p>The page explains that the amount financed is price minus down payment minus trade-in, plus estimated sales tax, plus fees if you finance them. The monthly principal and interest then use the standard fixed-rate amortization formula, P times r(1+r)^n divided by ((1+r)^n minus 1), with r as the monthly rate. The same formula is used on the site's general loan calculator.</p>
+<h2>What you see</h2>
+<p>Results include the monthly principal and interest, the payment with any extra amount, the amount financed, estimated sales tax, total interest, total cash out of pocket, and the months and years to pay off. Adding an extra payment shows how much earlier the loan would end.</p>
+<h2>The tax caveat</h2>
+<p>Sales tax is estimated on price minus trade-in. The page calls this a common U.S. treatment but not universal: some places tax the full price, tax the fees, or use another base. The FAQ says the tax figure is only an estimate, and suggests confirming it with the dealer or local rules.</p>
+<h2>Other limits</h2>
+<ul>
+<li>Optional insurance, extended warranties and rebate timing are not included unless you fold them into price or fees.</li>
+<li>It is not lending, tax or financial advice.</li>
+<li>The numbers stay in the browser.</li>
+</ul>
+<h2>Car loan versus loan calculator</h2>
+<p>The FAQ explains the difference: the general loan calculator starts from a loan amount, while this page starts from a vehicle price.</p>
+<h2>A short routine</h2>
+<ol>
+<li>Enter the quoted deal exactly as written.</li>
+<li>Switch fees between financed and upfront to compare.</li>
+<li>Try an extra monthly payment.</li>
+<li>Check the lender's own figures before signing.</li>
+</ol>
+<p>Try it at <a href="https://tools.alinkgram.com/car-loan-calculator/">tools.alinkgram.com/car-loan-calculator/</a>. More browser tools: <a href="https://tools.alinkgram.com">tools.alinkgram.com</a>.</p>
+<p><em>Disclosure: I work on ALink Tools. The description above follows the public tool page.</em></p></article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
