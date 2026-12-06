@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brown, black, red, gold: how the Resistor Color Code Calculator in ALink Tools reads 4-, 5- and 6-band markings under IEC 60062</title>
+<meta name="description" content="How the Resistor Color Code Calculator in ALink Tools decodes and encodes 4-, 5- and 6-band resistors, the IEC 60062 table it uses, and the limits on the page.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/brown-black-red-gold-how-the-resistor-color-code-calculator-in-alink-tools-reads-4-5-and-6-band-markings-under-iec-60062.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Brown, black, red, gold: how the Resistor Color Code Calculator in ALink Tools reads 4-, 5- and 6-band markings under IEC 60062</h1>
+<p>Sorting a bag of through-hole resistors usually means squinting at small coloured stripes. The Resistor Color Code Calculator in ALink Tools reads those stripes as a value, or turns a value into stripes, in the browser tab. This note follows the tool page and its FAQ.</p>
+<h2>Six modes</h2>
+<p>The Mode menu has decode options for 4, 5 and 6 bands and encode options for the same three. A 4-band code uses two significant digits; 5- and 6-band codes use three. The sixth band is the temperature coefficient, or TCR. Results show the resistance in ohms, the tolerance, the minimum and maximum of the tolerance window, the TCR when there is one, and the band colours.</p>
+<h2>The table behind it</h2>
+<p>The page says its colours follow IEC 60062:2016+AMD1:2019, Table 1. Digits 0 to 9 run black, brown, red, orange, yellow, green, blue, violet, grey, white. The multiplier uses the same colours for 10 to the 0 through 10 to the 9, plus gold, silver and pink for 10 to the minus 1, minus 2 and minus 3. The value is R = N x 10^m, and the window is R x (1 plus or minus tolerance/100).</p>
+<p>A worked example by hand: brown, black, red, gold on a 4-band part is 10 x 10 squared, so 1,000 ohms (1 k), with gold meaning plus or minus 5%, a window of 950 to 1,050 ohms.</p>
+<h2>Details that differ from older charts</h2>
+<ul>
+<li>Grey tolerance is plus or minus 0.01% in the 2016 table, and orange is plus or minus 0.05%; some older charts list grey as 0.05%.</li>
+<li>Pink is only a multiplier.</li>
+<li>White has no tolerance or TCR assignment.</li>
+<li>A TCR colour is shown only for 6-band markings.</li>
+</ul>
+<h2>Limits stated on the page</h2>
+<ul>
+<li>It is a marking-code calculator, not a measurement of the part.</li>
+<li>Encode mode rounds to the nearest 2- or 3-digit colour-code value and does not snap to an E-series list.</li>
+<li>Band colours can be misread; the page recommends a multimeter when the actual resistance matters.</li>
+<li>Nothing is uploaded.</li>
+</ul>
+<h2>Reading a part on the bench</h2>
+<ol>
+<li>Find the first band: the one nearest an end of the body. The tolerance band is usually the wider one.</li>
+<li>Pick the matching decode mode and set each band.</li>
+<li>Check the result against the tolerance window, then confirm with a meter.</li>
+</ol>
+<p>For the next step in a circuit, the site's Ohm's Law Calculator covers simple DC current and power.</p>
+<p>Try it at <a href="https://tools.alinkgram.com/resistor-color-code-calculator/">tools.alinkgram.com/resistor-color-code-calculator/</a>. More browser tools: <a href="https://tools.alinkgram.com">tools.alinkgram.com</a>.</p>
+<p><em>Disclosure: I work on ALink Tools. The description above follows the public tool page.</em></p></article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
