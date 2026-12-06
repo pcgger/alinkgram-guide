@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Round avatars with transparent corners: what the Circle Crop Image tool in ALink Tools exports, and why it is always PNG</title>
+<meta name="description" content="How the Circle Crop Image tool in ALink Tools masks a photo into a circle with the Canvas API, scales it to 256 or 512 pixels, and the limits stated on the page.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/round-avatars-with-transparent-corners-what-the-circle-crop-image-tool-in-alink-tools-exports-and-why-it-is-always-png.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Round avatars with transparent corners: what the Circle Crop Image tool in ALink Tools exports, and why it is always PNG</h1>
+<p>Profile photos on forums, chat apps and team pages are often shown as circles. If you want the file itself to be round, with transparent corners, a rectangular crop is not enough. The Circle Crop Image tool in ALink Tools does that in the browser tab. This note follows the tool page and its FAQ.</p>
+<h2>How to use it</h2>
+<ol>
+<li>Drop a JPG, PNG, WebP or GIF. The largest centered circle is selected first.</li>
+<li>Drag the circle to frame a face or subject, and resize it with the handle, the slider or the scroll wheel.</li>
+<li>Crop to circle and download the PNG.</li>
+</ol>
+<h2>Why the output is always PNG</h2>
+<p>The page explains that JPEG is not used because it cannot keep transparency. A PNG lets the pixels outside the circle stay transparent, so the image looks round on any background. You can keep the output at the circle's pixel diameter or scale it to a common avatar size such as 256 or 512 pixels.</p>
+<h2>How it differs from other image tools on the site</h2>
+<p>The page is specific. Crop Image exports a rectangle, even at a 1:1 aspect ratio. Image Resizer only changes width and height. Photo Editor trims edges. None of those export a circular mask, which is the one job this page does.</p>
+<h2>How it works</h2>
+<p>The crop runs with the browser's Canvas API, with no third-party library, and the photo is not uploaded. For an animated GIF, only the first frame is used.</p>
+<h2>Limits stated on the page</h2>
+<ul>
+<li>JPG, PNG, WebP and the first frame of a GIF are supported.</li>
+<li>Images larger than about 50 megapixels may not load in this browser tool.</li>
+<li>The download is always a PNG.</li>
+<li>Files stay on your device.</li>
+</ul>
+<h2>Using it as a profile photo</h2>
+<p>The FAQ suggests exporting a 256 or 512 pixel PNG, which most sites accept for avatars. Some sites still display the image inside a square; the transparent corners keep it looking round there too.</p>
+<h2>A quick checklist</h2>
+<ol>
+<li>Start from a photo with some space around the face.</li>
+<li>Leave a little margin inside the circle so hair or ears are not clipped.</li>
+<li>Export at 512 pixels if you are unsure what size a site wants.</li>
+</ol>
+<p>Try it at <a href="https://tools.alinkgram.com/circle-crop-image/">tools.alinkgram.com/circle-crop-image/</a>. More browser tools: <a href="https://tools.alinkgram.com">tools.alinkgram.com</a>.</p>
+<p><em>Disclosure: I work on ALink Tools. The description above follows the public tool page.</em></p></article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

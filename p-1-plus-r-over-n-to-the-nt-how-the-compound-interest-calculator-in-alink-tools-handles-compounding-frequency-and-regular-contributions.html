@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P(1 + r/n)^(nt) in a browser tab: how the Compound Interest Calculator in ALink Tools handles compounding frequency and regular contributions</title>
+<meta name="description" content="How the Compound Interest Calculator in ALink Tools projects a balance with compounding frequency, contributions at the start or end of a period, and the limits on the page.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/p-1-plus-r-over-n-to-the-nt-how-the-compound-interest-calculator-in-alink-tools-handles-compounding-frequency-and-regular-contributions.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>P(1 + r/n)^(nt) in a browser tab: how the Compound Interest Calculator in ALink Tools handles compounding frequency and regular contributions</h1>
+<p>Savings goals, course homework and "what if I add a bit every month" questions all come back to compound interest. The Compound Interest Calculator in ALink Tools projects a balance in the browser tab. This note follows the tool page and its FAQ.</p>
+<h2>The inputs</h2>
+<p>You type the starting amount, the annual interest rate as a percent and the number of years, then choose how often interest compounds. Annually, monthly, daily and continuous are among the options. An optional regular contribution can be added at the beginning or the end of each period.</p>
+<h2>The formula behind it</h2>
+<p>The page shows the math. With n compounding periods a year at annual rate r, a principal P grows to P(1 + r/n)^(nt) after t years. Contributions use the ordinary annuity factor when you add money at the end of each period and the annuity-due factor when you add it at the beginning. Continuous compounding grows the principal as P e^(rt).</p>
+<h2>Three details worth knowing</h2>
+<ul>
+<li><strong>Nominal rate.</strong> The FAQ says to enter the nominal annual rate; the effective yield then depends on the compounding frequency you pick.</li>
+<li><strong>Daily means 365.</strong> Daily compounding uses 365 periods per year, not a 360-day bank basis or 365.25.</li>
+<li><strong>Continuous with deposits.</strong> When contributions are entered with continuous compounding, each one is applied monthly and grows by e^(r/12) for that month, and the results disclose this.</li>
+</ul>
+<h2>Reading the result</h2>
+<p>The future value is split into interest earned and contributions, and the page lists the balance at each completed year. That yearly list makes it easy to see when interest starts to outweigh new deposits. Withdrawals can be entered as a negative contribution; if the balance would go negative, the page says to treat the figure as a warning rather than a bank policy.</p>
+<h2>Limits stated on the page</h2>
+<ul>
+<li>No taxes, inflation, fees, rate changes or market risk.</li>
+<li>A mathematical projection, not a forecast of a bank account or market return.</li>
+<li>Not financial advice and not a quote from a bank or broker.</li>
+<li>Everything runs in the browser; results are not uploaded.</li>
+</ul>
+<h2>A short way to use it</h2>
+<ol>
+<li>Copy the nominal rate and compounding frequency from the account terms.</li>
+<li>Run the projection once without contributions, then again with them.</li>
+<li>Compare the interest and contribution split in the two runs.</li>
+<li>Remember that real accounts change rates and charge fees the page leaves out.</li>
+</ol>
+<p>Try it at <a href="https://tools.alinkgram.com/compound-interest-calculator/">tools.alinkgram.com/compound-interest-calculator/</a>. More browser tools: <a href="https://tools.alinkgram.com">tools.alinkgram.com</a>.</p>
+<p><em>Disclosure: I work on ALink Tools. The description above follows the public tool page.</em></p></article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
