@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deferrals, match and 2026 IRS caps: how the 401(k) Calculator in ALink Tools builds a year-by-year projection</title>
+<meta name="description" content="How the 401(k) Calculator in ALink Tools models employee deferrals, an employer match, salary growth and the static 2026 IRS limits, and what the page leaves out.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/deferrals-match-and-2026-irs-caps-how-the-401k-calculator-in-alink-tools-builds-a-year-by-year-projection.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Deferrals, match and 2026 IRS caps: how the 401(k) Calculator in ALink Tools builds a year-by-year projection</h1>
+<p>A 401(k) balance depends on several moving parts at once: your contribution rate, your employer's match, raises over time and the IRS caps. The 401(k) Calculator in ALink Tools puts them in one projection in a browser tab. This note follows the tool page and its FAQ. The page states it is not investment, tax or financial advice.</p>
+<h2>The inputs</h2>
+<p>You enter a current balance, your age and retirement age, and salary, with optional yearly salary growth that compounds. Then you set your deferral percent and the match. The page defines the match as the match rate times the lesser of your deferral and the eligible salary share, for example 50% of the first 6%.</p>
+<h2>The caps it applies</h2>
+<p>Employee elective deferrals are capped at the 2026 IRS limit the page cites, with a higher catch-up amount at age 50 and over and a larger SECURE 2.0 catch-up for people who turn 60 through 63 that year. Employer additions and non-catch-up deferrals are also held under the 2026 IRC section 415(c) annual-additions limit. The page cites IRS Notice 2025-67 and the IRS page on 401(k) contribution limits as sources, and lists the exact figures on the tool page.</p>
+<h2>How the projection runs</h2>
+<p>Each year, employee and employer amounts are added at the start of the year, then a constant annual return is applied. The result is a balance at retirement plus a year-by-year table, which makes it easy to see the year a cap starts to bind or the catch-up begins.</p>
+<h2>Static figures, on purpose</h2>
+<p>The FAQ says the IRS limits do not update automatically. They are entered as static 2026 figures with a citation and need revision when the IRS publishes a later year.</p>
+<h2>What the page ignores</h2>
+<ul>
+<li>Plan-specific rules, vesting, loans and fees.</li>
+<li>Taxes and Roth versus traditional treatment.</li>
+<li>Sequence-of-returns risk; the return is constant.</li>
+<li>Numbers stay in the browser and are not uploaded.</li>
+</ul>
+<h2>How it differs from the retirement calculator</h2>
+<p>The site also has a generic retirement calculator for a nest egg and withdrawals. This page is specific to U.S. 401(k) plans: salary, employee percent, employer match and the published 2026 caps.</p>
+<h2>A short way to use it</h2>
+<ol>
+<li>Copy the match formula from your plan documents.</li>
+<li>Run once at your current deferral and once at the rate that captures the full match.</li>
+<li>Check the table for the year your deferral hits the cap.</li>
+</ol>
+<p>Try it at <a href="https://tools.alinkgram.com/401k-calculator/">tools.alinkgram.com/401k-calculator/</a>. More browser tools: <a href="https://tools.alinkgram.com">tools.alinkgram.com</a>.</p>
+<p><em>Disclosure: I work on ALink Tools. The description above follows the public tool page.</em></p></article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

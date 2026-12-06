@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mean, median, mode or weighted: what the Average Calculator in ALink Tools reports, and how it reads commas</title>
+<meta name="description" content="How the Average Calculator in ALink Tools computes mean, median, mode, range and weighted averages from a pasted list, and the input rules stated on the page.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/mean-median-mode-or-weighted-what-the-average-calculator-in-alink-tools-reports-and-how-it-reads-commas.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Mean, median, mode or weighted: what the Average Calculator in ALink Tools reports, and how it reads commas</h1>
+<p>Grade averages, survey answers and test results all lead to the same question: what is the typical value? The Average Calculator in ALink Tools answers it several ways in a browser tab. This note follows the tool page and its FAQ.</p>
+<h2>Plain list mode</h2>
+<p>You paste or type numbers separated by spaces, commas or new lines. The page reports the mean, median, mode and range.</p>
+<ul>
+<li><strong>Mean</strong> is the arithmetic average.</li>
+<li><strong>Median</strong> is the middle value after sorting, or the mean of the two middle values when the count is even.</li>
+<li><strong>Mode</strong> is the most frequent value. If several values share the highest frequency, all of them are listed; if every value appears once, the page says there is no unique mode.</li>
+<li><strong>Range</strong> is the spread between the largest and smallest values.</li>
+</ul>
+<h2>Weighted mode</h2>
+<p>Switch to weighted average and enter each value with a weight. The result is the sum of value times weight divided by the sum of weights. This fits course grades where a final exam counts more than a quiz, or averages where each item covers a different number of people.</p>
+<h2>How it reads your input</h2>
+<p>This is the part most likely to trip people up. A comma is always a separator, never a thousands separator or a decimal comma. So 1,000 is read as two numbers, 1 and 000. The page asks you to type 1000, and to use a period for decimals, as in 2.5.</p>
+<h2>Limits stated on the page</h2>
+<ul>
+<li>At most 20,000 numbers; very large lists may be slow on a phone.</li>
+<li>No geometric or harmonic mean.</li>
+<li>The numbers are not uploaded.</li>
+</ul>
+<h2>Picking the right average</h2>
+<ol>
+<li>Use the mean for values without extreme outliers.</li>
+<li>Look at the median when one or two values are far from the rest, such as a single very high score.</li>
+<li>Use the mode for answers that repeat, such as the most common rating.</li>
+<li>Use weighted mode whenever items do not count equally.</li>
+</ol>
+<p>Comparing mean and median side by side is a quick way to spot a skewed list: when they differ a lot, a few values are pulling the mean.</p>
+<p>Try it at <a href="https://tools.alinkgram.com/average-calculator/">tools.alinkgram.com/average-calculator/</a>. More browser tools: <a href="https://tools.alinkgram.com">tools.alinkgram.com</a>.</p>
+<p><em>Disclosure: I work on ALink Tools. The description above follows the public tool page.</em></p></article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
