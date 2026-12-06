@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why water shows 18.015 g/mol: how the Molar Mass Calculator in ALink Tools uses IUPAC CIAAW 2024 atomic weights and reads hydrates</title>
+<meta name="description" content="How the Molar Mass Calculator in ALink Tools parses formulas with brackets and hydrates, which atomic weight table it uses, and the limits stated on the page.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/why-water-shows-18-015-g-mol-how-the-molar-mass-calculator-in-alink-tools-uses-iupac-ciaaw-2024-atomic-weights-and-reads-hydrates.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Why water shows 18.015 g/mol: how the Molar Mass Calculator in ALink Tools uses IUPAC CIAAW 2024 atomic weights and reads hydrates</h1>
+<p>Stoichiometry problems, lab prep and buffer recipes all start with a molar mass. The Molar Mass Calculator in ALink Tools works it out from a typed formula in the browser tab. This note follows the tool page and its FAQ.</p>
+<h2>Typing a formula</h2>
+<p>You enter standard element symbols with integer subscripts. Parentheses and square brackets group atoms, as in Ca(OH)2 or [Cu(H2O)6]Cl2. A middle dot or a period marks a hydrate, as in CuSO4·5H2O or CuSO4.5H2O. A trailing charge such as 2+ is ignored and does not change the mass. Formulas are case-sensitive: H2O is water, and h2o is rejected.</p>
+<h2>What the result shows</h2>
+<p>The molar mass is reported in grams per mole, with the total atom count and a table listing each element's atom count, abridged atomic weight, subtotal and mass percent. The page notes that the same number is the formula mass in daltons or unified atomic mass units.</p>
+<h2>The table behind the numbers</h2>
+<p>The page uses the IUPAC CIAAW abridged standard atomic weights 2024, which it ties to the 2021 IUPAC technical report plus 2024 revisions for gadolinium, lutetium and zirconium. That explains the FAQ's water example: with H = 1.0080 and O = 15.999, 2 x 1.0080 + 15.999 = 18.015 g/mol. Tables that round hydrogen to 1.008 or oxygen to 16 give a slightly different total; the page calls both rounded forms of the same standard weights.</p>
+<h2>Limits stated on the page</h2>
+<ul>
+<li>Up to 200 characters, subscripts or multipliers from 1 to 9,999, at most 8 nested bracket levels, and at most 1,000,000 atoms.</li>
+<li>Isotope notation such as D, T or C-13 is not supported; use H for ordinary hydrogen.</li>
+<li>Elements without an abridged standard atomic weight, such as technetium, promethium and most synthetic elements, cannot be calculated, and the page does not invent a mass for them.</li>
+<li>Values apply to normal terrestrial materials.</li>
+<li>Nothing is uploaded.</li>
+</ul>
+<h2>A short routine for lab prep</h2>
+<ol>
+<li>Copy the formula exactly from the reagent label, including any hydrate water.</li>
+<li>Check the element table to confirm every atom count.</li>
+<li>Multiply the molar mass by the moles you need to get grams to weigh.</li>
+<li>If your course uses a different rounding table, expect small differences in the last digit.</li>
+</ol>
+<p>The site also has a periodic table page for looking up elements.</p>
+<p>Try it at <a href="https://tools.alinkgram.com/molar-mass-calculator/">tools.alinkgram.com/molar-mass-calculator/</a>. More browser tools: <a href="https://tools.alinkgram.com">tools.alinkgram.com</a>.</p>
+<p><em>Disclosure: I work on ALink Tools. The description above follows the public tool page.</em></p></article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
