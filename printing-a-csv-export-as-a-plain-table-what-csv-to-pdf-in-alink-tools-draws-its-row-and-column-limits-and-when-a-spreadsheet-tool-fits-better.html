@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Printing a CSV export as a plain table: what CSV to PDF in ALink Tools draws, its row and column limits, and when a spreadsheet tool fits better</title>
+<meta name="description" content="A walkthrough of the CSV to PDF Converter in ALink Tools: a simple table PDF from a CSV or TSV file, portrait or landscape, the 2 MB, 2,000-row and 20-column limits, and font coverage.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/printing-a-csv-export-as-a-plain-table-what-csv-to-pdf-in-alink-tools-draws-its-row-and-column-limits-and-when-a-spreadsheet-tool-fits-better.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Printing a CSV export as a plain table: what CSV to PDF in ALink Tools draws, its row and column limits, and when a spreadsheet tool fits better</h1>
+<p>Sometimes a CSV export just needs to be readable on paper or as an attachment: an attendance list, an inventory snapshot, a short report someone wants as a PDF. The <a href="https://tools.alinkgram.com/csv-to-pdf/">CSV to PDF Converter</a> in <a href="https://tools.alinkgram.com/">ALink Tools</a> builds a straightforward table PDF from that file, inside your browser and without uploading it.</p>
+<h2>Steps</h2>
+<ol>
+<li>Drop one CSV or TSV file, up to 2 MB.</li>
+<li>Choose the orientation. The page notes that portrait fits more rows and landscape fits more columns.</li>
+<li>Download the PDF.</li>
+</ol>
+<p>The page describes the output honestly: a plain table, not a branded report template.</p>
+<h2>What gets drawn</h2>
+<p>A CSV is already a table, and the page draws those cells into a simple PDF using a built-in font. The FAQ makes the scope clear: only cell text is drawn, in a single built-in font. There are no headers, logos or cell colors carried over from the CSV, because a CSV does not store those in the first place.</p>
+<h2>Limits to check first</h2>
+<p>The page lists these limits:</p>
+<ol>
+<li>At most 2 MB, 2,000 rows and 20 columns per file.</li>
+<li>Only a basic table is drawn.</li>
+<li>The built-in Helvetica font does not cover every language, so non-Latin text may be missing. The FAQ says accents or CJK characters may appear missing for that reason.</li>
+<li>Everything runs in your browser; the file is not sent to a server.</li>
+</ol>
+<p>If your file is close to the column limit, landscape is usually the easier choice. If it has more than 2,000 rows, splitting it into smaller CSV files before converting keeps each PDF within the limit.</p>
+<h2>When to use a different page</h2>
+<p>The page states that it is not a replacement for Excel-to-PDF of a styled workbook. If your data lives in a formatted spreadsheet with colors, merged cells or column widths you want to keep, the page points you to that tool instead. CSV to PDF fits the case where the content matters and the styling does not.</p>
+<h2>A practical use</h2>
+<p>A common pattern is exporting a list from a database or a web dashboard, then turning it into a PDF to attach to an email or print for a meeting. Since the conversion happens in the tab, the data does not pass through a third-party server along the way.</p>
+<p>Try it at <a href="https://tools.alinkgram.com/csv-to-pdf/">tools.alinkgram.com/csv-to-pdf</a>, and see the other PDF and text pages on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
