@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>180 degrees is exactly π radians: how the Angle Converter in ALink Tools handles degrees, radians, gon, turns and arcseconds</title>
+<meta name="description" content="How the Angle Converter in ALink Tools converts plane angles with ISO 80000-3 definitions, what a gon is, and the angle units the page leaves out.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/180-degrees-is-exactly-pi-radians-how-the-angle-converter-in-alink-tools-handles-degrees-radians-gon-turns-and-arcseconds.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>180 degrees is exactly π radians: how the Angle Converter in ALink Tools handles degrees, radians, gon, turns and arcseconds</h1>
+<p>Trigonometry homework wants radians, a protractor shows degrees, a survey drawing may use gon, and astronomy talks in arcseconds. The Angle Converter in ALink Tools converts between them in a browser tab. This note follows the tool page and its FAQ.</p>
+<h2>How to use it</h2>
+<p>Type a number, choose From and To units, or press Swap. The result and a table of every angle unit on the page update as you type.</p>
+<h2>The definitions it uses</h2>
+<p>The radian is the SI unit of plane angle: the angle subtended by an arc equal in length to the radius, as described in the SI Brochure. The page follows ISO 80000-3 for the other units:</p>
+<ul>
+<li>1&deg; = &pi;/180 rad exactly, so 180&deg; = &pi; rad.</li>
+<li>1 gon, also called a gradian, = &pi;/200 rad exactly.</li>
+<li>1 turn = 2&pi; rad.</li>
+<li>An arcminute is 1/60 of a degree, and an arcsecond is 1/60 of an arcminute.</li>
+<li>A milliradian is 0.001 rad.</li>
+</ul>
+<p>A right angle is therefore 90&deg;, &pi;/2 rad or 100 gon.</p>
+<h2>What a gon is</h2>
+<p>The FAQ explains that a gon divides a full turn into 400 equal parts, so 100 gon is a right angle. It is used in surveying. The page points out that it is not the same as a degree, and not the same as a gradient in percent, which describes slope.</p>
+<h2>Units it leaves out</h2>
+<ul>
+<li>Solid angle in steradians; this page is for plane angles only.</li>
+<li>Slope percent and compass bearings.</li>
+<li>Artillery mils, which the page notes have several incompatible definitions.</li>
+</ul>
+<p>Conversion runs in the browser, and values are not uploaded.</p>
+<h2>Where it helps</h2>
+<ol>
+<li>Checking a calculator answer when you are unsure whether it was in degree or radian mode.</li>
+<li>Converting a survey angle in gon to degrees to compare with a drawing.</li>
+<li>Turning an arcsecond figure from an astronomy text into degrees or radians.</li>
+<li>Expressing a rotation in turns for animation or motor code.</li>
+</ol>
+<p>Because every factor is an exact definition, the table is consistent in both directions: converting a value and converting it back returns the original, within normal floating-point rounding.</p>
+<p>Try it at <a href="https://tools.alinkgram.com/angle-converter/">tools.alinkgram.com/angle-converter/</a>. More browser tools: <a href="https://tools.alinkgram.com">tools.alinkgram.com</a>.</p>
+<p><em>Disclosure: I work on ALink Tools. The description above follows the public tool page.</em></p></article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
