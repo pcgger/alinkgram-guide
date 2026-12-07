@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decoding is not trusting: what the JWT decoder in ALink Tools shows, checks, and refuses to decide</title>
+<meta name="description" content="The ALink Tools JWT decoder shows a token&#x27;s header and payload in the browser, checks a signature only with a key you supply, and never treats claims as authorization.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/decoding-is-not-trusting-what-the-jwt-decoder-in-alink-tools-shows-checks-and-refuses-to-decide.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Decoding is not trusting: what the JWT decoder in ALink Tools shows, checks, and refuses to decide</h1>
+<p>When an API call fails with a token error, the first step is usually to look inside the token. The <a href="https://tools.alinkgram.com/jwt-decoder/">JWT Decoder</a> in ALink Tools does that in the browser, and its page is unusually clear about what it will not do.</p>
+<h2>What it shows</h2>
+<p>Paste a JWT and the header and payload appear as JSON. The page describes a JWT as three Base64URL parts separated by dots, decoded immediately. According to its FAQ, nothing you paste is sent to a server, logged or stored.</p>
+<h2>What it checks, only if you ask</h2>
+<p>No signature is checked unless you supply a key. For HS256/384/512 you paste the shared secret; for RS, PS and ES algorithms you paste a PEM public key or a JWK. A token using alg "none" cannot be verified and is flagged. The page does not fetch JWKS URLs or contact an identity provider, and encrypted JWE tokens are not decrypted.</p>
+<h2>What it refuses to decide</h2>
+<p>Expiry, issuer, audience, subject and scope are displayed only. The page repeats that claims are not trusted and are never used as an access decision. Even a valid signature only means the token was signed by that key. Accepting a token remains a server-side job.</p>
+<h2>How I would use it</h2>
+<ol>
+<li>Paste a token from a test environment, not a production session.</li>
+<li>Read exp and aud to spot obvious mismatches.</li>
+<li>Check the signature with a public key or a test secret if you have one.</li>
+<li>Never paste a private key; the page warns against it too.</li>
+</ol>
+<p>Limits: tokens up to 512 KB, and input up to 2 MB of text. The decoder is one of many browser tools on <a href="https://tools.alinkgram.com/">tools.alinkgram.com</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

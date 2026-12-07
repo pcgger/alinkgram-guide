@@ -68,4 +68,6 @@
   <url><loc>https://pcgger.github.io/alinkgram-guide/both-directions-dates-as-iso-strings-and-big-integers-as-text-how-toml-to-json-in-alink-tools-converts-config-files.html</loc></url>
   <url><loc>https://pcgger.github.io/alinkgram-guide/checking-a-webhook-signature-by-hand-what-the-hmac-generator-in-alink-tools-computes-and-what-it-leaves-to-your-server.html</loc></url>
   <url><loc>https://pcgger.github.io/alinkgram-guide/reprinted-not-run-how-the-sql-formatter-in-alink-tools-indents-queries-for-eight-dialects.html</loc></url>
+  <url><loc>https://pcgger.github.io/alinkgram-guide/watching-for-your-projects-name-in-busy-telegram-groups-using-alinkgram-keyword-alerts-as-a-simple-mention-tracker.html</loc></url>
+  <url><loc>https://pcgger.github.io/alinkgram-guide/decoding-is-not-trusting-what-the-jwt-decoder-in-alink-tools-shows-checks-and-refuses-to-decide.html</loc></url>
 </urlset>
