@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turning a spreadsheet export into JSON without losing leading zeros: how CSV to JSON in ALink Tools reads headers, delimiters and quotes</title>
+<meta name="description" content="How the CSV to JSON page in ALink Tools turns pasted or loaded CSV into JSON objects or arrays, why every value stays a string, and the size limits it lists.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/turning-a-spreadsheet-export-into-json-without-losing-leading-zeros-how-csv-to-json-in-alink-tools-reads-headers-delimiters-and-quotes.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Turning a spreadsheet export into JSON without losing leading zeros: how CSV to JSON in ALink Tools reads headers, delimiters and quotes</h1>
+<p>Spreadsheet exports often need to become JSON: for a config file, a test fixture, or a quick API mock. The <a href="https://tools.alinkgram.com/csv-to-json/">CSV to JSON</a> page in <a href="https://tools.alinkgram.com/">ALink Tools</a> handles that conversion inside your browser tab. You paste a table or load a .csv or .tsv file, and the page gives you JSON you can copy or download.</p>
+<h2>How the page reads your CSV</h2>
+<p>The page says it uses Papa Parse (MIT) to read the text in the tab, honoring quoted fields and embedded newlines. With the header option on, the first row becomes the object keys and each record becomes a JSON object. With the header option off, each record becomes an array of strings. The delimiter can be comma, semicolon or tab, or you can leave it on auto-detect, which looks at the first rows to guess.</p>
+<h2>Steps</h2>
+<ol>
+<li>Paste CSV text, or load a .csv or .tsv file.</li>
+<li>Decide whether the first row should be used as keys, and pick a delimiter or keep auto-detect.</li>
+<li>Copy the JSON, or download it as a .json file.</li>
+</ol>
+<h2>Why everything is a string</h2>
+<p>This is the detail that matters most for real data. The page states that all values stay strings: "001" is not turned into the number 1, and empty cells become empty strings. The FAQ explains this is so leading zeros and long identifiers are not silently changed. ZIP codes, product codes and account numbers come through exactly as typed. If you need numbers, convert the fields in your own code after the export.</p>
+<h2>Limits listed on the page</h2>
+<p>Input is limited to 2 MB of UTF-8 text, or 8 MB if you load a file. The page warns that very large spreadsheets can run out of memory in a small phone browser tab. A broken quote or a wrong delimiter guess can merge columns, and the page shows the first parse error when that happens; picking the delimiter yourself usually fixes an unusual file. It is not a formula engine, so cells are plain text rather than Excel formulas, and it does not read .xlsx workbooks. For those, the page suggests the Excel to CSV tools first.</p>
+<p>The page also includes a section for splitting a CSV by rows, with a rows-per-file setting and an option to repeat the header row, which helps when a file is too large to handle in one piece.</p>
+<h2>Privacy</h2>
+<p>According to the FAQ, nothing you type, paste or drop is sent to a server, logged or stored by ALink Tools; the conversion runs in the tab with JavaScript.</p>
+<p>Open the converter at <a href="https://tools.alinkgram.com/csv-to-json/">tools.alinkgram.com/csv-to-json</a>, and see the other text, PDF, image and media pages on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
