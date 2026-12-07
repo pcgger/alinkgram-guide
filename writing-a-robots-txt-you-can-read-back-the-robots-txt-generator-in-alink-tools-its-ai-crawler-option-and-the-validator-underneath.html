@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writing a robots.txt you can read back: the robots.txt Generator in ALink Tools, its AI-crawler option, and the validator underneath</title>
+<meta name="description" content="The ALink Tools robots.txt Generator builds allow and disallow rules, sitemap lines and optional AI-crawler blocks, validates a URL against the result, and also generates robots meta tags and headers.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/writing-a-robots-txt-you-can-read-back-the-robots-txt-generator-in-alink-tools-its-ai-crawler-option-and-the-validator-underneath.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Writing a robots.txt you can read back: the robots.txt Generator in ALink Tools, its AI-crawler option, and the validator underneath</h1>
+<p>A robots.txt file is short, but a single wrong line can hide a whole site from search engines. The <a href="https://tools.alinkgram.com/robots-txt-generator/">robots.txt Generator</a> in <a href="https://tools.alinkgram.com/">ALink Tools</a> builds the file from a form and lets you test it before you upload anything.</p>
+<h2>Building the rules</h2>
+<p>The form starts with a default for all crawlers (User-agent: *): allow crawling, which the page marks as recommended, or block the whole site. Then you list disallowed paths one per line, optional allowed exceptions, an optional crawl-delay, and your site URL so the sitemap line has a default. You can add several sitemap URLs.</p>
+<p>There is a checkbox to block AI training and AI search crawlers, with GPTBot, ClaudeBot, Google-Extended, CCBot and PerplexityBot named as examples. For anything more specific, you write extra rules one per line in the form "BotName: Disallow /path" or "BotName: Allow /path".</p>
+<h2>Checking before uploading</h2>
+<p>The generated file appears in a box you can copy or download. Underneath is a validator: enter a user agent and a URL, and it reports whether that URL is allowed by the rules. A "Use as input" button lets you validate the file you just generated. Testing two or three important URLs, such as the home page and a product page, catches the common mistake of disallowing more than you meant.</p>
+<h2>Page-level directives on the same page</h2>
+<p>The second half generates robots meta tags and an HTTP response header. You choose the crawler scope (all crawlers, Googlebot or Googlebot-News), image preview size, text snippet and video preview limits, and options such as excluding a page from indexing or hiding translated results. The page adds an important reminder: crawlers must be allowed to reach a page in robots.txt in order to read a noindex directive on it.</p>
+<h2>What the page is honest about</h2>
+<p>It says robots.txt is advisory. Reputable crawlers respect it, but it is not access control, so anything private needs a login or must not be published at all. It also suggests verifying the deployed response after you change anything, because crawler support for directives varies.</p>
+<h2>A sensible order</h2>
+<ol>
+<li>Generate the file with "Allow crawling" unless you really mean to block the site.</li>
+<li>Add only the paths you want kept out of search, plus your sitemap URL.</li>
+<li>Validate the home page and one deep page.</li>
+<li>Upload the file to the root, for example https://example.com/robots.txt, and open it in a browser to confirm.</li>
+</ol>
+<p>Used this way, the generator is less about writing syntax and more about reading back what you are telling crawlers.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
