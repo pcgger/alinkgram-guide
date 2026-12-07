@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opening an API response in a spreadsheet: how JSON to CSV in ALink Tools flattens nested objects into dotted columns and why every value comes out as text</title>
+<meta name="description" content="What the JSON to CSV page in ALink Tools does with arrays, nested objects, sparse keys and delimiters, and the limits it lists.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/opening-an-api-response-in-a-spreadsheet-how-json-to-csv-in-alink-tools-flattens-nested-objects-into-dotted-columns-and-why-every-value-comes-out-as-text.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Opening an API response in a spreadsheet: how JSON to CSV in ALink Tools flattens nested objects into dotted columns and why every value comes out as text</h1>
+<p>A JSON response from an API or a jq pipeline on an Ubuntu box is easy for scripts and hard for people who want to sort or filter it in a spreadsheet. Turning it into CSV is the usual bridge. The <a href="https://tools.alinkgram.com/json-to-csv/">JSON to CSV</a> page in <a href="https://tools.alinkgram.com/">ALink Tools</a> does that in a browser tab, using Papa Parse (MIT) to write the CSV with standard quoting.</p>
+<h2>Steps</h2>
+<ol>
+<li>Paste JSON, or load a file. An array of objects works best; a single object becomes one row.</li>
+<li>Choose whether to flatten nested keys, and pick comma, semicolon or tab as the delimiter.</li>
+<li>Copy the CSV or download a .csv file, then open it in a spreadsheet if you want.</li>
+</ol>
+<h2>How rows and columns are built</h2>
+<p>If the root is an array, each element becomes a row. If it is an object, you get one row. Column names are the union of all keys, so objects that are missing some fields still line up under the right headers, with empty cells where a key was absent.</p>
+<h2>Flattening</h2>
+<p>With flattening on, nested objects become dotted column names: { "user": { "name": "Ada" } } turns into a user.name column, and address.city would become its own column too. Nested arrays are not expanded into extra rows; they are written as JSON text inside one cell. With flattening off, only top-level keys are kept, and the page warns that nested objects may stringify poorly in that mode.</p>
+<h2>Why types disappear</h2>
+<p>CSV has no types, so numbers and booleans are written as text. The page notes that a later CSV to JSON step will give you strings, not numbers, unless you convert columns yourself. That is worth remembering if the CSV is a stop on the way to another system.</p>
+<h2>Limits listed on the page</h2>
+<ol>
+<li>Input is limited to 2 MB of UTF-8 text, or 8 MB when loading a file.</li>
+<li>The JSON root must be an array or an object; a primitive such as 42 cannot become a table.</li>
+<li>Deeply nested or inconsistent structures may produce many columns, or pack leftover arrays into a single cell.</li>
+<li>A very wide result with thousands of distinct keys can be slow or unwieldy in a spreadsheet.</li>
+</ol>
+<h2>Excel and privacy</h2>
+<p>The downloaded .csv opens in Excel or LibreOffice Calc. For a real .xlsx workbook the FAQ points to the separate CSV to Excel page. The page states everything runs in the browser and nothing typed, pasted or dropped is sent to a server, logged or stored by ALink Tools.</p>
+<p>Related converters are listed on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
