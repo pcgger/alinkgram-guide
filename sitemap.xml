@@ -66,4 +66,6 @@
   <url><loc>https://pcgger.github.io/alinkgram-guide/guesses-not-breaches-what-the-password-strength-checker-in-alink-tools-estimates-with-zxcvbn-ts-and-what-it-leaves-to-you.html</loc></url>
   <url><loc>https://pcgger.github.io/alinkgram-guide/optional-fields-unions-and-dates-that-stay-strings-how-json-to-typescript-in-alink-tools-infers-interfaces.html</loc></url>
   <url><loc>https://pcgger.github.io/alinkgram-guide/both-directions-dates-as-iso-strings-and-big-integers-as-text-how-toml-to-json-in-alink-tools-converts-config-files.html</loc></url>
+  <url><loc>https://pcgger.github.io/alinkgram-guide/checking-a-webhook-signature-by-hand-what-the-hmac-generator-in-alink-tools-computes-and-what-it-leaves-to-your-server.html</loc></url>
+  <url><loc>https://pcgger.github.io/alinkgram-guide/reprinted-not-run-how-the-sql-formatter-in-alink-tools-indents-queries-for-eight-dialects.html</loc></url>
 </urlset>

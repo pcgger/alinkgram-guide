@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checking a webhook signature by hand: what the HMAC Generator in ALink Tools computes and what it leaves to your server</title>
+<meta name="description" content="How the HMAC Generator in ALink Tools signs a message with HMAC-SHA-1, SHA-256, SHA-384 or SHA-512 through Web Crypto, the key and output formats, and the limits stated on the page.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/checking-a-webhook-signature-by-hand-what-the-hmac-generator-in-alink-tools-computes-and-what-it-leaves-to-your-server.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Checking a webhook signature by hand: what the HMAC Generator in ALink Tools computes and what it leaves to your server</h1>
+<p>When a webhook arrives with a signature header and your handler rejects it, the quickest debugging step is to compute the HMAC yourself and compare. The HMAC Generator in ALink Tools does that in a browser tab. This note follows the tool page and its FAQ.</p>
+<h2>What an HMAC is</h2>
+<p>An HMAC is a hash of a message that also uses a secret key, so someone who only has the message cannot produce the same digest. The page calls <code>crypto.subtle.sign</code> with the HMAC algorithm the browser already implements, so no extra crypto library is loaded.</p>
+<h2>Inputs</h2>
+<ul>
+<li>The message can be typed text or a local file, which is read in the tab and not uploaded.</li>
+<li>In text mode the message can be read as UTF-8, hex or Base64.</li>
+<li>The secret key can also be UTF-8 text, hex or Base64. Hex keys need an even number of digits, and Base64 keys must be standard Base64, not base64url.</li>
+<li>The algorithm is HMAC-SHA-256, SHA-512, SHA-384 or SHA-1.</li>
+<li>Output is lower-case hex, upper-case hex or Base64, to copy or download as a .txt file.</li>
+</ul>
+<h2>Verifying a webhook</h2>
+<ol>
+<li>Copy the exact raw request body the service signed. Re-serialized JSON with different spacing gives a different digest.</li>
+<li>Paste the shared secret in the format the service documents.</li>
+<li>Pick the algorithm the service names, usually SHA-256.</li>
+<li>Match the output format, hex or Base64, to the header value and compare.</li>
+</ol>
+<p>The FAQ notes that the page does not implement AWS SigV4 or Stripe's timestamped scheme, and that it is no replacement for a timing-safe comparison in your server code. It is a check, not the verification step itself.</p>
+<h2>Choosing an algorithm</h2>
+<p>The page recommends HMAC-SHA-256 unless the API you call documents another one. SHA-1 is still accepted by some older APIs and is not broken for HMAC in the same way as for collision-resistant signatures, but SHA-256 or SHA-512 is the better default for new systems. It also warns against inventing your own scheme by concatenating a key and a hash.</p>
+<h2>Limits stated on the page</h2>
+<ul>
+<li>MD5-HMAC and SHA-3 are not offered, and the key must not be empty.</li>
+<li>Text input is limited to 2 MB of UTF-8, or 8 MB when loading a file.</li>
+<li>Files are hashed from memory, so a very large file may fail in a phone browser tab.</li>
+<li>The key and message stay in the tab and are not saved.</li>
+</ul>
+<p>For a plain hash without a key, the site has a separate Hash Generator; for reading token claims, a JWT Decoder.</p>
+<p>Try it at <a href="https://tools.alinkgram.com/hmac-generator/">tools.alinkgram.com/hmac-generator/</a>. More browser tools: <a href="https://tools.alinkgram.com">tools.alinkgram.com</a>.</p>
+<p><em>Disclosure: I work on ALink Tools. The description above follows the public tool page.</em></p></article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

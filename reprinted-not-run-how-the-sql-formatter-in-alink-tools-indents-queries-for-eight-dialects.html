@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reprinted, not run: how the SQL Formatter in ALink Tools indents queries for eight dialects</title>
+<meta name="description" content="How the SQL Formatter in ALink Tools reindents MySQL, PostgreSQL, SQLite, T-SQL and other dialects with sql-formatter in the browser, why the dialect matters, and the limits stated on the page.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/reprinted-not-run-how-the-sql-formatter-in-alink-tools-indents-queries-for-eight-dialects.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Reprinted, not run: how the SQL Formatter in ALink Tools indents queries for eight dialects</h1>
+<p>A query copied from a log or an ORM debug line often arrives as one long string. The SQL Formatter in ALink Tools reprints it with consistent indentation in a browser tab. This note follows the tool page and its FAQ.</p>
+<h2>Dialects and options</h2>
+<p>You paste a query or load a .sql file, then pick a dialect: Standard SQL, MySQL, MariaDB, PostgreSQL, SQLite, Transact-SQL for SQL Server, BigQuery or PL/SQL. Indentation is 2 or 4 spaces. The result can be copied, downloaded as a .sql file, or sent back into the input for another pass.</p>
+<h2>Formatting is not execution</h2>
+<p>The page uses the MIT-licensed sql-formatter library, which parses the query for the selected dialect and reprints it with consistent indent and keyword casing. The query never runs: there is no database connection, no EXPLAIN, and no guarantee that the reformatted text is accepted by your server. Nothing is sent anywhere.</p>
+<h2>Why the dialect matters</h2>
+<p>Dialects differ in operators and syntax. The page gives the example that a PostgreSQL-only operator may not format well if the dialect is left on MySQL, and the other way around. The FAQ suggests picking the dialect your database actually uses, or starting with generic SQL and switching if the formatter reports a parse error.</p>
+<h2>Will it change my query?</h2>
+<p>The FAQ says it should only change whitespace and casing. If parsing fails, the original text is not replaced, and you get an error instead of a best-effort indent. It still recommends reviewing the result before running it. Several statements can be formatted together if they parse as a script in the chosen dialect.</p>
+<h2>Limits stated on the page</h2>
+<ul>
+<li>2 MB of UTF-8 text, or 8 MB when loading a file; larger input may run out of memory in a phone browser tab.</li>
+<li>Not a SQL executor, linter or migration tool.</li>
+<li>Procedural blocks, such as PL/pgSQL or T-SQL batches with unusual GO usage, may format poorly.</li>
+<li>Keyword casing follows the library's style and may not match your house style.</li>
+</ul>
+<h2>A second section on the same page</h2>
+<p>Below the formatter, the page also generates SQL INSERT statements for PostgreSQL or SQLite from a JSON array of objects or from CSV, with a table name and optional schema. CSV values are kept as text, and the generated SQL is never executed there either.</p>
+<h2>A short routine</h2>
+<ol>
+<li>Paste the one-line query from your log.</li>
+<li>Select the dialect of the database that produced it.</li>
+<li>Read the indented joins and conditions, then copy it into your editor.</li>
+</ol>
+<p>Try it at <a href="https://tools.alinkgram.com/sql-formatter/">tools.alinkgram.com/sql-formatter/</a>. More browser tools: <a href="https://tools.alinkgram.com">tools.alinkgram.com</a>.</p>
+<p><em>Disclosure: I work on ALink Tools. The description above follows the public tool page.</em></p></article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
