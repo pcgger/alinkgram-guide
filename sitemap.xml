@@ -74,4 +74,5 @@
   <url><loc>https://pcgger.github.io/alinkgram-guide/turning-a-spreadsheet-export-into-json-without-losing-leading-zeros-how-csv-to-json-in-alink-tools-reads-headers-delimiters-and-quotes.html</loc></url>
   <url><loc>https://pcgger.github.io/alinkgram-guide/moving-one-brand-color-between-css-a-design-file-and-a-print-brief-what-the-color-converter-in-alink-tools-converts-and-where-srgb-stops.html</loc></url>
   <url><loc>https://pcgger.github.io/alinkgram-guide/printing-a-csv-export-as-a-plain-table-what-csv-to-pdf-in-alink-tools-draws-its-row-and-column-limits-and-when-a-spreadsheet-tool-fits-better.html</loc></url>
+  <url><loc>https://pcgger.github.io/alinkgram-guide/reading-a-hex-id-a-binary-flag-or-a-base-36-short-code-without-losing-digits-the-number-base-converter-in-alink-tools-and-its-bigint-approach.html</loc></url>
 </urlset>

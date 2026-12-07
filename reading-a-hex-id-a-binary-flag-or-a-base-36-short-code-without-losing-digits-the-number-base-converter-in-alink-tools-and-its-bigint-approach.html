@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading a hex ID, a binary flag or a base-36 short code without losing digits: the Number Base Converter in ALink Tools and its BigInt approach</title>
+<meta name="description" content="How the Number Base Converter in ALink Tools converts integers between bases 2 and 36 with BigInt, which prefixes it accepts, and what it does not do.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/reading-a-hex-id-a-binary-flag-or-a-base-36-short-code-without-losing-digits-the-number-base-converter-in-alink-tools-and-its-bigint-approach.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Reading a hex ID, a binary flag or a base-36 short code without losing digits: the Number Base Converter in ALink Tools and its BigInt approach</h1>
+<p>Converting between bases looks trivial until the number is long. A 20-digit hex identifier pasted into a calculator that uses floating point can quietly lose its last digits. The <a href="https://tools.alinkgram.com/number-base-converter/">Number Base Converter</a> in <a href="https://tools.alinkgram.com/">ALink Tools</a> parses input with BigInt, so large integers stay exact within its digit limit.</p>
+<h2>Steps</h2>
+<ol>
+<li>Enter a number using digits 0-9 and letters A-Z as the input base needs. A leading 0b, 0o or 0x is accepted when it matches the base.</li>
+<li>Set the input base, or use the binary, octal, decimal and hex shortcuts.</li>
+<li>Read the binary, octal, decimal and hex outputs, plus a custom output base from 2 to 36, and copy any of them.</li>
+</ol>
+<h2>Why BigInt matters</h2>
+<p>JavaScript numbers are IEEE floats, which are only exact up to about 16 decimal digits. The page notes that values are parsed with BigInt instead, so identifiers and hashes longer than 16 hex digits stay exact. On a Linux machine this is the same reason printf and bc are preferred over a spreadsheet for this kind of work; the browser page is simply handy when a terminal is not open.</p>
+<h2>Input rules</h2>
+<p>Letters are case-insensitive on input and shown in upper case on output. A leading minus sign is kept. The prefixes 0b, 0o and 0x are stripped when the chosen base is 2, 8 or 16, so a value copied straight from source code works without editing.</p>
+<h2>What it does not do</h2>
+<ol>
+<li>Integers only. Fractions, decimals, scientific notation and IEEE floats are rejected; the FAQ suggests multiplying out a fixed-point value first.</li>
+<li>Bases 2 through 36 only. Base64 is a byte encoding, not a number base, and the page points to the separate Base64 Encoder / Decoder for that.</li>
+<li>Input is limited to 1,024 significant digits so a phone tab stays responsive.</li>
+<li>It is not a two's-complement calculator. A minus is a sign, not a wrapped machine word, and a 32-bit or 64-bit view is shown only as an unsigned interpretation when the value fits.</li>
+</ol>
+<h2>A quick sanity check</h2>
+<p>The FAQ answers a common question: 10 in hex equals 16 in decimal, because base 16 uses A to F for 10 to 15, so 10 in hex is one sixteen and zero ones. Trying a value you already know is a simple way to confirm the input base is set the way you meant.</p>
+<h2>Privacy</h2>
+<p>The page states that everything runs in the browser tab, and nothing typed, pasted or dropped is sent to a server, logged or stored by ALink Tools. Other converters and developer pages are on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
