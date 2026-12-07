@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Both directions, dates as ISO strings and big integers as text: how TOML to JSON in ALink Tools converts config files</title>
+<meta name="description" content="How TOML to JSON in ALink Tools converts TOML to JSON and back with smol-toml in the browser, what happens to dates and large numbers, and the keys it rejects.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/both-directions-dates-as-iso-strings-and-big-integers-as-text-how-toml-to-json-in-alink-tools-converts-config-files.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Both directions, dates as ISO strings and big integers as text: how TOML to JSON in ALink Tools converts config files</h1>
+<p>Cargo.toml, pyproject.toml and many app configs use TOML, while scripts and APIs often want JSON. TOML to JSON in ALink Tools converts between the two in a browser tab. This note follows the tool page and its FAQ.</p>
+<h2>Two directions</h2>
+<p>You paste text or open a .toml or .json file, then choose TOML to JSON or JSON to TOML. For JSON output you pick an indent of 2 or 4 spaces. The result can be copied or downloaded as output.json or output.toml.</p>
+<h2>The parser</h2>
+<p>The page uses smol-toml 1.9.1 (BSD-3-Clause) with a maximum depth of 64. It is the same converter that sits under Configuration to JSON on the site's JSON Formatter; that section also accepts INI and dotenv, while this page is the dedicated TOML entry and adds the reverse direction.</p>
+<h2>Types JSON cannot hold</h2>
+<p>JSON cannot represent every TOML type exactly, so the page converts some values to strings rather than lose them:</p>
+<ul>
+<li>Dates and times become ISO strings with millisecond precision; local dates and times keep a timezone-free shape.</li>
+<li>Integers outside JSON's safe range, larger than 2^53&minus;1, become decimal strings, so they are not rounded.</li>
+<li>Non-finite floats become the strings nan, inf or -inf, rather than null.</li>
+</ul>
+<h2>Going back to TOML</h2>
+<p>JSON to TOML needs an object at the root, because a TOML document starts with a table; arrays and single values are rejected. Stringified dates and large integers stay text on the way back and are not turned into TOML dates or integers automatically. A round trip is therefore worth checking if your config uses those types.</p>
+<h2>Safety checks</h2>
+<p>Keys named __proto__, prototype or constructor, and some unsafe nested keys, are rejected. Control characters the converter does not accept are reported, and a syntax error is shown without repeating your input. The file is not repaired automatically.</p>
+<h2>Limits stated on the page</h2>
+<ul>
+<li>1 MB of UTF-8 input, including opened files.</li>
+<li>TOML only; YAML has its own converters on the site.</li>
+<li>Nothing is uploaded, logged or stored.</li>
+</ul>
+<h2>Where it helps</h2>
+<ol>
+<li>Reading a pyproject.toml from a script that only parses JSON.</li>
+<li>Checking how a dependency table is structured by viewing it as indented JSON.</li>
+<li>Drafting a small TOML config from a JSON object, then reviewing dates by hand.</li>
+</ol>
+<p>Try it at <a href="https://tools.alinkgram.com/toml-to-json/">tools.alinkgram.com/toml-to-json/</a>. More browser tools: <a href="https://tools.alinkgram.com">tools.alinkgram.com</a>.</p>
+<p><em>Disclosure: I work on ALink Tools. The description above follows the public tool page.</em></p></article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

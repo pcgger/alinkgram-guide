@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optional fields, unions and dates that stay strings: how JSON to TypeScript in ALink Tools infers interfaces</title>
+<meta name="description" content="How JSON to TypeScript in ALink Tools turns a JSON sample into named interfaces, marks fields optional, writes unions, and the limits stated on the page.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/optional-fields-unions-and-dates-that-stay-strings-how-json-to-typescript-in-alink-tools-infers-interfaces.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Optional fields, unions and dates that stay strings: how JSON to TypeScript in ALink Tools infers interfaces</h1>
+<p>When an API returns a JSON payload and you want types for it, writing interfaces by hand is slow and easy to get wrong. JSON to TypeScript in ALink Tools infers them in a browser tab. This note follows the tool page and its FAQ.</p>
+<h2>Input and options</h2>
+<p>You paste JSON or open a local .json file, set a root type name such as Root, and choose whether each type gets the <code>export</code> keyword. Convert writes the types, which you can copy or download as types.ts. The root name must start with a letter or underscore and cannot be a reserved word.</p>
+<h2>How the types are inferred</h2>
+<ul>
+<li>Object values become named interfaces.</li>
+<li>Arrays of objects merge their fields: a key present in every item is required, and a key missing from some items is marked optional.</li>
+<li>Mixed item types become a union, such as <code>string | number</code>.</li>
+<li>Empty arrays become <code>unknown[]</code>.</li>
+<li>Null stays null, so a field that is sometimes a string and sometimes null becomes <code>string | null</code>.</li>
+<li>Property names that are not valid identifiers, or reserved words such as <code>class</code>, are quoted.</li>
+</ul>
+<h2>Dates stay strings</h2>
+<p>ISO-8601 timestamps, UUIDs and similar formats are typed as <code>string</code>, not <code>Date</code> or branded types. The FAQ suggests changing a field to Date by hand if your code parses it.</p>
+<h2>Large numbers</h2>
+<p>JSON numbers follow JavaScript's IEEE-754 precision. The page warns that integers larger than 2^53&minus;1 may already be rounded by JSON.parse before the types are written. That does not change the type, but it matters if you also copy sample values.</p>
+<h2>Limits stated on the page</h2>
+<ul>
+<li>1 MB of UTF-8 input and a maximum nesting depth of 64, with a cap on how many values are walked.</li>
+<li>Standard JSON only: comments, trailing commas, JSON5 and JSONC are rejected, and the file is not repaired.</li>
+<li>It is a typist, not a runtime validator.</li>
+</ul>
+<h2>Why a built-in inferencer</h2>
+<p>The page explains that it does not use quicktype-core. That library's license would allow it, but the published package is about 4.2 MB unpacked, too large to ship here, so the page uses a smaller inferencer written for it. Nothing is uploaded.</p>
+<h2>Getting useful types</h2>
+<ol>
+<li>Paste a sample that includes several array items, so optional fields show up.</li>
+<li>Include a record where nullable fields are actually null.</li>
+<li>Rename the generated interfaces to match your domain.</li>
+<li>Add runtime validation separately if the data comes from outside your code.</li>
+</ol>
+<p>The page also notes it is not the site's Schema Generator, which writes Schema.org JSON-LD markup for web pages.</p>
+<p>Try it at <a href="https://tools.alinkgram.com/json-to-typescript/">tools.alinkgram.com/json-to-typescript/</a>. More browser tools: <a href="https://tools.alinkgram.com">tools.alinkgram.com</a>.</p>
+<p><em>Disclosure: I work on ALink Tools. The description above follows the public tool page.</em></p></article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
