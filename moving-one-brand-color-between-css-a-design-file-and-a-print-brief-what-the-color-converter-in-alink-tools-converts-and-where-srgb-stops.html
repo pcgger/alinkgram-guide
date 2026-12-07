@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moving one brand color between CSS, a design file and a print brief: what the Color Converter in ALink Tools converts and where sRGB stops</title>
+<meta name="description" content="How the Color Converter in ALink Tools turns HEX, RGB, HSL, HSV, HWB, CMYK or a CSS name into every other format, plus its contrast table and sRGB-only limits.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/moving-one-brand-color-between-css-a-design-file-and-a-print-brief-what-the-color-converter-in-alink-tools-converts-and-where-srgb-stops.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Moving one brand color between CSS, a design file and a print brief: what the Color Converter in ALink Tools converts and where sRGB stops</h1>
+<p>A single brand color often has to live in several places: a hex value in a stylesheet, an hsl() value for a theme, and a CMYK number someone asks for in a print brief. The <a href="https://tools.alinkgram.com/color-converter/">Color Converter</a> in <a href="https://tools.alinkgram.com/">ALink Tools</a> is a browser page that takes one color and shows the other formats at once.</p>
+<h2>What it accepts</h2>
+<p>According to the page, you can type a color in HEX, RGB(A), HSL(A), HSV, HWB, uncalibrated CMYK, or a CSS name such as rebeccapurple, or use a picker. Values like #1a73e8, rgb(26, 115, 232) and hsl(214 82% 51%) are given as examples. When you enter one, HEX, RGB(A), HSL(A), HSV, HWB and CMYK all update together, and you copy the one you need.</p>
+<h2>Steps</h2>
+<ol>
+<li>Enter a color with the picker, a CSS name, or a value.</li>
+<li>Read the list of formats that update together.</li>
+<li>Copy one value into a stylesheet or a design tool.</li>
+</ol>
+<h2>The contrast table</h2>
+<p>The page also has a color contrast section with foreground, background and canvas colors and a WCAG 2.2 table covering normal text, large text and non-text contrast at the AA and AAA levels. That is useful when you are checking whether a brand color works as text on a light background before you ship a page. The page notes that contrast applies to solid colors.</p>
+<h2>How the numbers are calculated</h2>
+<p>The page explains that all conversions go through linear sRGB in the tab, which is standard CSS sRGB. Alpha is kept in RGBA, HSLA and 8-digit HEX when present.</p>
+<h2>Limits to keep in mind</h2>
+<p>The page is direct about what it does not do:</p>
+<ol>
+<li>It is sRGB only. Display P3, Rec. 2020, Lab, LCH, OKLCH and ICC profiles are not supported, and lab(), lch(), oklch() and color(display-p3 ...) are not accepted in this version.</li>
+<li>CMYK is a simple uncalibrated conversion from RGB, not a print-ready separation. The FAQ explains that professional tools use ICC profiles, so a CMYK value here can differ from what Illustrator shows. It is a rough preview, not press work; for an actual print job, ask the printer for their profile.</li>
+<li>Named colors follow the CSS Color 3/4 keyword list used on the page; obscure or deprecated system colors may be missing.</li>
+</ol>
+<p>If you start from an oklch() value, the FAQ suggests converting it to sRGB HEX or RGB elsewhere first.</p>
+<h2>Privacy</h2>
+<p>The FAQ says every conversion is arithmetic in the tab and nothing you type or paste is sent to a server, logged or stored by ALink Tools.</p>
+<p>Open the converter at <a href="https://tools.alinkgram.com/color-converter/">tools.alinkgram.com/color-converter</a>, and browse the other pages on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
