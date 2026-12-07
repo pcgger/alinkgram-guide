@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cleaning text pasted from a PDF or an email before it goes into a script or a config file: the fixed-order options in the Text Cleaner from ALink Tools</title>
+<meta name="description" content="How the Text Cleaner in ALink Tools trims lines, collapses spaces, fixes smart quotes and removes duplicates in a fixed order, with the limits it lists.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/cleaning-text-pasted-from-a-pdf-or-an-email-before-it-goes-into-a-script-or-a-config-file-the-fixed-order-options-in-the-text-cleaner-from-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Cleaning text pasted from a PDF or an email before it goes into a script or a config file: the fixed-order options in the Text Cleaner from ALink Tools</h1>
+<p>Text copied out of a PDF, a web page or an email often looks fine but carries clutter: trailing spaces, tabs mixed with spaces, Windows line endings, curly quotes and blank lines in odd places. Pasted into a shell script or a config file on Ubuntu, curly quotes in particular can break a command. The <a href="https://tools.alinkgram.com/text-cleaner/">Text Cleaner</a> in <a href="https://tools.alinkgram.com/">ALink Tools</a> tidies that up in a browser tab.</p>
+<h2>Steps</h2>
+<ol>
+<li>Type or paste the messy text, or load a local .txt file.</li>
+<li>Tick the clean-up options you want.</li>
+<li>Copy the result or download a .txt file. The output updates as you type.</li>
+</ol>
+<h2>The options</h2>
+<p>The page offers: normalize line endings, trim each line, tabs to spaces, collapse repeated spaces, collapse extra blank lines, remove empty lines, join lines into one paragraph, smart quotes to ASCII, remove accents, strip punctuation, strip digits, strip emoji, and remove duplicate lines. Only the options you tick are applied.</p>
+<h2>Why the fixed order matters</h2>
+<p>The options always run in the same order: line endings, trim, tabs to spaces, collapse spaces, blank lines, join lines, smart quotes, accents, the strip options (punctuation, digits, emoji), and duplicate lines last. Because removing duplicates comes after trimming, two lines that differ only by a trailing space count as duplicates once trim is on. Knowing the order makes it easier to predict the output.</p>
+<h2>Line breaks</h2>
+<p>The FAQ says line breaks stay in place unless you turn on removing extra blank lines, removing empty lines or joining lines. Line endings are normalized to LF, which is what Linux tools expect, so text copied from a Windows document stops showing stray carriage returns.</p>
+<h2>Limits listed on the page</h2>
+<ol>
+<li>Remove accents only strips combining marks after Unicode NFD, so café becomes cafe, but letters such as German ß or Nordic ø do not get a plain ASCII fallback. The page notes this is mechanical and can change the meaning of some words.</li>
+<li>Strip emoji uses Unicode extended pictographic characters and may remove some symbols you wanted to keep.</li>
+<li>Pastes over about 500,000 characters are refused so the tab does not freeze.</li>
+</ol>
+<h2>Undo and privacy</h2>
+<p>The original stays in the input box until you replace it, and there is a separate option to use the cleaned text as the new input. The page states everything runs in the browser with JavaScript, and nothing typed or pasted is uploaded, logged or stored on its servers.</p>
+<p>More text tools, such as sorting lines and comparing text, are on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
