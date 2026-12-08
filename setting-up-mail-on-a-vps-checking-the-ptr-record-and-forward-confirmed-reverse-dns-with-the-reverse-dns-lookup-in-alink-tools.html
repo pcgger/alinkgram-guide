@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setting up mail on a VPS: checking the PTR record and forward-confirmed reverse DNS with the Reverse DNS Lookup in ALink Tools</title>
+<meta name="description" content="How the Reverse DNS Lookup in ALink Tools queries a PTR record for an IPv4 or IPv6 address and checks FCrDNS, and what its limits are.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/setting-up-mail-on-a-vps-checking-the-ptr-record-and-forward-confirmed-reverse-dns-with-the-reverse-dns-lookup-in-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Setting up mail on a VPS: checking the PTR record and forward-confirmed reverse DNS with the Reverse DNS Lookup in ALink Tools</h1>
+<p>Anyone who has run a mail server on a small Ubuntu VPS has run into reverse DNS. Receiving mail servers often check the PTR record of the connecting IP, and the answer for a fresh cloud IP is frequently a generic hostname or nothing at all. The <a href="https://tools.alinkgram.com/reverse-dns-lookup/">Reverse DNS Lookup</a> in <a href="https://tools.alinkgram.com/">ALink Tools</a> shows the PTR hostname for a public address and checks whether it resolves back.</p>
+<h2>Steps</h2>
+<ol>
+<li>Enter a public IPv4 or IPv6 address, or use the button that fills in your own IP.</li>
+<li>The page builds the .in-addr.arpa or .ip6.arpa name, queries PTR over DNS-over-HTTPS, and resolves the A or AAAA records for the returned hostname.</li>
+<li>Check whether the PTR hostname resolves back to the original IP.</li>
+</ol>
+<h2>PTR and FCrDNS</h2>
+<p>Reverse DNS maps an IP back to a hostname through PTR records in the in-addr.arpa zone for IPv4 and ip6.arpa for IPv6. Forward-confirmed reverse DNS, or FCrDNS, goes one step further: IP to PTR hostname to A or AAAA record, which must match the original IP. The page notes that many mail providers reject mail or send it to spam without it, and that the check guards against a forged PTR. For a mail host, the usual setup is a PTR such as mail.example.com and an A record for mail.example.com pointing at the same IP.</p>
+<h2>Who controls the PTR</h2>
+<p>This is the part that often confuses people. PTR records are managed by the owner of the IP block, meaning your hosting provider or ISP, not your domain registrar. The FAQ says many cloud and residential IPs have no PTR by default, and suggests setting one in the VPS host's or ISP's control panel.</p>
+<h2>IPv6 and multiple records</h2>
+<p>IPv6 addresses are expanded to 32 nibbles and reversed under ip6.arpa, so lookups work for them too. DNS allows more than one PTR record for an address, though the page points to RFC 1912's recommendation of a single canonical hostname for mail servers.</p>
+<h2>Limits listed on the page</h2>
+<ol>
+<li>Only public IPv4 and IPv6 addresses; private, loopback and reserved ranges are rejected.</li>
+<li>Lookups are limited to roughly 20 per minute and 200 per hour per IP address.</li>
+<li>The address you enter is sent to the site's Cloudflare function and on to public DNS services. The page says it is not stored in a database or logged on purpose, apart from Cloudflare's standard short-lived request logs.</li>
+</ol>
+<p>On the server itself, dig -x gives the same PTR answer from the command line. Other DNS and mail checks are on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
