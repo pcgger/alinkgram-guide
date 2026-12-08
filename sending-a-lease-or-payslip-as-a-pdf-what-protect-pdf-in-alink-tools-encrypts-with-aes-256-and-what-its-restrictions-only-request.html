@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sending a lease or payslip as a PDF: what Protect PDF in ALink Tools encrypts with AES-256 and what its restrictions only request</title>
+<meta name="description" content="A plain walkthrough of Protect PDF in ALink Tools: the open password, the permissions password, AES-256 encryption in the browser, and the limits the page lists.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/sending-a-lease-or-payslip-as-a-pdf-what-protect-pdf-in-alink-tools-encrypts-with-aes-256-and-what-its-restrictions-only-request.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Sending a lease or payslip as a PDF: what Protect PDF in ALink Tools encrypts with AES-256 and what its restrictions only request</h1>
+<p>Sooner or later you need to email a document that should not be readable by anyone who happens to get hold of the attachment: a signed lease, a payslip, a scan of a form. On Linux there are command-line ways to encrypt a PDF, but if you just want a quick result in a browser tab, <a href="https://tools.alinkgram.com/protect-pdf/">Protect PDF</a> in <a href="https://tools.alinkgram.com/">ALink Tools</a> adds a password without uploading the file.</p>
+<h2>Two passwords, two different jobs</h2>
+<p>The page explains that a PDF can carry two passwords. The open (user) password is the one a reader must type to view the file, and it is the one that actually encrypts the content. The permissions (owner) password controls whether printing, copying and editing are allowed. If you leave the permissions password empty, the tool generates a random one and does not show it, so nobody can lift the restrictions later without it.</p>
+<h2>How the encryption is done</h2>
+<p>According to the page, the PDF is encrypted in your browser with AES-256 using the open-source @cantoo/pdf-lib library. Both the file and the password stay on your device. The output uses the PDF 2.0 / Acrobat X style of encryption, which current browsers and PDF apps can open.</p>
+<h2>The steps</h2>
+<ol>
+<li>Drop in the PDF you want to protect.</li>
+<li>Type the open password twice, and optionally set a permissions password and tick the restrictions you want.</li>
+<li>Protect the file and download the encrypted copy.</li>
+</ol>
+<h2>Limits worth reading first</h2>
+<p>The page lists several things to keep in mind:</p>
+<ol>
+<li>The password cannot be recovered. If you forget it, the file cannot be opened.</li>
+<li>Print, copy and edit restrictions are a request to PDF readers. Most respect them, but some apps ignore them; only the open password truly protects the content.</li>
+<li>Very old PDF readers may not open AES-256 files.</li>
+<li>A PDF that is already encrypted must be unlocked first, and digital signatures or some interactive form features may not survive.</li>
+<li>Strength depends on your password, so a long passphrase is a good idea.</li>
+</ol>
+<h2>A sensible routine</h2>
+<p>Send the protected PDF by email and share the password through a different channel, such as a phone call or a separate chat. If you later need the plain file back and still know the password, the page notes that the Unlock PDF tool on the same site can remove it.</p>
+<p>Other PDF tools, including compress, merge and redact, are listed on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
