@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moving a self-hosted domain from p=none toward p=reject: reading the _dmarc record with the DMARC Checker in ALink Tools</title>
+<meta name="description" content="How the DMARC Checker in ALink Tools fetches _dmarc TXT records, decodes p, sp, pct, adkim, aspf, rua, ruf, fo and ri, and what its aggregate report and header panels are for.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/moving-a-self-hosted-domain-from-p-none-toward-p-reject-reading-the-dmarc-record-with-the-dmarc-checker-in-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Moving a self-hosted domain from p=none toward p=reject: reading the _dmarc record with the DMARC Checker in ALink Tools</h1>
+<p>Once SPF and DKIM are in place for a domain that sends mail from a Linux server, the next record is DMARC. It tells receivers what to do when a message fails and where to send reports. Many domains publish p=none and then never look at it again. The <a href="https://tools.alinkgram.com/dmarc-checker/">DMARC Checker</a> in <a href="https://tools.alinkgram.com/">ALink Tools</a> reads the record and breaks it into its tags, which makes it easier to plan the next step.</p>
+<h2>Steps</h2>
+<ol>
+<li>Enter the organizational domain, for example example.com. The tool looks up _dmarc.example.com.</li>
+<li>The page fetches the TXT record over DNS-over-HTTPS and decodes the tags p, sp, pct, adkim, aspf, rua, ruf, fo and ri.</li>
+<li>Check the policy: p=none only monitors, p=quarantine asks receivers to send failing mail to spam, and p=reject asks them to block it.</li>
+</ol>
+<h2>Tags worth reading closely</h2>
+<p>adkim and aspf set alignment. The default r (relaxed) lets a subdomain match the organizational domain; s (strict) requires an exact match. If your server sends as mail.example.com but the visible From: address is example.com, strict alignment changes the outcome.</p>
+<p>sp sets the policy for subdomains, and pct applies the policy to a percentage of failing mail. rua is the address for aggregate daily summaries; the FAQ calls it essential, while ruf (per-failure reports) is optional and many providers do not send it.</p>
+<p>The FAQ also notes that RFC 7489 allows only one v=DMARC1 record at _dmarc. If two exist, receivers may ignore DMARC altogether, so this is worth checking after migrating DNS providers.</p>
+<h2>The report and header panels</h2>
+<p>Below the policy breakdown, the page has a DMARC aggregate report panel where you can paste XML or choose an XML or GZIP file, and it shows counts as the receiver reported them. There is also an email header analysis panel, with a note that headers can contain unverified claims. A practical order is to publish p=none with rua, read a few aggregate reports to confirm your own server and any services that send for you pass, and only then raise the policy.</p>
+<h2>Limits</h2>
+<p>The page says it checks the organizational _dmarc record in public DNS, and that per-host behavior may also depend on subdomain overrides. It does not send test emails or receive aggregate reports on your behalf. Domains you type go to the site's Cloudflare function and public DNS services; the page says they are not stored in a database or logged on purpose beyond Cloudflare's short-lived request logs, and lookups are limited to about 20 per minute and 200 per hour per IP.</p>
+<p>Related DNS and mail checks are on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
