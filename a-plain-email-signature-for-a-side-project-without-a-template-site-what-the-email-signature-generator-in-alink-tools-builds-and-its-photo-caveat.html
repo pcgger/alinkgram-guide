@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A plain email signature for a side project without a template site: what the Email Signature Generator in ALink Tools builds and its photo caveat</title>
+<meta name="description" content="How the Email Signature Generator in ALink Tools builds an escaped HTML or plain-text signature for Gmail or Outlook, how it handles a local photo, and the field limits it enforces.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/a-plain-email-signature-for-a-side-project-without-a-template-site-what-the-email-signature-generator-in-alink-tools-builds-and-its-photo-caveat.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>A plain email signature for a side project without a template site: what the Email Signature Generator in ALink Tools builds and its photo caveat</h1>
+<p>When you start answering mail for a side project or a small open-source tool, a short signature with your name, project and website saves typing and looks tidy. Many signature sites ask for an account or host your photo. The <a href="https://tools.alinkgram.com/email-signature-generator/">Email Signature Generator</a> in <a href="https://tools.alinkgram.com/">ALink Tools</a> builds one in the browser instead.</p>
+<h2>What you fill in</h2>
+<p>Only the name is required. Job title, company, email, phone, website, address and a closing line are optional. You pick a layout, either stacked or with a photo on the left, and an accent color. The preview updates as you type.</p>
+<p>The page validates what you enter: the email must look like a valid address, the phone must use digits, and the website must be an http or https address or a bare domain such as example.com. Most fields are limited to 200 characters, the address to 300 and the closing line to 500. Text is escaped, so characters you type do not turn into markup.</p>
+<h2>Copying it</h2>
+<p>You can copy a formatted signature to paste into Gmail or Outlook, copy the HTML source, or copy a plain-text version. The plain-text copy is handy for mail clients or mailing lists that strip HTML. The page builds a compact signature using a table and inline styles, which is the approach most mail clients handle predictably.</p>
+<h2>The photo caveat</h2>
+<p>A photo can only come from your own device: JPEG, PNG, WebP or GIF. It is resized to at most 160 pixels on the long edge and embedded as a data URI of at most 120,000 characters. Animated images become a single frame. The page itself warns that many email clients strip data URI images, so send yourself a test message before relying on the photo. If it disappears, a text-only signature is the safer choice.</p>
+<h2>What it is not</h2>
+<p>The page says it is not a rich HTML editor, a template marketplace, or an S/MIME or DKIM signing tool. It does not load web fonts, social-network icon sets or remotely hosted images. That keeps the output simple and avoids tracking pixels from third-party image hosts.</p>
+<h2>Privacy</h2>
+<p>According to the tool page, nothing is uploaded, and photos stay on your device until they are embedded in the HTML you copy.</p>
+<h2>A quick routine</h2>
+<p>Enter your name, project and site, choose the stacked layout, copy the formatted version into your mail client's signature setting, and send a test to another account. Then keep the plain-text copy for anywhere HTML is not welcome. More text utilities are on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
