@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who owns the address hammering my SSH port? Reading RDAP allocation records and abuse contacts with IP Whois in ALink Tools</title>
+<meta name="description" content="How IP Whois in ALink Tools queries ARIN RDAP and follows referrals to RIPE, APNIC, LACNIC or AFRINIC to show network name, CIDR, registration dates and abuse contacts, and what the country field means.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/who-owns-the-address-hammering-my-ssh-port-reading-rdap-allocation-records-and-abuse-contacts-with-ip-whois-in-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Who owns the address hammering my SSH port? Reading RDAP allocation records and abuse contacts with IP Whois in ALink Tools</h1>
+<p>Anyone who has opened /var/log/auth.log on an internet-facing Ubuntu server has seen repeated failed SSH logins from addresses they do not recognize. Tools like fail2ban block them, but sometimes you want to know which network an address belongs to, how large the block is, and where to send an abuse report. The <a href="https://tools.alinkgram.com/ip-whois/">IP Whois</a> page in <a href="https://tools.alinkgram.com/">ALink Tools</a> looks this up from the Regional Internet Registries.</p>
+<h2>Steps</h2>
+<ol>
+<li>Enter a public IPv4 or IPv6 address, for example one copied from a log line. There is also a Use my IP address button.</li>
+<li>The page's Worker queries ARIN RDAP and follows official referrals to RIPE NCC, APNIC, LACNIC or AFRINIC, depending on which registry holds the block.</li>
+<li>Read the network name, CIDR prefixes, IP range, registration dates and abuse contact.</li>
+</ol>
+<h2>The five registries</h2>
+<p>The page explains that addresses are allocated by five RIRs: ARIN for North America, RIPE NCC for Europe, the Middle East and Central Asia, APNIC for Asia-Pacific, LACNIC for Latin America and the Caribbean, and AFRINIC for Africa. RDAP is the structured successor to the old whois protocol, and the page notes that it returns the registry's allocation record directly, rather than an estimate from a commercial geolocation database.</p>
+<h2>Reading the result</h2>
+<p>The CIDR prefix is often the most practical field. If many log entries come from the same allocated range, it tells you how wide that network is, which helps when deciding how broadly to write a firewall rule in ufw or nftables. Keep in mind that one allocation can contain many unrelated customers of a hosting provider.</p>
+<p>For reporting, the FAQ says to look in the Registered contacts and abuse table for an entity with the abuse role and its email address. Any message you send there is your own decision; the tool only shows the contact.</p>
+<h2>The country field</h2>
+<p>The FAQ addresses a common confusion: the country in RDAP reflects where the network operator is registered, not where a specific server or user is physically located. A block registered to a company in one country may be used in data centers elsewhere.</p>
+<h2>IP Whois or IP Lookup</h2>
+<p>The site has both. According to the FAQ, IP Whois shows the full RIR record with handles, remarks and abuse contacts, while IP Lookup focuses on the routing origin ASN, prefix and PTR record.</p>
+<h2>Limits</h2>
+<p>Only public addresses are accepted; private, loopback and reserved ranges have no public RIR record. Addresses you enter are sent to the site's Cloudflare function and the registries; the page says they are not stored in a database or logged on purpose beyond Cloudflare's short-lived request logs. Lookups are limited to about 20 per minute and 200 per hour per IP.</p>
+<p>More network checks are on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
