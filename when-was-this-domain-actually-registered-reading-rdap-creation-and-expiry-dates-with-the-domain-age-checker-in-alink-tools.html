@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When was this domain actually registered? Reading RDAP creation and expiry dates with the Domain Age Checker in ALink Tools</title>
+<meta name="description" content="How the Domain Age Checker in ALink Tools looks up a domain&#x27;s registration date through registry RDAP, falls back to rdap.org and WHOIS, and why some ages cannot be shown.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/when-was-this-domain-actually-registered-reading-rdap-creation-and-expiry-dates-with-the-domain-age-checker-in-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>When was this domain actually registered? Reading RDAP creation and expiry dates with the Domain Age Checker in ALink Tools</h1>
+<p>Before trusting a site that emails you, buying a used domain, or tidying up the names you own, it helps to know when a domain was first registered and when it expires. The <a href="https://tools.alinkgram.com/domain-age-checker/">Domain Age Checker</a> in <a href="https://tools.alinkgram.com/">ALink Tools</a> answers that from public registry data.</p>
+<h2>How the lookup works</h2>
+<p>You type a registered domain such as example.com. A full URL is accepted, but only the host name is used. The page then asks the registry's RDAP service, found through the IANA bootstrap list. If that server cannot be reached, it tries the rdap.org redirector, following redirects only to known RDAP hosts, and then classic WHOIS on port 43. The result shows which source was actually used.</p>
+<h2>What you get back</h2>
+<p>When a creation date is published, the page shows the domain's age in years and days, along with the expiry date and last-changed date when those are available. These come from RDAP event fields, or, for some country-code domains, from the same fields parsed out of a WHOIS reply.</p>
+<h2>What "age" means here</h2>
+<p>The tool page is careful about this. The age is the time since the registration date published by the registry. It is not an estimate, and it is not a measure of when a website first appeared. An old domain can host a brand-new site, and a newly registered name can point at an old one. The page's FAQ also notes that search engines do not publish a ranking bonus for domain age, and the tool does not estimate ranking or "authority".</p>
+<h2>When no age is shown</h2>
+<p>Some registries redact the creation date or do not publish it, and some ccTLD records leave it out. In that case the page says so instead of inventing a number. Also enter the registered name, not a subdomain: registries only keep records for example.com, not blog.example.com.</p>
+<h2>Limits and privacy</h2>
+<p>The lookup runs on a Cloudflare function, because a browser cannot speak WHOIS on port 43. Each IP address can run about 20 lookups per minute and 200 per hour, counted per Cloudflare data center, so the limit is approximate. The page states that the domain you type is passed to the public services named on the page and is not stored in a database on purpose, while Cloudflare keeps its standard short-lived request logs.</p>
+<h2>Useful checks to pair with it</h2>
+<p>If a domain looks suspicious, its age is only one signal. ALink Tools also has Whois, DNS, MX and SSL lookups under the Webmaster section, all reachable from the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>. Together they help you see who handles a domain's mail and whether its certificate is current, without installing anything.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
