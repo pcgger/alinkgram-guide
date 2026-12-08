@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shrinking a 1080p clip before sending it in chat: presets, fit modes and memory limits of Resize Video in ALink Tools</title>
+<meta name="description" content="What Resize Video in ALink Tools does: preset heights, percentages or exact sizes, contain, crop or stretch fit modes, batch conversion, browser requirements and limits.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/shrinking-a-1080p-clip-before-sending-it-in-chat-presets-fit-modes-and-memory-limits-of-resize-video-in-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Shrinking a 1080p clip before sending it in chat: presets, fit modes and memory limits of Resize Video in ALink Tools</h1>
+<p>A phone or screen recording at 1080p is often larger than a chat app, email attachment or forum upload allows. Lowering the resolution is a direct way to make it smaller. On Linux you can do it with ffmpeg, but if you would rather not look up scaling flags, <a href="https://tools.alinkgram.com/resize-video/">Resize Video</a> in <a href="https://tools.alinkgram.com/">ALink Tools</a> does it in a browser tab without uploading anything.</p>
+<h2>The steps</h2>
+<ol>
+<li>Drop one or more videos onto the page. It handles a batch.</li>
+<li>Choose the size: a preset height, a percentage, or an exact width and height, then a fit mode.</li>
+<li>Preview and download each resized video.</li>
+</ol>
+<h2>Presets keep the shape</h2>
+<p>The page explains that presets keep the original aspect ratio, so nothing is stretched. When you enter an exact width and height instead, you choose how the video fits: contain it with black bars, crop to fill the frame, or stretch it. For a vertical format such as 1080 × 1920, the FAQ suggests an exact size with Crop to fill, or cropping first with the separate Crop Video tool when you want full control over the framing.</p>
+<h2>How much smaller</h2>
+<p>According to the FAQ, going from 1080p to 720p typically cuts the size by about half, depending on the quality setting. The page also notes that upscaling a small video does not add detail, and that sizes are rounded to even numbers of pixels.</p>
+<h2>How it works</h2>
+<p>The video is read, decoded and encoded inside the browser with WebCodecs, and the page says nothing is sent to a server, so private recordings stay on your device. Re-encoding usually runs at or faster than real time on a modern laptop with hardware acceleration; older phones and 4K sources are slower. Keep the tab open until it finishes.</p>
+<h2>Limits to check first</h2>
+<ol>
+<li>It needs WebCodecs: Chrome or Edge 94+, Safari 26+, or Firefox 130+ on desktop. Some mobile browsers cannot encode video. A current Firefox or Chromium on Ubuntu meets that.</li>
+<li>The whole output stays in memory until you download it. Very long or 4K videos, over about 2 GB, may fail on devices with little RAM, so split long recordings first.</li>
+</ol>
+<h2>A simple routine</h2>
+<p>For a quick bug clip or family video, try the 720p preset first, check the size, and only then go lower. If the file is still too big, the same site has a Compress Video tool that works on bitrate rather than resolution.</p>
+<p>Other video and media tools are listed on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
