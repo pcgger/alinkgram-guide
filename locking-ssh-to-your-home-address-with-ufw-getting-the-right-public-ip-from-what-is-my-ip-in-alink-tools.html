@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Locking SSH to your home address with ufw: getting the right public IP from What Is My IP in ALink Tools</title>
+<meta name="description" content="How What Is My IP in ALink Tools reads your address from the CF-Connecting-IP header, what the ISP and location fields mean, and why VPNs, relays and IPv6 change what you see.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/locking-ssh-to-your-home-address-with-ufw-getting-the-right-public-ip-from-what-is-my-ip-in-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Locking SSH to your home address with ufw: getting the right public IP from What Is My IP in ALink Tools</h1>
+<p>A common hardening step on an Ubuntu VPS is to allow SSH only from your own address, for example with ufw allow from &lt;address&gt; to any port 22. The step that goes wrong is getting the address itself: the IP your laptop shows in its network settings is usually a private one behind your router, not the address the server will see. The <a href="https://tools.alinkgram.com/what-is-my-ip/">What Is My IP</a> page in <a href="https://tools.alinkgram.com/">ALink Tools</a> shows the public address a website sees.</p>
+<h2>Steps</h2>
+<ol>
+<li>Open the page. The address is read from the request your browser just made to the site's server.</li>
+<li>Use the Copy button to paste it into a firewall rule, support ticket or allow-list.</li>
+<li>To see who the address block is registered to, open the IP Lookup tool linked from the page.</li>
+</ol>
+<h2>How it gets the address</h2>
+<p>The page explains that Cloudflare passes the connecting address to the site's function in the CF-Connecting-IP header, along with the network (ASN) and an approximate location it derives for every request. The function reads those values and sends them back; no other service is contacted.</p>
+<h2>Check these before writing a firewall rule</h2>
+<p>VPNs and relays. If you use a VPN, a proxy, iCloud Private Relay or a corporate gateway, the page shows that service's address instead of yours. An allow-list built from it may lock you out once the VPN is off, or let in other users of the same exit.</p>
+<p>IPv4 or IPv6. Only the address used for this connection is shown. If your network has both, the browser picks one, so you may see an IPv6 address while your SSH client connects over IPv4, or the other way round. The FAQ says seeing IPv6 is normal when your network supports it. If your server has both, you may need a rule for each family.</p>
+<p>Changing addresses. Many home connections receive a new public address from time to time. Before relying on a single-address rule, keep another way into the server, such as the provider's web console.</p>
+<h2>About the location field</h2>
+<p>The location is Cloudflare's approximate estimate, often the city of your ISP's gateway, and can be wrong. The FAQ notes that a public IP is visible to every site you visit and can reveal your ISP and rough area, but not your name or street address.</p>
+<h2>Privacy</h2>
+<p>The page says your IP address is not stored by the site, while Cloudflare keeps its standard short-lived request logs.</p>
+<p>The IP Lookup, IP Whois and other network tools are on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
