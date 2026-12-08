@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recording a quick bug demo without installing anything: the Online Screen Recorder in ALink Tools on a Linux desktop</title>
+<meta name="description" content="What the Online Screen Recorder in ALink Tools captures, how its audio options work, the MP4 and WebM formats, and the browser limits it lists.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/recording-a-quick-bug-demo-without-installing-anything-the-online-screen-recorder-in-alink-tools-on-a-linux-desktop.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Recording a quick bug demo without installing anything: the Online Screen Recorder in ALink Tools on a Linux desktop</h1>
+<p>When you file a bug report or show a colleague how something works, a short screen recording often says more than a page of text. On Linux you can install OBS or a GNOME extension, but sometimes you just want a recording now, from the browser you already have open. The <a href="https://tools.alinkgram.com/screen-recorder/">Online Screen Recorder</a> in <a href="https://tools.alinkgram.com/">ALink Tools</a> does that with the browser's own capture features.</p>
+<h2>What it can capture</h2>
+<p>You can record the whole screen, one window or a single browser tab. Audio options include tab or system audio and your microphone, and the page says the microphone can be mixed with tab or system audio into one track. You choose the format and quality before you start.</p>
+<h2>The steps</h2>
+<ol>
+<li>Pick the format, quality and audio sources.</li>
+<li>Press Start and choose a screen, window or tab in your browser's sharing dialog. You can pause and resume.</li>
+<li>Press Stop, preview the recording and download it as MP4 or WebM.</li>
+</ol>
+<p>To record your voice and the sound from a tab together, the page says to turn on both options and tick Share audio in the browser dialog.</p>
+<h2>How it works</h2>
+<p>According to the page, the recorder uses the browser's built-in screen capture (getDisplayMedia) and MediaRecorder. Video and audio are encoded on your device and the file is created locally, so it is only saved when you click Download. The page states there is no watermark and no time limit beyond your device's memory.</p>
+<h2>Limits that matter on Linux</h2>
+<p>The limits section is short but specific:</p>
+<ol>
+<li>It needs a desktop browser: Chrome, Edge, Firefox or Safari. Phones and tablets do not allow web pages to record the screen.</li>
+<li>System audio can only be captured in Chrome and Edge, and only for a tab on every platform, or the entire screen on Windows and ChromeOS. On a Linux desktop, that means tab audio is the option for capturing sound from what you are showing.</li>
+<li>MP4 recording needs Chrome or Edge 126+, or Safari; other browsers, such as Firefox, record WebM.</li>
+<li>Long recordings are kept in memory. The page estimates roughly 1 to 2 GB for about an hour at 1080p.</li>
+</ol>
+<h2>MP4 or WebM</h2>
+<p>The page notes that MP4 (H.264) plays widely, including on iPhone and in PowerPoint, while WebM plays in modern browsers. If you recorded WebM in Firefox and need MP4 later, the same site has video conversion tools.</p>
+<p>For short demos attached to an issue tracker, this is a quick option that leaves nothing installed. More media tools are listed on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
