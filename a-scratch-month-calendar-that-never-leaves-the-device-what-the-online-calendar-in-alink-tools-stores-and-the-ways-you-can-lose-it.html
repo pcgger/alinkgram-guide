@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A scratch month calendar that never leaves the device: what the Online Calendar in ALink Tools stores, and the ways you can lose it</title>
+<meta name="description" content="How the Online Calendar in ALink Tools keeps events in browser localStorage only, what it deliberately leaves out such as reminders and .ics import, and how to avoid losing notes.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/a-scratch-month-calendar-that-never-leaves-the-device-what-the-online-calendar-in-alink-tools-stores-and-the-ways-you-can-lose-it.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>A scratch month calendar that never leaves the device: what the Online Calendar in ALink Tools stores, and the ways you can lose it</h1>
+<p>Not every date needs to live in a synced cloud calendar. A rough plan for a home lab migration, a list of release days you are thinking about, or a few notes for a trip can sit in a simpler place. The <a href="https://tools.alinkgram.com/online-calendar/">Online Calendar</a> in <a href="https://tools.alinkgram.com/">ALink Tools</a> is a month grid with events stored only in your browser.</p>
+<h2>What you can do</h2>
+<p>You flip between months or jump to today, and choose whether the week starts on Monday or Sunday. Selecting a day lets you add an event with a title, an optional time and notes. You can edit or delete events later, and download a selected day's notes as text if you want a copy.</p>
+<h2>Where events live</h2>
+<p>Events are stored in the browser's localStorage, under a key for this site, in this browser profile, on this device. The page states there is no account, no invitation, no reminder notification and no sync to Google Calendar, Outlook or a phone's calendar app. Nothing is sent to a server. Typical localStorage space is about 5 MB per site, and a quota error appears if the browser refuses a save.</p>
+<h2>What it leaves out on purpose</h2>
+<ol>
+<li>No reminders or notifications; the page does not run in the background after you close it.</li>
+<li>No recurring rules or per-event time zones.</li>
+<li>No invitations.</li>
+<li>No file import; .ics files are not supported.</li>
+</ol>
+<h2>Ways to lose your events</h2>
+<p>This is the part worth reading twice. The page itself says to treat it as a scratch calendar:</p>
+<ol>
+<li>Private or incognito windows usually discard the events when the window closes.</li>
+<li>Clearing site data deletes them, and they cannot be restored.</li>
+<li>Opening another browser or another device will not show them.</li>
+</ol>
+<p>The page's advice is to download or copy anything you cannot afford to lose.</p>
+<h2>When it fits</h2>
+<p>It suits short-lived planning you do not want in your main calendar: sketching which weekend to rebuild a server, noting when a domain or certificate renewal is due as a rough reminder to yourself, or jotting ideas for a month of posts. For anything shared, recurring or important enough to need an alert, a real calendar app is the right tool.</p>
+<h2>Privacy</h2>
+<p>Because events never leave the browser, the calendar is reasonable for personal notes you would rather not put into a cloud account. The flip side is that you are responsible for backups.</p>
+<p>Related pages such as the Date Calculator, Age Calculator and World Clock are linked from the tool page and from the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
