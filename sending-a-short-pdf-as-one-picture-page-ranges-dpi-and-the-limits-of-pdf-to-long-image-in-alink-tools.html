@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sending a short PDF as one picture: page ranges, DPI and the limits of PDF to Long Image in ALink Tools</title>
+<meta name="description" content="What PDF to Long Image in ALink Tools does with page ranges, DPI and PNG or JPG output, how pages are stitched, and the limits listed on the page.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/sending-a-short-pdf-as-one-picture-page-ranges-dpi-and-the-limits-of-pdf-to-long-image-in-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Sending a short PDF as one picture: page ranges, DPI and the limits of PDF to Long Image in ALink Tools</h1>
+<p>Some people will open an image but not a PDF. A club secretary sends a two-page event notice to a chat full of parents. A landlord shares a one-page house rules sheet. A teacher wants a three-page reading list to show up as something you scroll, not a file you download. Turning those pages into one tall picture is often the quickest way to get them read.</p>
+<p><a href="https://tools.alinkgram.com/pdf-to-long-image/">PDF to Long Image</a> in ALink Tools does exactly that in a browser tab. Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What you choose</h2>
+<p>You add one PDF and pick three things. The page range can be left blank for every page, or written as something like 1-3,5. The DPI is 72, 96 or 144. The format is PNG or JPG. The tool then renders the selected pages and downloads one tall image in the original page order, with a table showing each page and its pixel size.</p>
+<p>A practical rule: 96 DPI is usually enough for a phone screen, while 144 DPI keeps small print sharper at the cost of a larger file. PNG is lossless; JPG is saved at a fixed quality of 0.92, which keeps photos and scanned pages smaller.</p>
+<h2>How the pages are joined</h2>
+<p>According to the page, each selected page is rasterized with unmodified pdf.js, then drawn top to bottom onto one canvas, left-aligned, with no gap between pages. Narrower pages sit on a white background, and transparent pixels are flattened onto white. If your notice mixes portrait and landscape pages, expect white space beside the narrower ones.</p>
+<h2>The limits, and why they exist</h2>
+<p>The page lists its limits plainly. One PDF at a time, up to 48 MiB and 2,000 source pages. At most 20 pages per export, at most 16,384 pixels per edge and 16 million pixels in total, and 50 MiB of image output. The explanation given is that Safari and other browsers can fail above about 16.7 million canvas pixels, so the tool stays under that.</p>
+<p>One design choice is worth knowing: resolution is never lowered automatically. If your selection is too large, the export stops and asks you to choose fewer pages or a lower DPI, rather than quietly producing a blurrier image.</p>
+<p>Password-protected PDFs are not supported; unlock the file first. Missing fonts can change how text looks.</p>
+<h2>What you lose</h2>
+<p>This is a raster export. Text, forms, links, bookmarks and digital signatures are not kept. A long image is good for reading, not for signing, searching or filling in. Keep the original PDF for anything official.</p>
+<h2>Privacy</h2>
+<p>Loading, rendering and stitching all run in the tab, and the FAQ says the file is not uploaded.</p>
+<h2>For the event notice</h2>
+<p>Add the PDF, leave the range blank, choose 96 DPI and JPG, and send the image. If you need one image per page instead, the page points to PDF to PNG and PDF to JPG. Those and other PDF tools are on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

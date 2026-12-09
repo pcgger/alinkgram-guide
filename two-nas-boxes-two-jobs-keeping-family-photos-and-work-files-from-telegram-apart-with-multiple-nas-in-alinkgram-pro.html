@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two NAS boxes, two jobs: keeping family photos and work files from Telegram apart with multiple NAS in ALinkgram Pro</title>
+<meta name="description" content="How the multiple NAS option in ALinkgram Pro can keep family photos and work files from Telegram on separate NAS devices, with per-chat auto-save and Tailscale.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/two-nas-boxes-two-jobs-keeping-family-photos-and-work-files-from-telegram-apart-with-multiple-nas-in-alinkgram-pro.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Two NAS boxes, two jobs: keeping family photos and work files from Telegram apart with multiple NAS in ALinkgram Pro</h1>
+<p>A lot of people who run a home NAS end up with a second one. A wedding photographer keeps client deliveries on a NAS in the studio and the family's photos on an older box at home. A small accounting practice has a NAS in the office, while the owner's personal media sits on a different device in the living room. When both kinds of files arrive through Telegram, it helps if they do not land in the same place.</p>
+<p>Disclosure: we are the developers of ALinkgram, so this is us describing our own app. ALinkgram is an unofficial third-party Telegram client for iPhone and is not affiliated with Telegram. It signs in with your own Telegram account, so your chats stay in sync with your other Telegram apps.</p>
+<p>This note is about the multiple NAS option. According to alinkgram.com, multiple NAS is part of ALinkgram Pro, together with built-in Tailscale. Everything below is based on <a href="https://alinkgram.com/#features">the features section of alinkgram.com</a>.</p>
+<h2>What one NAS connection does</h2>
+<p>ALinkgram connects to a NAS over WebDAV or SMB, and the site notes that self-signed certificates are welcome, which is common on home and office boxes. You can save a single message or a whole chat in one tap, or make the NAS your default storage, filed by chat and month. New photos, videos and files from chosen chats can be saved automatically, and saved videos stream straight from the NAS.</p>
+<h2>Splitting by purpose</h2>
+<p>With more than one NAS, the useful habit is to decide what each one is for before you turn on automatic saving.</p>
+<ul>
+<li>The studio or office NAS takes client chats and project groups. Their files are filed by chat and month, which is close to how many people already organise jobs.</li>
+<li>The home NAS takes the family group, the school parents' chat and the travel group, where most files are photos and short videos.</li>
+</ul>
+<p>Because automatic saving is set per chat, client files do not end up next to holiday videos, and family photos do not end up on a device your colleagues can open.</p>
+<h2>Reaching boxes in two places</h2>
+<p>Two NAS devices are rarely on the same network. The site describes built-in Tailscale that reaches home from anywhere with no extra app. If both boxes are on your tailnet, you can reach them from the phone wherever you are. If a connection fails, <a href="https://alinkgram.com/#support">the support section</a> suggests checking that the phone and NAS are on the same network, that ALinkgram has Local Network access, or using Tailscale.</p>
+<h2>A setup order</h2>
+<ol>
+<li>Create a dedicated folder or share on each NAS for Telegram files.</li>
+<li>Add the work NAS first and pick only work chats for automatic saving.</li>
+<li>Add the home NAS and pick the family chats.</li>
+<li>Save one test message to each and confirm where it lands.</li>
+<li>Play a saved video from each to check streaming over your connection.</li>
+</ol>
+<h2>Getting it</h2>
+<p>ALinkgram is on the <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">App Store</a>. Other features, including chat export to a web page, are listed under <a href="https://alinkgram.com/#more">more features</a>, and the <a href="https://alinkgram.com/#new">Short Video Mode section</a> covers 1.1.0. Questions are welcome at <a href="https://t.me/ALinkgram_chat">t.me/ALinkgram_chat</a>. ALinkgram is an unofficial third-party Telegram client and is not affiliated with Telegram.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
