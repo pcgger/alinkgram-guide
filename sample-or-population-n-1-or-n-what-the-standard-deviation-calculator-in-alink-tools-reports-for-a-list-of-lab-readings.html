@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample or population, n − 1 or n: what the Standard Deviation Calculator in ALink Tools reports for a list of lab readings</title>
+<meta name="description" content="How the ALink Tools standard deviation calculator handles sample versus population, input rules, quartiles, outlier fences and its limits.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/sample-or-population-n-1-or-n-what-the-standard-deviation-calculator-in-alink-tools-reports-for-a-list-of-lab-readings.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Sample or population, n − 1 or n: what the Standard Deviation Calculator in ALink Tools reports for a list of lab readings</h1>
+<p>A student finishing a lab report has eight measurements of the same pendulum period and a teacher who wants "the mean and standard deviation". A spreadsheet gives one answer, a phone calculator gives a slightly different one, and the difference turns out to be a single choice: whether the list is a sample or the whole population.</p>
+<p>The <a href="https://tools.alinkgram.com/standard-deviation-calculator/">Standard Deviation Calculator</a> in ALink Tools makes that choice visible. Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>The one switch that matters</h2>
+<p>The page offers two types. Sample divides by n − 1, which the page names Bessel's correction, and needs at least two numbers. Population divides by n. Variance is described as the average of squared differences from the mean, and the standard deviation is its square root. The result panel labels which method was used, so a copied number does not lose its meaning.</p>
+<p>The guidance on the page is short: use sample when the list is a sample from a larger population, and population when the list is every member you care about. It also notes that spreadsheets often default to the sample form, and that many science classes want it. Eight readings of a pendulum are a sample of all the readings you could have taken, so n − 1 is the usual choice.</p>
+<h2>Entering numbers</h2>
+<p>Numbers can be separated by spaces, commas, semicolons or new lines. Use a decimal point, and do not use thousands separators, because a comma is treated as a separator between values. The page states that missing or invalid values are not skipped; instead it reports invalid input and asks you to check every observation. That is stricter than some tools, and it avoids a silently shorter list.</p>
+<h2>More than one number</h2>
+<p>Beyond the deviation, the descriptive summary includes count, sum, mean, median, mode, minimum, maximum, range, both variances and both standard deviations, the first and third quartiles, the interquartile range, a percentile you choose, outlier fences and potential outliers. A histogram uses equal-width bins that include the lower edge and exclude the upper, with the last bin including both. Results can be downloaded as JSON.</p>
+<p>Percentiles use what the page calls R type 7, linear interpolation at position (n − 1) × p. It warns that other quartile methods can give different answers, which explains why a textbook's Q1 may not match.</p>
+<h2>Limits the page lists</h2>
+<p>There are no confidence intervals, z-scores or regression. Sample variance is undefined for a single observation and is shown as None. Calculations use binary64 floating-point numbers, so results are approximate in the last digits. The outlier flags are descriptive, and the page says they are not a reason to delete observations. Nothing is uploaded.</p>
+<h2>For the lab report</h2>
+<p>Paste the readings, choose sample, copy the mean and standard deviation, and write down that you used n − 1. If a reading is flagged as a potential outlier, mention it rather than removing it. Related tools such as the average calculator and scientific calculator are on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
