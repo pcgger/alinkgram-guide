@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turning a long plain-text story into an EPUB for an ebook reader: how TXT to EPUB in ALink Tools splits chapters</title>
+<meta name="description" content="What the ALink Tools TXT to EPUB page does with a .txt file: chapter detection for English and Chinese headings, EPUB 3 packaging in the browser, and the limits it states.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/turning-a-long-plain-text-story-into-an-epub-for-an-ebook-reader-how-txt-to-epub-in-alink-tools-splits-chapters.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Turning a long plain-text story into an EPUB for an ebook reader: how TXT to EPUB in ALink Tools splits chapters</h1>
+<p>A web serial saved as one long text file, a draft novel written in a plain editor, a public-domain book copied from a project site: plain text is easy to keep but tiring to read on an ebook reader. There is no table of contents, no chapter jumps, and the reader treats the whole thing as one endless page. Packing the text as an EPUB fixes the navigation without changing the words.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What the page does</h2>
+<p><a href="https://tools.alinkgram.com/txt-to-epub/">TXT to EPUB</a> in ALink Tools takes pasted text or one .txt file of up to 8 MB or 5,000,000 characters. It splits the text into chapters, packs an EPUB 3 file in the browser tab, and lets you download it. The page says nothing is uploaded. You can set a book title and a language tag such as en or zh-CN.</p>
+<h2>How chapters are found</h2>
+<p>Automatic mode looks first for chapter headings: lines such as "Chapter 1" or "CHAPTER XII", Markdown headings that start with #, and Chinese headings such as 第12章. If none are found, it splits on two or more consecutive blank lines. A single blank line stays inside a chapter as a paragraph break.</p>
+<p>You can also force a rule: split only on headings, only on two or more blank lines, or keep everything as one chapter. If no headings or blank-line sections are found, the page tells you the book was packed as one chapter.</p>
+<h2>A practical routine</h2>
+<ol>
+<li>Before converting, make chapter lines consistent in your text editor, for example "Chapter 1", "Chapter 2", each on its own line.</li>
+<li>Paste or choose the file, set the title and the language tag.</li>
+<li>Check the chapter count the page reports before downloading. A count far from what you expect usually means a heading style was not recognised.</li>
+<li>Open the EPUB in your reader and look at the contents list.</li>
+</ol>
+<h2>What is inside the file</h2>
+<p>The first entry in the archive is the uncompressed mimetype file required by the EPUB specification. Each chapter becomes an XHTML document in the spine, and a navigation document lists the chapter titles. Packing uses unmodified JSZip (MIT). The page adds no DRM.</p>
+<h2>Limits the page states</h2>
+<p>One text at a time, with at most 200 chapters. Heading detection covers common English and Chinese chapter lines and Markdown headings; other styles may stay in the body text. There is no cover image, custom CSS or embedded font, and footnotes or images are not created from plain text. Invalid language tags fall back to en. Reader support can vary, so the page asks you to open the file and review it before relying on it. It is not a typesetting app and not a store publishing tool.</p>
+<h2>Going the other way</h2>
+<p>If you already have an EPUB and want plain text, <a href="https://tools.alinkgram.com/epub-to-txt/">EPUB to TXT</a> does the reverse. Other file converters are on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
