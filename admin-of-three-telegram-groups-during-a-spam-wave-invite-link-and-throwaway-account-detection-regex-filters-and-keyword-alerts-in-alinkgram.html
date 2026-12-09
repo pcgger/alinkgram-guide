@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin of three Telegram groups during a spam wave: invite-link and throwaway-account detection, regex filters and keyword alerts in ALinkgram</title>
+<meta name="description" content="For community admins who run several Telegram groups: how ALinkgram describes spam detection for invite links, floods, cross-group spam and throwaway accounts, plus regex filters, keyword alerts to a webhook and Needs Reply.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/admin-of-three-telegram-groups-during-a-spam-wave-invite-link-and-throwaway-account-detection-regex-filters-and-keyword-alerts-in-alinkgram.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Admin of three Telegram groups during a spam wave: invite-link and throwaway-account detection, regex filters and keyword alerts in ALinkgram</h1>
+<p>If you help run several Telegram groups, say a city cycling group, its marketplace spin-off and a volunteers chat, you know what a spam wave looks like. New accounts join, post the same invite link in all three groups within a minute, and real questions from members get buried. This guide describes what ALinkgram on iPhone offers an admin who reads all of that on a phone.</p>
+<p>Disclosure: we are the developers of ALinkgram, so this is us describing our own app. ALinkgram is an unofficial third-party Telegram client for iPhone and is not affiliated with Telegram. It signs in with your own Telegram account, so your chats stay in sync with the official Telegram apps.</p>
+<p>One point up front: the features below change what you see in ALinkgram on your own phone. Removing messages or banning accounts for the whole group is still done with Telegram's normal admin tools.</p>
+<h2>Spotting the wave</h2>
+<p>The website describes the spam filter as one that "detects invite links, floods, cross-group spam and throwaway accounts." Cross-group spam is the pattern above: the same post landing in several groups you are in. It also "catches look-alike text and recompressed images", and says "mark an ad once and its reworded copies and recompressed images are caught too." For an admin, that means the third and fourth copy of a reworded scam post is less likely to slip into your reading as if it were new. Automatic ad detection is listed as part of ALinkgram Pro.</p>
+<h2>Your own rules</h2>
+<p>Each community has its own recurring junk. The custom filter is described as "keywords with regular expressions; hide, collapse or dim." A cycling group might dim posts matching a pattern of crypto terms rather than hide them, so you can still glance at them before acting. Hiding is better for noise you do not want to see at all.</p>
+<h2>Hearing about trouble when you are not reading</h2>
+<p>Keyword alerts, also a Pro feature, "cover every group and private chat; channels optional", support regular expressions, and can "forward to any webhook." An admin team could point that webhook at a service they already run, for example to log every message matching a pattern such as a known scam domain. How that endpoint stores or shares the data is up to whoever runs it.</p>
+<h2>Not missing real members</h2>
+<p>During a wave, the people who actually tagged you are easy to lose. Needs Reply "gathers the private chats you haven't answered and the group messages that mention or reply to you", across every account you have added. A message leaves the list once you reply, or you can swipe to mark it done.</p>
+<h2>A practical setup</h2>
+<ol>
+<li>Turn on ad detection and add a few regex filters per group, set to dim.</li>
+<li>Add a keyword alert for the domains or phrases that hit you most.</li>
+<li>Work from Needs Reply after each wave so genuine questions get answers.</li>
+</ol>
+<p>On Pro: the website says some advanced features are part of ALinkgram Pro, and lists Pro as unlocking unlimited AI, automatic ad detection, keyword alerts, multiple NAS and built-in Tailscale, and more.</p>
+<p>More detail is at <a href="https://alinkgram.com/#features">alinkgram.com/#features</a>, and the app is on the <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">App Store</a>. Questions and feedback are welcome in the ALinkgram community at <a href="https://t.me/ALinkgram_chat">t.me/ALinkgram_chat</a>. ALinkgram is an unofficial third-party Telegram client and is not affiliated with Telegram.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
