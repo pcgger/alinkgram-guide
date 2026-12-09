@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timing interval runs and kitchen tasks in a browser tab: laps, background tabs and what the Stopwatch in ALink Tools is not for</title>
+<meta name="description" content="For runners, cooks and anyone timing informal tasks: how the Stopwatch in ALink Tools records laps, why a background tab may pause the display and then catch up, how precise it is, and the limits the page states.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/timing-interval-runs-and-kitchen-tasks-in-a-browser-tab-laps-background-tabs-and-what-the-stopwatch-in-alink-tools-is-not-for.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Timing interval runs and kitchen tasks in a browser tab: laps, background tabs and what the Stopwatch in ALink Tools is not for</h1>
+<p>A stopwatch is one of those tools you reach for without thinking: timing interval repeats on a track, the minutes a dough rests, how long a presentation rehearsal runs. A browser tab can do it, but a browser stopwatch behaves a little differently from a hardware one, and it helps to know how.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What it does</h2>
+<p>The <a href="https://tools.alinkgram.com/stopwatch/">Stopwatch</a> has Start, Lap and Reset. Lap "records the current split without stopping", pause freezes the display and Start resumes. Reset clears the time and laps, and lap times can be copied into a notes app. The page says it runs in the tab and nothing is uploaded. It is silent; for a beep at the end, the page points to the Countdown Timer.</p>
+<h2>How it keeps time</h2>
+<p>The time comes from your device's clock, not a server. The page explains that it subtracts timestamps from the device clock (performance.now and Date.now). It displays hundredths of a second, and says real precision is that of the device clock and the browser's scheduler, "typically a few milliseconds when the tab is in the foreground."</p>
+<h2>Background tabs and locked phones</h2>
+<p>This is the part worth knowing before a workout. Browsers often slow background tabs to save battery. If you switch apps or lock the phone, the displayed ticking may pause and then jump to the correct elapsed time when you come back, because the start time is remembered. The page adds that a lap you hoped to hit at an exact second may be late if the tab was frozen. So for laps, keep the tab open and the screen on.</p>
+<h2>An example session</h2>
+<p>For six 400-metre repeats, press Start at the line and Lap at each finish. The laps list builds up, and at the end you copy it into a training log. For the kitchen, a single run for a resting dough is fine even if you glance at other tabs, since the total is corrected from the clock.</p>
+<h2>What it is not for</h2>
+<p>The page is direct: it "is not a certified timing device and is not intended for official races, exams or legal evidence." Laps live in that tab, so refreshing or closing the page clears them, and very long sessions depend on the tab staying open. It suits cooking, workouts and informal timing, not officiating or lab work.</p>
+<h2>Related pages</h2>
+<p>The Countdown Timer, Time Calculator, Hours Calculator and World Clock are linked next to it, and the full list is on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
