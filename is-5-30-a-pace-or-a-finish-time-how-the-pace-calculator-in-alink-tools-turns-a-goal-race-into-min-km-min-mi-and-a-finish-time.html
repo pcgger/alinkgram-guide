@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is 5:30 a pace or a finish time? How the Pace Calculator in ALink Tools turns a goal race into min/km, min/mi and a finish time</title>
+<meta name="description" content="What the ALink Tools running pace calculator computes from a race distance and a time or pace, which distances it uses, and its rounding limits.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/is-5-30-a-pace-or-a-finish-time-how-the-pace-calculator-in-alink-tools-turns-a-goal-race-into-min-km-min-mi-and-a-finish-time.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Is 5:30 a pace or a finish time? How the Pace Calculator in ALink Tools turns a goal race into min/km, min/mi and a finish time</h1>
+<p>Training for a debut 10K or half marathon tends to produce small arithmetic questions. If I want to finish in under two hours, what pace is that per kilometre? My watch is set to miles but the race plan is in kilometres. Is the half marathon 21.1 km or something more exact? None of these need a training app, just careful division.</p>
+<p>The <a href="https://tools.alinkgram.com/pace-calculator/">Pace Calculator</a> in ALink Tools does that arithmetic in a browser tab. Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>Two directions</h2>
+<p>The page has two modes. One takes a distance and a finish time and reports pace. The other takes a distance and a target pace and reports finish time. Both show the results in min/km, min/mi, km/h and mph, plus the distance in kilometres and miles, so a runner who thinks in kilometres and a coach who writes in miles can read the same numbers.</p>
+<h2>Distances it already knows</h2>
+<p>You can pick 5K, 10K, 10 miles, half marathon or marathon, or type a custom distance. The page uses 42.195 km for the marathon and 21.0975 km for the half, citing the World Athletics technical rules for road races, and 10 miles is 10 × 1609.344 m using the international mile. The rounded 21.1 km figure many people use gives a slightly different pace, so the exact value helps when you are aiming for a round finish time.</p>
+<h2>The 5:30 problem</h2>
+<p>Pace is written as minutes and seconds per unit, so 5:30 means five minutes thirty seconds per kilometre or mile, not five and a half hours. The page keeps them apart by using separate fields: hours, minutes and seconds for finish time, and pace minutes and seconds for pace. Make sure the pace unit matches the unit setting, because a per-mile pace entered with kilometres selected gives a very different finish time.</p>
+<h2>A worked example</h2>
+<p>Say the goal is a half marathon in 1:55:00. Enter the half distance and that time in the pace mode and the page returns a per-kilometre and per-mile pace. Switch to the finish-time mode, type a slightly faster pace to build in a margin, and it shows the finish time that pace would give.</p>
+<h2>Limits stated on the page</h2>
+<p>Pace is rounded to the nearest tenth of a second, and very short distances can make the speed look extreme. Split tables for every kilometre or mile are not included in this version. The page describes itself as arithmetic, not a training plan or medical advice; course profile, weather and how you feel on the day matter more than the number. Calculations stay in the browser.</p>
+<h2>Related pages</h2>
+<p>The page notes that converting a single speed, such as km/h to mph, is a different job handled by the Speed Converter, and adding race split times together belongs to the Time Calculator. Both are listed on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
