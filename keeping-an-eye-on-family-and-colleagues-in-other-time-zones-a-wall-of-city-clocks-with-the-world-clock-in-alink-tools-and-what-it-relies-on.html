@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keeping an eye on family and colleagues in other time zones: a wall of city clocks with the World Clock in ALink Tools and what it relies on</title>
+<meta name="description" content="For people with family abroad or remote teammates: how the World Clock in ALink Tools shows current local times, dates and UTC offsets for chosen cities using the browser time-zone database, how daylight saving is handled and the limits the page states.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/keeping-an-eye-on-family-and-colleagues-in-other-time-zones-a-wall-of-city-clocks-with-the-world-clock-in-alink-tools-and-what-it-relies-on.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Keeping an eye on family and colleagues in other time zones: a wall of city clocks with the World Clock in ALink Tools and what it relies on</h1>
+<p>If your parents live nine hours ahead and a teammate is three hours behind, the question "is it a reasonable time to call?" comes up several times a day. Working it out each time from UTC offsets is error-prone, especially in the weeks when one country has changed its clocks and the other has not.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What it does</h2>
+<p>The <a href="https://tools.alinkgram.com/world-clock/">World Clock</a> shows a set of live clocks for cities you choose. Each card shows the local time, the date if it is a different day from yours, and the UTC offset as it is right now. Your own local time is always shown at the top. You add cities from a list and remove the ones you no longer need. The page says nothing is uploaded, and the city list is remembered in that browser only.</p>
+<h2>Where the times come from</h2>
+<p>The page is clear that time zones come from your browser, not from a live feed. Each clock uses the JavaScript Intl API and an IANA time-zone name, such as America/Los_Angeles. Daylight saving is applied as well as the browser's zone data knows it; the page's example is London switching between GMT and BST. There is no network time service, so if your device clock is wrong, every city is wrong by the same amount.</p>
+<h2>An example board</h2>
+<p>For a family in three places and a remote team:</p>
+<ol>
+<li>Add the city where your parents live; the card shows tomorrow's date while it is still evening for you.</li>
+<li>Add a colleague's city; its offset shows how far behind they are today.</li>
+<li>In the weeks when clocks change in one region but not another, the offsets on the cards change on their own, as long as your browser's zone data includes the change.</li>
+</ol>
+<h2>What it leaves out</h2>
+<p>The limits on the page:</p>
+<ol>
+<li>The city list is a curated set of common IANA zones, not every town.</li>
+<li>Historical and future time-zone changes are only as current as your browser and operating system.</li>
+<li>Preferences live in localStorage, so clearing site data removes them.</li>
+<li>Background tabs may update less often and jump to the correct second when visible again.</li>
+</ol>
+<p>It is "a world clock, not a meeting planner with working hours or a flight-time calculator." For converting a specific date and time between zones, the page points to the Time Zone Converter.</p>
+<h2>Related pages</h2>
+<p>The Time Zone Converter, Online Calendar, Date Calculator and Stopwatch are linked next to it, and the full list is on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

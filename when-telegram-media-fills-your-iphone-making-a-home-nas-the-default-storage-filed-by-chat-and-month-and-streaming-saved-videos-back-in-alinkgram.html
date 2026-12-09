@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When Telegram media fills your iPhone: making a home NAS the default storage, filed by chat and month, and streaming saved videos back in ALinkgram</title>
+<meta name="description" content="For iPhone users whose storage keeps filling with Telegram photos and videos: WebDAV and SMB NAS support, making the NAS the default storage filed by chat and month, streaming saved videos from the NAS and the Local Network setup tip in ALinkgram.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/when-telegram-media-fills-your-iphone-making-a-home-nas-the-default-storage-filed-by-chat-and-month-and-streaming-saved-videos-back-in-alinkgram.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>When Telegram media fills your iPhone: making a home NAS the default storage, filed by chat and month, and streaming saved videos back in ALinkgram</h1>
+<p>A common iPhone message is "storage almost full", and Telegram media is often a large part of the reason. Busy groups and channels send photos, videos and files all day. Clearing the cache frees space, but then the media you wanted to keep is gone from the phone. If you have a NAS at home, ALinkgram on iPhone offers another approach: keep the media on the NAS instead. This note describes how.</p>
+<p>Disclosure: we are the developers of ALinkgram, so this is us describing our own app. ALinkgram is an unofficial third-party Telegram client for iPhone and is not affiliated with Telegram. It signs in with your own Telegram account, so your chats stay in sync with the official Telegram apps.</p>
+<h2>Connecting a NAS</h2>
+<p>The website says ALinkgram supports "WebDAV and SMB, self-signed certificates welcome." Most home NAS boxes can share a folder over SMB, and many homelab setups run WebDAV behind a self-signed certificate. The site's support section covers the usual setup problem: "make sure your phone and NAS are on the same network and that ALinkgram is allowed Local Network access."</p>
+<h2>Making the NAS the default</h2>
+<p>The key option for storage is this one: you can "save a message — or a whole chat — in one tap, or make the NAS your default storage, filed by chat and month." With the NAS as default storage, the media you keep goes to the NAS rather than piling up on the phone. Filing by chat and month means the folder structure on the NAS stays readable: one folder per chat, then a folder per month.</p>
+<p>For particular chats you always want archived, such as a family group, "new photos, videos and files from chosen chats" can be "saved automatically."</p>
+<h2>Getting the videos back</h2>
+<p>Moving media off the phone is only useful if you can still watch it. The site says "saved videos stream straight from the NAS" and can "stream while they load", so a video from last summer plays from the NAS without being copied back to the phone first.</p>
+<h2>Clearing out the backlog</h2>
+<p>For older media that already fills the phone, batch download lets you "download years of files by type and date in one go", which you can point at the NAS for a one-time clean-up, for example all videos from one group for a whole year.</p>
+<h2>Away from home</h2>
+<p>At home, the NAS is on the same network. Away from home, ALinkgram includes "built-in Tailscale" that "reaches home from anywhere, no extra app", listed by the website as a Pro feature. Multiple NAS is also on the Pro list, if you want work files and family photos on different boxes.</p>
+<p>On Pro: the website says some advanced features are part of ALinkgram Pro, and lists Pro as unlocking unlimited AI, automatic ad detection, keyword alerts, multiple NAS and built-in Tailscale, and more. In this post that means built-in Tailscale and multiple NAS. WebDAV and SMB saving, default storage, auto-save, streaming and batch download are described in the main feature lists.</p>
+<h2>Links</h2>
+<ol>
+<li>ALinkgram on the App Store: <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">apps.apple.com/us/app/alinkgram/id6834787235</a></li>
+<li>NAS storage on the website: <a href="https://alinkgram.com/#features">alinkgram.com/#features</a></li>
+<li>NAS connection help: <a href="https://alinkgram.com/#support">alinkgram.com/#support</a></li>
+</ol>
+<p>Questions and feedback are welcome in the ALinkgram community at <a href="https://t.me/ALinkgram_chat">t.me/ALinkgram_chat</a>. ALinkgram is an unofficial third-party Telegram client and is not affiliated with Telegram.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
