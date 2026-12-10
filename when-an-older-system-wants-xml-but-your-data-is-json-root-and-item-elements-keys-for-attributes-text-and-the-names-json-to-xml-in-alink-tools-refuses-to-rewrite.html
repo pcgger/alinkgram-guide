@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When an older system wants XML but your data is JSON: root and item elements, @ keys for attributes, #text and the names JSON to XML in ALink Tools refuses to rewrite</title>
+<meta name="description" content="JSON to XML in ALink Tools converts pasted JSON or a .json file into XML in the browser with fast-xml-parser: @ keys become attributes, #text becomes element text, and a root element is added when needed; inputs up to 1 MB, and nothing is uploaded.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/when-an-older-system-wants-xml-but-your-data-is-json-root-and-item-elements-keys-for-attributes-text-and-the-names-json-to-xml-in-alink-tools-refuses-to-rewrite.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>When an older system wants XML but your data is JSON: root and item elements, @ keys for attributes, #text and the names JSON to XML in ALink Tools refuses to rewrite</h1>
+<p>Plenty of modern tools speak JSON, while plenty of older ones still expect XML: an accounting import, a product feed, a configuration file for a legacy app, a test fixture for an integration. When you need a quick one-off conversion, writing a script can be more work than the task. This note covers how JSON to XML in ALink Tools maps one format onto the other.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What the tool does</h2>
+<p><a href="https://tools.alinkgram.com/json-to-xml/">JSON to XML</a> takes JSON you paste or a .json file you open and writes an XML document in the same browser tab. You can pick an indent of 2 or 4 spaces or compact output, include an XML declaration, and set the names used for the root element and for array items. Then you copy the XML or download output.xml. The page says "Nothing is uploaded"; it uses fast-xml-parser 5.12.1, which is MIT-licensed.</p>
+<h2>How the mapping works</h2>
+<p>Object keys become elements. A key that starts with @ becomes an attribute on the same element, so "@id": "1" becomes id="1". A #text key becomes the character data of the element, which lets an element have attributes and text together. Text is escaped for &amp;, &lt; and &gt;.</p>
+<h2>Why a root element appears</h2>
+<p>A well-formed XML document has one root element. If your JSON is a single object with one valid key whose value is not an array, that key becomes the root. If the JSON has several top-level keys, is an array, is a single value, or is a single key holding an array, the tool wraps everything in a root element, named root by default. Array items use the item name you set, named item by default. If the receiving system expects specific names such as products and product, set them before converting.</p>
+<h2>Names it will not rewrite</h2>
+<p>XML names are stricter than JSON keys. The page says keys such as "foo bar" or "123" are rejected rather than rewritten, so you see an error instead of quietly changed names. Keys named __proto__, prototype or constructor are rejected, as are control characters that XML 1.0 does not allow. Rename those keys in your JSON before converting.</p>
+<h2>Limits to know</h2>
+<ol>
+<li>Input up to 1 MB of UTF-8 text, including opened files.</li>
+<li>At most 64 levels of nesting and 100,000 nodes.</li>
+<li>Attribute prefixes do not get xmlns declarations automatically.</li>
+<li>It writes XML from JSON; reading XML back into JSON is a separate converter, and pretty-printing existing XML belongs to XML Formatter.</li>
+</ol>
+<h2>Related pages</h2>
+<p>XML to JSON, XML Formatter, JSON Formatter and JSON to YAML sit in the Text &amp; Code section of the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
