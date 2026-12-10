@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulling the plain text out of a .docx before pasting it into a website form or a script: UTF-8 with LF line endings, the 15 MB and 2,000,000-character limits, why .doc is not read and what Word to TXT in ALink Tools leaves out</title>
+<meta name="description" content="A walkthrough of Word to TXT in ALink Tools: extracting body text from a .docx in the browser with mammoth.js, UTF-8 and LF output, size limits, unsupported formats and the parts of a document that are omitted.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/pulling-the-plain-text-out-of-a-docx-before-pasting-it-into-a-website-form-or-a-script-utf-8-with-lf-line-endings-the-15-mb-and-2-000-000-character-limits-why-doc-is-not-read-and-what-word-to-txt-in-alink-tools-leaves-out.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Pulling the plain text out of a .docx before pasting it into a website form or a script: UTF-8 with LF line endings, the 15 MB and 2,000,000-character limits, why .doc is not read and what Word to TXT in ALink Tools leaves out</h1>
+<p>Pasting a Word document into a website form, a content system or a script often brings along hidden formatting. A plain text copy is easier to work with. This note walks through the Word to TXT page in ALink Tools, using what the tool page itself says.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What the tool does</h2>
+<p><a href="https://tools.alinkgram.com/word-to-txt/">Word to TXT</a> reads one .docx file of at most 15 MB, extracts the body text in the browser tab and lets you download a UTF-8 .txt file. The FAQ says loading and text extraction all run in the tab and the file is not uploaded.</p>
+<h2>How to use it</h2>
+<ol>
+<li>Add a Word document ending in .docx.</li>
+<li>Extract the text; the page shows the plain text.</li>
+<li>Download a UTF-8 text file with LF line endings, and review the result before you use it.</li>
+</ol>
+<h2>What the output looks like</h2>
+<p>The page uses unmodified mammoth.js 1.9.1 (BSD-2-Clause), the same library used by Word to HTML. Paragraph breaks are kept, line endings are normalized to LF, and the download is UTF-8 without a byte-order mark. That makes it suitable for scripts and tools that expect Unix-style text.</p>
+<h2>What is left out</h2>
+<p>This is not a layout-preserving export. Images, drawings and embedded objects are omitted, and tables are flattened to text. Headers, footers, comments, footnotes, endnotes, text boxes and tracked changes may be incomplete or missing, and macros are not run. The FAQ says comments and headers will not reliably appear, because mammoth.js reads body text.</p>
+<h2>Limits</h2>
+<p>One .docx file at a time, at most 15 MB. Extracted text can be up to 2,000,000 characters. If the file or the extracted text is too large, the page shows an error. When conversion produces warnings, the page asks you to check the extracted text.</p>
+<h2>Why .doc does not work</h2>
+<p>Legacy .doc, .docm and other Office formats are not supported. The page explains that the older binary .doc format is not parsed because mammoth.js does not read it, and suggests saving the file as .docx in Word, then adding the .docx copy.</p>
+<h2>Which tool to pick</h2>
+<p>For HTML instead of plain text, the page points to Word to HTML, which keeps a simple structure such as headings and lists. To turn a PDF into text, it points to PDF to Text. It also links Word to PDF.</p>
+<h2>Related tools</h2>
+<p>Every tool is listed on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
