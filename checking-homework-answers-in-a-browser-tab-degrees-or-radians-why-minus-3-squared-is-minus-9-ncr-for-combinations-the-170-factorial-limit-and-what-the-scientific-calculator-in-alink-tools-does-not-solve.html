@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checking homework answers in a browser tab: degrees or radians, why minus 3 squared is minus 9, nCr for combinations, the 170 factorial limit and what the Scientific Calculator in ALink Tools does not solve</title>
+<meta name="description" content="A walkthrough of the Scientific Calculator from ALink Tools: trigonometry in degrees or radians, log and ln, powers and factorials, operator rules, memory keys and the stated limits of a double-precision expression parser.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/checking-homework-answers-in-a-browser-tab-degrees-or-radians-why-minus-3-squared-is-minus-9-ncr-for-combinations-the-170-factorial-limit-and-what-the-scientific-calculator-in-alink-tools-does-not-solve.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Checking homework answers in a browser tab: degrees or radians, why minus 3 squared is minus 9, nCr for combinations, the 170 factorial limit and what the Scientific Calculator in ALink Tools does not solve</h1>
+<p>A parent helping with secondary school maths, or a student checking answers late at night, often needs a scientific calculator when the physical one is in a school bag somewhere else. This note looks at the Scientific Calculator in ALink Tools, what its page says it does, and the rules that explain answers which can look surprising.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What is on the keypad</h2>
+<p>The <a href="https://tools.alinkgram.com/scientific-calculator/">Scientific Calculator</a> evaluates typed or tapped expressions with sin, cos, tan and their inverses, ln and log, square root, powers, x², factorials, nCr, π and e, percent and brackets. Enter or the equals key evaluates, Ans inserts the last result, and there are buttons to copy the result or reset. Memory keys MC, MR, M+ and M− store a number in the current tab.</p>
+<h2>Degrees or radians</h2>
+<p>A common homework mistake is a calculator in the wrong angle mode, which turns sin 30 into a strange decimal instead of 0.5 in degrees. The page has a switch for degrees and radians, which applies to sin, cos, tan, their inverses and atan2. Hyperbolic functions use radians in the mathematical sense, with no degree conversion.</p>
+<h2>Rules that explain surprising answers</h2>
+<ol>
+<li>−3^2 gives −9, because exponentiation binds tighter than a leading minus. Write (−3)^2 to get 9.</li>
+<li>2^−3 gives 0.125.</li>
+<li>log and log10 are base 10, ln is the natural log, and log2 is base 2.</li>
+<li>Percent is a postfix operator that divides by 100.</li>
+<li>For 10-choose-3, use nCr(10,3) or the nCr key; nPr gives permutations.</li>
+</ol>
+<h2>Limits stated on the page</h2>
+<ol>
+<li>Numbers are IEEE-754 double-precision floating point, not arbitrary precision, so very large or very small results can lose digits or overflow to infinity, which is reported as an error.</li>
+<li>Factorial accepts whole numbers from 0 to 170, because 170! is the largest finite double.</li>
+<li>There are no complex numbers, matrices, units or equation solving, and no symbolic algebra.</li>
+</ol>
+<h2>How it works</h2>
+<p>The page says expressions are tokenised and evaluated with a shunting-yard parser in JavaScript, with no eval() of arbitrary code, and that parsing and evaluation stay in the browser.</p>
+<h2>When to use a different page</h2>
+<p>For fractions, percentages, averages or standard deviation, the related tools listed on the page are a better fit: the page lists a Fraction Calculator, a Percentage Calculator, an Average Calculator and a Standard Deviation Calculator. Every tool is on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
