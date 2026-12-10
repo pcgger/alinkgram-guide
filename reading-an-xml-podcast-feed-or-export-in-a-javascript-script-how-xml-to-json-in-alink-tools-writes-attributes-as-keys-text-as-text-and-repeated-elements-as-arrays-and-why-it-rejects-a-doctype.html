@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading an XML podcast feed or export in a JavaScript script: how XML to JSON in ALink Tools writes attributes as @ keys, text as #text and repeated elements as arrays, and why it rejects a DOCTYPE</title>
+<meta name="description" content="A walkthrough of XML to JSON from ALink Tools: how elements, attributes, text and repeated siblings map to JSON, indent options, the 1 MB, 64-level and 100,000-node limits and the DOCTYPE rule.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/reading-an-xml-podcast-feed-or-export-in-a-javascript-script-how-xml-to-json-in-alink-tools-writes-attributes-as-keys-text-as-text-and-repeated-elements-as-arrays-and-why-it-rejects-a-doctype.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Reading an XML podcast feed or export in a JavaScript script: how XML to JSON in ALink Tools writes attributes as @ keys, text as #text and repeated elements as arrays, and why it rejects a DOCTYPE</h1>
+<p>Plenty of data still arrives as XML: a podcast RSS feed, an export from an older catalogue system, a settings file from a device. Someone writing a small JavaScript script usually wants JSON instead. This note looks at XML to JSON in ALink Tools and what its page says about how the conversion works.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What the page does</h2>
+<p>The <a href="https://tools.alinkgram.com/xml-to-json/">XML to JSON</a> page converts pasted or opened XML to JSON in the browser tab using fast-xml-parser 5.12.1 (MIT). You can type, paste or open a .xml file, pick an indent of 2 or 4 spaces or compact output, then copy the JSON or download output.json. The page states that nothing you type, paste or drop is sent to a server, logged or stored.</p>
+<h2>How XML maps to JSON</h2>
+<p>The page describes these rules:</p>
+<ol>
+<li>A well-formed document with one root element becomes a JSON object with that element as the single top-level key.</li>
+<li>Repeated sibling elements become a JSON array, which is what happens with the item elements of a feed.</li>
+<li>An attribute such as id is written as @id.</li>
+<li>When an element has both attributes and text, the text is stored as #text.</li>
+<li>Values stay strings; the converter does not guess numbers or booleans, so a duration of 1800 arrives as "1800".</li>
+<li>Comments and processing instructions are ignored, and the XML declaration is not included.</li>
+<li>The five predefined entities and numeric character references are decoded.</li>
+</ol>
+<p>The string rule is worth remembering in a script: convert numbers and dates yourself after parsing.</p>
+<h2>Limits stated on the page</h2>
+<ol>
+<li>Input can be up to 1 MB of UTF-8 text, including files you open.</li>
+<li>The document may have at most 64 levels and 100,000 nodes.</li>
+<li>The XML must be well-formed with one root element.</li>
+<li>Element or attribute names that would be unsafe as JSON keys, namely __proto__, prototype or constructor, are rejected.</li>
+</ol>
+<h2>Why a DOCTYPE is rejected</h2>
+<p>The page explains that a DOCTYPE can define entities, including external ones (XXE) or recursively expanding ones. The converter does not process DOCTYPE declarations, DTD entity expansion or external entities, so a document that includes a DOCTYPE is rejected with an error instead of being expanded. If an export starts with a DOCTYPE line, that line has to be removed before converting, and custom entities it defines will not be expanded.</p>
+<h2>What it is not</h2>
+<p>The page notes that it does not format existing XML; XML Formatter does that. Going the other way is a separate JSON to XML converter. Related tools also include JSON Formatter and YAML to JSON. Every tool is on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
