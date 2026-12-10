@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checking a blog post before publishing: title and meta description lengths, a SERP preview and skipped heading levels with the Title and Headings extractor in ALink Tools</title>
+<meta name="description" content="The Page Title, Meta and Heading Extractor in ALink Tools reads a page&#x27;s title, meta description, robots directive and full H1 to H6 outline from a URL or pasted HTML, previews the search snippet and flags missing or multiple H1s and skipped levels, with its limits listed.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/checking-a-blog-post-before-publishing-title-and-meta-description-lengths-a-serp-preview-and-skipped-heading-levels-with-the-title-and-headings-extractor-in-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Checking a blog post before publishing: title and meta description lengths, a SERP preview and skipped heading levels with the Title and Headings extractor in ALink Tools</h1>
+<p>Before a blog post goes live, a quick structural check catches a lot: a title that will be cut off in search results, a missing meta description, two H1 headings from a theme template, or a section that jumps from H2 straight to H4. None of this needs a full SEO suite.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What the tool reads</h2>
+<p>The <a href="https://tools.alinkgram.com/heading-extractor/">Page Title, Meta &amp; Heading Extractor</a> extracts a page's title, meta description, robots directive and the full H1–H6 heading outline. There are two ways in:</p>
+<ol>
+<li>Enter a live URL. The page says the lookup runs on its Cloudflare server, which fetches the page.</li>
+<li>Paste raw HTML. This runs locally in your browser with zero server requests, which suits a draft that is not published yet or a page behind a login.</li>
+</ol>
+<h2>The three checks</h2>
+<p>The page describes the workflow as three steps.</p>
+<ol>
+<li>Title and meta lengths. It shows a SERP preview and character counts. The page gives 10–60 characters for titles and 50–160 for descriptions as a practical rule of thumb, and says real truncation depends on pixel width and the search query.</li>
+<li>The robots directive. If a staging page was left with noindex, this is where it shows up.</li>
+<li>The heading outline. It walks every heading in document order and flags missing H1s, multiple H1 tags and skipped levels, such as H1 jumping to H3.</li>
+</ol>
+<p>On multiple H1s, the FAQ is balanced: HTML allows it and search engines can handle it, but one clear primary H1 per page is cleaner for accessibility and structure. Skipped levels are flagged because they make outlines harder to navigate for people using assistive technology.</p>
+<h2>A short routine</h2>
+<p>For a draft in a CMS, copy the preview page's HTML and paste it. Fix the title if the preview cuts it mid-word, write a description that fits the range, and look at the outline as a table of contents: if it does not read sensibly on its own, the headings need work. After publishing, run the live URL once more to confirm the robots directive.</p>
+<h2>Limits</h2>
+<p>The page is clear about what it will not do:</p>
+<ol>
+<li>At most 1 MiB of HTML is downloaded and parsed.</li>
+<li>Headings or titles rendered solely by client-side JavaScript after load are not executed, so a single-page app may look empty.</li>
+<li>URL lookups are capped at about 20 per minute and 200 per hour per IP address, counted per Cloudflare data center, so approximate.</li>
+<li>What you type is sent to its Cloudflare function; the page says it is not stored in a database or logged on purpose, and Cloudflare keeps standard short-lived request logs.</li>
+</ol>
+<p>The related On-Page SEO Checker, Open Graph and Social Preview, Canonical URL Checker and Webpage Word Counter are linked from the page, and the full list is on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
