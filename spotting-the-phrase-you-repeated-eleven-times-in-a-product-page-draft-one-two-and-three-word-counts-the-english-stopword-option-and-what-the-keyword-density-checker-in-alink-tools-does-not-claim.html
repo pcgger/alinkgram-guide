@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spotting the phrase you repeated eleven times in a product page draft: one-, two- and three-word counts, the English stopword option and what the Keyword Density Checker in ALink Tools does not claim</title>
+<meta name="description" content="The Keyword Density Checker in ALink Tools counts words and two- or three-word phrases in pasted text or HTML in the browser, with an optional English stopword filter, a minimum count and up to 100 phrases listed; it does not fetch URLs or predict rankings.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/spotting-the-phrase-you-repeated-eleven-times-in-a-product-page-draft-one-two-and-three-word-counts-the-english-stopword-option-and-what-the-keyword-density-checker-in-alink-tools-does-not-claim.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Spotting the phrase you repeated eleven times in a product page draft: one-, two- and three-word counts, the English stopword option and what the Keyword Density Checker in ALink Tools does not claim</h1>
+<p>You have written a product page, an About page or a long app description, and something feels repetitive, but you cannot see what. Often it is one phrase used again and again because it was in the brief. A word-count table shows it in seconds. This note covers what the Keyword Density Checker in ALink Tools does and the limits it states openly.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What it does</h2>
+<p><a href="https://tools.alinkgram.com/keyword-density-checker/">Keyword Density Checker</a> takes text you paste, or a .txt or .html file you load. You can strip HTML tags before counting, choose whether to ignore common English words such as "the", "and" and "of", pick a phrase length (single words, up to two-word phrases or up to three-word phrases) and set a minimum count. The result is a table: each phrase, how many times it appears, and its share of the word count. The page says it runs entirely in the browser and nothing you paste is sent to a server.</p>
+<h2>Reading the table</h2>
+<p>Density is defined on the page as count divided by total words, times 100. The total includes words hidden by the stopword option, which is why two-word percentages can look small: the page's own example is a phrase that appears twice in a 200-word page, which is 1%.</p>
+<p>In practice, the useful view is usually two- and three-word phrases with a minimum count of 3. A product name is expected to repeat. A filler phrase like "easy to use" showing up nine times in 500 words is the kind of thing worth rewriting.</p>
+<h2>Pasting HTML from a CMS</h2>
+<p>If you copy the HTML source of a draft, tick the option to strip tags before counting, otherwise class names and attributes can end up in the count.</p>
+<h2>What it does not do</h2>
+<p>The page is direct about its limits:</p>
+<ol>
+<li>At most 400,000 characters are counted and at most 100 phrases are listed, starting with the most frequent.</li>
+<li>The stopword list is a short English list; other languages are not filtered.</li>
+<li>It tokenizes letters and numbers, and does not stem words, so "plan" and "planning" count separately.</li>
+<li>It cannot fetch a live URL, because a browser page cannot read another site (CORS). Paste the text instead.</li>
+</ol>
+<p>It also says this "is not linguistic analysis and not a prediction of search rankings", and that search engines do not publish a target density. Its advice is to write clearly for people; stuffing a phrase to raise the percentage can make the text worse to read.</p>
+<h2>Related pages</h2>
+<p>Word Frequency Counter adds a CSV download, Word &amp; Character Counter covers reading time, and the Page Title &amp; Heading Extractor checks titles and headings. The full list is on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
