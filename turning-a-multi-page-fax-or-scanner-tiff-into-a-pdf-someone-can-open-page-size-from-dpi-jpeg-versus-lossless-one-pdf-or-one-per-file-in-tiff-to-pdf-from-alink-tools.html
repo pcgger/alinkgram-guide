@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turning a multi-page fax or scanner TIFF into a PDF someone can open: page size from DPI, JPEG versus lossless, one PDF or one per file in TIFF to PDF from ALink Tools</title>
+<meta name="description" content="TIFF to PDF in ALink Tools converts single or multi-page TIFF scans and faxes into one combined PDF or one PDF per file in the browser, with image-size, A4 or Letter pages and JPEG or lossless encoding.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/turning-a-multi-page-fax-or-scanner-tiff-into-a-pdf-someone-can-open-page-size-from-dpi-jpeg-versus-lossless-one-pdf-or-one-per-file-in-tiff-to-pdf-from-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Turning a multi-page fax or scanner TIFF into a PDF someone can open: page size from DPI, JPEG versus lossless, one PDF or one per file in TIFF to PDF from ALink Tools</h1>
+<p>Office scanners and fax services still produce TIFF files, often with several pages in one file. They are fine for archiving, but when you need to email a signed form to someone who just wants a PDF, a TIFF can be awkward to open. This note covers what TIFF to PDF in ALink Tools does with those files and which choices change the result.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What the tool does</h2>
+<p><a href="https://tools.alinkgram.com/tiff-to-pdf/">TIFF to PDF</a> takes one or more TIFF or TIF files, single or multi-page, and writes PDF. Every page of every file is included, in order. You can create one combined PDF or one PDF per TIFF file, and download all results together as a ZIP. The page says the conversion happens in your browser and files are not uploaded. It decodes TIFF pages with UTIF and builds the PDF with pdf-lib.</p>
+<h2>Choosing the page size</h2>
+<p>There are three page size options. Image size uses the resolution stored in the TIFF to set the physical page size, so a 300 dpi A4 scan becomes an A4 PDF page; if no resolution is stored, 72 dpi is assumed, which can make a page look very large. A4 and US Letter fit and centre each image with a small margin. For faxes, which sometimes carry unusual resolutions, picking A4 or Letter gives predictable printing.</p>
+<h2>JPEG or lossless</h2>
+<p>Image encoding can be JPEG, described as smaller, with an adjustable quality (85% by default), or lossless PNG. The page notes that lossless mode can produce large files. For a black-and-white form, JPEG at the default quality is usually readable; for a detailed drawing you may prefer lossless and accept the size. If a PDF is still too big to email, the page suggests a lower JPEG quality or running it through Compress PDF afterwards.</p>
+<h2>Merging several scans</h2>
+<p>If a contract arrived as three separate TIFF files, choosing One PDF combines all pages from all files in the order shown. Check the order before downloading.</p>
+<h2>Limits to know</h2>
+<ol>
+<li>Pages are stored as images, so the text in the PDF is not searchable. The page points to Image to Text for OCR.</li>
+<li>Lossless mode embeds PNG data and can make large files.</li>
+<li>Some rare TIFF compressions may fail to decode.</li>
+</ol>
+<h2>When to use something else</h2>
+<p>If you need JPG images instead of a document, TIFF to JPG is a separate converter. Merging existing PDFs is handled by Merge PDF.</p>
+<h2>Related pages</h2>
+<p>TIFF to JPG, Merge PDF, Compress PDF and SVG to PDF are listed on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
