@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presenting a PDF report at a meeting as slides: exact-look page images or editable text boxes, PPTX or ODP, why scanned pages come out empty and the layout limits of PDF to PowerPoint in ALink Tools</title>
+<meta name="description" content="A walkthrough of PDF to PowerPoint in ALink Tools: one page per slide, the slide content modes, PPTX or ODP output, page ranges, the no-OCR and layout limits, and how it runs in the browser.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/presenting-a-pdf-report-at-a-meeting-as-slides-exact-look-page-images-or-editable-text-boxes-pptx-or-odp-why-scanned-pages-come-out-empty-and-the-layout-limits-of-pdf-to-powerpoint-in-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Presenting a PDF report at a meeting as slides: exact-look page images or editable text boxes, PPTX or ODP, why scanned pages come out empty and the layout limits of PDF to PowerPoint in ALink Tools</h1>
+<p>A team member who has to present a PDF report in a meeting room that expects slides often wants the pages inside PowerPoint or Keynote, so they can be shown full screen or have a title slide added. This note looks at PDF to PowerPoint in ALink Tools and what its page says about the options and the limits.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What the page does</h2>
+<p>The <a href="https://tools.alinkgram.com/pdf-to-ppt/">PDF to PowerPoint</a> page says it turns "each PDF page into a PowerPoint slide — as an exact picture of the page or as editable text boxes." It takes one PDF at a time and runs in the browser; the FAQ says slides are built with the open-source PptxGenJS library and the PDF is not uploaded. You can choose which pages to include (leave the field empty for all pages) and pick PPTX or ODP as the output format. After conversion there is a download button, a text preview and a copy-text option.</p>
+<h2>Choosing the slide content</h2>
+<p>The page lists "Exact look (page images)", "Editable text boxes" and "Graphics and editable text". It explains the trade-off between the exact-look and editable-text modes:</p>
+<ol>
+<li>Exact look renders each page with pdf.js at high resolution and places it on a slide as a picture. It looks right, but the text cannot be edited.</li>
+<li>Editable text places the text of each paragraph in a text box at the same position and size, but leaves out images, shapes, backgrounds and colours.</li>
+</ol>
+<p>For presenting a finished report as it is, the page describes exact look as ideal. For reworking the wording on a few pages, editable text is the mode to try.</p>
+<h2>Slide size</h2>
+<p>Each PDF page becomes one slide, and the slide size matches the page shape. The FAQ says the slide size follows page 1 of the PDF, so 16:9 PDFs give 16:9 slides. The output is a standard .pptx file that opens in PowerPoint, Keynote or Google Slides.</p>
+<h2>Limits the page asks you to read</h2>
+<ol>
+<li>It works with text-based PDFs, such as files exported from Word, a browser or an invoice system. Scanned PDFs or photos of pages contain no text, and the tool has no OCR, so they come out empty in text mode.</li>
+<li>Layout is rebuilt from text positions, so columns, tables, footnotes and text boxes may not come out exactly as in the PDF.</li>
+<li>Some PDFs use fonts without proper character mapping, and their text can come out as wrong or garbled characters.</li>
+<li>Password-protected PDFs must be unlocked before conversion.</li>
+<li>Very large PDFs, with hundreds of pages, can be slow or run out of memory on phones.</li>
+</ol>
+<p>The page sums it up as an honest compromise: a PDF does not store slides, shapes or animations, so an original presentation cannot be rebuilt from it.</p>
+<h2>Related tools</h2>
+<p>The page links PowerPoint to PDF, PDF to JPG, PDF to Word and PDF to PNG. Every tool is on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
