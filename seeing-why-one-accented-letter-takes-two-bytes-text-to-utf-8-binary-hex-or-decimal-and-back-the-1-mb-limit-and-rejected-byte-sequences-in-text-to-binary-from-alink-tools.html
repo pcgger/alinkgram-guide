@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seeing why one accented letter takes two bytes: text to UTF-8 binary, hex or decimal and back, the 1 MB limit and rejected byte sequences in Text to Binary from ALink Tools</title>
+<meta name="description" content="Text to Binary in ALink Tools encodes text as UTF-8 bytes shown in 8-bit binary, hexadecimal or decimal, and decodes those bytes back to text in the browser, with a 1 MB limit and strict UTF-8 checking.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/seeing-why-one-accented-letter-takes-two-bytes-text-to-utf-8-binary-hex-or-decimal-and-back-the-1-mb-limit-and-rejected-byte-sequences-in-text-to-binary-from-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Seeing why one accented letter takes two bytes: text to UTF-8 binary, hex or decimal and back, the 1 MB limit and rejected byte sequences in Text to Binary from ALink Tools</h1>
+<p>Anyone who has taught an introductory computing class, or debugged a file that shows strange characters, has run into the same question: what bytes does this text actually become? An English letter fits in one byte, but an accented letter or an emoji does not. Seeing the bytes is often the quickest way to explain it. This note covers what Text to Binary in ALink Tools shows and which inputs it refuses.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What it does</h2>
+<p><a href="https://tools.alinkgram.com/text-to-binary/">Text to Binary</a> converts text to its UTF-8 bytes, or those bytes back to text. There are two directions, text to bytes and bytes to text, and three formats: binary in 8-bit groups, hexadecimal and decimal bytes from 0 to 255. You can type, paste or open a .txt file, then copy the result or download it as a text file. The page says everything runs in the browser tab and nothing is uploaded.</p>
+<h2>One byte or several</h2>
+<p>The page explains that it follows UTF-8 as described in RFC 3629. Each byte can be shown as eight bits with the most significant bit leading, as two hex digits or as a decimal value. ASCII letters such as A are a single byte (01000001, 41, 65), and for characters in the ASCII range the UTF-8 byte is the same as the ASCII code. Letters outside ASCII use two, three or four bytes. Typing a word with and without an accent and comparing the outputs makes the difference visible in a classroom.</p>
+<h2>Decoding a pasted string</h2>
+<p>For bytes to text, binary input must contain just 0 and 1, in groups of 8. Hex must be a whole number of bytes, and a leading 0x is accepted and ignored. Decimal values must be integers from 0 to 255. Spaces, commas, colons and hyphens can separate bytes, which covers most formats copied from a debugger or a puzzle. The page also has anchors, #binary-to-text, #hex-to-text and #decimal-to-text, so a link can open the tool set to decode.</p>
+<h2>What it rejects</h2>
+<p>Decoding requires well-formed UTF-8. The page says incomplete or illegal byte sequences are rejected rather than replaced with a placeholder, and an error is shown instead of a guess. For debugging, that strictness is helpful: it tells you the bytes are broken rather than quietly hiding it.</p>
+<h2>Limits to know</h2>
+<ol>
+<li>The input limit is 1 MB of UTF-8 text, including opened files and encoded byte strings.</li>
+<li>It does not add or remove a UTF-8 BOM.</li>
+<li>It is not a number-base converter, Morse code or Base64; the page points to Number Base Converter, Morse Code Translator and Base64 Encoder and Decoder for those.</li>
+</ol>
+<h2>Related pages</h2>
+<p>Those tools, along with URL Encoder and Decoder, are listed on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
