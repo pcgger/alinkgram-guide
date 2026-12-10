@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turning a landscape event clip into a 9:16 vertical video: crop to fill, black bars or a blurred background, the safe-zone guide and the limits of Social Video Resizer in ALink Tools</title>
+<meta name="description" content="A walkthrough of Social Video Resizer from ALink Tools: platform size presets, three ways to fill the frame, the approximate safe-zone guide, browser requirements and stated limits.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/turning-a-landscape-event-clip-into-a-9-16-vertical-video-crop-to-fill-black-bars-or-a-blurred-background-the-safe-zone-guide-and-the-limits-of-social-video-resizer-in-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Turning a landscape event clip into a 9:16 vertical video: crop to fill, black bars or a blurred background, the safe-zone guide and the limits of Social Video Resizer in ALink Tools</h1>
+<p>A small venue, a club or a local business often has video filmed in landscape: a concert clip, a match highlight, a product demo. Vertical feeds want 9:16, feed posts often use 4:5 or 1:1, and a channel page wants 16:9. Reframing the same clip for each place is a repeated chore. This note looks at Social Video Resizer in ALink Tools and what its page says it does.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>Presets on the page</h2>
+<p><a href="https://tools.alinkgram.com/social-video-resizer/">Social Video Resizer</a> opens an MP4, MOV, WebM or MKV file that is already on your device. The presets listed are 1080 × 1920 (9:16) for vertical full-screen formats, 1080 × 1350 (4:5) for a portrait feed post, 1080 × 1080 (1:1) for a square feed post, 1080 × 566 (1.91:1) for a wide feed frame and 1920 × 1080 (16:9) for standard landscape video. There is also a custom width and height. Output is MP4 (H.264) or WebM (VP9) at high, medium or low quality.</p>
+<h2>Three ways to fill the frame</h2>
+<p>Turning a 16:9 clip into 9:16 means something has to give. The page offers crop to fill, which packs the frame and cuts off the sides; fit with black bars, which keeps the whole picture with bars above and below; and fill with a blurred background, which paints a blurred, enlarged copy behind the full frame. For a band on a wide stage, the blurred background keeps everyone in shot; for a single speaker in the middle, crop to fill may look cleaner.</p>
+<h2>The safe-zone guide</h2>
+<p>An optional overlay marks an approximate inner area. The page explains that it is meant to keep important action away from where captions, buttons and status bars often sit, and that the insets are unofficial estimates, not a platform specification.</p>
+<h2>Limits stated on the page</h2>
+<ol>
+<li>MP4, MOV, WebM and MKV, up to 512 MB and 15 minutes.</li>
+<li>It needs a browser with WebCodecs: Chrome or Edge 94+, Safari 26+, or Firefox 130+ on desktop. Some mobile browsers cannot encode video.</li>
+<li>The whole output stays in memory until you download it, so very long or 4K videos may fail on a device with little RAM.</li>
+<li>It cannot fetch a clip from a link; it opens a file you already have.</li>
+<li>It cannot promise that a platform will accept the file; the page suggests checking each app's current help pages.</li>
+</ol>
+<h2>How it runs</h2>
+<p>The page says the file is decoded and re-encoded in the browser with WebCodecs through the mediabunny library, that audio is kept when the browser can copy or re-encode it, and that nothing is sent to a server.</p>
+<h2>When to use a different page</h2>
+<p>The page points to Resize Video for general scaling and Crop Video for dragging an exact framing box. Both are listed on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
