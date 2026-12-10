@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moving a static HTML form into a React component: className, htmlFor, style objects and fragments, the 1 MB and 64-level limits, and why event handlers stay strings in HTML to JSX from ALink Tools</title>
+<meta name="description" content="A walkthrough of HTML to JSX from ALink Tools: what attributes it maps, the function-component option, how input is parsed without being rendered, and the limits listed on the page.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/moving-a-static-html-form-into-a-react-component-classname-htmlfor-style-objects-and-fragments-the-1-mb-and-64-level-limits-and-why-event-handlers-stay-strings-in-html-to-jsx-from-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Moving a static HTML form into a React component: className, htmlFor, style objects and fragments, the 1 MB and 64-level limits, and why event handlers stay strings in HTML to JSX from ALink Tools</h1>
+<p>A common front-end chore is taking a block of HTML, from an old static page or a design mockup, and turning it into JSX for a React component. The changes are small but tedious: class to className, for to htmlFor, inline styles to objects, and self-closing inputs. This note looks at HTML to JSX in ALink Tools and what it leaves for you to finish.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What it converts</h2>
+<p><a href="https://tools.alinkgram.com/html-to-jsx/">HTML to JSX</a> takes HTML that you type, paste or open from a .html file, and writes React JSX in the same tab. The page lists the mappings: class becomes className, for becomes htmlFor, tabindex becomes tabIndex, and a style string becomes a style object with camelCase keys. Void elements such as img and input are self-closing. If you paste several root nodes, they are wrapped in a fragment. If you paste a full document, the doctype is omitted and the html tree is converted.</p>
+<h2>Markup or a component</h2>
+<p>You can convert the HTML as plain JSX markup, or tick the option to wrap it in a function component and give it a name. The name must be a valid React component name: it must start with an uppercase letter and cannot be a reserved word. The result can be copied or downloaded as markup.jsx or component.tsx.</p>
+<h2>Parsed, not rendered</h2>
+<p>The page says the HTML is parsed with parse5 as data and written back as text. It is not assigned to innerHTML, not run through DOMParser and not added to the live page, so scripts and images in the input do not run or load. The page also says nothing you type or open is uploaded.</p>
+<h2>What you still need to fix</h2>
+<p>Event-handler attributes such as onclick become camelCase string attributes such as onClick, not JavaScript functions, so you will need to rewrite them as React handlers. Script and style contents are copied as text. The page is clear that this is not a sanitizer: unsafe markup can still appear in the downloaded JSX. It is also not a linter, and the JSX is not compiled or previewed. Because parse5 repairs markup using HTML parsing rules, broken HTML may come out restructured rather than flagged.</p>
+<h2>Limits</h2>
+<ol>
+<li>Input is capped at 1 MB of UTF-8 text, including opened files.</li>
+<li>Nesting deeper than 64 levels is rejected, and there is a cap on how many nodes can be walked.</li>
+<li>Children inside a void element are dropped, with a notice.</li>
+</ol>
+<h2>Related pages</h2>
+<p>The page points to HTML to Markdown, HTML Formatter, HTML Encoder and Decoder, and Markdown Editor, all listed on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
