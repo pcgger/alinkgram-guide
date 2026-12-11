@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A freelance translator sending a simple invoice as a PDF: line items, tax on the subtotal, CJK client names, XRechnung and Factur-X, and what the Invoice Generator in ALink Tools does not do</title>
+<meta name="description" content="For freelancers who need a quick invoice PDF without accounting software: how the Invoice Generator in ALink Tools builds the PDF in the browser tab, works out totals, handles CJK names, creates XRechnung or Factur-X files and the limits its page states.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/a-freelance-translator-sending-a-simple-invoice-as-a-pdf-line-items-tax-on-the-subtotal-cjk-client-names-xrechnung-and-factur-x-and-what-the-invoice-generator-in-alink-tools-does-not-do.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>A freelance translator sending a simple invoice as a PDF: line items, tax on the subtotal, CJK client names, XRechnung and Factur-X, and what the Invoice Generator in ALink Tools does not do</h1>
+<p>A freelance translator finishes a job for an agency and needs to send an invoice the same afternoon. There is no accounting package on the laptop, the client's contact name includes Japanese characters, and the agency is in Germany, where structured electronic invoices are increasingly expected. This note describes the Invoice Generator in ALink Tools from that translator's point of view, using what its page states.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>A PDF built in the browser tab</h2>
+<p>The <a href="https://tools.alinkgram.com/invoice-generator/">Invoice Generator page</a> says: "Enter your details, the client, line items and tax, then download a PDF." Its FAQ answers the upload question directly: "Nothing you type or attach is sent to ALink servers." For a translator handling client names and rates, that is worth knowing.</p>
+<h2>How totals are worked out</h2>
+<p>The page explains that totals are quantity times the amount per unit, then tax as a percentage of the subtotal, or zero if the tax field is left blank. A translation job might have one line for the translated word count at a per-word rate and another for proofreading at an hourly rate. Currency is just a label, typed as a symbol or a code such as EUR; amounts are not converted and are rounded to two decimal places.</p>
+<h2>Names in Japanese, Chinese or Korean</h2>
+<p>The page says that if the invoice contains Chinese, Japanese or Korean, the matching Noto Sans font (SC, TC, JP or KR) is fetched once from the site and subset-embedded, while Latin text uses Liberation Sans. CJK fonts are several megabytes, so the initial download takes a moment and the browser caches it afterwards. The page also warns that other scripts, such as Arabic, Hindi, Thai or emoji, may appear as "?" if no bundled font has the glyph.</p>
+<h2>Electronic invoices for the German agency</h2>
+<p>Below the PDF tool, the page has an electronic invoice section to "create or validate XRechnung 3.0.2 (UBL) and Factur-X EN 16931 (CII)", with fields for seller and buyer, VAT ID, IBAN, buyer reference and line items. It describes this as a standard invoice for bank transfer and points to its complete XML validator for other payment or tax cases. A Factur-X PDF/A-3 can be made from a PDF with matching invoice details: the tool keeps how the pages look and embeds the validated XML. The stated limits are XML up to 512 KiB or a PDF up to 16 MiB.</p>
+<h2>What it is not</h2>
+<p>The page is direct: "This is a layout tool, not accounting software." It does not send the invoice, track payments, keep a client list in the cloud, add electronic signatures or payment links, create recurring invoices, or apply country-specific tax law. Its FAQ says an invoice is "not automatically" legally valid in a given country, since required fields and wording differ, so the translator should check local rules. The last invoice edited can be kept in the browser's localStorage, which the page notes "is not a backup and is not shared across devices".</p>
+<h2>Steps</h2>
+<ol>
+<li>Fill in your details, the client, the invoice number, dates and the currency label.</li>
+<li>Add line items, and a tax rate if one applies.</li>
+<li>Preview the totals and download the PDF, or create the XRechnung or Factur-X file in the electronic invoice section.</li>
+</ol>
+<p>PDF converters and the other document tools are listed on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
