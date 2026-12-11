@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A café owner printing a Wi-Fi QR code for the tables and a menu link for the window: static codes, error correction for scuffed stickers and PNG or SVG with the QR Code Generator in ALink Tools</title>
+<meta name="description" content="For small cafés and shops making QR codes for guest Wi-Fi and a menu link: what static QR codes contain, the Wi-Fi string format, error correction levels, colour contrast and PNG versus SVG in the QR Code Generator in ALink Tools.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/a-caf-owner-printing-a-wi-fi-qr-code-for-the-tables-and-a-menu-link-for-the-window-static-codes-error-correction-for-scuffed-stickers-and-png-or-svg-with-the-qr-code-generator-in-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>A café owner printing a Wi-Fi QR code for the tables and a menu link for the window: static codes, error correction for scuffed stickers and PNG or SVG with the QR Code Generator in ALink Tools</h1>
+<p>A small café wants two QR codes: one on each table so guests can join the Wi-Fi without asking for the password, and one in the window that opens the online menu. The owner has seen codes printed on menus stop working after a while and wants to avoid that. This note describes the QR Code Generator in ALink Tools from the café owner's point of view, using what its page states.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>Static codes</h2>
+<p>The <a href="https://tools.alinkgram.com/qr-code-generator/">QR Code Generator page</a> describes itself as a static generator for links, Wi-Fi logins and plain text. Its FAQ explains what static means: the code encodes "your exact URL, Wi-Fi credentials, or text directly inside the black-and-white pattern", with no third-party short link in between. The page notes that some generators wrap a URL inside a tracking redirect, which can stop working later; a static code depends on the destination itself, so the menu link keeps working as long as the menu page stays at that address.</p>
+<h2>The Wi-Fi code</h2>
+<p>Choosing Wi-Fi mode formats the network name (SSID), password and security type into the standard WIFI:T:...;S:...;P:...;; string, which the page says iOS Camera and Android phones read natively. A guest points the camera at the table card and joins. One thing to remember: if the café changes the Wi-Fi password, the printed code needs replacing, because the password is inside the pattern.</p>
+<h2>Error correction for real-world printing</h2>
+<p>The page offers error correction levels. It describes Level M (15%) as the default for screens and clean printouts, and suggests Q (25%) or H (30%) for outdoor stickers or posters that might get scuffed. The window sticker, which faces sun and rain, is a good candidate for H, while the table cards can use M.</p>
+<h2>Colours and contrast</h2>
+<p>The page lets you change foreground and background colours, and advises keeping strong contrast between a dark foreground and a light background for reliable scanning. A café can match its brand colour, but a pale code on a pale card will scan poorly.</p>
+<h2>PNG or SVG</h2>
+<p>Downloads come as PNG or SVG. The page describes PNG as ready for slides, social posts and documents, and SVG as a vector format that scales without pixelation, suited to flyers, menus and signage. For the window sticker, SVG lets the print shop scale it up cleanly.</p>
+<h2>Privacy</h2>
+<p>The FAQ says the QR matrix is computed locally in browser memory and that codes and Wi-Fi passwords are not sent to the server.</p>
+<h2>Steps</h2>
+<ol>
+<li>Choose Wi-Fi mode, enter the network name, password and security type, and download a PNG for the table cards.</li>
+<li>Switch to URL mode, paste the menu link, set error correction to H and download an SVG for the window.</li>
+<li>Test both codes with a couple of phones before printing.</li>
+</ol>
+<p>Image and PDF tools for menus are listed with every tool on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
