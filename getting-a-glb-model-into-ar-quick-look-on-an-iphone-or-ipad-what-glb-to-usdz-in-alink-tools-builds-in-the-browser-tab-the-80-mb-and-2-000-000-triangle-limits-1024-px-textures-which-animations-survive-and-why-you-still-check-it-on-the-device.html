@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting a GLB model into AR Quick Look on an iPhone or iPad: what GLB to USDZ in ALink Tools builds in the browser tab, the 80 MB and 2,000,000-triangle limits, 1024 px textures, which animations survive and why you still check it on the device</title>
+<meta name="description" content="A practical look at GLB to USDZ in ALink Tools: converting a glTF 2.0 binary to a Quick Look-style USDZ in the browser with three.js, the structure checks, limits and what is not reliably converted.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/getting-a-glb-model-into-ar-quick-look-on-an-iphone-or-ipad-what-glb-to-usdz-in-alink-tools-builds-in-the-browser-tab-the-80-mb-and-2-000-000-triangle-limits-1024-px-textures-which-animations-survive-and-why-you-still-check-it-on-the-device.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Getting a GLB model into AR Quick Look on an iPhone or iPad: what GLB to USDZ in ALink Tools builds in the browser tab, the 80 MB and 2,000,000-triangle limits, 1024 px textures, which animations survive and why you still check it on the device</h1>
+<p>A product designer, a furniture maker or a teacher with a 3D model often wants to show it in augmented reality on an iPhone or iPad. Apple's Quick Look opens USDZ files, while many 3D tools export GLB. This note walks through the GLB to USDZ page in ALink Tools, using what the tool page itself says.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What the tool does</h2>
+<p><a href="https://tools.alinkgram.com/glb-to-usdz/">GLB to USDZ</a> opens a .glb file and builds a USDZ archive in the browser tab. Before offering the download, the page checks the file for ZIP alignment and a USDA root layer. The GLB is read and the USDZ is built in the browser; the model is not sent to a server.</p>
+<h2>How to use it</h2>
+<ol>
+<li>Drop a glTF 2.0 binary (.glb) file of at most 80 MB.</li>
+<li>Convert it in the tab.</li>
+<li>Download the USDZ and open it in Quick Look on an iPhone, iPad or Mac to confirm it.</li>
+</ol>
+<h2>What is inside the USDZ</h2>
+<p>The page explains that USDZ is a zip package laid out the way AR Quick Look expects: stored, uncompressed files whose payloads start on 64-byte boundaries, with a USD layer at the start. Here the leading file in the archive is model.usda with defaultPrim Root. The tab checks alignment, compression method 0, a #usda 1.0 header and defaultPrim Root before download. Conversion uses the three.js GLTFLoader and USDZExporter, both MIT and listed on the site's licenses page.</p>
+<h2>Limits</h2>
+<p>The input must be a single .glb of at most 80 MB with at most 2,000,000 triangles. A separate .gltf file with external .bin buffers is not accepted in this version. Textures are capped at 1024 px, and compressed GPU textures have to be decompressed in the browser; if that fails, the export may omit them or fail. The export uses meters and a Y-up axis, matching typical glTF.</p>
+<h2>Materials and animation</h2>
+<p>Materials are written as UsdPreviewSurface. Base colour, simple PBR factors and PNG or JPEG textures up to 1024 pixels are described as the reliable path. Transform animation clips may be written when the GLB includes them. Skeletal animation, morph targets, Draco or meshopt compressed buffers and many glTF material extensions are not reliably converted, and some Quick Look versions ignore animation entirely.</p>
+<h2>Why you still check it on the device</h2>
+<p>The tab can check the ZIP structure, but it cannot run Quick Look itself. A model can still fail if it uses features Quick Look or the exporter do not support. The page is also clear that this is not a full USD authoring tool: it does not write USDC crates or compose a full USD stage.</p>
+<h2>Related tools</h2>
+<p>The page links GLB to STL, GLB to OBJ, GLB to SKP and a 3D Model Viewer. Every tool is listed on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
