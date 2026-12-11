@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why a shared link shows the wrong picture: checking og:image, og:title and Twitter Card tags with Open Graph Preview in ALink Tools, by URL or by pasting draft HTML</title>
+<meta name="description" content="Open Graph Preview in ALink Tools fetches a public URL through a Cloudflare function, or parses pasted HTML locally, to show Open Graph and Twitter Card tags and a preview card; it reads up to 1 MiB of static HTML and runs about 20 lookups per minute per IP.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/why-a-shared-link-shows-the-wrong-picture-checking-og-image-og-title-and-twitter-card-tags-with-open-graph-preview-in-alink-tools-by-url-or-by-pasting-draft-html.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Why a shared link shows the wrong picture: checking og:image, og:title and Twitter Card tags with Open Graph Preview in ALink Tools, by URL or by pasting draft HTML</h1>
+<p>You publish a new page, paste the link into a group chat, and the preview shows no image, or last year's image, or a title cut off halfway. Messaging apps and social networks build those previews from a few tags in the page's head, and when one is missing or malformed, the preview quietly falls back to something you did not choose. This note covers how Open Graph Preview in ALink Tools helps you see what those tags say.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What the tool does</h2>
+<p><a href="https://tools.alinkgram.com/open-graph-preview/">Open Graph Preview</a> has two modes. You can enter the URL of a public page and it is fetched "through our server", meaning a Cloudflare function, or you can paste raw HTML, which "runs locally in your browser". Either way, it lists the Open Graph tags (meta property="og:...") and Twitter Card tags (meta name="twitter:...") and shows how the title, description and image combine into a social preview card.</p>
+<h2>What to check</h2>
+<p>The page's own checklist is og:title, og:description, og:image and og:url, with the note that og:image "must be an absolute https:// URL". It explains that if og:image is missing or uses a relative path, platforms often fall back to no image or the wrong thumbnail. Its FAQ suggests 1200 × 630 px, a 1.91:1 aspect ratio, in JPEG or PNG under 5 MB, as a size that works reliably across common platforms. If the image still does not load, check that its URL opens directly without cookies or login, because some sites block hotlinking.</p>
+<h2>Testing a draft before it is live</h2>
+<p>The paste mode is useful before publishing: copy the head of a draft page or a template from your static site generator, paste it in, and check the card. The page says parsing pasted HTML "stays 100% local in your browser".</p>
+<h2>Limits and how it works</h2>
+<ol>
+<li>Each IP address can run about 20 lookups per minute and 200 per hour, counted per Cloudflare data centre, so the limit is approximate.</li>
+<li>At most 1 MiB of HTML is downloaded and parsed.</li>
+<li>Static HTML meta tags are read; tags added by JavaScript after the page loads are not seen.</li>
+<li>Platform scrapers may crop images or apply their own caching and character limits, so the card is a guide rather than an exact copy of every app.</li>
+<li>The URL you enter is sent to the Cloudflare function; the page says it is not stored in a database or logged on purpose, apart from Cloudflare's standard short-lived request logs.</li>
+</ol>
+<h2>Related pages</h2>
+<p>The On-Page SEO Checker, Page Title &amp; Heading Extractor and Canonical URL Checker sit in the Webmaster section of the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
