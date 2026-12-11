@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A freelance copywriter checking how long a client's live web pages really are: main-content and full-page word counts, reading time and repeated terms, and the limits stated on Webpage Word Count in ALink Tools</title>
+<meta name="description" content="For freelance copywriters and editors: Webpage Word Count in ALink Tools fetches a public page and counts visible words, unique words, characters, paragraphs, reading time and top repeated words, with main-content filtering and stated limits.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/a-freelance-copywriter-checking-how-long-a-clients-live-web-pages-really-are-main-content-and-full-page-word-counts-reading-time-and-repeated-terms-and-the-limits-stated-on-webpage-word-count-in-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>A freelance copywriter checking how long a client's live web pages really are: main-content and full-page word counts, reading time and repeated terms, and the limits stated on Webpage Word Count in ALink Tools</h1>
+<p>A freelance copywriter is often asked to quote for rewriting pages that already exist. The client sends a list of URLs and asks how much work it is. Copying each page into a document pulls in menus, cookie banners and footer links, which inflates the count. This note looks at Webpage Word Count in ALink Tools as a way to get a cleaner estimate, using what the tool page itself says.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<p>The tool is at <a href="https://tools.alinkgram.com/url-word-count/">tools.alinkgram.com/url-word-count/</a>.</p>
+<h2>What it counts</h2>
+<p>The page says it fetches "a public webpage" and counts "visible words, unique words, characters, paragraphs, reading time and top repeated words". You paste a public http:// or https:// address and run the count.</p>
+<h2>Main content versus the whole page</h2>
+<p>There is an option to exclude nav, header, footer and aside elements where a page tags them, and the page says it "also shows full-page totals". For a quote, the main-content number is closer to the copy that would be rewritten, while the full-page number shows how much boilerplate surrounds it. The page explains the method: its server removes scripts, styles, SVGs and HTML tags, then counts words across both views.</p>
+<h2>Reading time and repeated words</h2>
+<p>The FAQ says reading time is "total words divided by 200 words per minute, rounded up to the nearest minute". The list of top repeated non-stop words is handy for spotting a page that leans heavily on one phrase, which is often part of a rewrite brief.</p>
+<h2>When the two counts match</h2>
+<p>The FAQ explains that if a page does not use semantic nav, header, footer or aside elements, both filters see the same HTML. The page adds that sites wrapping navigation in plain div elements will include that text in both counts, so a copywriter should sanity-check those pages by eye.</p>
+<h2>The limits, in its own words</h2>
+<p>The page says the lookup runs on its Cloudflare server. It lists a rate limit of about 20 lookups per minute and 200 per hour per IP address, counted separately in each Cloudflare data center. It says at most 1 MiB of HTML is downloaded and parsed, and that text loaded later by JavaScript is not executed, so pages that build their content in the browser may show low counts. Word splitting uses Unicode boundaries with CJK segmentation, so hyphenated or mixed-script counts can differ slightly from a word processor.</p>
+<h2>Privacy</h2>
+<p>The page says what you type is sent to its Cloudflare function and the public services named on the page, that it is not stored in a database or logged on purpose, and that Cloudflare keeps its standard short-lived request logs.</p>
+<h2>Related tools</h2>
+<p>The page links to the On-Page SEO Checker, Page Title &amp; Heading Extractor, Open Graph &amp; Social Preview and Canonical URL Checker. Every tool is listed on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
