@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عکاس مستقلی در اصفهان که عکس و ویدیوی گروه‌های مشتری را روی NAS نگه می‌دارد: WebDAV و SMB، ذخیرهٔ خودکار، پخش از NAS، Tailscale داخلی و خروجی صفحهٔ وب در ALinkgram</title>
+<meta name="description" content="برای عکاسی که پروژه‌ها را در گروه‌های Telegram پیش می‌برد: اتصال NAS با WebDAV و SMB، ذخیرهٔ خودکار از گفتگوهای انتخاب‌شده، پخش ویدیو از NAS، Tailscale داخلی (Pro)، خروجی گفتگو به صفحهٔ وب و قفل گفتگو در ALinkgram.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/fa-akkas-mostaghel-dar-esfahan-ax-va-video-haye-gorooh-haye-moshtari-ra-ba-webdav-smb-roye-nas-zakhire-mikonad-tailscale-va-khorooji-safhe-web-dar-alinkgram.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>عکاس مستقلی در اصفهان که عکس و ویدیوی گروه‌های مشتری را روی NAS نگه می‌دارد: WebDAV و SMB، ذخیرهٔ خودکار، پخش از NAS، Tailscale داخلی و خروجی صفحهٔ وب در ALinkgram</h1>
+<p>رضا عکاس مستقل مراسم و رویدادهاست و استودیوی کوچکی در اصفهان دارد. برای هر پروژه یک گروه Telegram با مشتری و دستیارش می‌سازد: مشتری عکس‌های نمونه و فهرست صحنه‌ها را می‌فرستد و دستیار ویدیوهای پشت صحنه و فایل‌های کوتاه را. چند هفته بعد حافظهٔ iPhone پر شده و پیدا کردن ویدیوی یک مراسم خاص در میان گروه‌ها وقت‌گیر است. در استودیو یک NAS دارد، اما تا امروز فایل‌ها را دستی منتقل می‌کرد. این نوشته قابلیت‌هایی از وب‌سایت ALinkgram را مرور می‌کند که به این کار مربوط‌اند.</p>
+<p>افشاگری: ما توسعه‌دهندگان ALinkgram هستیم، پس این نوشته دربارهٔ برنامهٔ خودمان است. ALinkgram یک کلاینت غیررسمی و شخص ثالث Telegram برای iPhone و iPad است و به Telegram وابسته نیست. با حساب Telegram خودتان وارد می‌شوید و گفتگوها با برنامه‌های رسمی Telegram همگام می‌مانند.</p>
+<h2>اتصال به NAS با WebDAV یا SMB</h2>
+<p>طبق وب‌سایت، ALinkgram با WebDAV و SMB به NAS وصل می‌شود و گواهی‌های خودامضا را هم می‌پذیرد. می‌توان یک پیام یا کل یک گفتگو را با یک لمس ذخیره کرد، یا NAS را محل ذخیره‌سازی پیش‌فرض گذاشت تا فایل‌ها بر اساس گفتگو و ماه مرتب شوند. رضا برای هر پروژه پوشه‌ای جدا دارد و دیگر لازم نیست فایل‌ها را یکی‌یکی جابه‌جا کند. شرح کامل در <a href="https://alinkgram.com/#features">alinkgram.com/#features</a>.</p>
+<h2>ذخیرهٔ خودکار از گفتگوهای انتخاب‌شده</h2>
+<p>او فقط گروه‌های پروژه را انتخاب کرده است؛ عکس‌ها، ویدیوها و فایل‌های تازه از همین گفتگوها به‌طور خودکار روی NAS ذخیره می‌شوند و گروه‌های خانوادگی دست نمی‌خورند.</p>
+<h2>پخش ویدیو مستقیم از NAS</h2>
+<p>ویدیوهای ذخیره‌شده مستقیم از NAS پخش می‌شوند و هنگام بارگذاری قابل تماشا هستند. پخش‌کنندهٔ ویدیوی ALinkgram کنترل سرعت، زیرنویس خارجی، تصویر در تصویر و ارسال به تلویزیون با DLNA را دارد (<a href="https://alinkgram.com/#more">alinkgram.com/#more</a>). وقتی مشتری به استودیو می‌آید، رضا ویدیوی پشت صحنه را از NAS روی تلویزیون پخش می‌کند.</p>
+<h2>دسترسی از بیرون با Tailscale داخلی</h2>
+<p>سر مراسم‌ها رضا روی شبکهٔ استودیو نیست. وب‌سایت Tailscale داخلی را معرفی می‌کند که بدون نصب برنامهٔ جداگانه از هر جا به خانه وصل می‌شود؛ این قابلیت، مثل استفاده از چند NAS، بخشی از Pro است. اگر NAS در دسترس نبود، بخش پرسش‌های متداول توصیه می‌کند بررسی کنید گوشی و NAS در یک شبکه باشند و ALinkgram اجازهٔ دسترسی به شبکهٔ محلی را داشته باشد، یا از Tailscale استفاده کنید (<a href="https://alinkgram.com/#support">alinkgram.com/#support</a>).</p>
+<h2>خروجی گرفتن از گفتگو به‌صورت صفحهٔ وب</h2>
+<p>پس از تحویل پروژه، رضا گفتگوی گروه را به‌صورت یک صفحهٔ وب همراه با عکس‌ها، ویدیوها و فایل‌ها خروجی می‌گیرد و کنار فایل‌های پروژه روی NAS نگه می‌دارد تا اگر مشتری سال بعد سؤالی داشت، سابقه در دسترس باشد. برای گروه‌های قدیمی‌تر هم دانلود گروهی فایل‌ها بر اساس نوع و تاریخ وجود دارد.</p>
+<h2>قفل گفتگو برای پروژه‌های خصوصی</h2>
+<p>گفتگوی بعضی مشتری‌ها خصوصی است. ALinkgram امکان قفل کردن یا پنهان کردن یک گفتگو را دارد و گفتگوهای قفل‌شده از هوش مصنوعی و برگهٔ اشتراک‌گذاری بیرون می‌مانند؛ قفل برنامه با Face ID هم وجود دارد.</p>
+<p>طبق وب‌سایت، برخی قابلیت‌های پیشرفته بخشی از ALinkgram Pro هستند؛ Pro هوش مصنوعی نامحدود، تشخیص خودکار تبلیغات، هشدار کلیدواژه، چند NAS، Tailscale داخلی و موارد دیگر را باز می‌کند.</p>
+<p>دریافت از App Store: <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">ALinkgram در App Store</a>.</p>
+<p>پرسش‌ها و بازخوردها را در جامعهٔ ALinkgram مطرح کنید: <a href="https://t.me/ALinkgram_chat">t.me/ALinkgram_chat</a>. ALinkgram یک کلاینت غیررسمی و شخص ثالث Telegram است و به Telegram وابسته نیست.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

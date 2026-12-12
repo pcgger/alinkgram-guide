@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Making a short looping background video for a neighbourhood bakery website: MP4 to WebM with VP9, VP8 or AV1 in the browser, quality levels, browser requirements, rotation and subtitles, and when MP4 to WebM in ALink Tools is the wrong choice</title>
+<meta name="description" content="How MP4 to WebM in ALink Tools re-encodes MP4, MOV, M4V, MKV or WebM clips to WebM with VP9, VP8 or AV1 video and Opus audio in the browser with WebCodecs: codec and quality choices, browser support, rotation, dropped subtitles and iPhone playback.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/making-a-short-looping-background-video-for-a-neighbourhood-bakery-website-mp4-to-webm-with-vp9-vp8-or-av1-in-the-browser-quality-levels-browser-requirements-rotation-and-subtitles-and-when-mp4-to-webm-in-alink-tools-is-the-wrong-choice.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Making a short looping background video for a neighbourhood bakery website: MP4 to WebM with VP9, VP8 or AV1 in the browser, quality levels, browser requirements, rotation and subtitles, and when MP4 to WebM in ALink Tools is the wrong choice</h1>
+<p>A volunteer is rebuilding the website of a neighbourhood bakery. The owner filmed a twenty-second clip of bread coming out of the oven on her phone and would like it to loop quietly behind the opening hours on the home page. The site's hosting is modest, so a lighter web video file would help. This guide looks at the <a href="https://tools.alinkgram.com/mp4-to-webm/">MP4 to WebM</a> page in <a href="https://tools.alinkgram.com/">ALink Tools</a>, which encodes the clip on your own computer, and at the limits the page lists.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What the page does</h2>
+<p>The page creates WebM videos with VP9, VP8 or AV1 video and Opus audio. According to its FAQ, the video is read, decoded and encoded inside your browser with WebCodecs, and the open-source Mediabunny library writes the WebM file. Nothing is sent to a server, so an unedited clip from the bakery stays on the volunteer's laptop. The page describes WebM as the open web video format, suited to HTML5 video backgrounds and sites that prefer open codecs.</p>
+<h2>Steps</h2>
+<ol>
+<li>Drop the clip. The page accepts MP4, MOV, M4V, MKV and WebM.</li>
+<li>Choose a video codec: VP9 (marked as recommended), VP8 for older players, or AV1 for smaller files that take longer to encode.</li>
+<li>Choose a quality level: very high, high, medium or low.</li>
+<li>Convert, preview the result and download the WebM.</li>
+</ol>
+<p>For a background loop that sits behind text, medium or high quality with VP9 is a reasonable place to start. The FAQ says re-encoding usually runs at or faster than real time on a modern laptop with hardware acceleration, while older phones and 4K sources are slower. Keep the tab open until it finishes.</p>
+<h2>Limits worth checking</h2>
+<ol>
+<li>A browser with WebCodecs is required: Chrome or Edge 94+, Safari 26+ or Firefox 130+ on desktop. Some mobile browsers cannot encode video, so a laptop is the safer choice.</li>
+<li>AV1 encoding is slow and not supported in every browser; the codec list shows just the codecs your browser can encode.</li>
+<li>Rotation metadata is applied to the pixels, since WebM has no rotation flag. A phone clip filmed upright will come out upright.</li>
+<li>Subtitle tracks are not kept.</li>
+</ol>
+<h2>Keep an MP4 as well</h2>
+<p>The FAQ notes that recent Safari versions play VP9 and AV1 WebM, but some older iOS apps do not, and it suggests MP4 when compatibility matters most. On the bakery site, the volunteer puts the WebM source ahead of the original MP4, which serves as a fallback inside the same video element, marks it muted and looping, and adds a still poster image for visitors with slow connections.</p>
+<h2>Related pages</h2>
+<p>Crop Video can trim the frame to a wide strip that suits a page header, Resize Video lowers the resolution, and WebM to MP4 converts in the opposite direction when someone sends a WebM that will not play.</p>
+<h2>Links</h2>
+<ol>
+<li>MP4 to WebM: <a href="https://tools.alinkgram.com/mp4-to-webm/">tools.alinkgram.com/mp4-to-webm/</a></li>
+<li>All ALink Tools: <a href="https://tools.alinkgram.com/">tools.alinkgram.com</a></li>
+</ol>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
