@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A volunteer whose saved website images arrive as .avif and the print shop portal rejects them: converting AVIF to JPG or PNG, quality, transparency on white and batch ZIP downloads with AVIF to JPG in ALink Tools</title>
+<meta name="description" content="How the AVIF to JPG / PNG converter in ALink Tools handles .avif files that older editors, printers and upload portals reject: choosing JPG or PNG, JPG quality, what happens to transparency, batch ZIP downloads and browser decoder support.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/a-volunteer-whose-saved-website-images-arrive-as-avif-and-the-print-shop-portal-rejects-them-converting-avif-to-jpg-or-png-quality-transparency-on-white-and-batch-zip-downloads-with-avif-to-jpg-in-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>A volunteer whose saved website images arrive as .avif and the print shop portal rejects them: converting AVIF to JPG or PNG, quality, transparency on white and batch ZIP downloads with AVIF to JPG in ALink Tools</h1>
+<p>A volunteer is preparing a poster for a community event. The sponsor logos and a few photos were saved from websites, and they downloaded as .avif files. The print shop's upload portal rejects them, and an older photo editor on the club's laptop will not open them either. This note looks at the <a href="https://tools.alinkgram.com/avif-to-jpg/">AVIF to JPG / PNG</a> page in ALink Tools for that problem.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>Why the files are AVIF</h2>
+<p>The page's FAQ explains that AVIF uses the AV1 video codec to deliver smaller image files, so browsers and CDNs increasingly serve it automatically. Many desktop photo viewers, CMS forms and office suites still expect JPG or PNG, which is where the trouble starts.</p>
+<h2>Choosing JPG or PNG</h2>
+<p>The page suggests JPG for photographs and everyday sharing, since it keeps file sizes reasonable, and PNG for images with a transparent background or crisp text and diagrams. For the volunteer, the event photos go to JPG and the sponsor logos go to PNG.</p>
+<h2>JPG quality</h2>
+<p>A quality slider starts at 92%. Moving it lower gives a smaller file; for a print shop, keeping it high is sensible, since file size matters less than detail on paper.</p>
+<h2>Transparency</h2>
+<p>If a transparent AVIF is converted to JPG, the page says transparent pixels are filled with a white background. That is fine for a logo placed on a white poster, but a logo going onto a coloured background should stay PNG so the transparency is kept.</p>
+<h2>Several files at once</h2>
+<p>The page supports batch conversion: drop several .avif files in, then download them one by one or as a single ZIP with Download All. The whole folder of sponsor files can be converted in one pass.</p>
+<h2>Browser support</h2>
+<p>The tool uses the browser's built-in AVIF decoder rather than downloading a codec. The FAQ lists current Chrome, Edge, Firefox and Safari 16+ as decoding AVIF natively; on an older browser the page shows a notice instead.</p>
+<h2>Privacy</h2>
+<p>The FAQ says decoding and re-encoding happen inside browser memory and the images are not uploaded.</p>
+<h2>Steps</h2>
+<ol>
+<li>Open AVIF to JPG / PNG and wait for the decoder check.</li>
+<li>Choose JPG for photos at 92%, add them, and download the ZIP.</li>
+<li>Switch to PNG, add the logos, and download those.</li>
+</ol>
+<p>Other converters, such as HEIC to JPG and an image compressor, are on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
