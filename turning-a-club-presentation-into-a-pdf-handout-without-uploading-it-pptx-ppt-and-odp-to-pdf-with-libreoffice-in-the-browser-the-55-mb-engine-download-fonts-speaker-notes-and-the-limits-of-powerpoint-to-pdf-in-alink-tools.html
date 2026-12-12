@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turning a club presentation into a PDF handout without uploading it: PPTX, PPT and ODP to PDF with LibreOffice in the browser, the 55 MB engine download, fonts, speaker notes and the limits of PowerPoint to PDF in ALink Tools</title>
+<meta name="description" content="How PowerPoint to PDF in ALink Tools converts PPTX, PPT, PPSX, PPS and ODP files to PDF with LibreOffice Impress compiled to WebAssembly: one slide per page, batch and ZIP download, the converter download, memory needs, fonts and what is not kept.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/turning-a-club-presentation-into-a-pdf-handout-without-uploading-it-pptx-ppt-and-odp-to-pdf-with-libreoffice-in-the-browser-the-55-mb-engine-download-fonts-speaker-notes-and-the-limits-of-powerpoint-to-pdf-in-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Turning a club presentation into a PDF handout without uploading it: PPTX, PPT and ODP to PDF with LibreOffice in the browser, the 55 MB engine download, fonts, speaker notes and the limits of PowerPoint to PDF in ALink Tools</h1>
+<p>The secretary of a local history society has a slide deck from last month's talk and wants to send members a PDF handout. The deck has photos of old buildings and a few slides with notes, and the secretary would rather not upload it to an unknown server. This guide looks at the <a href="https://tools.alinkgram.com/ppt-to-pdf/">PowerPoint to PDF</a> page in ALink Tools for that job, and at its limits.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>How it works</h2>
+<p>The page says it converts "PPTX, PPT and ODP presentations to PDF with LibreOffice Impress running in your browser — one slide per page, nothing uploaded". The FAQ lists PPTX, PPT, PPSX, PPS and ODP as supported formats. Text stays selectable and shapes stay sharp, because slides are exported as vector content rather than screenshots.</p>
+<h2>The engine download</h2>
+<p>The converter is LibreOffice compiled to WebAssembly. The page explains that it is about 55 MB to download and around 260 MB once unpacked in memory, loading from the ZetaOffice CDN the moment a file is added. Later visits are faster while the browser keeps it cached. The document itself stays on the device; just the converter program is downloaded.</p>
+<p>The page recommends a recent desktop browser with 4 GB of RAM or more, and notes that phones and tablets may fail to load it or run out of memory. For the secretary, a laptop is the right place to do this.</p>
+<h2>Steps</h2>
+<ol>
+<li>Drop one or more presentation files onto the page.</li>
+<li>Wait while each file is opened by LibreOffice inside the browser and exported to PDF.</li>
+<li>Download each PDF, or all of them as one ZIP.</li>
+</ol>
+<h2>What does not carry over</h2>
+<p>The page is clear about the limits:</p>
+<ol>
+<li>Animations, transitions, audio and video are not part of a PDF; videos show as their poster frame or a blank area.</li>
+<li>Speaker notes are not included, so the talk's notes need a separate document.</li>
+<li>Fonts that are not installed in the converter are replaced with similar ones, so line breaks and page counts can differ slightly.</li>
+<li>Some SmartArt styles, 3D models and unusual effects are approximated.</li>
+<li>Password-protected Office files cannot be converted.</li>
+</ol>
+<p>Documents with Chinese, Japanese or Korean text download a self-hosted Noto Sans CJK font alongside the converter. The page advises checking the PDF before sending it, especially for decks with custom fonts.</p>
+<h2>Handout example</h2>
+<ol>
+<li>Open the page on a laptop and drop the deck.</li>
+<li>Check that the captions under the building photos did not wrap differently.</li>
+<li>Send the PDF to members.</li>
+</ol>
+<p>Merge PDF, Compress PDF and other document tools are linked from the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
