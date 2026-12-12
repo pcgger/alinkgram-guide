@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Putting a club newsletter written in Word onto a simple web page: DOCX to HTML with mammoth.js in the browser, the 15 MB limit, why .doc is not accepted and what Word to HTML in ALink Tools simplifies</title>
+<meta name="description" content="How Word to HTML in ALink Tools converts a .docx file to a single HTML file in the browser with mammoth.js: preview, download, the 15 MB limit, no .doc support and the layouts, text boxes, SmartArt, macros and tracked changes it does not reproduce.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/putting-a-club-newsletter-written-in-word-onto-a-simple-web-page-docx-to-html-with-mammoth-js-in-the-browser-the-15-mb-limit-why-doc-is-not-accepted-and-what-word-to-html-in-alink-tools-simplifies.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Putting a club newsletter written in Word onto a simple web page: DOCX to HTML with mammoth.js in the browser, the 15 MB limit, why .doc is not accepted and what Word to HTML in ALink Tools simplifies</h1>
+<p>The volunteer who edits a walking club's monthly newsletter writes it in Word: a heading, a few paragraphs about past walks, a list of upcoming routes and a photo or two. The club's website is a plain static page, and pasting from Word into it tends to bring along messy formatting. This guide looks at the <a href="https://tools.alinkgram.com/word-to-html/">Word to HTML</a> page in <a href="https://tools.alinkgram.com/">ALink Tools</a> for turning the newsletter into clean HTML, and at what the page says it will not do.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What the page does</h2>
+<p>The page describes itself as a way to "turn a .docx document into HTML without uploading it". It converts the file in the browser with mammoth.js. The page explains why this is useful: HTML is often easier to publish or clean than a Word file. The FAQ confirms that the file is not uploaded; conversion runs in the browser.</p>
+<h2>Steps</h2>
+<ol>
+<li>Add a .docx file of up to 15 MB.</li>
+<li>Review the HTML preview, checking headings, lists and images. The page warns that complex text boxes may flatten.</li>
+<li>Download a single HTML file that can be opened or edited elsewhere.</li>
+</ol>
+<p>For the newsletter, this means the headings stay headings and the route list stays a list, which is what a simple website template needs.</p>
+<h2>Text over layout</h2>
+<p>The page is clear that the conversion puts the text ahead of the layout. Floating graphics, SmartArt, macros and tracked changes are not reproduced as they appear in Word. Complex layouts and text boxes may be simplified or omitted. It is "not a pixel-perfect Word preview and not an online CMS importer". In practice, an editor who wants a clean result should accept tracked changes and move important text out of text boxes before converting.</p>
+<h2>Why .doc does not work</h2>
+<p>The page accepts .docx files and explains that the older binary .doc format is not parsed. An older newsletter saved as .doc needs to be saved as .docx in a word processor before it is dropped on the page.</p>
+<h2>When another page fits better</h2>
+<p>The related tools on the page include Word to PDF for a fixed-layout copy, HTML to PDF and PDF to HTML. If the goal is a printable newsletter rather than a web page, the PDF route keeps the layout closer to the original.</p>
+<h2>A small checklist</h2>
+<ol>
+<li>Accept or reject tracked changes and remove comments.</li>
+<li>Use Word's built-in heading styles, so they convert to HTML headings.</li>
+<li>Keep images inline rather than floating.</li>
+<li>Save as .docx and stay under 15 MB.</li>
+</ol>
+<h2>Links</h2>
+<ol>
+<li>Word to HTML: <a href="https://tools.alinkgram.com/word-to-html/">tools.alinkgram.com/word-to-html/</a></li>
+<li>All ALink Tools: <a href="https://tools.alinkgram.com/">tools.alinkgram.com</a></li>
+</ol>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
