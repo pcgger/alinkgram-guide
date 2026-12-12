@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drawing numbers for a classroom or a board game night: inclusive ranges, no-repeat integers, Web Crypto and why the Random Number Generator in ALink Tools is not a lottery system</title>
+<meta name="description" content="How the Random Number Generator in ALink Tools draws integers and decimals with crypto.getRandomValues: inclusive and half-open ranges, drawing without replacement, the 10,000 number cap, the lack of a seed and when not to use it.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/drawing-numbers-for-a-classroom-or-a-board-game-night-inclusive-ranges-no-repeat-integers-web-crypto-and-why-the-random-number-generator-in-alink-tools-is-not-a-lottery-system.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Drawing numbers for a classroom or a board game night: inclusive ranges, no-repeat integers, Web Crypto and why the Random Number Generator in ALink Tools is not a lottery system</h1>
+<p>A teacher wants to pick students for presentations in an order nobody can argue with, and a board game group needs to choose which game starts the evening and who starts. Both need random numbers, and both benefit from knowing how the numbers are made. This note looks at the <a href="https://tools.alinkgram.com/random-number-generator/">Random Number Generator</a> page in ALink Tools, and what it says it is not for.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>The two types</h2>
+<p>The page offers whole numbers in an inclusive range, and decimals in a half-open range from the minimum up to but not including the maximum. For a class of 28 students numbered 1 to 28, both 1 and 28 can be drawn.</p>
+<h2>Drawing without repeats</h2>
+<p>An option draws integers without replacement, so no number comes up twice. The page says you cannot ask for more of these than the range contains. For a presentation order, asking for 28 numbers between 1 and 28 gives every student a slot.</p>
+<h2>How the numbers are made</h2>
+<p>The page says it uses crypto.getRandomValues, the browser's Web Crypto interface, and will not run without it. Integers use rejection sampling so every value is equally likely, with no modulo bias. Decimals use a 53-bit uniform value scaled to the range. The FAQ says this differs from Math.random(), which is not specified as cryptographically strong.</p>
+<h2>No seed</h2>
+<p>The page says there is no seed and a sequence cannot be replayed; each click draws new values. That suits a game night. A teacher who wants to show the class a draw again later would need to copy the result, which the page supports with a Copy button.</p>
+<h2>Limits</h2>
+<p>The page lists a cap of 10,000 numbers per draw, and the integer range must fit in 2^32 distinct values. The FAQ says the numbers are generated in the browser and not sent to a server.</p>
+<h2>What it is not for</h2>
+<p>The page states plainly that it is not an audited lottery, raffle or drawing system. A school raffle with prizes, or anything with rules about how winners are chosen, should use a process that meets those rules.</p>
+<h2>Game night example</h2>
+<ol>
+<li>Number the shortlisted games 1 to 6 and draw one whole number.</li>
+<li>Number the players and draw them all with no repeats for turn order.</li>
+<li>Copy the result into the group chat so everyone can see it.</li>
+</ol>
+<p>Password, hash and average tools are linked from the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
