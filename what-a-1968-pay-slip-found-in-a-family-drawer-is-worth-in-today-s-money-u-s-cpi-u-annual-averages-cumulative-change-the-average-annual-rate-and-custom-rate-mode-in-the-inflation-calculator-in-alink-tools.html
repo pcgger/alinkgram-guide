@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What a 1968 pay slip found in a family drawer is worth in today’s money: U.S. CPI-U annual averages, cumulative change, the average annual rate and custom-rate mode in the Inflation Calculator in ALink Tools</title>
+<meta name="description" content="How the Inflation Calculator in ALink Tools compares purchasing power with U.S. CPI-U annual averages from 1913 to 2025, how the cumulative and average annual rates are worked out, why 2026 is missing and what the custom-rate mode is for.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/what-a-1968-pay-slip-found-in-a-family-drawer-is-worth-in-today-s-money-u-s-cpi-u-annual-averages-cumulative-change-the-average-annual-rate-and-custom-rate-mode-in-the-inflation-calculator-in-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>What a 1968 pay slip found in a family drawer is worth in today’s money: U.S. CPI-U annual averages, cumulative change, the average annual rate and custom-rate mode in the Inflation Calculator in ALink Tools</h1>
+<p>While clearing out a relative's house, a family finds a weekly pay slip from 1968 and an old receipt for a car. The question at the table is simple: what would those amounts be in recent money? This note looks at the <a href="https://tools.alinkgram.com/inflation-calculator/">Inflation Calculator</a> in ALink Tools for that question, and at what its answer does and does not mean.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>The index behind it</h2>
+<p>Historical mode uses the Consumer Price Index for All Urban Consumers (CPI-U), all items, U.S. city average, not seasonally adjusted, BLS series CUUR0000SA0, with 1982-84 equal to 100. The page says the annual averages were retrieved from the U.S. Bureau of Labor Statistics public API on 30 November 2026 and cover official values from 1913 through 2025.</p>
+<h2>Working out the pay slip</h2>
+<p>The family enters the weekly amount, sets the start year to 1968 and the end year to 2025. The formula shown on the page is amount × (CPI_end / CPI_start). The result panel lists the equivalent amount, the cumulative change, the average annual rate and the start and end index values, so the inputs behind the answer are visible.</p>
+<h2>The average annual rate</h2>
+<p>The page defines the average annual rate over n years as (CPI_end / CPI_start)^(1/n) − 1. It is a smoothed figure across the whole span, useful for describing the period; individual years in that span may have been well above or below it.</p>
+<h2>Why 2026 is missing</h2>
+<p>The FAQ explains that the official annual average is published after the calendar year ends, so 2026 is not in the table. For a rough look ahead, custom mode applies amount × (1 + r)^n with a rate you type. The page describes this as a constant-rate illustration.</p>
+<h2>What the number means</h2>
+<p>The page is explicit: this compares purchasing power using the CPI. It is not a forecast, not a regional index and not investment or tax advice, and the FAQ says it is not the same as a raise or an investment return. A pay figure from a small town in 1968 is being adjusted by a national urban average, so it is a reasonable conversation starter rather than a precise statement about that person's living standard.</p>
+<h2>Other currencies</h2>
+<p>The amount box accepts any figure as a number, but the index is U.S. CPI. Using it for amounts from another country gives a U.S. CPI comparison, not a local one.</p>
+<h2>Privacy</h2>
+<p>The CPI table is bundled in the page, and the FAQ says the amount is not sent anywhere.</p>
+<h2>Steps</h2>
+<ol>
+<li>Open the Inflation Calculator and choose Historical U.S. CPI-U.</li>
+<li>Enter the amount, 1968 and 2025.</li>
+<li>Read the equivalent amount and copy the result if needed.</li>
+</ol>
+<p>Related calculators, such as compound interest and percentage tools, are on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
