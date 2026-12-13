@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A museum learning volunteer turning a photogrammetry scan of a fossil cast into a printable STL: binary or ASCII, Z-up or Y-up, point clouds and dense scans in PLY to STL from ALink Tools</title>
+<meta name="description" content="A volunteer scanned a fossil cast with photogrammetry and got a PLY file, but the library&#x27;s 3D printer slicer wants STL. How the ALink Tools PLY to STL converter previews the mesh, writes binary or ASCII STL, handles axis orientation, and what it says about colours and point clouds.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/a-museum-learning-volunteer-turning-a-photogrammetry-scan-of-a-fossil-cast-into-a-printable-stl-ply-to-stl-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>A museum learning volunteer turning a photogrammetry scan of a fossil cast into a printable STL: binary or ASCII, Z-up or Y-up, point clouds and dense scans in PLY to STL from ALink Tools</h1>
+<p>Aisha volunteers in the learning team of a small natural history museum in Norfolk. School groups are allowed to handle a few objects, but the museum's ammonite cast is fragile, so the team wanted printed copies that children could pass around. Aisha photographed the cast from about sixty angles on a turntable and ran the photos through photogrammetry software on her laptop. The result was a PLY file. The public library's 3D printer, which the museum is allowed to book, uses a slicer that expects STL.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What PLY and STL each keep</h2>
+<p>The <a href="https://tools.alinkgram.com/ply-to-stl/">PLY to STL converter</a> page explains that PLY is the typical output of 3D scanners and photogrammetry software: vertices with optional normals and per-vertex colours, plus faces that connect them. STL only stores triangles, so the conversion keeps the surface exactly and drops the colours, which a single-material print cannot use anyway. Aisha's scan had the brown and cream colours of the cast; she kept the original PLY for the museum's online collection and used the STL only for printing.</p>
+<h2>Steps on the page</h2>
+<ol>
+<li>Add the PLY. The page says ASCII and binary PLY, little or big endian, with triangle or polygon faces are supported, as read by the three.js PLYLoader. Polygons with more than three corners are triangulated.</li>
+<li>Review the mesh. The preview shows vertex colours and lets you orbit, zoom and pan, with wireframe and auto-rotate. It also shows the vertex and triangle counts and the bounding box in model units. Aisha checked the bounding box to be sure the ammonite was not scaled as a tiny object.</li>
+<li>Choose the STL encoding: binary, which the page calls smaller and recommended, or ASCII, which is human-readable text.</li>
+<li>Axis orientation. There is an option to convert between Z-up and Y-up; the page notes that CAD and 3D-printing files are usually Z-up, while glTF and most game engines are Y-up. Her scan came in lying on its side, so she switched it before downloading.</li>
+</ol>
+<h2>Two things the FAQ warned about</h2>
+<p>A point cloud cannot become an STL. The page is direct about this: a PLY that contains only points has no faces and no surface to print, and you will see a clear message. Aisha's first export from the photogrammetry software was a point cloud, so she went back and built a mesh first, as the page suggests with Poisson reconstruction in mesh-editing software.</p>
+<p>Dense scans are large. The FAQ says scanners capture millions of points, each becomes a vertex, and binary STL needs 50 bytes per triangle. If a slicer struggles, it suggests decimating the mesh before converting. The library's computer is old, so Aisha reduced the mesh before running the conversion again.</p>
+<h2>Checking before printing</h2>
+<p>Before booking the printer, she opened the STL in the <a href="https://tools.alinkgram.com/3d-model-viewer/">3D Model Viewer</a>, which opens STL, OBJ, GLB/glTF and PLY files, to compare the printed version with the original scan.</p>
+<p>Other 3D and file converters are on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
