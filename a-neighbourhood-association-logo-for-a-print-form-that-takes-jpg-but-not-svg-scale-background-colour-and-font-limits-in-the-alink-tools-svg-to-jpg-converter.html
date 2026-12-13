@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A neighbourhood association logo for a print form that takes JPG but not SVG: scale, background colour and font limits in the ALink Tools SVG to JPG converter</title>
+<meta name="description" content="A walkthrough of the SVG to JPG page on ALink Tools: several SVG files at once, 1x to 8x scale or an exact width, background colour for transparent areas, JPG quality, ZIP download, the listed limits on fonts, external files and very large outputs, and no upload.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/a-neighbourhood-association-logo-for-a-print-form-that-takes-jpg-but-not-svg-scale-background-colour-and-font-limits-in-the-alink-tools-svg-to-jpg-converter.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>A neighbourhood association logo for a print form that takes JPG but not SVG: scale, background colour and font limits in the ALink Tools SVG to JPG converter</h1>
+<p>Martin looks after the newsletter and flyers for a neighbourhood association in Bristol. The association's logo exists just as an SVG file that a volunteer designer made years ago, along with two SVG icons used on the event posters. This winter the local print shop's online order form and the association's newsletter tool both turned out to accept JPG but not SVG. Martin converted the three files with the <a href="https://tools.alinkgram.com/svg-to-jpg/">SVG to JPG converter</a> on ALink Tools. This guide describes the page, based on what the page itself says.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>Several files, one setting</h2>
+<p>You can drop one or more .svg files at once. The page header lists "Runs in your browser", "Files are never uploaded" and "Batch + ZIP download". Each JPG can be saved separately, or all of them can be downloaded together as a ZIP, which is what Martin did for the three files.</p>
+<h2>Choosing the size</h2>
+<p>The scale options are 1x (original), 2x, 3x, 4x, 6x and 8x. According to the FAQ, at 1x the size comes from the SVG's width and height, or from its viewBox, and 2x doubles both dimensions. There is also an optional field for an exact width in pixels, in which case the height follows the aspect ratio. The print shop asked for a logo 3000 pixels wide, so Martin typed that width instead of guessing a scale. The page notes that rendering at a high scale keeps edges sharp.</p>
+<h2>Transparent areas and quality</h2>
+<p>JPG has no transparency, so transparent parts of the SVG are filled with the background colour you pick. The logo has a transparent background, and Martin set it to white for the print form. A quality setting applies to JPG output; it starts at 92%.</p>
+<h2>Limits the page lists</h2>
+<ol>
+<li>External images, web fonts and CSS files linked from the SVG are not loaded, for security reasons. The page suggests embedding them in the SVG or converting text to outlines.</li>
+<li>SVG animations and scripts are ignored; the first static state is rendered.</li>
+<li>Very large outputs, over about 16,000 px on a side or 250 megapixels, are not possible in most browsers.</li>
+</ol>
+<p>The second FAQ explains a problem Martin actually ran into: the association's name in the logo came out in a different typeface. If an SVG uses a font that is not installed on the device and not embedded, the browser substitutes another one. The page recommends converting text to paths in a design tool. The designer still had the original file and sent a version with outlined text, which rendered as expected.</p>
+<h2>How the drawing is done</h2>
+<p>The page says your browser's own SVG engine draws the file, so gradients, text and paths render the same as on a web page. The FAQ answers "Are my files uploaded?" with "No. Rendering happens inside your browser."</p>
+<h2>JPG or PNG</h2>
+<p>The FAQ suggests JPG for photos and for platforms that reject PNG, and PNG when you need transparency or sharp flat colours. For the website, where the logo sits on a coloured header, Martin kept a transparent PNG made with the related <a href="https://tools.alinkgram.com/svg-to-png/">SVG to PNG converter</a>.</p>
+<h2>Related pages</h2>
+<p>The page also links to an <a href="https://tools.alinkgram.com/svg-to-pdf/">SVG to PDF converter</a>, a <a href="https://tools.alinkgram.com/jpg-compressor/">JPG Compressor</a> and an <a href="https://tools.alinkgram.com/image-converter/">Image Converter</a>. The full list is on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
