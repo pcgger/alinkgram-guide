@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reworking an old club handbook that only survives as a PDF: page ranges, DOCX or ODT, and the stated limits of PDF to Word in ALink Tools</title>
+<meta name="description" content="A walk-through of the PDF to Word page in ALink Tools: turning a text-based PDF into an editable DOCX or ODT in the browser, choosing pages and layout, previewing the text, and what the page says about scans, tables, images and fonts.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/reworking-an-old-club-handbook-that-only-survives-as-a-pdf-page-ranges-docx-or-odt-and-the-stated-limits-of-pdf-to-word-in-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Reworking an old club handbook that only survives as a PDF: page ranges, DOCX or ODT, and the stated limits of PDF to Word in ALink Tools</h1>
+<p>Daniel is the new secretary of a walking club in the Peak District. The club handbook, with route grading, safety rules and the committee's responsibilities, was written years ago by a member who has since moved away. The exported PDF is all that survives; the original document is gone. This year the rules about group sizes have changed, and Daniel wants to edit the text rather than retype twenty pages. The <a href="https://tools.alinkgram.com/pdf-to-word/">PDF to Word</a> page in <a href="https://tools.alinkgram.com/">ALink Tools</a> converts a text-based PDF into an editable document inside the browser.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What the page promises, and what it does not</h2>
+<p>The page says it turns a text-based PDF into an editable Word document, detecting paragraphs, headings and bold text, and that files are not uploaded: text extraction and the Word file are both produced in the browser. It is just as clear about the other side. Converting a PDF back to Word is guesswork for any tool, it explains, because a PDF stores where each word is drawn, not which paragraph or table it belongs to. The page aims for clean, editable text with reasonable structure rather than a pixel-perfect copy.</p>
+<h2>Step by step</h2>
+<ol>
+<li>Drop the PDF or pick it from the device; one file at a time.</li>
+<li>Optionally enter pages to convert; leaving the field empty converts all pages. Daniel converted just the rules section as a test.</li>
+<li>Choose the output format, DOCX or ODT, and a document layout option. There is also a setting to start each PDF page on a new Word page.</li>
+<li>Click Convert to Word, check the text preview, then download the file or copy the text.</li>
+</ol>
+<h2>How it works</h2>
+<p>According to the page, the converter reads every text item in the PDF with pdf.js, the PDF engine used by Firefox, including its position, size and font. Items are grouped into lines, lines into paragraphs, and larger text becomes Word headings. The result is a standard .docx file for Word 2007 and newer, Google Docs, Apple Pages and LibreOffice.</p>
+<h2>The limits to read before converting</h2>
+<p>The page has a section titled "Limits — please read":</p>
+<p>- Images, charts, colours and tables are not carried over; the Word file contains the text, paragraphs, headings and bold text that could be detected. The handbook's route-grading table came out as plain lines, so Daniel rebuilt it by hand. - It works with text-based PDFs, such as those exported from Word, a browser or an invoice system. Scanned pages contain no text and the tool has no OCR, so they come out empty; the page warns when no text is found. - Layout is rebuilt from text positions, so columns, tables, footnotes and text boxes may not match the PDF. - Some PDFs use fonts without proper character mapping, and their text can come out garbled. - Password-protected PDFs must be unlocked beforehand, and very large PDFs can be slow or run out of memory on phones.</p>
+<h2>Related pages</h2>
+<p>To go the other way after editing, there is <a href="https://tools.alinkgram.com/word-to-pdf/">Word to PDF</a>. For plain text, there is <a href="https://tools.alinkgram.com/pdf-to-text/">PDF to Text</a>; for tables, <a href="https://tools.alinkgram.com/pdf-to-excel/">PDF to Excel</a>; and for scanned pages, the separate <a href="https://tools.alinkgram.com/ocr-pdf/">OCR PDF</a> page. The full list is on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

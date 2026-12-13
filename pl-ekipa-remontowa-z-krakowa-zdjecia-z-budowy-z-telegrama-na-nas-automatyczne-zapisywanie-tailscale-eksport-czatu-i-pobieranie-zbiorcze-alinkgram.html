@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ekipa remontowa z Krakowa i zdjęcia z budów w Telegramie: NAS z archiwum według czatu i miesiąca, automatyczne zapisywanie, wbudowany Tailscale, eksport czatu i pobieranie zbiorcze w ALinkgram</title>
+<meta name="description" content="Dla małych firm remontowych, które dostają zdjęcia, filmy i rzuty od klientów przez Telegram: zapis na NAS przez WebDAV lub SMB, automatyczne zapisywanie z wybranych czatów, wbudowany Tailscale, eksport rozmowy do strony internetowej i pobieranie plików według typu i daty w ALinkgram.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/pl-ekipa-remontowa-z-krakowa-zdjecia-z-budowy-z-telegrama-na-nas-automatyczne-zapisywanie-tailscale-eksport-czatu-i-pobieranie-zbiorcze-alinkgram.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Ekipa remontowa z Krakowa i zdjęcia z budów w Telegramie: NAS z archiwum według czatu i miesiąca, automatyczne zapisywanie, wbudowany Tailscale, eksport czatu i pobieranie zbiorcze w ALinkgram</h1>
+<p>Tomek prowadzi z bratem małą firmę remontową w Krakowie. Z każdym klientem ma osobny czat w Telegramie, a do tego grupę z elektrykiem i hydraulikiem. Klienci przysyłają zdjęcia płytek, które im się podobają, filmy z cieknącego kranu, skany rzutów mieszkania; ekipa odsyła zdjęcia postępu prac. Po kilku miesiącach telefon był pełny, a znalezienie zdjęcia instalacji sprzed zamknięcia ściany zajmowało długie minuty. W biurze stoi NAS. Poniżej opisujemy, jak Tomek to uporządkował, korzystając z funkcji opisanych na stronie ALinkgram.</p>
+<p>Ujawnienie: jesteśmy twórcami ALinkgram, więc ten tekst dotyczy naszej własnej aplikacji. ALinkgram to nieoficjalny, zewnętrzny klient Telegrama na iPhone'a i iPada, niepowiązany z Telegramem. Logujesz się własnym kontem Telegram, a czaty pozostają zsynchronizowane z oficjalnymi aplikacjami Telegrama.</p>
+<h2>NAS jako domyślne miejsce na pliki</h2>
+<p>ALinkgram łączy się z NAS przez <a href="https://alinkgram.com/#features">WebDAV i SMB</a>, także z certyfikatem samopodpisanym. Jednym dotknięciem można zapisać pojedynczą wiadomość albo cały czat, a NAS można ustawić jako domyślne miejsce przechowywania, z plikami ułożonymi według czatu i miesiąca. Tomek ma więc na dysku foldery w stylu „Kowalscy, Podgórze / 2026-11”, a w każdym zdjęcia i filmy z tego remontu.</p>
+<h2>Automatyczne zapisywanie z wybranych czatów</h2>
+<p>Dla czatów z bieżącymi budowami włączył automatyczne zapisywanie: nowe zdjęcia, filmy i pliki z wybranych rozmów trafiają na NAS same. Gdy klient wysyła wieczorem zdjęcie zarysowanego parapetu, rano jest ono już w odpowiednim folderze. Zapisane filmy odtwarza się prosto z NAS, z odtwarzaniem w trakcie pobierania.</p>
+<h2>Dostęp z budowy przez Tailscale</h2>
+<p>Na budowie Tomek nie jest w sieci biura. Wbudowany Tailscale łączy się z domowym lub firmowym NAS z dowolnego miejsca, bez instalowania osobnej aplikacji. Jeśli połączenie nie działa, sekcja pomocy na <a href="https://alinkgram.com/#support">alinkgram.com</a> przypomina, by sprawdzić tę samą sieć, uprawnienie do sieci lokalnej albo Tailscale. Według strony wbudowany Tailscale i obsługa wielu serwerów NAS należą do ALinkgram Pro.</p>
+<h2>Eksport rozmowy dla klienta</h2>
+<p>Po zakończeniu remontu klienci czasem proszą o komplet ustaleń. Czat można wyeksportować do strony internetowej ze zdjęciami, filmami i plikami, zapisać ją na NAS albo udostępnić w dowolny sposób. Tomek przekazuje taki eksport razem z protokołem odbioru, żeby klient miał w jednym miejscu historię zmian i zdjęcia instalacji przed zabudową.</p>
+<h2>Pobieranie zbiorcze starszych plików</h2>
+<p>Z czasów przed NAS zostały lata zdjęć w starej grupie z hydraulikiem. <a href="https://alinkgram.com/#more">Pobieranie zbiorcze</a> pozwala jednorazowo ściągnąć pliki według typu i daty, na przykład wszystkie zdjęcia z 2024 roku, i odłożyć je do archiwum.</p>
+<h2>Szybkie odpowiedzi i etykiety</h2>
+<p>Na powtarzające się pytania („kiedy schnie wylewka?”) Tomek ma zapisane odpowiedzi wysyłane jednym dotknięciem. Do czatów dodaje prywatne notatki i kolorowe etykiety, a lista daje się filtrować według etykiet: czerwona to „czeka na materiał”, zielona „odebrane”. Czaty pozostają zsynchronizowane z oficjalnymi aplikacjami Telegrama na laptopie brata.</p>
+<p>Według strony internetowej część zaawansowanych funkcji należy do ALinkgram Pro; Pro odblokowuje nielimitowaną AI, automatyczne wykrywanie reklam, alerty o słowach kluczowych, wiele serwerów NAS, wbudowany Tailscale i więcej.</p>
+<p>ALinkgram jest dostępny w <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">App Store na iPhone'a i iPada</a>.</p>
+<p>Pytania i uwagi można zostawić w społeczności ALinkgram: <a href="https://t.me/ALinkgram_chat">t.me/ALinkgram_chat</a>. ALinkgram to nieoficjalny, zewnętrzny klient Telegrama, niepowiązany z Telegramem.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
