@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proofreading a club newsletter by ear and saving a short WAV announcement: what the ALink Tools Text to Speech page does, and where your text goes</title>
+<meta name="description" content="A walkthrough of the Text to Speech page on ALink Tools: browser voices with rate, pitch and volume, local WAV export in 22 speech languages, the 4,000-character file limit, and the page&#x27;s own notes about vendor voices, SSML and long text.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/proofreading-a-club-newsletter-by-ear-and-saving-a-short-wav-announcement-what-the-alink-tools-text-to-speech-page-does-and-where-your-text-goes.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Proofreading a club newsletter by ear and saving a short WAV announcement: what the ALink Tools Text to Speech page does, and where your text goes</h1>
+<p>Hannah edits the monthly newsletter of a hiking club. After reading the same draft five times, she stops noticing repeated words and missing verbs, so she has started listening to the text instead. The club also wanted a short recorded announcement about the spring trail clean-up to play at the start of a meeting. Both jobs pointed her to the <a href="https://tools.alinkgram.com/text-to-speech/">Text to Speech</a> page on ALink Tools. This note describes what the page offers and what it says about privacy and limits.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>Two ways to hear the text</h2>
+<p>The page has two separate parts, and the difference matters.</p>
+<p>The upper part uses the browser's speechSynthesis voices. You paste text or load a .txt file, pick a voice, set rate, pitch and volume, and press Speak, with Pause, Resume and Stop buttons. Which voices appear depends on the operating system and browser. The page is clear that some voices are provided online by the browser vendor, so pressing Speak may send the text to that vendor, and the page cannot mark which voices are local and which are online.</p>
+<p>The lower part generates a WAV file on the device. The initial use loads a separate speech engine, and the page states that the text stays in the browser. You choose a speech language, speed in words per minute and pitch, then generate, preview and download uncompressed mono audio.</p>
+<h2>Proofreading by ear</h2>
+<p>For the newsletter, Hannah pastes one section at a time and listens with a slightly slower rate. Long text is split into sentence-sized chunks, which the page says makes playback less likely to stop early, a known problem in some Chromium versions. Because the club notes contain members' names, she uses the WAV section when she wants to avoid a vendor voice.</p>
+<h2>The meeting announcement</h2>
+<p>The announcement is about ninety words, well within the stated limit of 4,000 characters or three minutes per file. The speech language list for WAV export includes English, Mandarin, Cantonese, German, French, Spanish (Latin America), Japanese, Korean and others, 22 in total. If the text is too long, the page suggests shortening it or increasing the speed.</p>
+<h2>Limits the page lists</h2>
+<ol>
+<li>If no voices are listed, the browser has not exposed any, and the page cannot fix that. Voices sometimes load a moment after the page opens.</li>
+<li>Some browsers cap or truncate very long utterances, and a vendor limit can still cut a chunk short.</li>
+<li>Pronunciation and emphasis are controlled by the selected voice. There is no phonetic editor or pronunciation dictionary, and SSML is not supported; the page suggests spelling a word differently or choosing another voice.</li>
+<li>Background tabs may be slowed or paused by the browser.</li>
+<li>Pastes over about 500,000 characters are refused so the tab does not freeze.</li>
+</ol>
+<h2>Related pages</h2>
+<p><a href="https://tools.alinkgram.com/speech-to-text/">Speech to Text</a> goes the other way, transcribing a file or dictation, and the <a href="https://tools.alinkgram.com/voice-recorder/">Voice Recorder</a> saves microphone recordings as MP3, WAV or WebM. Everything else is listed on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
