@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bringing a makerspace print file into a scan workflow: converting STL to binary PLY in the browser with ALink Tools, and what the page says it does not change</title>
+<meta name="description" content="A walkthrough of the STL to PLY page on ALink Tools: binary or ASCII STL up to 40 MB, Z-up/Y-up option, preview with triangle and vertex counts, little-endian binary PLY output without colours, and no upload.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/bringing-a-makerspace-print-file-into-a-scan-workflow-converting-stl-to-binary-ply-in-the-browser-with-alink-tools-and-what-the-page-says-it-does-not-change.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Bringing a makerspace print file into a scan workflow: converting STL to binary PLY in the browser with ALink Tools, and what the page says it does not change</h1>
+<p>Priya runs the Thursday evening 3D printing session at a community makerspace. One of the members scanned a printed bracket with a handheld scanner and wanted to look at it next to the original design in MeshLab. The scan came out as PLY, the design was an STL exported from CAD, and the member asked whether the STL could simply be turned into a PLY so both files used the same format. Priya pointed them to the <a href="https://tools.alinkgram.com/stl-to-ply/">STL to PLY</a> page on ALink Tools. This guide covers what the page does, based on what the page itself says.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What goes in</h2>
+<p>The page takes one STL file at a time, up to 40 MB, and accepts both binary and ASCII STL. You can drop the file onto the page or pick it from the device. The page is marked "Runs in your browser" and "Files are never uploaded", and its FAQ repeats that nothing you select is sent to a server. For a makerspace where members sometimes bring client or school projects, that statement is useful to point to.</p>
+<h2>Choosing the up axis</h2>
+<p>There is an option to convert between Z-up and Y-up. The page explains that CAD and 3D-printing files are usually Z-up, while glTF and most game engines are Y-up. For the bracket, which was going into MeshLab next to a scan, the member left the default and checked the orientation in the preview.</p>
+<h2>Checking the mesh before downloading</h2>
+<p>After the file loads, a preview appears that you can orbit by dragging, zoom with a pinch or scroll, and pan with a right-drag or two-finger drag. There are Wireframe, Auto-rotate and Reset view controls. Next to the preview the page shows the number of vertices, triangles and meshes, and the bounding box in model units. The member used the bounding box to confirm the bracket was still in millimetres before converting.</p>
+<h2>What comes out</h2>
+<p>The download is a little-endian binary PLY with the same triangles as the source. The page is explicit that nothing is repaired, remeshed or scaled. It also notes:</p>
+<ol>
+<li>STL stores no colours, UVs or scene structure, so the PLY holds positions and faces and nothing else. Colour can be added later in MeshLab or similar software.</li>
+<li>Point-cloud PLY files are not produced, because the source is already a mesh.</li>
+<li>Binary PLY is smaller than ASCII and, according to the page, is what most tools expect.</li>
+</ol>
+<p>So the PLY is a format change rather than a cleanup step. If the STL had holes or flipped faces, those would still be there.</p>
+<h2>Related pages</h2>
+<p>The page links to <a href="https://tools.alinkgram.com/ply-to-stl/">PLY to STL</a> for going the other way with scan meshes, <a href="https://tools.alinkgram.com/stl-to-obj/">STL to OBJ</a>, <a href="https://tools.alinkgram.com/stl-to-glb/">STL to GLB</a> for web viewers and AR, and a <a href="https://tools.alinkgram.com/3d-model-viewer/">3D Model Viewer</a> that opens STL, OBJ, GLB/glTF and PLY. Everything else is on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
