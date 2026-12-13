@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting AVIF images into an older layout app for a village newsletter: browser support, animated and HDR limits in the ALink Tools AVIF to PNG converter</title>
+<meta name="description" content="A walkthrough of the AVIF to PNG page on ALink Tools: several files at once, lossless PNG output with alpha, ZIP download, the browser versions that can decode AVIF, what happens to animated and HDR AVIFs, and why the PNGs are larger.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/getting-avif-images-into-an-older-desktop-publishing-app-for-a-village-newsletter-browser-support-animated-and-hdr-limits-in-the-alink-tools-avif-to-png-converter.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Getting AVIF images into an older layout app for a village newsletter: browser support, animated and HDR limits in the ALink Tools AVIF to PNG converter</h1>
+<p>Graham edits the quarterly newsletter for a village hall in Shropshire. He lays it out in a desktop publishing program he has used for years, then prints sixty copies for the noticeboard and the post office. This quarter the county council's events page and a local walking group sent him images he had saved from their websites, and several turned out to be .avif files that his layout program would not place. He used the <a href="https://tools.alinkgram.com/avif-to-png/">AVIF to PNG converter</a> on ALink Tools to turn them into something it could open. This guide describes the page, based on what the page itself says.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>Why AVIF trips up older software</h2>
+<p>The page explains that AVIF is a modern, highly efficient format based on the AV1 video codec, and that many websites now serve it, but older image editors, Office versions and some upload forms still cannot open it. PNG is lossless and widely supported, which the page presents as the safe target when you want to edit an AVIF or keep its transparency. That was Graham's situation exactly: the layout program reads PNG without complaint.</p>
+<h2>Converting a batch</h2>
+<p>The drop zone accepts "AVIF — several files at once", and the how-to says conversion starts as soon as the files are added. Each image is decoded by the browser and saved as a lossless PNG with its alpha channel. Results can be downloaded one by one or all together as a ZIP, and the results area states "Results appear here. Nothing is uploaded." The page's badges say the same thing in short form: "Runs in your browser", "Images never uploaded" and "Keeps transparency". Graham converted nine images in one go and placed the ZIP's contents straight into his newsletter folder.</p>
+<h2>Check your browser</h2>
+<p>Because the conversion uses the browser's own AVIF decoder, the page lists the versions that can decode it: Chrome and Edge 85+, Firefox 93+ and Safari 16.4+. Older browsers show a decoding error. Graham's laptop had a current browser, but the village hall's old office PC did not, so he did the conversion at home.</p>
+<h2>Limits worth knowing</h2>
+<p>The limits box covers three cases. With an animated AVIF, the opening frame is what gets converted, which was fine for the walking group's small animated banner, since print cannot animate anyway. HDR or 10-bit images become 8-bit, tone-mapped to standard colour by the browser. Colour profiles other than sRGB are converted by the browser and may shift slightly, so Graham checked the council's logo colours on a test print.</p>
+<h2>Expect bigger files</h2>
+<p>The FAQ warns that PNGs will be much larger than the AVIF they came from, typically 3–10× larger, because PNG stores every pixel losslessly. For a printed newsletter that did not matter. The page notes that if you need a small file instead, the AVIF to JPG option is the way to go.</p>
+<p>Other image, PDF and text tools are listed on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
