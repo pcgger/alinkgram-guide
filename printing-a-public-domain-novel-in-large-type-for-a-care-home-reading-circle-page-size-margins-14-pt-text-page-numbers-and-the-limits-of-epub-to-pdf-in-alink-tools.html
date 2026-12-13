@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Printing a public-domain novel in large type for a care-home reading circle: page size, margins, 14 pt text, page numbers and the limits of EPUB to PDF in ALink Tools</title>
+<meta name="description" content="A walk-through of the EPUB to PDF page in ALink Tools: turning an unprotected EPUB into a PDF with selectable text in the browser, choosing A4 or US Letter, margins, base font size and page numbers, and what the page says it cannot do.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/printing-a-public-domain-novel-in-large-type-for-a-care-home-reading-circle-page-size-margins-14-pt-text-page-numbers-and-the-limits-of-epub-to-pdf-in-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Printing a public-domain novel in large type for a care-home reading circle: page size, margins, 14 pt text, page numbers and the limits of EPUB to PDF in ALink Tools</h1>
+<p>Margaret volunteers at a care home in Shrewsbury, where she runs a fortnightly reading circle. This term the group chose a Victorian novel, and several residents find ordinary paperbacks hard to read. Project Gutenberg has the book as an EPUB without DRM, and the home's office printer is happy with PDFs. What she needs is a way to turn the e-book into large, clearly numbered pages without installing anything on the office computer. The <a href="https://tools.alinkgram.com/epub-to-pdf/">EPUB to PDF</a> page in <a href="https://tools.alinkgram.com/">ALink Tools</a> does that inside the browser.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>The three steps on the page</h2>
+<ol>
+<li>Add an EPUB. The page accepts EPUB 2 and EPUB 3 files without DRM, one book at a time. Chapters are read in reading order and shown in a preview.</li>
+<li>Set up the pages. The choices are A4 or US Letter; narrow (0.5 in), normal (0.75 in) or wide (1 in) margins; a base font size of 10, 11, 12 or 14 pt; and an option to add page numbers.</li>
+<li>Create the PDF and download it. The page says the PDF has real, selectable text, so it can be searched and copied.</li>
+</ol>
+<p>For the reading circle, Margaret picks A4, wide margins, 14 pt and page numbers. Each chapter starts on a new page, which makes it easy to hand out "chapters four and five" for the next meeting.</p>
+<h2>What happens to the book</h2>
+<p>According to the page, an EPUB is a ZIP of XHTML chapters, images and a reading order. The book is unzipped in the browser with JSZip, each chapter is cleaned (scripts, forms, remote resources and publisher styling are removed), images are embedded, and pdfmake lays the text out into PDF pages. The page states that the book is never uploaded.</p>
+<h2>Limits the page spells out</h2>
+<p>- DRM-protected books cannot be opened, and removing DRM is not supported. Purchases from the big e-book stores are usually protected; the page points to sources such as Project Gutenberg, Standard Ebooks or your own exports. - The PDF is a clean re-layout, not a copy of the original: publisher fonts, columns, headers and footers and exact page breaks are not reproduced, and custom CSS is replaced. - SVG illustrations and fixed-layout EPUBs such as comics are not fully supported. - The built-in PDF font covers Latin, Greek, Cyrillic and Vietnamese. For Chinese, Japanese, Korean, Arabic, Hebrew, Indic or Thai text, the page recommends "Print / Save as PDF", which uses the device's fonts through the browser print dialog. - Very large books, around 1,000 pages or with many photos, may be slow or run out of memory on phones. The page estimates a few seconds to half a minute for a typical 300-page novel on a computer.</p>
+<h2>The extra eBook panel</h2>
+<p>Further down, a separate panel converts MOBI, AZW, AZW3 or PRC files to EPUB or PDF, and EPUB to legacy MOBI or PDF, for unprotected books up to 32 MiB. The page warns that fixed layouts may reflow and advanced styling can change.</p>
+<h2>Related pages</h2>
+<p>If the next handout is a document rather than a book, there are <a href="https://tools.alinkgram.com/odt-to-pdf/">ODT to PDF</a>, <a href="https://tools.alinkgram.com/rtf-to-pdf/">RTF to PDF</a> and the <a href="https://tools.alinkgram.com/document-converter/">Document Converter</a>; <a href="https://tools.alinkgram.com/compress-pdf/">Compress PDF</a> helps when a file with images is too large to email. For a plain-text version of a book, there is <a href="https://tools.alinkgram.com/epub-to-txt/">EPUB to TXT</a>. The full list is on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
