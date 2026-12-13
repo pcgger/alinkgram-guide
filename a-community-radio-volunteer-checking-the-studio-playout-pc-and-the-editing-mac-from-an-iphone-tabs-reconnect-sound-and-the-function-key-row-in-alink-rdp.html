@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A community radio volunteer checking the studio playout PC and the editing Mac from an iPhone: tabs, automatic reconnect, sound, the function-key row and a master password in ALink RDP</title>
+<meta name="description" content="How a volunteer at a small community radio station could use ALink RDP on an iPhone to reach the Windows playout PC and the Mac used for editing, based on the App Store listing: tabs, reconnect, sound, touch modes, function keys, Mac Screen Sharing and on-device encryption.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/a-community-radio-volunteer-checking-the-studio-playout-pc-and-the-editing-mac-from-an-iphone-tabs-reconnect-sound-and-the-function-key-row-in-alink-rdp.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>A community radio volunteer checking the studio playout PC and the editing Mac from an iPhone: tabs, automatic reconnect, sound, the function-key row and a master password in ALink RDP</h1>
+<p>Dev volunteers at a small community radio station that broadcasts from two rooms above a library. Overnight and at weekends the station runs automated: a Windows PC in the studio plays out the schedule, and a Mac in the next room is used to edit interviews and prepare the podcast versions of shows. Dev is one of three volunteers on the "is it still on air?" rota. When a listener messages that the stream sounds odd, or a presenter asks whether their edited show made it into the schedule, he needs to look at those computers, often from his phone. This note looks at how <a href="https://apps.apple.com/us/app/alink-rdp/id6839405538">ALink RDP</a> describes itself on the App Store and how that fits a setup like his. ALink RDP is a multi-tab remote desktop client for your own computers: Windows Remote Desktop (RDP) and Mac Screen Sharing (VNC).</p>
+<p>Disclosure: ALink RDP is made by the same small developer team that writes these notes.</p>
+<h2>Both machines at once</h2>
+<p>The listing describes connecting to several computers at once and switching between them with tabs. Dev keeps the playout PC in one tab and the editing Mac in another, so checking that an exported file on the Mac has appeared in the PC's schedule is a tab switch, not a new connection. Mobile data on a bus is not steady, and ALink RDP reconnects automatically after a network drop and as soon as you return to the app.</p>
+<h2>The playout PC</h2>
+<p>For Windows, the listing mentions Network Level Authentication (NLA) and Remote Desktop Gateway, a two-way clipboard, sound and an admin mode. Sound is the feature that matters here: hearing what the PC is playing tells him more than a screenshot of a waveform. The remote desktop resizes to fit the screen and follows rotation, and certificate fingerprints are remembered with an optional warning when they change.</p>
+<p>Playout software is full of shortcuts. The listing describes a function-key row with Esc, Ctrl / Alt / Win, F1 to F12, Ctrl+Alt+Del and copy / paste. There are two touch modes, tap where you point or move a mouse pointer like a trackpad, plus pinch to zoom and two-finger scroll for a crowded schedule on a small screen.</p>
+<h2>The editing Mac</h2>
+<p>On the Mac side he signs in with a Mac account or a VNC password. The clipboard supports Unicode text, useful for show titles with accents, and the Control key can act as Command.</p>
+<h2>Shared station logins</h2>
+<p>Station passwords should not sit in plain sight on a volunteer's phone. According to the listing, connections and passwords are encrypted on the device with your master password and can be unlocked with Face ID; there is no account, connections and passwords never pass through the developer's servers, and no personal data is collected. The station manager can prepare connections once and share them through import and export with <a href="https://alinkgram.com/rdp/">ALink RDP for Windows</a>. The <a href="https://alinkgram.com/rdp/privacy/">privacy policy</a> has the details.</p>
+<h2>Before you set it up</h2>
+<p>Agree remote access with whoever runs the station's computers. Connect solely to computers you own or are authorised to use, with Remote Desktop or Screen Sharing enabled. ALink RDP is available in English and Simplified Chinese. Windows is a trademark of Microsoft Corporation and Mac is a trademark of Apple Inc.; ALink RDP is not affiliated with either company.</p>
+<p>ALink RDP is on the <a href="https://apps.apple.com/us/app/alink-rdp/id6839405538">App Store</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
