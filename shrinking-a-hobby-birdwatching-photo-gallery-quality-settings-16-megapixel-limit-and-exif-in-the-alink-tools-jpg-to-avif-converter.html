@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shrinking a hobby birdwatching photo gallery: quality settings, the 16-megapixel limit and EXIF in the ALink Tools JPG to AVIF converter</title>
+<meta name="description" content="A walkthrough of the JPG to AVIF page on ALink Tools: JPG, PNG and WebP input up to 16 megapixels each, quality from 1 to 100, one download button per file, EXIF omitted, browser colour management, a local WebAssembly encoder and no upload.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/shrinking-a-hobby-birdwatching-photo-gallery-quality-settings-16-megapixel-limit-and-exif-in-the-alink-tools-jpg-to-avif-converter.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Shrinking a hobby birdwatching photo gallery: quality settings, the 16-megapixel limit and EXIF in the ALink Tools JPG to AVIF converter</h1>
+<p>Priya keeps a small static website for her birdwatching photos from the wetlands around Norfolk. Each season she adds a gallery page: herons, avocets, a marsh harrier if she is lucky. The pages had become slow to load on her phone over a weak signal, because every photo was a large JPG straight from her camera's export. She decided to try AVIF versions of the gallery images and used the <a href="https://tools.alinkgram.com/jpg-to-avif/">JPG to AVIF converter</a> on ALink Tools. This guide describes the page, based on what the page itself says.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>Adding images</h2>
+<p>The page describes itself as converting images to AVIF locally with adjustable quality, and its header lists "Runs in your browser" and "Files are never uploaded". You can drop one or more JPG, PNG or WebP files, so the name of the tool is a little narrower than what it accepts. Priya dropped a whole season's gallery, around thirty photos, in one go.</p>
+<h2>The 16-megapixel limit</h2>
+<p>Each image may be at most 16 megapixels. Priya's camera exports at a higher resolution, so a few of her originals were over the limit. Her website shows photos at a much smaller width anyway, so she resized those files before converting them. Among the related tools, the page lists an <a href="https://tools.alinkgram.com/image-converter/">Image Converter</a> that handles JPG, PNG, WebP, HEIC, TIFF, SVG, GIF, BMP and AVIF in one place.</p>
+<h2>Choosing a quality</h2>
+<p>Quality is adjustable from 1 to 100. The page explains that the converter uses a local WebAssembly encoder and that lower quality settings usually produce smaller files. It does not promise a particular size, so Priya tested a few values on one photo of reeds and water, where loss of detail is easy to spot, and then used the same value for the rest of the gallery. She kept her original JPGs as the master copies.</p>
+<h2>Downloading</h2>
+<p>Each successful conversion gets its own download button, so files are saved one at a time rather than as a single archive. With a gallery of thirty photos this took a few minutes of clicking, which she found acceptable.</p>
+<h2>What is not carried over</h2>
+<p>The page lists two points worth knowing before you convert. It exports still images and omits EXIF metadata, so camera model, exposure settings and any location data are not included in the AVIF files. For Priya this was welcome on a public website, but anyone who wants to keep exposure details next to each photo should record them elsewhere. Colour management follows the browser, so it is worth checking a converted file next to its original.</p>
+<h2>Privacy</h2>
+<p>The FAQ asks "Are images uploaded?" and answers "No. Conversion runs in your browser."</p>
+<h2>Related pages</h2>
+<p>If a visitor or a platform cannot open AVIF, the <a href="https://tools.alinkgram.com/avif-to-jpg/">AVIF to JPG and PNG converter</a> turns files back into universal formats. The related tools also include a <a href="https://tools.alinkgram.com/jpg-to-webp/">JPG to WebP converter</a>, described there as turning JPEG photos into smaller WebP files for faster websites. The full list is on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
