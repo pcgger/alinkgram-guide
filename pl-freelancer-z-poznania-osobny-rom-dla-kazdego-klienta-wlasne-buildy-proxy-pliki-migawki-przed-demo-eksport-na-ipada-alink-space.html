@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freelancer z Poznania: osobny ROM dla każdego klienta, własne buildy, proxy, aplikacja Pliki, migawki przed prezentacją i eksport na iPada w ALink Space</title>
+<meta name="description" content="Jak niezależny programista iOS z Poznania trzyma w ALink Space na iPhonie osobny ROM dla każdego klienta: własne buildy aplikacji, proxy HTTP lub SOCKS5, osobne powiadomienia i aplikacja Pliki, migawka przed prezentacją i eksport ROM-u na iPada. Z ograniczeniami podanymi na stronie.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/pl-freelancer-z-poznania-osobny-rom-dla-kazdego-klienta-wlasne-buildy-proxy-pliki-migawki-przed-demo-eksport-na-ipada-alink-space.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Freelancer z Poznania: osobny ROM dla każdego klienta, własne buildy, proxy, aplikacja Pliki, migawki przed prezentacją i eksport na iPada w ALink Space</h1>
+<p>Ujawnienie: jestem twórcą ALink Space, Chao Zhang, więc piszę o własnej aplikacji. Funkcje, wymagania i ograniczenia opisane niżej pochodzą ze strony <a href="https://alinkgram.com/pl/space/">alinkgram.com/pl/space/</a>.</p>
+<h2>Trzech klientów, jeden iPhone</h2>
+<p>Tomek jest niezależnym programistą iOS w Poznaniu. Obecnie prowadzi trzy projekty: aplikację rezerwacji dla sieci siłowni, katalog produktów dla hurtowni i małą aplikację dla organizatora festiwalu. Każdy klient dostaje od niego wersje testowe, które Tomek sam buduje z własnego kodu. Kłopot polegał na tym, że wszystkie wersje lądowały na jednym telefonie: mieszały się konta testowe, powiadomienia i pliki, a przed spotkaniem z klientem zdarzało mu się pokazać nie ten build.</p>
+<h2>Czym jest ALink Space</h2>
+<p>ALink Space uruchamia aplikacje na iOS w ROM-ach. Każdy ROM to osobne urządzenie z własnym ekranem początkowym, aplikacjami i danymi. To nie jest maszyna wirtualna: nie ma emulowanego sprzętu, a aplikacje działają natywnie na iPhonie lub iPadzie. Wersja 1.0.3 wymaga iOS 15 lub nowszego.</p>
+<h2>Jak Tomek to poukładał</h2>
+<ul><li><strong>Jeden ROM na klienta</strong>: nazwał ROM-y nazwami projektów. Każdy ma własne aplikacje i dane, więc konta testowe siłowni nie mieszają się z kontami hurtowni.</li><li><strong>Instalacja własnych buildów</strong>: plik .ipa wybiera w aplikacji Pliki albo podaje adres URL pakietu, a ALink Space pobiera go i instaluje w ROM-ie. Podpisywanie odbywa się automatycznie po jednorazowej konfiguracji.</li><li><strong>Proxy dla ROM-u</strong>: klient z hurtowni udostępnia środowisko testowe przez swoje proxy, więc tylko w tym ROM-ie Tomek ustawił proxy HTTP. Ustawienia telefonu pozostają bez zmian.</li><li><strong>Osobne powiadomienia i Pliki</strong>: każdy ROM ma własne Centrum sterowania i powiadomienia oraz własną aplikację Pliki, więc eksporty i zrzuty dla jednego klienta nie trafiają do folderu innego.</li><li><strong>Migawka przed prezentacją</strong>: przed spotkaniem robi migawkę ROM-u z przygotowanymi danymi demo. Po prezentacji, gdy klient coś poklikał, wraca do migawki.</li><li><strong>Eksport na iPada</strong>: cały ROM festiwalu wyeksportował do pliku i przeniósł na iPada, na którym pokazuje aplikację na większym ekranie. Na iPadzie aplikacje z ROM-u otwierają się w oknach.</li></ul>
+<h2>Trzy sposoby podpisywania</h2>
+<p>Jeden pakiet ALink Space instaluje się na każdy z trzech sposobów: bez zmian przez TrollStore albo po podpisaniu osobistym Apple ID lub certyfikatem developerskim. Tomek ma konto developerskie, więc używa certyfikatu. Okres ważności i inne ograniczenia zależą od zasad wybranego sposobu podpisywania.</p>
+<h2>Szczerze o ograniczeniach</h2>
+<ul><li>Nie każda aplikacja działa prawidłowo.</li><li>Zaszyfrowane aplikacje pobrane z App Store nie mogą działać. ALink Space nie udostępnia żadnych aplikacji; instalujesz niezaszyfrowane pakiety, do których masz prawo. W przypadku Tomka to jego własne buildy, zrobione dla klientów na podstawie umów.</li><li>Funkcje tabletu, takie jak okna, działają w iPadOS.</li><li>ALink Space automatycznie wysyła swój dziennik działania na log.alinkgram.com, gdzie jest usuwany po 16 dniach; zawiera m.in. Bundle ID otwieranych aplikacji i nazwy wybranych plików, ale nie certyfikaty, hasła ani dane aplikacji.</li><li>ROM-y, aplikacje i dane zostają na urządzeniu. Strona radzi robić kopie zapasowe ważnych rzeczy, a eksport ROM-u i migawki w tym pomagają.</li><li>Niektóre funkcje wymagają licencji powiązanej z urządzeniem, którą odbiera się w Ustawieniach aplikacji.</li></ul>
+<p>Szczegóły i pobieranie: <a href="https://alinkgram.com/pl/space/#download">ALink Space (strona oficjalna)</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
