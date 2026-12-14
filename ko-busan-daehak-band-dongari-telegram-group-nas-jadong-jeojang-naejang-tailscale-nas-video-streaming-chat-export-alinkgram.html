@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>부산 대학 밴드 동아리의 합주 영상 정리: ALinkgram에서 NAS 자동 저장, 내장 Tailscale, NAS 영상 스트리밍 사용하기</title>
+<meta name="description" content="부산의 한 대학 밴드 동아리 총무가 Telegram 그룹에 올라오는 합주 영상과 악보 파일을 ALinkgram으로 동아리방 NAS에 저장하고, 밖에서도 내장 Tailscale로 접속해 영상을 스트리밍하는 방법을 소개합니다.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/ko-busan-daehak-band-dongari-telegram-group-nas-jadong-jeojang-naejang-tailscale-nas-video-streaming-chat-export-alinkgram.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>부산 대학 밴드 동아리의 합주 영상 정리: ALinkgram에서 NAS 자동 저장, 내장 Tailscale, NAS 영상 스트리밍 사용하기</h1>
+<p>민서는 부산에 있는 한 대학교 밴드 동아리의 총무입니다. 동아리 Telegram 그룹에는 매주 합주 영상, 공연 리허설 녹화, 악보 PDF, 세트리스트 사진이 올라옵니다. 문제는 휴대폰 저장 공간이었습니다. 한 학기만 지나도 영상이 수십 GB가 되고, 신입 부원이 “작년 축제 때 그 곡 영상 어디 있어요?”라고 물으면 대화를 한참 거슬러 올라가야 했습니다. 동아리방에는 선배가 두고 간 작은 NAS가 한 대 있습니다.</p>
+<p>이 글에서는 공식 웹사이트에 적힌 기능을 기준으로, 민서가 ALinkgram으로 이 문제를 어떻게 정리했는지 설명합니다.</p>
+<p>공개: 저희는 ALinkgram 개발자이며, 이 글은 저희가 만든 앱에 관한 내용입니다. ALinkgram은 iPhone과 iPad용 비공식 서드파티 Telegram 클라이언트이며 Telegram과 제휴 관계가 없습니다. 본인의 Telegram 계정으로 로그인하며, 대화는 공식 Telegram 앱과 동기화됩니다.</p>
+<h2>NAS 연결: WebDAV 또는 SMB</h2>
+<p>ALinkgram은 <a href="https://alinkgram.com/#features">NAS 연결</a>에 WebDAV와 SMB를 지원하며, 자체 서명 인증서도 사용할 수 있습니다. 민서는 동아리방 NAS의 SMB 공유 폴더를 추가했습니다. 메시지 하나, 또는 대화 전체를 한 번에 NAS에 저장할 수 있고, NAS를 기본 저장소로 지정하면 파일이 대화별, 월별로 정리됩니다.</p>
+<h2>지정한 대화의 새 파일을 자동으로</h2>
+<p>모든 대화를 저장할 필요는 없었습니다. 민서는 동아리 그룹과 공연 준비 그룹만 골라, 그 대화에 새로 올라오는 사진, 영상, 파일이 자동으로 NAS에 저장되도록 했습니다. 개인 대화는 그대로 휴대폰에만 남습니다.</p>
+<h2>밖에서도: 내장 Tailscale</h2>
+<p>공연장이나 카페에서 영상을 확인해야 할 때도 있습니다. ALinkgram에는 Tailscale이 내장되어 있어서, 별도 앱을 설치하지 않고도 밖에서 집이나 동아리방 네트워크에 접속할 수 있습니다. 내장 Tailscale과 여러 대의 NAS 연결은 ALinkgram Pro 기능입니다. 민서는 동아리방 NAS 하나만 쓰고 있지만, 나중에 본인 집 NAS를 추가할 수도 있습니다.</p>
+<h2>저장한 영상은 NAS에서 바로 재생</h2>
+<p>NAS에 저장된 영상은 NAS에서 바로 스트리밍되며, 내려받는 동안에도 재생할 수 있습니다. 동영상 플레이어는 재생 속도 조절, 외부 자막, 화면 속 화면(PiP), DLNA 캐스팅을 지원합니다. 민서는 신입 부원 오리엔테이션 때 작년 축제 영상을 동아리방 TV로 DLNA 캐스팅해서 보여 주었습니다.</p>
+<h2>연결이 안 될 때</h2>
+<p>웹사이트 FAQ에 따르면, 같은 네트워크에서 NAS가 보이지 않으면 휴대폰과 NAS가 같은 네트워크에 있는지, ALinkgram에 로컬 네트워크 접근이 허용되어 있는지 확인하고, 밖에서는 Tailscale을 사용하면 됩니다. 자세한 내용은 <a href="https://alinkgram.com/#support">alinkgram.com/#support</a>에 있습니다.</p>
+<h2>학기 말 정리</h2>
+<p>학기가 끝나면 민서는 공연 준비 그룹을 사진, 영상, 파일이 포함된 웹 페이지로 내보내 NAS에 보관합니다. 지난 학기 파일은 종류와 날짜별 일괄 다운로드로 한 번에 받습니다.</p>
+<p>웹사이트에 따르면 일부 고급 기능은 ALinkgram Pro에 포함됩니다. Pro에서는 무제한 AI, 자동 광고 감지, 키워드 알림, 여러 NAS, 내장 Tailscale 등을 사용할 수 있습니다.</p>
+<p>다운로드: <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">App Store의 ALinkgram</a>. 다른 기능은 <a href="https://alinkgram.com/#more">alinkgram.com/#more</a>에서 볼 수 있습니다.</p>
+<p>질문이나 의견은 ALinkgram 커뮤니티에 남겨 주세요: <a href="https://t.me/ALinkgram_chat">t.me/ALinkgram_chat</a>. ALinkgram은 비공식 서드파티 Telegram 클라이언트이며 Telegram과 제휴 관계가 없습니다.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
