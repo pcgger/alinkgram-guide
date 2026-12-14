@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toshkentlik backend dasturchi o‘z kuryer ilovasini ikki ROM’da sinaydi: staging uchun proksi, manzildan o‘rnatish, sana va vaqt hamda snapshotlar (ALink Space)</title>
+<meta name="description" content="Toshkentlik backend dasturchi o‘zi yozgan yetkazib berish ilovasini ALink Space 1.0.3 da ikki ROM’da sinaydi: staging ROM’ida HTTP/SOCKS5 proksi, CI serveridan manzil orqali o‘rnatish, ROM uchun alohida sana va vaqt, snapshotlar va ochiq aytilgan cheklovlar. Bu virtual mashina emas.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/uz-toshkentlik-backend-dasturchi-kuryer-ilovasi-staging-va-prod-rom-proksi-manzildan-ornatish-sana-vaqt-snapshot-alink-space.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Toshkentlik backend dasturchi o‘z kuryer ilovasini ikki ROM’da sinaydi: staging uchun proksi, manzildan o‘rnatish, sana va vaqt hamda snapshotlar (ALink Space)</h1>
+<p>Oshkoralik: men ALink Space dasturchisi Chao Zhang’man, bu maqola o‘zimning ilovam haqida. Imkoniyatlar, talablar va cheklovlar faqat rasmiy sahifadan olingan: <a href="https://alinkgram.com/uz/space/">alinkgram.com/uz/space/</a>.</p>
+<h2>Vaziyat</h2>
+<p>Jasur Toshkentda kichik bir jamoada backend dasturchi bo‘lib ishlaydi. Jamoa mahalladagi do‘konlar uchun yetkazib berish xizmatini yuritadi, iOS ilovasini ham o‘zlari yozgan. Jasur ko‘pincha bir xil savolga duch keladi: “Ilova staging serverga ulanganda boshqacha ishlayaptimi yoki prod’dami?” Ilgari buning uchun ikkita alohida iPhone kerak bo‘lardi.</p>
+<p>Endi u bitta iPhone’da ALink Space ichida ikkita ROM ochadi: “staging” va “prod”.</p>
+<h2>ALink Space nima</h2>
+<p>ALink Space iPhone va iPad’da iOS ilovalarini ROM’larda ishga tushiradi. Har bir ROM — o‘z Bosh ekrani, ilovalari va ma’lumotlari bor alohida qurilma. Bu virtual mashina emas: ilovalar to‘g‘ridan to‘g‘ri qurilmada ishlaydi. 1.0.3 versiyasi iOS 15 yoki undan yangisini talab qiladi va rasmiy saytdan yuklab olinadi.</p>
+<h2>Manzildan o‘rnatish</h2>
+<p>Jamoaning CI serveri har bir yig‘ishdan keyin shifrlanmagan .ipa faylni ichki manzilga qo‘yadi. Jasur ALink Space’dagi “Manzildan o‘rnatish” orqali paket manzilini kiritadi, ALink Space uni yuklab olib ROM’ga o‘rnatadi. Imzolash usulini bir marta sozlab qo‘ygan, shundan keyin ilovalar ALink Space ichida avtomatik imzolanadi. Bir ilovani ikkala ROM’ga o‘rnatganda, har bir nusxa o‘z ma’lumotlarini alohida saqlaydi: staging’dagi test buyurtmalar prod nusxasiga aralashmaydi.</p>
+<h2>Staging ROM’ida proksi</h2>
+<p>“staging” ROM’ida Jasur tarmoq proksisini o‘rnatgan: noutbukidagi disk raskadrovka proksisiga HTTP yoki SOCKS5 orqali ulanadi va ilova qanday so‘rovlar yuborayotganini kuzatadi. Bu sozlama faqat o‘sha ROM’dagi ilovalarga amal qiladi, iPhone’ning o‘z sozlamalari o‘zgarmaydi. “prod” ROM’i esa proksisiz, oddiy tarmoqda.</p>
+<h2>Sana va vaqtni sinash</h2>
+<p>Ilovada “ertaga ertalabgacha yetkazib berish” degan mantiq bor, uni kechasi kutib o‘tirmasdan tekshirish kerak. ROM uchun vaqt mintaqasi, sana va vaqtni alohida o‘rnatish mumkin, shuning uchun Jasur staging ROM’ida soatni kechki 23:50 ga qo‘yib, buyurtma muddati qanday hisoblanishini ko‘radi. Kuryer xaritasini tekshirish uchun xaritada Chilonzordagi bir nuqtani virtual joylashuv qilib tanlaydi.</p>
+<h2>Snapshot va qayta tiklash</h2>
+<p>Test buyurtmalar bilan ROM tez to‘lib ketadi. Jasur toza holatda snapshot olib qo‘ygan: har bir sinovdan keyin o‘sha holatga qaytadi. Muhim holatni esa butun ROM’ni faylga eksport qilib zaxiralaydi. Yangi foydalanuvchi sifatida ro‘yxatdan o‘tish oqimini tekshirish kerak bo‘lsa, ROM’ga yangi qurilma identifikatorlari to‘plamini beradi.</p>
+<h2>Ochig‘ini aytganda</h2>
+<ul><li>Har bir ilova to‘g‘ri ishlayvermaydi. App Store’dan yuklab olingan shifrlangan ilovalar ishlamaydi.</li><li>ALink Space hech qanday ilova taqdim etmaydi; faqat foydalanishga haqqingiz bo‘lgan shifrlanmagan paketlarni o‘rnatasiz. Jasurning holatida bu jamoaning o‘z ilovasi.</li><li>Imzoning amal qilish muddati va boshqa cheklovlar imzolash usulingiz (shaxsiy Apple ID, dasturchi sertifikati yoki TrollStore) qoidalariga bo‘ysunadi.</li><li>Litsenziya qurilmaga bog‘lanadi.</li><li>Maxfiylik siyosatiga ko‘ra, ALink Space o‘z ish jurnalini log.alinkgram.com ga avtomatik yuboradi, u 16 kundan keyin o‘chiriladi; unda sertifikatlar, parollar, litsenziya kodlari va ilova ma’lumotlari yo‘q.</li></ul>
+<p>Savollar uchun: support@alinkgram.com. Rasmiy sahifa: <a href="https://alinkgram.com/uz/space/">ALink Space</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
