@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting a SketchUp building into an older game engine that reads COLLADA: metres, Y-up and plain-mesh output in the ALink Tools SKP to DAE converter</title>
+<meta name="description" content="A walkthrough of the SKP to DAE page on ALink Tools for a hobby game developer: in-browser reading of SketchUp files, supported versions, size limits, the COLLADA 1.4 output in metres and Y-up, and the page&#x27;s own notes on colours, textures and components.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/getting-a-sketchup-building-into-an-older-game-engine-that-reads-collada-meters-y-up-and-plain-mesh-output-in-the-alink-tools-skp-to-dae-converter.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Getting a SketchUp building into an older game engine that reads COLLADA: metres, Y-up and plain-mesh output in the ALink Tools SKP to DAE converter</h1>
+<p>Leo maintains a hobby mod for an older open-source game engine with a small group of friends. The engine imports COLLADA, and one of the group modelled a railway station building in SketchUp. Nobody else has SketchUp, so Leo used the <a href="https://tools.alinkgram.com/skp-to-dae/">SKP to DAE converter</a> on ALink Tools to get a .dae he could bring into the engine's asset pipeline. This note describes the page, sticking to what the page itself says.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>Reading the SketchUp file</h2>
+<p>The page reads .skp files with the open-source OpenSKP library rather than Trimble's SketchUp SDK, and notes that OpenSKP is not affiliated with or endorsed by Trimble or SketchUp. It runs in your browser, the file is never uploaded, and closing the tab discards it. In the page's tests, files from SketchUp 4 through 2026 opened, covering both the classic format and the newer format used since SketchUp 2021. SketchUp 3 files and some SketchUp 5 files cannot be read; re-saving them in a newer SketchUp usually fixes that.</p>
+<p>The soft limit is about 20 MB or 80,000 to 100,000 faces. Larger models can be slow, and files well over 100 MB may not open in a browser tab at all. If part of an older file cannot be read, you get a warning that some items were skipped, and the result may be missing geometry.</p>
+<h2>Reviewing the mesh</h2>
+<p>The preview shows the SketchUp version, faces, triangles, materials, components and groups, and the size in metres. Leo checked the triangle count against what the engine handles comfortably and orbited the model to look for missing walls.</p>
+<h2>What the DAE contains</h2>
+<p>The page describes its output as a mesh export, not a full SketchUp-to-COLLADA scene translator. It writes a simple COLLADA 1.4 document with geometries and a flat scene, in metres with a Y-up axis; SketchUp works in inches with Z up, so the model is scaled and rotated during export. Components, groups, layers or tags, scenes, texture images and instance structure are not preserved, and face colours are not written: the DAE holds positions and triangles. For textures embedded, the page points to SKP to GLB; for face colours in a companion MTL file, to SKP to OBJ.</p>
+<p>That suited Leo's workflow, since the group retextures every asset in the engine anyway. He did split the station into a few separate SketchUp files beforehand so that the platform canopy could be placed independently.</p>
+<h2>A short checklist</h2>
+<ol>
+<li>Re-save very old SketchUp files in a newer version if they fail to open.</li>
+<li>Expect a plain mesh and plan to texture it in your engine.</li>
+<li>Use SKP to GLB or SKP to OBJ instead when colours or textures matter.</li>
+</ol>
+<p>Related pages include <a href="https://tools.alinkgram.com/skp-to-glb/">SKP to GLB</a>, <a href="https://tools.alinkgram.com/skp-to-obj/">SKP to OBJ</a> and the <a href="https://tools.alinkgram.com/skp-viewer/">SKP Viewer</a>. Other 3D, image and PDF tools are listed on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
