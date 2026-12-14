@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notulen van een VvE in Eindhoven nummeren: paginanummers toevoegen aan een PDF, het voorblad overslaan, “Pagina 1 van N” en de beperkingen van ALink Tools</title>
+<meta name="description" content="Een secretaris van een Vereniging van Eigenaars in Eindhoven nummert de vergaderstukken in de browser met Paginanummers aan PDF toevoegen van ALink Tools: positie en formaat kiezen, het voorblad overslaan met het bereik 2-, kop- en voetteksten, Bates-nummering en wat de tool niet doet.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/nl-notulen-van-een-vve-in-eindhoven-paginanummers-toevoegen-aan-pdf-voorblad-overslaan-pagina-1-van-n-en-de-beperkingen-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Notulen van een VvE in Eindhoven nummeren: paginanummers toevoegen aan een PDF, het voorblad overslaan, “Pagina 1 van N” en de beperkingen van ALink Tools</h1>
+<p>Openheid vooraf: Ik ben de ontwikkelaar, Chao Zhang, en ALink Tools is mijn eigen project. Wat hieronder over de tool staat, komt van de pagina zelf: <a href="https://tools.alinkgram.com/nl/add-page-numbers-pdf/">Paginanummers aan PDF toevoegen</a>.</p>
+<h2>Waarom nummeren?</h2>
+<p>Henk is secretaris van de Vereniging van Eigenaars van een appartementencomplex in Eindhoven. Voor de jaarvergadering stuurt hij een PDF van ruim veertig pagina’s rond: een voorblad, de agenda, de notulen van vorig jaar, de begroting en een offerte voor het schilderwerk. Tijdens de vorige vergadering ging veel tijd verloren aan vragen als “welke bladzijde bedoel je?”. Dit jaar wil hij dat iedereen naar “pagina 17” kan verwijzen.</p>
+<h2>Zo werkt het</h2>
+<p>De tool draait in de browser; volgens de pagina wordt het bestand nooit geüpload. Henk sleept de PDF in het vak (één bestand tegelijk) en kiest daarna:</p>
+<ol>
+<li><strong>Positie</strong>: zes opties, van middenonder tot linksboven. Hij kiest rechtsonder, zodat de nummers niet botsen met het logo van de vereniging onderaan in het midden.</li>
+<li><strong>Formaat</strong>: “1, 2, 3”, “Pagina 1”, “Pagina 1 van 9”, “1 / 9” of “- 1 -”. Hij neemt “Pagina 1 van N”.</li>
+<li><strong>Pagina’s en eerste nummer</strong>: het voorblad moet geen nummer krijgen. De pagina legt uit hoe: vul als bereik 2- in en zet het eerste nummer op 1, dan wordt pagina twee als 1 genummerd.</li>
+<li><strong>Lettergrootte, afstand tot de rand en kleur</strong>: een klein grijs cijfer is genoeg.</li>
+</ol>
+<p>Na het toepassen bekijkt hij de voorvertoning en downloadt een nieuwe kopie. Het origineel blijft ongewijzigd. Het nummer wordt als echte tekst op elke pagina geschreven, dus het blijft scherp en doorzoekbaar, en de tool houdt rekening met paginarotatie: op de liggende begrotingspagina staat het nummer visueel onderaan.</p>
+<h2>Kop- en voetteksten en Bates-nummering</h2>
+<p>Op dezelfde pagina zit ook een onderdeel voor kop- en voetteksten met de aanduidingen {page} en {pages}. Henk zet daarmee “Jaarvergadering 2027 – concept” in de koptekst links en het paginanummer in de voettekst rechts. Voor de stukken die naar de advocaat van de vereniging gaan gebruikt hij Bates-nummering, met een voorvoegsel, een startnummer en een vast aantal cijfers.</p>
+<h2>Beperkingen — even lezen</h2>
+<p>De pagina is daar zelf duidelijk over:</p>
+<ul><li>Nummers staan op een vaste afstand van de paginarand. Staat daar al tekst, dan kunnen ze overlappen; pas dan de afstand aan.</li><li>Het totaal in “Pagina 1 van N” telt alleen de pagina’s die een nummer krijgen. Bij Henk is N dus het aantal pagina’s zonder voorblad.</li><li>Het ingebouwde lettertype dekt Latijn, Grieks en Cyrillisch. Voor Chinees, Japans en Koreaans wordt bij het eerste gebruik een Noto Sans CJK-lettertype gedownload; andere schriften zoals Arabisch of emoji worden vervangen door “?”.</li><li>De nummers zijn geen aparte laag en geen beveiligingsfunctie: iemand met een PDF-editor kan ze verwijderen.</li><li>Wachtwoordbeveiligde PDF’s moeten eerst worden ontgrendeld, en een digitale handtekening wordt ongeldig zodra een ondertekende PDF wordt gewijzigd. Henk nummert daarom de ondertekende offerte niet, maar voegt die apart toe.</li></ul>
+<p>Meer hulpmiddelen voor PDF, afbeeldingen en video staan op de startpagina van <a href="https://tools.alinkgram.com/">ALink Tools</a>.</p>
+<p>Nogmaals ter openheid: Ik ben de ontwikkelaar, Chao Zhang.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

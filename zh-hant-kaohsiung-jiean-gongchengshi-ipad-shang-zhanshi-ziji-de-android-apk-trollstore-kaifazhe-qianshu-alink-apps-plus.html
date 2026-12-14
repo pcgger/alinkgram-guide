@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高雄接案工程師在 iPad 上給客戶展示自己做的 Android APK：ALink Apps+ 的安裝方式、日常用法與限制</title>
+<meta name="description" content="一位高雄的 Android 接案工程師，用 ALink Apps+ 1.2.5 在 iPad 和 iPhone 上安裝自己編譯的 APK，向客戶展示並做簡單測試。整理官網列出的 TrollStore、開發者簽署與個人 Apple ID 三種安裝方式，以及各自的限制。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/zh-hant-kaohsiung-jiean-gongchengshi-ipad-shang-zhanshi-ziji-de-android-apk-trollstore-kaifazhe-qianshu-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>高雄接案工程師在 iPad 上給客戶展示自己做的 Android APK：ALink Apps+ 的安裝方式、日常用法與限制</h1>
+<p>披露：我是 ALink Apps+ 的開發者 Chao Zhang，這篇文章介紹的是我自己做的軟體。以下功能和限制都整理自官網頁面 <a href="https://alinkgram.com/zh-hant/apps/plus/">alinkgram.com/zh-hant/apps/plus/</a>。</p>
+<h2>情境：開會時手邊只有 iPad</h2>
+<p>阿哲在高雄接案寫 Android 應用程式，客戶多半是在地的餐飲和物流小公司。他常遇到的狀況是：去客戶那裡開會，對方老闆用的是 iPhone，會議室裡只有一台 iPad 可以投影，而他想展示的是剛編譯好的測試版 APK。以前他得另外帶一支 Android 測試機，現在他在 iPad 上裝了 ALink Apps+。</p>
+<p>ALink Apps+ 是 ALink Apps 的官網發行版，目前版本 1.2.5，安裝檔約 550 MB，需要 iOS 15 或更新版本，是一個紫色圖示的獨立 App。它能用你手上的 APK 在 iPhone 上安裝 Android 應用程式，並附帶 Linux 終端機。它不經過 App Store，新版本直接在官網頁面發布。</p>
+<h2>他實際怎麼用</h2>
+<ul><li><strong>展示自己的 APK</strong>：把測試版 APK 放進 iPad，在 ALink Apps+ 裡安裝。在 iPad 上畫面會適應大螢幕，橫向的畫面也會隨裝置方向自動旋轉。</li><li><strong>像 Android 手機一樣操作</strong>：底部有返回、主畫面、多工三個按鍵，也能從螢幕左右邊緣往內滑返回。多工畫面可以逐一關閉背景執行的應用程式，或一鍵全部清除。</li><li><strong>測試掃碼流程</strong>：他的物流 App 需要掃條碼，Android 應用程式可以直接使用 iPhone 和 iPad 的相機。</li><li><strong>剪貼簿互通</strong>：從 iOS 的備忘錄複製測試帳號，貼到 Android 應用程式裡，反過來也可以。</li><li><strong>調整儲存空間</strong>：在設定裡自訂 Android 的儲存容量，資料量大的測試版也放得下。</li><li><strong>Linux 終端機</strong>：在客戶那裡臨時要看一下設定檔或跑個小指令，用內建的 Linux 終端機就能處理。</li></ul>
+<h2>安裝方式：三選一</h2>
+<p>官網寫明三種方式使用同一個安裝檔：</p>
+<ol>
+<li><strong>TrollStore</strong>：適合能安裝 TrollStore 的裝置。在允許 App 於執行時產生程式碼的裝置上，程式和應用程式會先轉譯成裝置自己的程式碼再執行，速度明顯更快；不用簽署、不會過期，可用記憶體也更多。限制是只有 TrollStore 支援的 iOS 版本才能用。</li>
+<li><strong>用自己的開發者帳號簽署</strong>：阿哲的 iPad 不能用 TrollStore，所以他用自己的 Apple 開發者帳號（付費會員）簽署安裝。iOS 15 以上的 iPhone 和 iPad 都能裝，簽署一年有效；但裝置要先加入開發者帳號的裝置清單（UDID），而且沒有程式碼轉譯加速，執行比 TrollStore 慢。官網建議在 App ID 勾選 Extended Virtual Addressing 和 Increased Memory Limit 兩項權限，再重新產生描述檔簽署。</li>
+<li><strong>個人 Apple ID</strong>：搭配側載工具簽署。這種方式開不了上面兩項權限，Android 應用程式會以相容模式執行，速度較慢、記憶體較少，大型應用程式可能不夠穩定，而且簽署 7 天就會過期。</li>
+</ol>
+<h2>誠實說明限制</h2>
+<ul><li>只安裝你有權使用的 APK，例如自己開發的應用程式。</li><li>官網提到更多加固或修改過的應用程式能執行，但不代表每個 APK 都能正常運作，展示前請先自己試一遍。</li><li>使用統計和當機報告可以在設定中關閉；Android 平台需要授權，詳細說明請看官網的「支援」段落。</li></ul>
+<p>問題回饋可寄 support@alinkgram.com，或到官網頁面上的 Telegram 群組說明你使用的是 ALink Apps+。官網：<a href="https://alinkgram.com/zh-hant/apps/plus/">ALink Apps+</a>。</p>
+<p>再次披露：本文作者 Chao Zhang 是 ALink Apps+ 的開發者。</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
