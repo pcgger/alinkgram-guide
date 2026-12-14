@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>توسعه‌دهندهٔ یک دیکشنری فارسی در شیراز، نسخهٔ Android اپش را روی iPhone آزمایش می‌کند: امضا با حساب توسعه‌دهنده در ALink Apps+</title>
+<meta name="description" content="یک برنامه‌نویس آزاد در شیراز اپ دیکشنری متن‌باز Android خودش را با ALink Apps+ 1.2.5 و امضا با حساب توسعه‌دهندهٔ Apple روی iPhone نصب می‌کند: مراحل UDID و دو قابلیت App ID، تمام‌صفحه، ژست بازگشت از لبه، کلیپ‌بورد مشترک و محدودیت‌ها.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/fa-shiraz-tosee-dahande-app-dictionary-farsi-azmayesh-android-roye-iphone-emza-ba-hesab-tosee-dahande-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>توسعه‌دهندهٔ یک دیکشنری فارسی در شیراز، نسخهٔ Android اپش را روی iPhone آزمایش می‌کند: امضا با حساب توسعه‌دهنده در ALink Apps+</h1>
+<p>افشا: من Chao Zhang، توسعه‌دهندهٔ ALink Apps+ هستم و این نوشته دربارهٔ اپ خودم است. همهٔ ویژگی‌ها، پیش‌نیازها و محدودیت‌های زیر از صفحهٔ رسمی (<a href="https://alinkgram.com/fa/apps/plus/">alinkgram.com/fa/apps/plus/</a>) گرفته شده است.</p>
+<h2>ماجرا</h2>
+<p>نرگس در شیراز برنامه‌نویس آزاد است و در وقت آزادش یک اپ Android ساخته: یک دیکشنری فارسی–انگلیسی متن‌باز با جست‌وجوی سریع و فهرست واژه‌های ذخیره‌شده. بیشتر کاربرانش گوشی Android دارند، ولی خودش هر روز با iPhone کار می‌کند و گوشی آزمایشی Android را همیشه همراه ندارد. می‌خواست هر بار که نسخهٔ تازه‌ای می‌سازد، فایل APK را روی iPhone خودش هم باز کند و چینش راست‌به‌چپ و متن‌ها را بررسی کند.</p>
+<p>ALink Apps+ نسخهٔ ALink Apps از وب‌سایت alinkgram.com است. اپ‌های Android را از روی فایل‌های APK که دارید روی iPhone و iPad نصب می‌کند و یک ترمینال Linux هم همراهش است. نسخهٔ 1.2.5، حدود 550 MB، برای iOS 15 یا جدیدتر؛ یک اپ جداگانه با آیکون بنفش که از App Store نمی‌گذرد و نسخه‌های جدیدش در همان صفحه منتشر می‌شوند.</p>
+<h2>انتخاب روش نصب</h2>
+<p>سه روش نصب با یک بسته کار می‌کنند: TrollStore، امضا با حساب توسعه‌دهندهٔ Apple و Apple ID شخصی. iPhone نرگس نمی‌تواند TrollStore را اجرا کند، اما او برای انتشار اپ‌های iOS مشتری‌هایش حساب Apple Developer دارد. پس امضا با حساب توسعه‌دهنده را انتخاب کرد: این روش روی هر iPhone یا iPad با iOS 15 یا جدیدتر کار می‌کند، هم اپ‌های Android و هم ترمینال Linux اجرا می‌شوند، و امضا یک سال اعتبار دارد؛ لازم نیست هر هفته دوباره امضا کند.</p>
+<h2>مراحل آماده‌سازی</h2>
+<ol>
+<li>UDID گوشی را به فهرست دستگاه‌های حساب توسعه‌دهنده اضافه کرد.</li>
+<li>در developer.apple.com، بخش Certificates, Identifiers &amp; Profiles › Identifiers، برای App ID‌ای که با آن امضا می‌کند دو قابلیت Extended Virtual Addressing و Increased Memory Limit را فعال و ذخیره کرد.</li>
+<li>برای همان App ID یک provisioning profile تازه ساخت و در ابزار امضای خود از آن استفاده کرد.</li>
+</ol>
+<p>بدون این دو قابلیت هم اپ‌های Android اجرا می‌شوند، اما در حالت سازگاری که کندتر است و حافظهٔ کمتری در اختیار دارد.</p>
+<h2>آزمایش اپ دیکشنری</h2>
+<ul><li>تمام‌صفحه: اپ کل صفحه را پر می‌کند و دور ناچ و داینامیک آیلند جا می‌گیرد؛ ساعت و نمادهای وضعیت iOS بالای صفحه دیده می‌شوند و نوارهای بالا و پایین نیمه‌شفاف‌اند. نرگس بررسی می‌کند که نوار جست‌وجو زیر نوار بالایی درست دیده شود.</li><li>ژست بازگشت از لبه: با کشیدن از لبهٔ چپ یا راست به صفحهٔ قبلی برمی‌گردد. برای اپی با چینش راست‌به‌چپ، امتحان هر دو لبه به کارش می‌آید.</li><li>کلیدهای Android و برنامه‌های اخیر: بازگشت، خانه و برنامه‌های اخیر پایین صفحه‌اند و اپ‌های پس‌زمینه را می‌شود یکی‌یکی بست.</li><li>کلیپ‌بورد مشترک: واژه‌ای را از یک مقاله در Safari کپی می‌کند و در کادر جست‌وجوی دیکشنری می‌چسباند، یا معنی را از اپ کپی می‌کند و در یادداشت‌های iOS می‌گذارد.</li><li>چرخش خودکار و iPad: روی iPad، تصویر با صفحهٔ بزرگ‌تر سازگار می‌شود و نرگس چینش دوستونی اپش را همان‌جا می‌بیند.</li></ul>
+<h2>محدودیت‌ها، صادقانه</h2>
+<ul><li>چون در این روش کد به کد خود دستگاه ترجمه نمی‌شود، اجرا کندتر از TrollStore است.</li><li>با Apple ID شخصی، اپ‌های Android در حالت سازگاری اجرا می‌شوند، حافظهٔ کمتری دارند و امضا بعد از 7 روز منقضی می‌شود.</li><li>پلتفرم Android به مجوز نیاز دارد که در خود اپ دریافت یا با کد فعال‌سازی فعال می‌شود و فقط روی همان دستگاه کار می‌کند.</li><li>آمار استفاده و گزارش خرابی را می‌توان در تنظیمات خاموش کرد؛ این‌ها هرگز شامل متن تایپ‌شده، نام فایل‌ها یا دستورها نیستند.</li><li>فقط APKهایی را نصب کنید که حق استفاده از آن‌ها را دارید؛ نرگس فقط ساختهٔ خودش را نصب می‌کند.</li></ul>
+<p>سؤال یا مشکل: support@alinkgram.com یا گروه Telegram <a href="https://t.me/ALinkApps_chat">t.me/ALinkApps_chat</a>. بسته و راهنمای نصب در <a href="https://alinkgram.com/fa/apps/plus/">صفحهٔ رسمی ALink Apps+</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
