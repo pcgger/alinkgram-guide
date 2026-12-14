@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>대구의 작은 헬스장이 직접 만든 Android 출석 체크 앱을 카운터 iPad에서 쓰기까지: ALink Apps+ 1.2.5, 개발자 서명, 카메라와 최근 앱</title>
+<meta name="description" content="대구의 작은 헬스장 대표가 외주로 만든 자체 Android 출석 체크 앱을 ALink Apps+ 1.2.5로 카운터 iPad에 설치한 과정. 개발자 서명, 카메라로 QR 읽기, 자동 회전과 iPad 화면, 최근 앱, 클립보드 공유, 그리고 솔직한 제한 사항.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/ko-daegu-heljang-jachejejak-android-chulseok-app-ipad-kaunteo-gaebalja-seomyeong-camera-jadong-hoejeon-choegeun-app-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>대구의 작은 헬스장이 직접 만든 Android 출석 체크 앱을 카운터 iPad에서 쓰기까지: ALink Apps+ 1.2.5, 개발자 서명, 카메라와 최근 앱</h1>
+<p>공개: 저는 ALink Apps+ 개발자 Chao Zhang입니다. 이 글은 제가 만든 앱에 관한 글입니다. 아래의 기능, 요구 사항, 제한 사항은 모두 공식 페이지(<a href="https://alinkgram.com/ko/apps/plus/">alinkgram.com/ko/apps/plus/</a>)에 나온 내용만 옮겼습니다.</p>
+<h2>상황</h2>
+<p>민호 씨는 대구 수성구에서 회원 200명 남짓의 작은 헬스장을 운영합니다. 몇 년 전 지인 개발자에게 외주를 맡겨 회원 출석 체크용 Android 앱을 만들었습니다. 회원이 휴대폰에 띄운 QR 코드를 카운터 태블릿 카메라에 보여 주면 출석이 기록되는 단순한 앱입니다. 앱의 권리는 헬스장에 있고, APK 파일도 민호 씨가 가지고 있습니다.</p>
+<p>그런데 카운터에서 쓰던 Android 태블릿이 고장 났고, 집에 남는 iPad가 하나 있었습니다. 새 태블릿을 사기 전에 이 iPad에서 기존 앱을 그대로 쓸 수 있는지 시험해 보기로 했습니다.</p>
+<p>ALink Apps+는 공식 웹사이트에서 배포하는 ALink Apps 버전입니다. 가지고 있는 APK로 iPhone과 iPad에 Android 앱을 설치할 수 있고, Linux 터미널도 함께 들어 있습니다. 현재 버전은 1.2.5, 크기는 약 550 MB, iOS 15 이상이 필요합니다. App Store를 거치지 않고 웹사이트에서 직접 받습니다.</p>
+<h2>설치 방법 고르기</h2>
+<p>설치 방법은 TrollStore, 개발자 서명, 개인 Apple ID 세 가지이고 모두 같은 설치 파일을 씁니다. 민호 씨의 iPad는 TrollStore를 쓸 수 없는 iOS 버전이었고, 외주 개발자가 Apple 개발자 계정을 가지고 있었습니다. 그래서 개발자 서명을 택했습니다.</p>
+<ol>
+<li>developer.apple.com에서 iPad의 UDID를 기기 목록에 추가합니다.</li>
+<li>Certificates, Identifiers &amp; Profiles › Identifiers에서 서명용 App ID에 Extended Virtual Addressing과 Increased Memory Limit을 켜고 저장합니다.</li>
+<li>이 App ID로 프로비저닝 프로파일을 새로 만들고, 서명 도구에서 설치 파일에 서명해 설치합니다.</li>
+</ol>
+<p>이 두 항목이 없어도 Android 앱은 실행되지만, 호환 방식으로 동작해 느리고 메모리도 줄어듭니다. 개발자 서명은 1년간 유효해서 매주 다시 서명할 필요가 없습니다.</p>
+<h2>카운터에서 실제로 써 보니</h2>
+<ul><li><strong>카메라</strong>: Android 앱이 iPad 카메라를 쓸 수 있어서, 출석 앱의 QR 읽기 화면이 그대로 동작했습니다.</li><li><strong>자동 회전과 iPad</strong>: 카운터 거치대에 iPad를 가로로 세워 두는데, 앱 화면이 기기 방향에 맞춰 돌아가고 큰 화면에 맞게 표시됩니다.</li><li><strong>전체 화면</strong>: 앱이 화면 전체를 채우고, 위쪽에는 iOS 시간과 상태 아이콘이 반투명 막대 위에 보입니다.</li><li><strong>최근 앱</strong>: 하단의 뒤로, 홈, 최근 앱 버튼 가운데 최근 앱에서 백그라운드 앱을 확인하고 하나씩 닫거나 한꺼번에 정리할 수 있습니다. 민호 씨는 출석 앱 외에 같은 개발자가 만든 PT 예약 메모 앱(역시 헬스장 소유)을 함께 띄워 두고 오갑니다.</li><li><strong>가장자리 뒤로 가기</strong>: 화면 왼쪽이나 오른쪽 가장자리에서 안쪽으로 쓸어 넘기면 뒤로 갑니다.</li><li><strong>클립보드 공유</strong>: 출석 앱에 뜬 회원 번호를 복사해 iOS 메모에 붙여 넣을 수 있습니다.</li><li><strong>저장 공간 조절</strong>: 설정에서 Android 저장 공간 크기를 직접 정할 수 있습니다.</li></ul>
+<h2>솔직한 제한 사항</h2>
+<ul><li>개발자 서명은 TrollStore처럼 기기 자체 코드로 변환하는 가속이 없어서 더 느리게 실행됩니다. 출석 체크처럼 가벼운 앱에는 문제가 없었습니다.</li><li>개인 Apple ID로 설치하면 호환 방식이 되고, 개인 Apple ID 서명은 7일 후 만료되어 주기적으로 다시 서명해야 합니다.</li><li>Android 플랫폼에는 라이선스가 필요하고, 받은 라이선스는 해당 기기에서만 쓸 수 있습니다. Linux 플랫폼은 라이선스 없이 쓸 수 있습니다.</li><li>사용 통계와 비정상 종료 보고서는 설정에서 끌 수 있으며, 입력 내용, 파일 이름, 명령어는 포함되지 않습니다. 앱 데이터는 기기에만 남습니다.</li><li>설치하는 APK는 직접 만들었거나 사용할 권리가 있는 것이어야 합니다.</li></ul>
+<p>궁금한 점은 support@alinkgram.com이나 Telegram 그룹 <a href="https://t.me/ALinkApps_chat">t.me/ALinkApps_chat</a>에 남겨 주세요. 공식 페이지: <a href="https://alinkgram.com/ko/apps/plus/">ALink Apps+</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
