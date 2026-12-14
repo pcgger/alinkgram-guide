@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sending a school concert recording to grandparents by email: quality presets, resolution and browser support in the ALink Tools Video Compressor</title>
+<meta name="description" content="A walkthrough of the Video Compressor page on ALink Tools for a parent with a large phone video: on-device H.264 MP4 encoding with WebCodecs, quality and resolution choices, audio volume, browser requirements, and the page&#x27;s own notes on memory, subtitles and already-compressed files.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/sending-a-school-concert-recording-to-grandparents-by-email-quality-presets-resolution-and-browser-support-in-the-alink-tools-video-compressor.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Sending a school concert recording to grandparents by email: quality presets, resolution and browser support in the ALink Tools Video Compressor</h1>
+<p>Grace recorded her daughter's school concert on her phone: eleven minutes in 4K, a little over 2 GB. The grandparents do not use messaging apps, and their email provider rejects large attachments, so she wanted a much smaller copy. She used the <a href="https://tools.alinkgram.com/compress-video/">Video Compressor</a> on ALink Tools on her laptop. This note describes the page, sticking to what the page itself says.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>How it works</h2>
+<p>The page re-encodes the video to an H.264 MP4 on your own device. It uses the open-source mediabunny library to read the file and your browser's WebCodecs encoder to write the new MP4, with audio kept as AAC. It says the video is never uploaded; reading, decoding, encoding and saving all happen in the browser tab, and you can even disconnect from the internet after the page has loaded. If a browser has no H.264 encoder, VP9 in MP4 is used and you are told.</p>
+<h2>Browser support and memory</h2>
+<p>WebCodecs video encoding is required: Chrome or Edge 94 and later, Safari 16.4 and later, or Firefox 130 and later. Speed depends on the device; hardware encoders are fast, while pure software encoding of long 4K videos can take longer than the video itself. HEVC sources decode where the browser supports HEVC. There is no fixed size limit, but the whole result is kept in memory, and files over about 1 GB can run out of memory, especially on phones. Grace's 2 GB file worked on her laptop after she closed other tabs.</p>
+<h2>Choosing quality and size</h2>
+<p>You pick Smallest file, Balanced, or the highest quality setting, plus a maximum resolution from the original down to 360p. The page notes that lowering the resolution saves the most space, and that a 1080p or 4K phone video converted to 720p Balanced is often 70% to 90% smaller. Grace chose 720p and Balanced. There is also an audio volume control from −40 to +12 dB, with a warning that strong boosts can clip loud peaks, and an option to remove the audio track. She raised the volume by 3 dB because the hall recording was quiet.</p>
+<h2>What is not kept</h2>
+<p>Subtitles, chapters and extra audio tracks are not kept. Videos that are already heavily compressed may not get smaller, and the page tells you when that happens so you can keep the original. Screen recordings and compressed downloads shrink less than phone footage.</p>
+<h2>A short checklist</h2>
+<ol>
+<li>Try 720p Balanced for phone videos you want to email.</li>
+<li>Close other tabs before compressing very large files.</li>
+<li>Preview the result and compare sizes before deleting anything.</li>
+</ol>
+<p>Related pages include <a href="https://tools.alinkgram.com/trim-video/">Trim Video</a> and <a href="https://tools.alinkgram.com/mov-to-mp4/">MOV to MP4</a>. Other video, audio and image tools are listed on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
