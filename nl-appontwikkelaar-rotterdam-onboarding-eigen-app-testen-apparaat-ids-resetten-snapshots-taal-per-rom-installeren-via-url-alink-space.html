@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Een appontwikkelaar in Rotterdam test de onboarding van haar eigen app steeds opnieuw: apparaat-ID's resetten, snapshots, taal per ROM en installeren via URL in ALink Space</title>
+<meta name="description" content="Hoe een iOS-ontwikkelaar in Rotterdam met ALink Space 1.0.3 de eerste start van haar eigen app telkens schoon test: installeren via URL vanaf haar build-server, een snapshot vóór de eerste start, nieuwe apparaat-ID&#x27;s, taal en meldingen per ROM, en vensters op de iPad.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/nl-appontwikkelaar-rotterdam-onboarding-eigen-app-testen-apparaat-ids-resetten-snapshots-taal-per-rom-installeren-via-url-alink-space.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Een appontwikkelaar in Rotterdam test de onboarding van haar eigen app steeds opnieuw: apparaat-ID's resetten, snapshots, taal per ROM en installeren via URL in ALink Space</h1>
+<p>Openheid: ik ben de ontwikkelaar van ALink Space, Chao Zhang, en dit artikel gaat over mijn eigen app. Alles hieronder over functies, vereisten en beperkingen komt van de officiële pagina: <a href="https://alinkgram.com/nl/space/">alinkgram.com/nl/space/</a>.</p>
+<h2>Het lastige van de eerste keer</h2>
+<p>Sanne bouwt in Rotterdam een iOS-app voor een keten van sportscholen: leden maken een account aan, kiezen hun vestiging en krijgen meldingen over lessen. Het moeilijkste deel om te testen is de onboarding, dus wat een lid ziet wanneer het de app voor het eerst opent. Elke keer de app verwijderen en opnieuw installeren is traag, en na een paar rondes is haar testtoestel zelden nog echt "schoon".</p>
+<p>ALink Space draait iOS-apps op iPhone en iPad in ROM's. Elke ROM is een apart apparaat met een eigen beginscherm, eigen apps en gegevens. Het is geen virtuele machine en er is geen geëmuleerde hardware: de apps draaien native op het apparaat. De huidige versie is 1.0.3, voor iOS 15 of nieuwer.</p>
+<h2>Haar werkwijze</h2>
+<ol>
+<li>Installeren via URL. Haar build-server zet na elke build een niet-versleutelde .ipa klaar. In ALink Space voert ze het adres van het pakket in, en de app downloadt en installeert het in een ROM. Het ondertekenen gebeurt in de app zelf: ze heeft één keer haar ontwikkelaarscertificaat ingesteld, en sindsdien worden apps automatisch voor haar ondertekend.</li>
+<li>Een snapshot vóór de eerste start. Direct na de installatie maakt ze een snapshot van de ROM. Na een testronde gaat ze terug naar die snapshot, en staat de app er weer bij alsof hij net is geïnstalleerd.</li>
+<li>Apparaat-ID's resetten. Voor tests waarin haar app een toestel als nieuw moet herkennen, geeft ze de ROM een nieuwe set apparaat-ID's.</li>
+<li>Taal en regio per ROM. Eén ROM staat op Nederlands, een tweede op Engels, omdat de keten ook veel internationale leden heeft. Haar eigen iPhone blijft gewoon in het Nederlands; deze instellingen gelden alleen voor de apps in die ROM.</li>
+<li>Meldingen per ROM. Elke ROM heeft een eigen bedieningspaneel en eigen meldingen, dus ze ziet precies welke lesherinnering uit welke testomgeving komt.</li>
+</ol>
+<p>Daarnaast heeft elke ROM een eigen Bestanden-app. Daar zet ze testafbeeldingen voor de stap waarin een lid een profielfoto kiest, zonder dat haar persoonlijke bestanden in beeld komen. Ook de apparaatnaam en het model dat de ROM toont kan ze zelf kiezen, zodat ze in haar notities snel ziet welke ROM welk scenario is.</p>
+<h2>Op de iPad</h2>
+<p>Op de iPad opent haar app in een ROM in een venster. Sanne verplaatst en schaalt het venster om te zien hoe de schermen zich gedragen bij verschillende afmetingen; de app tekent zich opnieuw terwijl het venster verandert. In het Dock staan haar vastgezette apps en de Appbibliotheek. Vensters zijn een functie van iPadOS.</p>
+<h2>Eerlijk gezegd</h2>
+<ul><li>Niet elke app werkt goed. Versleutelde apps die uit de App Store zijn gedownload, kunnen niet draaien. Voor Sanne is dat geen probleem: ze installeert haar eigen, niet-versleutelde build.</li><li>Verloopdatum en andere beperkingen van het ondertekenen volgen de regels van je ondertekenmethode.</li><li>ALink Space levert geen apps; je installeert alleen pakketten waarvoor je gebruiksrechten hebt.</li><li>Een licentie is gekoppeld aan het apparaat en wordt opgehaald in de instellingen van ALink Space.</li><li>Volgens het privacybeleid stuurt ALink Space zijn eigen logboek automatisch naar log.alinkgram.com, waar het na 16 dagen wordt verwijderd. Het bevat geen certificaten, wachtwoorden, licentiecodes of appgegevens.</li></ul>
+<p>Download en vereisten staan op de <a href="https://alinkgram.com/nl/space/">officiële pagina van ALink Space</a>. Vragen of problemen? Schrijf naar support@alinkgram.com en vermeld dat je ALink Space gebruikt.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

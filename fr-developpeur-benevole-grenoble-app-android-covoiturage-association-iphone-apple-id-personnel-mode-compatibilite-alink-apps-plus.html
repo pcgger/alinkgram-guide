@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un développeur bénévole près de Grenoble teste l'app Android de covoiturage de son association sur iPhone : ALink Apps+ avec un Apple ID personnel, mode de compatibilité et presse-papiers partagé</title>
+<meta name="description" content="Le mainteneur bénévole d&#x27;une petite app Android open source de covoiturage installe son APK sur iPhone avec ALink Apps+ 1.2.5 et un Apple ID personnel : ce que cela implique (mode de compatibilité, signature de 7 jours), le presse-papiers partagé, les touches Android et les limites.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/fr-developpeur-benevole-grenoble-app-android-covoiturage-association-iphone-apple-id-personnel-mode-compatibilite-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Un développeur bénévole près de Grenoble teste l'app Android de covoiturage de son association sur iPhone : ALink Apps+ avec un Apple ID personnel, mode de compatibilité et presse-papiers partagé</h1>
+<p>Transparence : je suis le développeur d'ALink Apps+, Chao Zhang, et cet article parle de ma propre app. Tout ce qui suit sur les fonctions, les conditions et les limites vient de la page officielle : <a href="https://alinkgram.com/fr/apps/plus/">alinkgram.com/fr/apps/plus/</a>.</p>
+<h2>Le contexte</h2>
+<p>Julien est développeur bénévole pour une association de covoiturage dans une vallée près de Grenoble. L'association a sa propre petite app Android, open source, que Julien maintient le soir : on y publie un trajet, on choisit un point de rendez-vous et on partage l'adresse. Problème : plusieurs membres du bureau ont un iPhone, et Julien n'a ni Mac ni compte développeur Apple. Il voulait au moins vérifier un correctif sur son iPhone avant la réunion mensuelle.</p>
+<p>ALink Apps+ installe des apps Android sur iPhone et iPad à partir des fichiers APK que l'on possède, avec un terminal Linux inclus. C'est l'édition d'ALink Apps distribuée sur le site officiel, pas sur l'App Store : version 1.2.5, environ 550 Mo, iOS 15 ou version ultérieure.</p>
+<h2>Le choix de l'installation</h2>
+<p>La page propose trois méthodes, avec le même paquet :</p>
+<ol>
+<li>TrollStore, uniquement sur les versions d'iOS prises en charge par TrollStore : pas de signature, pas d'expiration, et les programmes sont d'abord traduits dans le code propre de l'appareil, donc nettement plus rapides.</li>
+<li>La signature avec son propre compte développeur Apple : valable un an, mais l'appareil doit d'abord être ajouté à la liste d'appareils (UDID) du compte.</li>
+<li>Un Apple ID personnel avec un outil de sideloading.</li>
+</ol>
+<p>L'iPhone de Julien ne prend pas en charge TrollStore et il n'a pas de compte développeur : il a donc pris la troisième voie. La page est claire sur ce que cela implique. Avec un Apple ID personnel, on ne peut pas activer les deux options recommandées pour l'App ID (Extended Virtual Addressing et Increased Memory Limit). Les apps Android tournent alors en mode de compatibilité : plus lentement, avec moins de mémoire, et les grosses apps peuvent être moins stables. La signature expire au bout de 7 jours et doit être renouvelée régulièrement.</p>
+<p>Pour une petite app de covoiturage, ce compromis lui convient.</p>
+<h2>Ce qui lui sert vraiment</h2>
+<ul><li>Presse-papiers partagé : il copie une adresse dans Plans sur iOS et la colle dans le champ « point de rendez-vous » de l'app Android, ou l'inverse pour vérifier un lien de trajet.</li><li>Touches Android et geste de retour : les touches Retour, Accueil et Applications récentes en bas de l'écran, et le glissement depuis le bord, lui permettent de vérifier que la navigation de l'app se comporte comme sur un téléphone Android.</li><li>Plein écran : l'app occupe tout l'écran autour de l'encoche ou de la Dynamic Island, avec l'heure et les icônes d'état d'iOS en haut.</li><li>Terminal Linux : pratique pour relire un fichier de configuration avant de reconstruire l'APK.</li></ul>
+<h2>Les limites, honnêtement</h2>
+<ul><li>En mode de compatibilité, l'app est moins fluide qu'avec TrollStore. Julien mesure les performances sur un vrai téléphone Android ; sur iPhone, il vérifie surtout les écrans et les parcours.</li><li>La plateforme Android nécessite une licence, obtenue dans l'app ou activée avec un code d'activation ; elle ne fonctionne que sur l'appareil concerné. L'app ne se connecte à license-plus.alinkgram.com que pour obtenir, activer, renouveler ou transférer cette licence, et aucun compte n'est nécessaire.</li><li>Les statistiques d'utilisation et les rapports d'incident se désactivent dans Paramètres. Fichiers et données des apps restent sur l'appareil.</li><li>N'installez que des APK que vous avez le droit d'utiliser ; ici, c'est l'app de l'association, dont Julien est le mainteneur.</li></ul>
+<p>Le paquet et le détail des trois méthodes d'installation sont sur la <a href="https://alinkgram.com/fr/apps/plus/">page officielle d'ALink Apps+</a>. Questions ou problèmes : écrivez à support@alinkgram.com ou passez par le <a href="https://t.me/ALinkApps_chat">groupe Telegram</a>, en précisant que vous utilisez ALink Apps+.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
