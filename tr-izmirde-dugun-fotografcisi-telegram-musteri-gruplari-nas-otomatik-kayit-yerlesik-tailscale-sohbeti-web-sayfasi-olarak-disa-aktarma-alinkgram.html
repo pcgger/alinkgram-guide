@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İzmir'de bir düğün fotoğrafçısı ve Telegram müşteri grupları: ALinkgram ile NAS'a otomatik kayıt, yerleşik Tailscale ve sohbeti web sayfası olarak dışa aktarma</title>
+<meta name="description" content="İzmir&#x27;de çalışan bir düğün fotoğrafçısının, müşterilerle kurduğu Telegram gruplarındaki fotoğraf ve videoları ALinkgram ile evdeki NAS&#x27;a kaydetmesi, dışarıdayken yerleşik Tailscale ile erişmesi ve sohbetleri web sayfası olarak dışa aktarması.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/tr-izmirde-dugun-fotografcisi-telegram-musteri-gruplari-nas-otomatik-kayit-yerlesik-tailscale-sohbeti-web-sayfasi-olarak-disa-aktarma-alinkgram.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>İzmir'de bir düğün fotoğrafçısı ve Telegram müşteri grupları: ALinkgram ile NAS'a otomatik kayıt, yerleşik Tailscale ve sohbeti web sayfası olarak dışa aktarma</h1>
+<p>Elif İzmir'de düğün ve nişan fotoğrafçılığı yapıyor. Her çift için bir Telegram grubu açıyor: çift, düğün organizatörü ve kendisi. Bu gruplara mekân fotoğrafları, örnek pozlar, kısa videolar ve program dosyaları düşüyor. Sezon yoğunlaştığında telefonun depolama alanı doluyor; eski bir gruptaki bir dosyayı bulmak ise zaman alıyor. Evde bir NAS'ı var ve arşivi orada tutmak istiyor. Bu yazı, resmî sitede yazan özelliklere göre Elif'in ALinkgram'ı nasıl kullandığını anlatıyor.</p>
+<p>Açıklama: ALinkgram'ın geliştiricileri biziz; yani bu yazıda kendi uygulamamızı anlatıyoruz. ALinkgram, iPhone ve iPad için resmî olmayan, üçüncü taraf bir Telegram istemcisidir ve Telegram ile bağlantılı değildir. Kendi Telegram hesabınızla giriş yaparsınız; sohbetleriniz resmî Telegram uygulamalarıyla senkronize kalır.</p>
+<h2>NAS'ı bağlamak</h2>
+<p>ALinkgram <a href="https://alinkgram.com/#features">NAS bağlantısı</a> için WebDAV ve SMB destekliyor; kendinden imzalı sertifikalar da kabul ediliyor. Elif NAS'ını ekledikten sonra tek bir mesajı ya da bütün bir sohbeti tek dokunuşla kaydedebiliyor. İsterse NAS'ı varsayılan depolama yapabiliyor; dosyalar sohbete ve aya göre klasörleniyor.</p>
+<h2>Seçilen sohbetlerden otomatik kayıt</h2>
+<p>Elif yalnızca aktif çiftlerin gruplarını seçiyor. Bu sohbetlere gelen yeni fotoğraf, video ve dosyalar otomatik olarak NAS'a kaydediliyor. Ailesinin grubu ya da arkadaş sohbetleri bu listede yok; böylece arşivde sadece iş dosyaları birikiyor.</p>
+<h2>Dışarıdayken eve ulaşmak</h2>
+<p>Düğün günü mekândayken organizatör "geçen ayki prova videosu nerede?" diye soruyor. ALinkgram'daki yerleşik Tailscale, ayrı bir uygulama kurmadan dışarıdan evdeki NAS'a ulaşıyor. NAS'a kaydedilmiş videolar doğrudan NAS'tan akış olarak oynatılıyor; Elif telefonuna tekrar indirmek zorunda kalmıyor. NAS'a bağlanamazsa sitenin destek bölümü, telefonun ve NAS'ın aynı ağda olup olmadığını ve ALinkgram'a Yerel Ağ izni verilip verilmediğini kontrol etmeyi öneriyor.</p>
+<h2>Sezon sonunda: dışa aktarma ve toplu indirme</h2>
+<p>Teslimden sonra Elif o çiftin grubunu fotoğraf, video ve dosyalarla birlikte bir web sayfası olarak dışa aktarıyor ve NAS'a koyuyor. Daha eski yıllardan kalan dosyalar için toplu indirme ile türe ve tarihe göre seçim yaparak hepsini bir seferde indiriyor.</p>
+<h2>Küçük ama işe yarayan şeyler</h2>
+<ul><li>Çiftlerin sohbetlerine özel notlar ve renkli etiketler ekliyor ("haziran", "albüm bekliyor") ve etikete göre filtreliyor.</li><li>Sık sorulan sorulara ("teslim süresi yaklaşık altı hafta") hazır yanıtları tek dokunuşla gönderiyor.</li><li>Bir afişte ya da fotoğraflanmış bir programda geçen kelimeyi resim içi metin aramasıyla buluyor; metin telefonda tanınıyor.</li></ul>
+<p>Web sitesine göre bazı gelişmiş özellikler ALinkgram Pro'nun parçasıdır; Pro sınırsız yapay zekâ, otomatik reklam algılama, anahtar kelime uyarıları, birden fazla NAS, yerleşik Tailscale ve daha fazlasının kilidini açar. Sitedeki bilgiye göre yerleşik Tailscale ve birden fazla NAS Pro özellikleri arasında.</p>
+<p>İndirme: <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">App Store'da ALinkgram</a>. Özelliklerin ayrıntıları <a href="https://alinkgram.com/#features">alinkgram.com/#features</a> ve <a href="https://alinkgram.com/#support">alinkgram.com/#support</a> sayfalarında.</p>
+<p>Soru ve geri bildirimlerinizi ALinkgram topluluğunda paylaşabilirsiniz: <a href="https://t.me/ALinkgram_chat">t.me/ALinkgram_chat</a>. ALinkgram resmî olmayan, üçüncü taraf bir Telegram istemcisidir ve Telegram ile bağlantılı değildir.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
