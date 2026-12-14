@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turning a food bank volunteer rota spreadsheet into a PDF for the noticeboard: print areas, fit to page and the limits of Excel to PDF in ALink Tools</title>
+<meta name="description" content="A food bank coordinator converts an XLSX volunteer rota to PDF in the browser with the ALink Tools Excel to PDF page: what it does with LibreOffice running locally, why wide sheets split over pages, and the limits listed on the page.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/turning-a-food-bank-volunteer-rota-spreadsheet-into-a-pdf-for-the-noticeboard-print-areas-fit-to-page-and-the-limits-of-excel-to-pdf-in-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Turning a food bank volunteer rota spreadsheet into a PDF for the noticeboard: print areas, fit to page and the limits of Excel to PDF in ALink Tools</h1>
+<p>Grace coordinates volunteers at a small food bank run from a church hall in Cardiff. The weekly rota lives in a spreadsheet with one tab per month: names, shifts, who drives the van, who has a food hygiene certificate. Every Friday she pins a printed copy on the hall noticeboard and emails a PDF to the volunteers, many of whom read it on their phones. The hall's shared computer has no office suite installed, and the rota includes volunteers' phone numbers, so she would rather not upload it anywhere. The <a href="https://tools.alinkgram.com/excel-to-pdf/">Excel to PDF</a> page in <a href="https://tools.alinkgram.com/">ALink Tools</a> is built for this kind of task.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>How the page works</h2>
+<p>The converter is LibreOffice Calc compiled to WebAssembly and running inside the browser tab. The workbook is opened in memory and exported to PDF, and the page states that the document itself never leaves the device; only the converter program is downloaded. It accepts XLSX, XLSM, XLS, ODS and CSV, and can handle several files in one go, with a Download All (ZIP) button.</p>
+<h2>The steps</h2>
+<ol>
+<li>Add one or more spreadsheet files.</li>
+<li>Wait while each file is opened and exported to PDF in turn. The first time, the converter itself is downloaded: about 55 MB, around 260 MB once unpacked in memory. Later visits are faster while the browser keeps it cached.</li>
+<li>Download each PDF, or all of them as one ZIP.</li>
+</ol>
+<h2>Why the first try came out on six narrow pages</h2>
+<p>Grace's first PDF split the rota across six pages, because the sheet is wide and had no print settings. The page explains this directly: the PDF follows the print setup stored in the file, including print areas, margins, orientation, headers and footers. Wide sheets without print settings may be split. The suggested fix is to set the print area and "Fit to 1 page wide" in the spreadsheet app, save, and convert again. She asked a volunteer with Excel at home to set landscape and fit-to-width once; since then each month's tab comes out as one page.</p>
+<h2>Limits, as stated on the page</h2>
+<ul><li>Every non-empty worksheet is exported, in order, into one PDF. Grace deletes old monthly tabs from her copy before converting.</li><li>A PDF holds only calculated values. Formulas are recalculated by LibreOffice, and a few Excel-only functions may show errors.</li><li>Fonts not included in the converter are replaced with similar ones, so line breaks and page counts can differ slightly from Microsoft Office.</li><li>Password-protected workbooks cannot be converted.</li><li>A recent desktop browser with enough free memory is needed; 4 GB of RAM or more is recommended. Phones and tablets may fail to load the converter.</li></ul>
+<h2>Related pages</h2>
+<p>If the rota is ever received only as a PDF, <a href="https://tools.alinkgram.com/pdf-to-excel/">PDF to Excel</a> extracts tables from text-based PDFs into a workbook. Letters about the food bank written in Word can go through <a href="https://tools.alinkgram.com/word-to-pdf/">Word to PDF</a>, and <a href="https://tools.alinkgram.com/merge-pdf/">Merge PDF</a> combines the rota with a cover sheet.</p>
+<p>Other PDF, image and text tools are listed on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
