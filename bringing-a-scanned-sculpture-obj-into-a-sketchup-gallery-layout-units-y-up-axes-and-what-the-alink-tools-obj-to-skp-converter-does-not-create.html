@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bringing a scanned sculpture OBJ into a SketchUp gallery layout: units, Y-up axes and what the ALink Tools OBJ to SKP converter does not create</title>
+<meta name="description" content="A walkthrough of the OBJ to SKP page on ALink Tools for an exhibition designer: in-browser conversion, source units, the Y-up option, softened edges, triangle limits, the SketchUp 2017 classic format, and the page&#x27;s own notes on materials, textures and components.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/bringing-a-scanned-sculpture-obj-into-a-sketchup-gallery-layout-units-y-up-axes-and-what-the-alink-tools-obj-to-skp-converter-does-not-create.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Bringing a scanned sculpture OBJ into a SketchUp gallery layout: units, Y-up axes and what the ALink Tools OBJ to SKP converter does not create</h1>
+<p>Nadia designs small exhibitions for a regional arts centre. For an upcoming show, a sculptor sent a photogrammetry scan of one of her pieces as an OBJ file, and Nadia wanted to place it in her SketchUp floor plan to check sight lines and plinth heights. Her version of SketchUp has no OBJ import, and she did not want to install an extension for one file. She used the <a href="https://tools.alinkgram.com/obj-to-skp/">OBJ to SKP converter</a> on ALink Tools. This note describes the page, sticking to what the page itself says.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>Where the work happens</h2>
+<p>The page says it runs in your browser and the file is never uploaded: reading the mesh and writing the .skp both happen in the tab. It loads the OBJ with three.js and writes every triangle as a SketchUp face with the open-source OpenSKP writer, which the page notes is not affiliated with or endorsed by Trimble or SketchUp.</p>
+<h2>Step 1: units and axes</h2>
+<p>OBJ files do not record units or which axis is up. The page defaults to metres and to treating the model as Y-up, common for exports from Blender, Maya and game tools, and converts the coordinates to inches and Z-up for SketchUp. You can choose centimetres, millimetres or inches instead. Nadia's scan came from software that wrote centimetres, so she changed the unit; with the default, the sculpture would have arrived a hundred times too large.</p>
+<h2>Step 2: edges and limits</h2>
+<p>An option softens and smooths edges between triangles to hide the triangle lines in SketchUp; leave it off to keep every edge visible. The soft limit is about 100,000 triangles, meshes over 500,000 triangles are refused, and zero-area triangles are skipped. The scan had roughly 300,000 triangles, so Nadia decimated it in another program and converted a lighter version, which was plenty for a layout study.</p>
+<h2>What you get, and what you do not</h2>
+<p>The .skp is written in SketchUp 2017 classic format. The page says SketchUp 2017 and newer should open it, that older versions such as 2016 cannot, and that the developers have checked it reads back with OpenSKP but have not tested it in desktop SketchUp. The .mtl file and textures are ignored, so every face gets one neutral grey material. Components, groups, layers or tags, scenes and dimensions are not created; the result is a single flat mesh. For Nadia, a grey sculpture was exactly what a sight-line check needed.</p>
+<h2>A short checklist</h2>
+<ol>
+<li>Set the source units before converting.</li>
+<li>Keep the triangle count near the soft limit for a responsive model.</li>
+<li>Paint and group the mesh in SketchUp afterwards if you need to.</li>
+</ol>
+<p>Related pages include <a href="https://tools.alinkgram.com/stl-to-skp/">STL to SKP</a> and <a href="https://tools.alinkgram.com/glb-to-skp/">GLB to SKP</a>. Other 3D, image and PDF tools are listed on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
