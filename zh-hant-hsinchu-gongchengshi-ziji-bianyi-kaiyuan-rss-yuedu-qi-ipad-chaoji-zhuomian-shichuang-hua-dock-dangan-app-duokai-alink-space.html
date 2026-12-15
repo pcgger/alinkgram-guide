@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新竹工程師在 iPad 上用自己編譯的開源 RSS 閱讀器：超級桌面、視窗化、Dock、「檔案」App 與多開（ALink Space 1.0.3）</title>
+<meta name="description" content="新竹一位韌體工程師用 ALink Space 1.0.3，把自己從原始碼編譯的開源 RSS 閱讀器裝進 iPad 的 ROM：視窗化 App、Dock、「檔案」App、同一個 App 多開兩份各自的訂閱，以及快照和實話實說的限制。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/zh-hant-hsinchu-gongchengshi-ziji-bianyi-kaiyuan-rss-yuedu-qi-ipad-chaoji-zhuomian-shichuang-hua-dock-dangan-app-duokai-alink-space.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>新竹工程師在 iPad 上用自己編譯的開源 RSS 閱讀器：超級桌面、視窗化、Dock、「檔案」App 與多開（ALink Space 1.0.3）</h1>
+<p>聲明：我是 ALink Space 的開發者 Chao Zhang，這篇文章寫的是我自己的 App。以下的功能和限制都只取自官網頁面：<a href="https://alinkgram.com/zh-hant/space/">alinkgram.com/zh-hant/space/</a>。</p>
+<h2>情境</h2>
+<p>阿哲在新竹科學園區做韌體，每天要追十幾個晶片廠商的技術公告、開源專案的發布紀錄，下班後還想看看單車社團的部落格。他習慣用一個開源的 RSS 閱讀器，自己從原始碼編譯出未加密的 .ipa。</p>
+<p>他想要兩件事：工作和興趣的訂閱分開，互不干擾；在 iPad 上能一邊讀公告，一邊開「檔案」看下載的規格書。</p>
+<h2>一個 ROM，一台獨立的 iPad</h2>
+<p>ALink Space 在 iPhone 和 iPad 上以 ROM 的方式執行 iOS App。每個 ROM 是一台獨立的裝置，有自己的主畫面、App 和資料。這不是虛擬機器：App 在 iPad 上原生執行，不模擬硬體。</p>
+<p>阿哲建了一個叫「工作台」的 ROM，從「檔案」裡選自己編譯的 .ipa 安裝進去。簽署用的是他設定好的開發者憑證，之後 App 內會自動簽署。</p>
+<h2>多開：同一個 App，兩份資料</h2>
+<p>同一個 App 可以開多份，每份資料獨立。阿哲在「工作台」裡放了兩份 RSS 閱讀器：一份只訂廠商公告和 GitHub 發布頁，另一份訂單車社團和攝影部落格。兩份的已讀紀錄、資料夾、設定完全分開。</p>
+<h2>在 iPad 上，是一張超級桌面</h2>
+<p>在大螢幕上，ROM 裡的 App 可以開在視窗裡，幾個一起用：</p>
+<ul><li><strong>視窗化 App</strong>：工作用的閱讀器放左邊，興趣那份縮小放右下角；移動、調整大小、最小化或縮放時，畫面會即時跟著變化。</li><li><strong>Dock</strong>：固定兩份閱讀器和「檔案」，最近使用的 App 和 App 資源庫也在上面。</li><li><strong>「檔案」App</strong>：ROM 裡內建「檔案」App，側邊欄配置和系統的一樣，下載的 PDF 規格書就在這裡。</li><li><strong>主畫面</strong>：圖示可以自由擺放、中間留空；按住拖移，編輯時每一步都能還原和重做；資料夾和 App 資源庫也都有。每個 ROM 還有自己的控制中心和通知。</li></ul>
+<h2>為什麼不另外買一台</h2>
+<p>阿哲也想過再買一台舊 iPad 專門讀工作公告，但兩台裝置要分別充電、更新、整理。現在同一台 iPad 上，「工作台」ROM 有自己的主畫面、控制中心和通知，下班後他就不再打開那個 ROM，平常用的主畫面完全不受影響；資料互相隔開，興趣那份閱讀器裡也不會冒出廠商公告。週末騎車前，他只開興趣那份，看看社團貼出的路線和天氣提醒。</p>
+<h2>升級前先拍快照</h2>
+<p>每次從原始碼更新新版本前，阿哲先為 ROM 拍一張快照。新版本出問題，就回到那一刻。整個 ROM 也能匯出成檔案，他每個月備份一次到 NAS。</p>
+<h2>實話實說</h2>
+<ul><li>不是每個 App 都能正常執行，從 App Store 下載的加密 App 無法執行。</li><li>ALink Space 不提供任何 App，只能安裝自己有權使用、未加密的安裝檔；這裡用的是開源授權允許自行編譯的版本。</li><li>視窗化等 iPad 功能在 iPadOS 上；簽署的有效期等限制，依你所用簽署方式的規則。</li><li>授權與裝置綁定。ROM、App 和資料只留在裝置上。</li></ul>
+<p>ALink Space 1.0.3 需要 iOS 15 或更新版本，請從 <a href="https://alinkgram.com/zh-hant/space/">ALink Space 官網頁面</a> 下載。有問題請寄信到 support@alinkgram.com。</p>
+<p>本文由 ALink Space 的開發者 Chao Zhang 撰寫。</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

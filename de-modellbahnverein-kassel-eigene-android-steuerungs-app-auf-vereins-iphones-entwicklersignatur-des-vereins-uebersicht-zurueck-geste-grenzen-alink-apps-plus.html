@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ein Modellbahnverein in Kassel bringt seine selbst geschriebene Android-Steuerungs-App auf die iPhones der Mitglieder: Entwicklersignatur des Vereins, Übersicht, Zurück-Geste und ehrliche Grenzen (ALink Apps+ 1.2.5)</title>
+<meta name="description" content="Ein Modellbahnverein in Kassel installiert ALink Apps+ 1.2.5 mit dem Entwicklerkonto des Vereins auf iPhones und iPads, damit die selbst geschriebene Android-App für die Anlagensteuerung auch dort läuft: Einrichtung, Vollbild, Android-Tasten, Zurück-Geste, Speicher und die Grenzen laut offizieller Seite.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/de-modellbahnverein-kassel-eigene-android-steuerungs-app-auf-vereins-iphones-entwicklersignatur-des-vereins-uebersicht-zurueck-geste-grenzen-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Ein Modellbahnverein in Kassel bringt seine selbst geschriebene Android-Steuerungs-App auf die iPhones der Mitglieder: Entwicklersignatur des Vereins, Übersicht, Zurück-Geste und ehrliche Grenzen (ALink Apps+ 1.2.5)</h1>
+<p>Offenlegung: Ich bin Chao Zhang, der Entwickler von ALink Apps+, und dieser Text handelt von meiner eigenen App. Funktionen, Voraussetzungen und Grenzen stammen ausschließlich von der offiziellen Seite: <a href="https://alinkgram.com/de/apps/plus/">alinkgram.com/de/apps/plus/</a>.</p>
+<h2>Die Ausgangslage</h2>
+<p>Im Keller eines Vereinsheims in Kassel steht eine H0-Anlage mit vierzig Weichen. Gesteuert wird sie über eine Android-App, die ein Vereinsmitglied, Jürgen, vor Jahren selbst geschrieben hat. Die APK gehört also dem Verein. Das Problem: Inzwischen haben die meisten Mitglieder ein iPhone, und an Fahrtagen stehen sie mit fremden Android-Tablets an der Anlage.</p>
+<p>Der Kassenwart hat für die Vereinswebsite bereits ein Apple-Entwicklerkonto. Damit wollen sie ALink Apps+ auf die iPhones und das Vereins-iPad bringen, ohne TrollStore.</p>
+<h2>Einrichtung mit dem Vereinskonto</h2>
+<p>ALink Apps+ 1.2.5 ist eine eigenständige App mit violettem Symbol, das Paket ist etwa 550 MB groß und braucht iOS 15 oder neuer. Die Schritte von der offiziellen Seite:</p>
+<ol>
+<li>Jedes Gerät in die Geräteliste des Entwicklerkontos eintragen (UDID).</li>
+<li>Auf developer.apple.com unter Certificates, Identifiers &amp; Profiles › Identifiers für die App ID die Häkchen bei Extended Virtual Addressing und Increased Memory Limit setzen und speichern.</li>
+<li>Ein neues Provisioning-Profil für diese App ID erstellen und im Signier-Tool verwenden.</li>
+<li>Signieren und installieren. Die Signatur gilt ein Jahr, also kein wöchentliches Neusignieren vor jedem Fahrtag.</li>
+</ol>
+<p>Die Android-Plattform braucht eine Lizenz, die man in der App abholt oder per Aktivierungscode aktiviert. Sie gilt nur für das jeweilige Gerät, ein Konto ist nicht nötig.</p>
+<h2>Am Fahrtag</h2>
+<ul><li><strong>Vollbild</strong>: Jürgens App füllt den Bildschirm rund um Notch und Dynamic Island aus. Uhrzeit und Statussymbole von iOS bleiben oben sichtbar.</li><li><strong>Android-Tasten und Übersicht</strong>: Unten liegen Zurück, Home und Übersicht. Wer nebenbei eine zweite Android-App offen hat, wechselt über die Übersicht oder schließt dort alles auf einmal.</li><li><strong>Zurück-Geste vom Rand</strong>: Ein Wisch vom linken oder rechten Rand geht zurück, mit einer Kurve, die dem Finger folgt. Für die älteren Mitglieder, die Android gewohnt sind, fühlt sich das vertraut an.</li><li><strong>Automatische Drehung und iPad</strong>: Auf dem Vereins-iPad liegt das Gleisbild im Querformat, und die Darstellung passt sich dem größeren Bildschirm an.</li><li><strong>Einstellbarer Speicher</strong>: Für die gespeicherten Fahrpläne hat Jürgen den Android-Speicher in den Einstellungen etwas vergrößert.</li><li><strong>Gemeinsame Zwischenablage</strong>: Lokadressen aus der Vereins-Notiz in iOS kopieren und in der Android-App einfügen.</li></ul>
+<p>Ein Linux-Terminal ist ebenfalls in der App dabei. Der Verein braucht es bisher nicht, Jürgen schaut aber gern hinein.</p>
+<h2>Die Grenzen, ehrlich</h2>
+<ul><li>Ohne TrollStore gibt es keine Übersetzung in den eigenen Code des Geräts, daher läuft alles langsamer als mit TrollStore.</li><li>Ohne die beiden Capabilities, oder mit einer persönlichen Apple ID, laufen Android-Apps im Kompatibilitätsmodus: langsamer, mit weniger Arbeitsspeicher, und eine persönliche Signatur läuft nach 7 Tagen ab.</li><li>TrollStore funktioniert nur auf iOS-Versionen, die TrollStore unterstützt.</li><li>Nutzungsstatistiken und Absturzberichte lassen sich in den Einstellungen ausschalten. Eingaben, Dateien und App-Daten bleiben auf dem Gerät; nur für Lizenzvorgänge verbindet sich die App mit license-plus.alinkgram.com.</li><li>Bitte nur APKs installieren, die man nutzen darf, wie hier die eigene Vereins-App.</li></ul>
+<p>Download, Installationswege und Support stehen auf der <a href="https://alinkgram.com/de/apps/plus/">offiziellen Seite von ALink Apps+</a>. Fragen gern in der <a href="https://t.me/ALinkApps_chat">Telegram-Gruppe</a> oder an support@alinkgram.com.</p>
+<p>Geschrieben vom Entwickler von ALink Apps+, Chao Zhang.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
