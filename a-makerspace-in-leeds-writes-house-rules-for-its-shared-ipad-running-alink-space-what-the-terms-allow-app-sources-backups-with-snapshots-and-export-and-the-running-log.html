@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A makerspace in Leeds writes house rules for its shared iPad running ALink Space: what the terms allow you to install, app sources, backups with snapshots and export, and the running log</title>
+<meta name="description" content="How a volunteer-run makerspace in Leeds turned the ALink Space terms of use and privacy policy into a one-page house-rules sheet for a shared iPad: which .ipa files members may install, app sources, ROM snapshots and export as backups, and what the running log contains.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/a-makerspace-in-leeds-writes-house-rules-for-its-shared-ipad-running-alink-space-what-the-terms-allow-app-sources-backups-with-snapshots-and-export-and-the-running-log.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>A makerspace in Leeds writes house rules for its shared iPad running ALink Space: what the terms allow you to install, app sources, backups with snapshots and export, and the running log</h1>
+<p>Disclosure: I’m Chao Zhang, the developer of ALink Space, and this post is about my own app. Everything below about features, rules and limits comes from the <a href="https://alinkgram.com/space/">ALink Space page</a> (version 1.0.4, iOS 15 or later).</p>
+<h2>One iPad, a dozen members</h2>
+<p>A volunteer-run makerspace in Leeds has a shared iPad on the electronics bench. Members who write small iOS apps for their projects (a soldering timer, a sensor dashboard) wanted to try their builds on real hardware without stepping on each other’s data.</p>
+<p>Tom (name changed), who looks after the equipment, set up ALink Space on the iPad and gave each project its own ROM. Each ROM is a separate device with its own Home Screen, apps and data. It is not a virtual machine: the apps in a ROM run natively on the iPad.</p>
+<p>What took longer than the setup was writing the house rules. Tom built them straight from the terms of use and the privacy policy on the page.</p>
+<h2>Rule 1: install what you have the right to use</h2>
+<p>ALink Space does not provide any apps. The terms say every .ipa you add must be one you made yourself, one its open-source licence allows, or one its owner allows you to use this way. Pirated or cracked software is not allowed, and you are responsible for what you install. The sheet also notes two practical points from the page: encrypted apps downloaded from the App Store cannot run, and not every app works properly.</p>
+<h2>Rule 2: app sources are not checked by us</h2>
+<p>Members can add app sources. The terms are clear that sources are run by their owners, and that the ALink Space developer does not check the apps they list. The same rules about rights apply. The sheet asks members to add sources they trust.</p>
+<h2>Rule 3: snapshot before you experiment, export at the end of term</h2>
+<p>The terms say ALink Space is provided as is and that no data loss can be promised, and they recommend backups, pointing to ROM export and snapshots. So the sheet says:</p>
+<ul><li>take a snapshot of your ROM before trying a risky build, and go back to it if needed;</li><li>export your whole ROM to a file at the end of each term, to back it up or move it to your own device.</li></ul>
+<h2>Rule 4: know what leaves the iPad</h2>
+<p>From the privacy policy, Tom summarised:</p>
+<ul><li>ROMs, apps, their data, snapshots and the device settings you set stay on the iPad. No usage statistics are collected and there are no ads.</li><li>Install from URL downloads the package straight from the address you give.</li><li>ALink Space sends its own running log to log.alinkgram.com, where it is deleted after 16 days. It can include the bundle IDs of apps opened, the names of files you choose, error messages and apps’ debug output, but no certificates, passwords, licence codes or app data.</li><li>ALink Space is not meant for children under 13, so junior sessions use other equipment.</li></ul>
+<h2>Signing and the licence</h2>
+<p>The space signs with a developer certificate; once set up, apps are signed inside ALink Space. Expiry follows the rules of the signing method. The licence is tied to the device and may not be transferred or shared, which suits a single shared iPad.</p>
+<p>The full text of the rules is in the <a href="https://alinkgram.com/space/#legal">terms and privacy section</a>. Questions can go to support@alinkgram.com.</p>
+<p>This post was written by Chao Zhang, the developer of ALink Space.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
