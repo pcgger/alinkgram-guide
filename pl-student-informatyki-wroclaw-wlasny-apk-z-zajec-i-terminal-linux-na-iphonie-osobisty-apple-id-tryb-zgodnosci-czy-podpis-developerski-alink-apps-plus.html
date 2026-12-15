@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student informatyki z Wrocławia: własny APK z zajęć i terminal Linux na iPhonie – osobisty Apple ID w trybie zgodności czy podpis developerski (ALink Apps+)</title>
+<meta name="description" content="Praktyczna relacja: student z Wrocławia instaluje na iPhonie swój projekt na Androida z ALink Apps+ 1.2.5, porównuje osobisty Apple ID (tryb zgodności, 7 dni) z podpisem developerskim i opisuje ograniczenia.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/pl-student-informatyki-wroclaw-wlasny-apk-z-zajec-i-terminal-linux-na-iphonie-osobisty-apple-id-tryb-zgodnosci-czy-podpis-developerski-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Student informatyki z Wrocławia: własny APK z zajęć i terminal Linux na iPhonie – osobisty Apple ID w trybie zgodności czy podpis developerski (ALink Apps+)</h1>
+<p>Ujawnienie: jestem twórcą ALink Apps+, Chao Zhang, i ten tekst dotyczy mojej własnej aplikacji. Wszystkie funkcje, wymagania i ograniczenia poniżej pochodzą z oficjalnej strony <a href="https://alinkgram.com/pl/apps/plus/">alinkgram.com/pl/apps/plus/</a> (wersja 1.2.5).</p>
+<h2>Projekt na zaliczenie, a w kieszeni iPhone</h2>
+<p>Kuba studiuje informatykę we Wrocławiu. Na zajęciach z programowania aplikacji mobilnych napisał z kolegą prostą aplikację na Androida do zapisywania wyników pomiarów w laboratorium fizyki. Kłopot w tym, że jego telefonem jest iPhone, a chciał pokazać działający projekt na swoim urządzeniu, a nie tylko w emulatorze na laptopie.</p>
+<p>ALink Apps+ to wersja ALink Apps z naszej strony. Instaluje aplikacje na Androida na iPhonie z plików APK, które masz, i zawiera terminal Linux. Nie przechodzi przez App Store – nowe wersje publikowane są na stronie. Pakiet ma około 550 MB i wymaga iOS 15 lub nowszego.</p>
+<h2>Krok 1: osobisty Apple ID, żeby w ogóle spróbować</h2>
+<p>Kuba nie ma urządzenia z TrollStore, więc zaczął od najprostszej drogi: podpisał pakiet osobistym Apple ID w narzędziu do sideloadingu. Strona uczciwie opisuje skutki:</p>
+<ul><li>aplikacje na Androida działają w trybie zgodności – wolniej i z mniejszą ilością pamięci, a duże aplikacje mogą być mniej stabilne;</li><li>taki podpis wygasa po 7 dniach i trzeba go regularnie odnawiać.</li></ul>
+<p>Dla małej aplikacji z formularzem i listą wyników to wystarczyło, żeby zobaczyć, że APK się uruchamia.</p>
+<h2>Krok 2: podpis developerski z konta koła naukowego</h2>
+<p>Na prezentację projektu koło naukowe udostępniło swoje konto Apple Developer. Tutaj kolejność ma znaczenie:</p>
+<ol>
+<li>Dodać UDID iPhone'a Kuby do listy urządzeń na koncie.</li>
+<li>W Certificates, Identifiers &amp; Profiles › Identifiers zaznaczyć dla App ID dwie funkcje: Extended Virtual Addressing i Increased Memory Limit, a potem zapisać.</li>
+<li>Utworzyć nowy profil aprowizacji dla tego App ID i użyć go w narzędziu do podpisywania.</li>
+<li>Zainstalować ten sam pakiet – podpis jest ważny rok.</li>
+</ol>
+<p>Bez TrollStore nie ma tłumaczenia na kod samego urządzenia, więc działa to wolniej niż z TrollStore, ale aplikacje na Androida i terminal Linux działają.</p>
+<h2>Co Kuba faktycznie sprawdzał</h2>
+<ul><li><strong>Pełny ekran:</strong> aplikacja wypełnia ekran wokół Dynamic Island, a na górze widać czas i ikony stanu z iOS.</li><li><strong>Klawisze Androida:</strong> Wstecz, Ekran główny i Ostatnie na dole; w Ostatnich zamyka aplikacje pojedynczo albo wszystkie naraz.</li><li><strong>Gest cofania od krawędzi:</strong> przesunięcie od lewej lub prawej krawędzi do środka.</li><li><strong>Wspólny schowek:</strong> skopiował wyniki z aplikacji na Androida i wkleił je do notatek w iOS.</li><li><strong>Aparat:</strong> aplikacje na Androida mogą korzystać z aparatów iPhone'a, więc przetestował dołączanie zdjęcia stanowiska.</li></ul>
+<h2>Terminal Linux</h2>
+<p>W tej samej aplikacji jest terminal Linux. Kuba użył go do prostych poleceń powłoki. Strona nie podaje listy dostępnych pakietów, więc nie zakładam tu, że znajdziesz w nim wszystko, co masz na laptopie.</p>
+<h2>Ograniczenia i prywatność</h2>
+<ul><li>TrollStore daje najszybsze działanie, ale tylko w wersjach iOS, które obsługuje.</li><li>Platforma Android wymaga licencji, która działa tylko na danym urządzeniu.</li><li>Statystyki użycia i raporty o awariach można wyłączyć w Ustawieniach; nie zawierają tego, co wpisujesz, nazw plików ani poleceń. Z license-plus.alinkgram.com aplikacja łączy się tylko przy obsłudze licencji na Androida. Konto nie jest potrzebne.</li><li>Instaluj tylko pliki APK, do których masz prawo – tu był to własny projekt z zajęć.</li></ul>
+<p>Szczegóły i pakiet: <a href="https://alinkgram.com/pl/apps/plus/">alinkgram.com/pl/apps/plus/</a>. Pytania: <a href="https://t.me/ALinkApps_chat">grupa na Telegramie</a>.</p>
+<p>Jestem twórcą ALink Apps+, Chao Zhang.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
