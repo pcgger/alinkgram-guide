@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desenvolvedora em Porto Alegre testa a tela de primeiro uso do próprio app: nome e modelo do dispositivo por ROM, redefinir identificadores e voltar ao snapshot (ALink Space)</title>
+<meta name="description" content="Como uma desenvolvedora de Porto Alegre usa ROMs do ALink Space no iPhone e no iPad para repetir o fluxo de primeiro uso do próprio app de código aberto: nome e modelo por ROM, novos identificadores de dispositivo, snapshots e os limites descritos no site.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/pt-br-desenvolvedora-em-porto-alegre-testa-a-tela-de-primeiro-uso-do-proprio-app-nome-e-modelo-do-dispositivo-por-rom-redefinir-identificadores-snapshot-alink-space.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Desenvolvedora em Porto Alegre testa a tela de primeiro uso do próprio app: nome e modelo do dispositivo por ROM, redefinir identificadores e voltar ao snapshot (ALink Space)</h1>
+<p>Transparência: eu sou Chao Zhang, desenvolvedor do ALink Space, e este texto fala do meu próprio app. Tudo o que está abaixo segue a <a href="https://alinkgram.com/pt-br/space/">página oficial do ALink Space</a> (versão 1.0.4, iOS 15 ou posterior, iPhone e iPad).</p>
+<h2>O problema da tela de boas-vindas</h2>
+<p>Camila (nome fictício) mora em Porto Alegre e mantém nas horas vagas um app de código aberto para registrar hábitos. A versão nova tem uma tela de primeiro uso diferente e uma lista “Seus aparelhos”, que mostra o nome e o modelo de cada aparelho conectado à conta. Para testar isso direito, ela precisaria de vários aparelhos “novos”, e apagar e reinstalar o app no próprio iPhone toda hora já estava cansativo.</p>
+<h2>Uma ROM é um aparelho separado</h2>
+<p>O ALink Space executa apps iOS no iPhone e no iPad em ROMs. Cada ROM é um dispositivo separado, com a própria Tela de Início, apps e dados. Não é uma máquina virtual: os apps rodam de forma nativa no aparelho. Criar uma ROM nova é como ganhar um aparelho novo.</p>
+<p>Camila criou três ROMs e, nos ajustes de cada uma, usou <strong>Nome e modelo do dispositivo</strong>: deu um nome à ROM e escolheu o modelo que ela exibe. Esses ajustes valem só para os apps daquela ROM; os ajustes do próprio iPhone não mudam. Assim, a lista “Seus aparelhos” do app dela ganhou três entradas com nomes e modelos diferentes, sem nenhum aparelho extra na mesa.</p>
+<h2>Novos identificadores e snapshots</h2>
+<p>Para o fluxo de primeiro uso, ela combinou duas funções:</p>
+<ol>
+<li>Instalou o app na ROM e, antes de abri-lo pela primeira vez, tirou um <strong>snapshot</strong> da ROM.</li>
+<li>Passou pela tela de boas-vindas, anotou o que viu e voltou ao snapshot. O app volta ao estado de antes do primeiro uso, e ela pode repetir o teste quantas vezes quiser.</li>
+<li>Para ver como o app reage a um aparelho que ele “não conhece”, usou <strong>Redefinir identificadores do dispositivo</strong>, que dá à ROM um novo conjunto de identificadores. Ela anotou o que o app mostrava antes e depois.</li>
+</ol>
+<p>Os apps de cada ROM têm os próprios dados. Ela também pode colocar o mesmo app em várias ROMs, e cada cópia mantém seus dados separados.</p>
+<h2>Como o app entrou na ROM</h2>
+<p>O ALink Space não oferece nenhum app; você instala pacotes não criptografados que tem o direito de usar. Camila compila o próprio app e usa <strong>Importar do app Arquivos</strong>: escolhe o .ipa e instala na ROM. Para assinar, ela configurou o certificado de desenvolvedor. As outras opções são a autoassinatura com um Apple ID pessoal ou o TrollStore. Depois de configurar, os apps são assinados para você dentro do app. No iPad, os apps da ROM abrem em janelas, então ela deixa o app ao lado do app Arquivos da ROM.</p>
+<h2>Limites, com honestidade</h2>
+<ul><li>Nem todo app funciona direito, e apps criptografados baixados da App Store não rodam.</li><li>A validade e outros limites da assinatura seguem as regras da sua forma de assinatura.</li><li>A licença fica vinculada ao seu dispositivo e é obtida em Ajustes, no ALink Space.</li><li>ROMs, apps e dados ficam no aparelho e não há coleta de estatísticas de uso. Segundo a política de privacidade, o registro de execução do ALink Space vai para log.alinkgram.com e é apagado após 16 dias.</li></ul>
+<p>Os ajustes por ROM estão na seção <a href="https://alinkgram.com/pt-br/space/#environment">Ajustes do dispositivo</a> da página oficial.</p>
+<p>Texto escrito pelo desenvolvedor do ALink Space, Chao Zhang.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
