@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>대구의 UI 디자이너가 자기 오픈소스 앱 시연용 ROM을 꾸미는 방법: 사용자 지정 아이콘 팩, 홈 화면 자유 배치, 폴더와 앱 보관함, 실행 취소 (ALink Space)</title>
+<meta name="description" content="대구의 한 UI 디자이너가 iPad의 ALink Space 1.0.4로 자기가 만든 오픈소스 앱의 시연용 ROM을 준비하는 과정: .zip 아이콘 팩, 빈칸을 둔 홈 화면 배치, 폴더와 앱 보관함, 실행 취소와 재실행, 스냅숏, 그리고 페이지에 적힌 한계.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/ko-daegu-ui-dijaineo-jasin-ui-open-source-app-siyeon-rom-kkumigi-sayongja-jijeong-aikon-paek-hom-hwamyeon-jayu-baechi-poldeo-app-bogwanham-silhaeng-chwiso-alink-space.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>대구의 UI 디자이너가 자기 오픈소스 앱 시연용 ROM을 꾸미는 방법: 사용자 지정 아이콘 팩, 홈 화면 자유 배치, 폴더와 앱 보관함, 실행 취소 (ALink Space)</h1>
+<p>먼저 밝혀 둡니다. 저는 ALink Space 개발자 Chao Zhang입니다. 이 글은 제가 만든 앱에 관한 글이며, 기능과 요구 사항, 한계는 <a href="https://alinkgram.com/ko/space/">alinkgram.com/ko/space/</a> 페이지를 기준으로 썼습니다.</p>
+<h2>발표용 기기가 따로 필요했다</h2>
+<p>지은 씨(가명)는 대구에서 일하는 UI 디자이너입니다. 퇴근 후에는 친구와 함께 오픈소스 앱 두 개를 만듭니다. 하나는 습관 기록 앱, 하나는 동네 도서관 대출 알림 앱이고, 둘 다 직접 빌드합니다. 다음 달 지역 개발자 모임에서 이 앱들을 시연하기로 했는데, 평소 쓰는 iPad 홈 화면을 그대로 화면에 띄우기는 곤란했습니다. 업무용 앱과 개인 알림이 가득했기 때문입니다.</p>
+<h2>ROM 하나를 시연용 기기로</h2>
+<p>ALink Space는 iPhone과 iPad에서 ROM 방식으로 iOS 앱을 실행합니다. 각 ROM은 홈 화면, 앱, 데이터를 따로 가진 독립된 기기입니다. 가상 머신이 아닙니다. 앱은 내 기기에서 네이티브로 실행됩니다.</p>
+<p>지은 씨는 「시연」이라는 ROM을 새로 만들고, 자기 앱 두 개만 설치했습니다. ROM마다 제어 센터와 알림이 따로 있어서, 시연 중에 회사 메신저 알림이 뜰 걱정도 없었습니다.</p>
+<h2>사용자 지정 아이콘 팩</h2>
+<p>디자이너답게 처음 손댄 것은 아이콘입니다. ALink Space에서는 .zip 아이콘 팩을 가져와 ROM 속 앱 아이콘을 바꿀 수 있습니다. 지은 씨는 발표 슬라이드와 같은 색으로 아이콘 세트를 만들어 .zip으로 묶고, 「시연」 ROM에만 적용했습니다. 다른 ROM의 아이콘은 그대로입니다.</p>
+<h2>홈 화면 자유 배치와 폴더</h2>
+<p>홈 화면에서는 아이콘을 원하는 위치에 놓을 수 있고, 빈칸을 두어도 됩니다. 지은 씨는 화면 가운데에 앱 두 개만 크게 띄워 보이도록 주변을 비워 두었습니다. 시연 중간에 보여 줄 참고용 앱들은 폴더 하나로 묶었고, 나머지는 앱 보관함에서 찾으면 됩니다.</p>
+<p>배치를 여러 번 바꾸다 보니 실행 취소가 유용했습니다. 아이콘을 길게 누른 채 드래그하고, 홈 화면을 편집할 때는 모든 단계를 실행 취소하고 다시 실행할 수 있습니다.</p>
+<h2>iPad에서는 창으로</h2>
+<p>iPad에서는 ROM 속 앱이 창으로 열립니다. 지은 씨는 습관 기록 앱과 도서관 알림 앱을 나란히 띄워 두 앱이 같은 디자인 시스템을 쓴다는 점을 보여 주었습니다. Dock에는 고정한 앱과 최근에 사용한 앱, 앱 보관함이 있습니다.</p>
+<h2>시연 전 스냅숏</h2>
+<p>모든 준비가 끝나자 ROM의 스냅숏을 찍어 두었습니다. 리허설에서 데이터를 마구 입력해도 발표 직전에 그 시점으로 되돌리면 깨끗한 상태로 돌아갑니다.</p>
+<h2>알아 둘 점</h2>
+<ul><li>ALink Space는 앱을 제공하지 않습니다. 사용할 권리가 있는 암호화되지 않은 설치 파일을 직접 설치해야 합니다. 지은 씨는 자기가 빌드한 앱만 설치했습니다.</li><li>모든 앱이 제대로 동작하지는 않으며, App Store에서 받은 암호화된 앱은 실행할 수 없습니다.</li><li>서명 유효 기간 등 제한은 선택한 서명 방식의 규칙을 따릅니다.</li><li>iOS 15 이상의 iPhone 또는 iPad가 필요하고, 창 같은 iPad 기능은 iPadOS에서 동작합니다.</li><li>라이선스는 기기에 묶이며 ALink Space 설정에서 받습니다.</li><li>ROM과 앱, 데이터는 기기에 남고 사용 통계는 수집하지 않습니다. 개인정보 처리방침에 따라 ALink Space의 실행 로그는 log.alinkgram.com으로 전송되며 16일 후 삭제됩니다.</li></ul>
+<p>다운로드와 자세한 내용은 <a href="https://alinkgram.com/ko/space/">ALink Space</a> 페이지에서 확인하세요.</p>
+<p>이 글은 ALink Space 개발자 Chao Zhang이 썼습니다.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
