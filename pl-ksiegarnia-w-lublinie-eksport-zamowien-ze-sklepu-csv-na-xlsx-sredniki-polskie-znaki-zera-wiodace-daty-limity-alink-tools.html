@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antykwariat w Lublinie zamienia eksport zamówień ze sklepu internetowego z CSV na XLSX: średniki, polskie znaki, zera wiodące, daty i limity (ALink Tools)</title>
+<meta name="description" content="Jak właścicielka małego antykwariatu w Lublinie zamienia eksport zamówień CSV na plik XLSX narzędziem CSV na Excel z ALink Tools, w przeglądarce i bez przesyłania plików: wykrywanie separatora i kodowania, zera wiodące, daty, łączenie plików w jeden skoroszyt i ograniczenia.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/pl-ksiegarnia-w-lublinie-eksport-zamowien-ze-sklepu-csv-na-xlsx-sredniki-polskie-znaki-zera-wiodace-daty-limity-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Antykwariat w Lublinie zamienia eksport zamówień ze sklepu internetowego z CSV na XLSX: średniki, polskie znaki, zera wiodące, daty i limity (ALink Tools)</h1>
+<h2>Comiesięczny eksport, który zawsze się sypał</h2>
+<p>Agnieszka prowadzi mały antykwariat na Starym Mieście w Lublinie i od kilku lat sprzedaje też przez własny sklep internetowy. Raz w miesiącu eksportuje z panelu sklepu listę zamówień do pliku CSV i przekazuje ją księgowej. Za każdym razem było to samo: po dwukrotnym kliknięciu plik otwierał się w Excelu jako jedna długa kolumna, w nazwiskach klientów zamiast „ł” i „ę” pojawiały się dziwne symbole, a numery katalogowe książek, takie jak 00417, traciły zera na początku.</p>
+<p>Księgowa poleciła jej, żeby najpierw zamieniać CSV w prawdziwy plik .xlsx. Agnieszka użyła narzędzia <a href="https://tools.alinkgram.com/pl/csv-to-excel/">CSV na Excel w ALink Tools</a>.</p>
+<h2>Dlaczego Excel się myli</h2>
+<p>Strona narzędzia wyjaśnia to wprost: Excel zgaduje, jak odczytać CSV, na podstawie ustawień regionalnych komputera. Dlatego plik rozdzielany przecinkami może wylądować w jednej kolumnie, znaki diakrytyczne zamieniają się w symbole, a identyfikatory tracą wiodące zera. Konwersja do XLSX ustala interpretację raz, więc skoroszyt otwiera się wszędzie tak samo.</p>
+<h2>Krok po kroku</h2>
+<ol>
+<li>Agnieszka przeciągnęła plik CSV na stronę. Konwersja działa w przeglądarce, a plik nie jest nigdzie przesyłany. Do odczytu i zapisu narzędzie używa biblioteki SheetJS Community Edition (Apache-2.0), więc lista klientów nie opuszcza jej komputera.</li>
+<li>Separator został wykryty automatycznie: jej sklep używa średników. Obsługiwane są przecinek, średnik, tabulator i pionowa kreska; w menu Separator można wymusić jeden z nich.</li>
+<li>Kodowanie ustawiła na UTF-8, bo w podglądzie od razu było widać, czy polskie znaki są poprawne. Uwaga praktyczna: na liście kodowań jest UTF-8, Windows-1252, ISO-8859-1, Shift_JIS, GBK, Big5 i Windows-1251, ale nie ma Windows-1250. Jeśli stary program zapisuje polskie pliki w tym kodowaniu, lepiej najpierw wyeksportować je jako UTF-8.</li>
+<li>Odznaczyła „Konwertuj liczby i daty”. Wtedy każda wartość jest zapisywana jako tekst dokładnie tak, jak wygląda w CSV, więc 00417 zostaje 00417.</li>
+<li>Pobrała gotowy plik XLSX. Szerokości kolumn są ustawiane na podstawie treści.</li>
+</ol>
+<h2>Daty: dlaczego wyłączyła wykrywanie</h2>
+<p>W eksporcie jej sklepu daty mają postać 03.04.2026, czyli dzień, potem miesiąc. Strona uczciwie zaznacza, że niejednoznaczne daty, takie jak 03/04/2026, są odczytywane najpierw z miesiącem. Żeby 3 kwietnia nie stał się 4 marca, Agnieszka zostawia wykrywanie wyłączone, a daty jako tekst; księgowa i tak sortuje według numeru zamówienia.</p>
+<h2>Kwartał w jednym pliku</h2>
+<p>Na koniec kwartału zaznacza opcję łączenia wszystkich plików CSV w jeden skoroszyt. Trzy miesięczne eksporty trafiają do jednego pliku, każdy na osobny arkusz. Można też pobrać wszystkie wyniki jako ZIP.</p>
+<h2>Ograniczenia według strony</h2>
+<ul><li>Obowiązuje limit Excela: 1 048 576 wierszy i 16 384 kolumn na arkusz.</li><li>Nie jest dodawane formatowanie, takie jak pogrubione nagłówki czy kolory, bo CSV go nie zawiera.</li><li>Pliki powyżej około 100 MB mogą działać wolno albo wyczerpać pamięć przeglądarki.</li></ul>
+<p>Narzędzie: <a href="https://tools.alinkgram.com/pl/csv-to-excel/">tools.alinkgram.com/pl/csv-to-excel/</a>. Inne narzędzia do PDF, obrazów i tekstu: <a href="https://tools.alinkgram.com/">tools.alinkgram.com</a>.</p>
+<p>Ten tekst napisał twórca ALink Tools, Chao Zhang.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

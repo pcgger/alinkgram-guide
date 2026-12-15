@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İzmir’de bir veteriner kliniği kendi Android randevu uygulamasını iPhone’da kullanıyor: geliştirici imzası, UDID, iki yetenek, ortak pano ve kamera (ALink Apps+)</title>
+<meta name="description" content="İzmir’deki bir veteriner kliniğinin kendi Android randevu uygulamasını ALink Apps+ 1.2.5 ile TrollStore olmadan, geliştirici hesabıyla imzalayarak iPhone’a yüklemesi: UDID, Extended Virtual Addressing ve Increased Memory Limit, yeni provisioning profile, ortak pano, kamera ve sayfadaki sınırlar.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/tr-izmir-veteriner-klinigi-kendi-android-randevu-uygulamasi-iphone-da-gelistirici-imzasi-udid-iki-yetenek-pano-kamera-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>İzmir’de bir veteriner kliniği kendi Android randevu uygulamasını iPhone’da kullanıyor: geliştirici imzası, UDID, iki yetenek, ortak pano ve kamera (ALink Apps+)</h1>
+<p>Açıklama: ALink Apps+ uygulamasının geliştiricisiyim, Chao Zhang; bu yazıda kendi uygulamamı anlatıyorum. Özellikler, gereksinimler ve sınırlar <a href="https://alinkgram.com/tr/apps/plus/">alinkgram.com/tr/apps/plus/</a> sayfasından alınmıştır.</p>
+<h2>Durum</h2>
+<p>Elif, İzmir Karşıyaka’da küçük bir veteriner kliniği işletiyor. Kardeşi Emre birkaç yıl önce klinik için basit bir Android uygulaması yazdı: günün randevuları, hayvanın adı, aşı tarihleri ve sahibinin telefon numarası. Kliniğin eski Android telefonu bozulunca Elif’in elinde yalnızca kendi iPhone’u kaldı. Emre’nin iOS sürümü yazacak vakti yok, ama APK dosyası elinde; uygulamayı kendisi derliyor.</p>
+<p>ALink Apps+ 1.2.5, ALink Apps’in geliştiricinin web sitesinden sunulan sürümü; App Store’dan geçmiyor. Elinizdeki APK dosyalarından iPhone ve iPad’e Android uygulamaları yüklüyor ve bir Linux terminali içeriyor. Paket yaklaşık 550 MB, iOS 15 veya üzeri gerekiyor ve mor simgeli ayrı bir uygulama olarak görünüyor.</p>
+<h2>Neden geliştirici imzası?</h2>
+<p>Elif’in iPhone’undaki iOS sürümü TrollStore tarafından desteklenmiyor. Emre’nin zaten bir Apple Developer hesabı (ücretli üyelik) var, bu yüzden sayfadaki ikinci yolu seçtiler:</p>
+<ol>
+<li>Elif’in iPhone’unun UDID’sini geliştirici hesabındaki cihaz listesine eklediler.</li>
+<li>developer.apple.com’da Certificates, Identifiers &amp; Profiles › Identifiers bölümünde, imzalamada kullanılan App ID için Extended Virtual Addressing ve Increased Memory Limit seçeneklerini işaretleyip kaydettiler.</li>
+<li>Bu App ID için yeni bir provisioning profile oluşturup imzalama aracında kullandılar.</li>
+<li>Paketi imzalayıp iPhone’a yüklediler.</li>
+</ol>
+<p>İmza bir yıl geçerli, yani her hafta yeniden imzalamak gerekmiyor. Sayfa dürüstçe belirtiyor: bu yolda cihazın kendi koduna çeviri yapılmadığı için TrollStore’a göre daha yavaş çalışıyor. İki yetenek açılmadan da Android uygulamaları çalışıyor, ama daha yavaş ve daha az bellek sunan uyumluluk modunda. Kişisel bir Apple ID ile imzalamak da mümkün; o zaman uygulamalar uyumluluk modunda çalışıyor ve imza 7 gün sonra sona eriyor.</p>
+<h2>Klinikte bir gün</h2>
+<p>Emre APK’yı Dosyalar uygulamasıyla gönderdi, Elif de onu ALink Apps+ içine yükledi. Uygulama çentik ve Dynamic Island çevresinde tüm ekranı kaplıyor; altta Geri, Ana ekran ve Son uygulamalar tuşları var. Kenardan içeri kaydırmak geri gitmeye yetiyor.</p>
+<p>En çok işe yarayan ortak pano oldu: iOS’taki bir mesajdan kopyalanan telefon numarası randevu formuna yapıştırılıyor, uygulamadaki aşı tarihi de iOS’taki bir mesaja geri yapıştırılıyor. Uygulamanın fotoğraf alanı iPhone’un kamerasını kullanıyor; Elif aşı karnesinin fotoğrafını doğrudan kayda ekliyor. Fotoğraflar biriktikçe Android’in depolama boyutunu Ayarlar’dan büyüttü.</p>
+<h2>Bilinmesi gerekenler</h2>
+<ul><li>Android platformu bir lisans gerektiriyor; lisans uygulama içinde alınıyor veya etkinleştirme koduyla etkinleştiriliyor ve yalnızca o cihazda geçerli.</li><li>Kullanım istatistikleri ve çökme raporları Ayarlar’dan kapatılabiliyor; yazdıklarınızı, dosya adlarını ve komutları içermiyor. Uygulama yalnızca Android lisansı için license-plus.alinkgram.com adresine bağlanıyor. Hesap gerekmiyor.</li><li>Yalnızca kullanma hakkınız olan APK’ları yükleyin; burada uygulama zaten kliniğin kendisine ait.</li></ul>
+<p>İndirme ve ayrıntılar: <a href="https://alinkgram.com/tr/apps/plus/">ALink Apps+</a> sayfası. Sorular için sayfadaki Telegram grubu: <a href="https://t.me/ALinkApps_chat">t.me/ALinkApps_chat</a>.</p>
+<p>Bu yazıyı ALink Apps+ geliştiricisi Chao Zhang yazdı.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
