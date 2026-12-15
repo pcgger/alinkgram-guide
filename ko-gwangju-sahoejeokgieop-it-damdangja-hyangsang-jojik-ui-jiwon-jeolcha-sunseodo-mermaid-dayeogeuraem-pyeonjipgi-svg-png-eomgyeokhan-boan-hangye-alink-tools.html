@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>광주의 한 사회적기업 IT 담당자가 지원 절차 순서도를 Mermaid로 그린 방법: 브라우저 렌더링, SVG·PNG 내보내기, 엄격한 보안 수준과 한계 (ALink Tools)</title>
+<meta name="description" content="광주의 작은 사회적기업에서 IT를 맡은 직원이 ALink Tools의 Mermaid 다이어그램 편집기로 지원 신청 절차 순서도와 시퀀스 다이어그램을 만든 과정: 업로드 없는 브라우저 렌더링, 예제와 .mmd 파일, SVG·PNG 다운로드, 소스 복사, 엄격한 보안 수준, 50,000자 제한.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/ko-gwangju-sahoejeokgieop-it-damdangja-hyangsang-jojik-ui-jiwon-jeolcha-sunseodo-mermaid-dayeogeuraem-pyeonjipgi-svg-png-eomgyeokhan-boan-hangye-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>광주의 한 사회적기업 IT 담당자가 지원 절차 순서도를 Mermaid로 그린 방법: 브라우저 렌더링, SVG·PNG 내보내기, 엄격한 보안 수준과 한계 (ALink Tools)</h1>
+<h2>말로 설명하던 절차를 그림으로</h2>
+<p>지현 씨는 광주의 작은 사회적기업에서 IT 업무를 혼자 맡고 있습니다. 이 회사는 지역 어르신들에게 생활 지원 신청을 도와주는데, 신청이 들어오면 상담, 서류 확인, 담당 기관 연계, 결과 안내까지 여러 단계를 거칩니다. 새로 온 직원이나 자원봉사자에게 이 흐름을 매번 말로 설명하다 보니, 사람마다 기억하는 순서가 조금씩 달랐습니다.</p>
+<p>그래서 절차를 순서도로 그려 내부 안내 문서에 넣기로 했습니다. 그림 도구로 상자를 하나하나 옮기는 대신, 텍스트로 쓰면 그림이 되는 Mermaid 문법을 쓰기로 했고, <a href="https://tools.alinkgram.com/ko/mermaid-editor/">ALink Tools의 Mermaid 다이어그램 편집기</a>를 열었습니다.</p>
+<h2>순서도 만들기</h2>
+<ol>
+<li>처음에는 <strong>예제 불러오기</strong>에서 순서도 예제를 불러와 구조를 확인했습니다. 순서도 말고도 시퀀스, 원형 차트 등의 예제가 있습니다.</li>
+<li>예제를 지우고 "신청 접수 → 상담 → 서류 확인 → 서류가 갖춰졌나요?" 같은 단계를 Mermaid 소스로 적었습니다. 서류가 부족하면 "보완 요청"으로 돌아가는 분기도 넣었습니다.</li>
+<li><strong>다이어그램 렌더링</strong>을 누르면 Mermaid가 이 탭에서 로드되어 미리 보기를 그립니다. 페이지 설명대로 서버로는 아무것도 전송되지 않고, 소스는 기기에 남습니다. 어르신 이름이 들어간 것은 아니지만, 내부 절차라 업로드되지 않는다는 점이 마음에 들었습니다.</li>
+<li>구문이 틀리면 렌더링하지 못했다는 안내가 나옵니다. 지현 씨는 화살표 하나를 빠뜨렸다가 이 메시지를 보고 바로 고쳤습니다.</li>
+</ol>
+<p>담당 기관과 주고받는 순서는 시퀀스 다이어그램으로 따로 그렸습니다. 이전에 동료가 만들어 둔 .mmd 파일은 <strong>.mmd 파일 열기</strong>로 불러와 이어서 수정했습니다.</p>
+<h2>내보내기와 소스 보관</h2>
+<p>완성된 순서도는 <strong>SVG 다운로드</strong>로 받아 안내 문서에 넣었고, 사무실 게시판에 붙일 인쇄용은 <strong>PNG 다운로드</strong>로 받았습니다. <strong>소스 복사</strong>로 Mermaid 소스도 문서 맨 아래에 붙여 두어서, 절차가 바뀌면 다음 담당자가 소스를 고쳐 다시 렌더링할 수 있게 했습니다.</p>
+<p>이 부분은 중요합니다. 페이지에 적힌 대로, 소스와 렌더링된 다이어그램은 이 탭에만 남기 때문에 복사하거나 다운로드하지 않고 페이지를 닫거나 새로 고치면 작업이 사라집니다.</p>
+<h2>엄격한 보안 수준</h2>
+<p>이 편집기는 Mermaid의 엄격한 보안 수준으로 렌더링합니다. 노드 레이블의 HTML은 인코딩되고, 클릭이나 콜백 훅은 실행되지 않으며, 아이콘 팩도 인터넷에서 가져오지 않습니다. 지현 씨는 처음에 상자 안에 줄바꿈 태그를 넣으려다 그대로 글자로 표시되는 것을 보고, 레이블을 짧은 일반 텍스트로 바꿨습니다. 상자를 누르면 다른 문서로 이동하는 클릭 기능도 이 페이지에서는 동작하지 않습니다.</p>
+<h2>페이지에 적힌 한계</h2>
+<ul><li>소스는 50,000자 이하로 유지해야 하며, 매우 큰 다이어그램은 느리거나 글자 수 제한에 걸릴 수 있습니다.</li><li>HTML 레이블이나 클릭 훅에 의존하는 다이어그램은 느슨한 보안 수준에서와 같이 동작하지 않습니다.</li><li>계정, 버전 관리되는 파일, 문서 사이트를 대신하는 도구가 아닙니다. 지현 씨도 소스는 회사 공유 문서에 따로 보관합니다.</li><li>Markdown 편집기는 Mermaid 코드 펜스를 렌더링하지 않으므로, 다이어그램은 이 페이지에서 그려야 합니다.</li><li>사용되는 버전은 MIT 라이선스의 Mermaid 11.17.2이며, 다이어그램을 렌더링할 때만 로드됩니다.</li></ul>
+<p>도구: <a href="https://tools.alinkgram.com/ko/mermaid-editor/">tools.alinkgram.com/ko/mermaid-editor/</a>. PDF, 이미지, 텍스트용 다른 도구는 <a href="https://tools.alinkgram.com/">tools.alinkgram.com</a>에서 볼 수 있습니다.</p>
+<p>이 글은 ALink Tools를 만든 Chao Zhang이 썼습니다.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
