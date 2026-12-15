@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Una desarrolladora en Tijuana con dos iPhones: TrollStore, firma de desarrollador o Apple ID personal para probar su propia app Android (ALink Apps+)</title>
+<meta name="description" content="Una desarrolladora de Tijuana compara las tres formas de instalar ALink Apps+ 1.2.5 en dos iPhones para probar la app Android que ella misma hizo: velocidad, memoria, caducidad de la firma, capacidades del App ID y límites según la página oficial.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/es-mx-desarrolladora-en-tijuana-con-dos-iphones-trollstore-firma-de-desarrollador-o-apple-id-personal-cual-elegir-para-su-app-android-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Una desarrolladora en Tijuana con dos iPhones: TrollStore, firma de desarrollador o Apple ID personal para probar su propia app Android (ALink Apps+)</h1>
+<p>Aviso: soy el desarrollador de ALink Apps+, Chao Zhang, y aquí hablo de mi propia app. Todo lo que digo sobre funciones, requisitos y límites viene de la página <a href="https://alinkgram.com/es/apps/plus/">alinkgram.com/es/apps/plus/</a>.</p>
+<h2>El problema de Daniela</h2>
+<p>Daniela vive en Tijuana y hace apps por encargo. Para la ferretería de su tío escribió una app Android de inventario: escanea el código de barras de cada caja con la cámara, guarda existencias y genera un listado para el proveedor. Su tío tiene iPhone, y Daniela quería saber si podía usar esa misma app en iOS mientras decide si algún día hace una versión nativa.</p>
+<p>Tiene dos iPhones a la mano: uno viejo con una versión de iOS que TrollStore admite, y su teléfono de diario, donde no puede usar TrollStore. Además, el negocio de su tío no tiene cuenta de desarrollador, pero ella sí. Así que probó las tres formas de instalar ALink Apps+ que describe la página. Las tres usan el mismo paquete: la versión 1.2.5, de unos 550 MB, para iOS 15 o posterior.</p>
+<h2>1. TrollStore, en el iPhone viejo</h2>
+<p>Descargó el paquete, lo abrió con TrollStore desde la app Archivos y lo instaló. Es la forma recomendada: los programas y las apps se traducen primero al código propio del dispositivo y luego se ejecutan, así que la diferencia de velocidad se nota. No hay firma, no caduca y no hay que reinstalar cada cierto tiempo; además queda más memoria disponible. La condición es clara: solo funciona en las versiones de iOS que admite TrollStore.</p>
+<h2>2. Firma de desarrollador, en su iPhone de diario</h2>
+<p>Primero agregó el UDID del teléfono a la lista de dispositivos de su cuenta. Luego, en developer.apple.com, en Certificates, Identifiers &amp; Profiles › Identifiers, marcó para su App ID las dos capacidades que recomienda la página —Extended Virtual Addressing e Increased Memory Limit—, creó un perfil de aprovisionamiento nuevo y firmó el paquete. La firma dura un año. Funcionan las apps Android y la terminal de Linux, pero sin la traducción al código propio del dispositivo, por lo que todo va más lento que con TrollStore.</p>
+<h2>3. Apple ID personal, solo para comparar</h2>
+<p>Por curiosidad lo firmó también con un Apple ID personal y una herramienta de sideloading. Una cuenta así no puede activar esas dos capacidades, así que las apps Android corren en modo de compatibilidad: más lentas, con menos memoria, y las apps grandes pueden ser menos estables. La firma caduca a los 7 días. Para que su tío use la app todos los días, lo descartó.</p>
+<h2>Lo que probó con su app</h2>
+<ul><li><strong>Cámara:</strong> el escáner de códigos usa la cámara del iPhone sin cambios en la app.</li><li><strong>Portapapeles compartido:</strong> copia en Notas el número de pedido del proveedor y lo pega en la app Android, o al revés.</li><li><strong>Recientes y gesto de volver:</strong> con el botón Recientes cierra la app para comprobar que el inventario se guarda bien, y vuelve atrás deslizando desde el borde.</li><li><strong>Almacenamiento ajustable:</strong> subió el tamaño del almacenamiento de Android en Ajustes para las fotos de productos.</li><li><strong>Pantalla completa:</strong> la app ocupa toda la pantalla alrededor de la Dynamic Island.</li></ul>
+<h2>Lo que hay que tener en cuenta</h2>
+<ul><li>La plataforma Android necesita una licencia; una vez obtenida, solo funciona en ese dispositivo.</li><li>Las estadísticas de uso y los informes de fallos se pueden desactivar en Ajustes. La app solo se conecta a license-plus.alinkgram.com para la licencia de Android, y no se necesita cuenta.</li><li>Instala únicamente APK que tengas derecho a usar. Daniela usa la suya.</li></ul>
+<p>Más detalles y la descarga en la página de <a href="https://alinkgram.com/es/apps/plus/">ALink Apps+</a>. Dudas en el grupo de Telegram <a href="https://t.me/ALinkApps_chat">t.me/ALinkApps_chat</a>.</p>
+<p>Escribió este texto el desarrollador de ALink Apps+, Chao Zhang.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

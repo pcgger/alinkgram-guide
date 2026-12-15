@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>南京独立开发者在一台 iPhone 上测自己开源聊天 App 的三个测试账号：多开、各自的通知和控制中心、“文件” App、快照（ALink Space）</title>
+<meta name="description" content="南京一位独立开发者用 ALink Space 1.0.3 在一台 iPhone 上同时登录自己开源聊天 App 的三个测试账号：每个 ROM 数据独立、各自的通知和控制中心、ROM 里的“文件” App、文件夹、快照和导出，以及官网写明的限制。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/zh-hans-nanjing-duli-kaifazhe-yitai-iphone-ce-ziji-kaiyuan-liaotian-app-de-san-ge-ceshi-zhanghao-duokai-tongzhi-kongzhi-zhongxin-wenjian-app-kuaizhao-alink-space.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>南京独立开发者在一台 iPhone 上测自己开源聊天 App 的三个测试账号：多开、各自的通知和控制中心、“文件” App、快照（ALink Space）</h1>
+<p>声明：我是 ALink Space 的开发者 Chao Zhang，这篇写的是我自己的 App。下面关于功能、要求和限制的内容都来自官网页面 <a href="https://alinkgram.com/zh/space/">alinkgram.com/zh/space/</a>。</p>
+<h2>一个人，三个测试账号</h2>
+<p>小林在南京做独立开发，业余维护一个开源的小型聊天 App，服务端也是自己搭的。每次改完消息推送或者已读回执的逻辑，他都要拿三个账号互相发消息来测：A 发、B 收、C 在群里旁观。以前他得借家人的旧手机，或者在一台手机上反复退出登录，测一轮要折腾半天。</p>
+<p>现在他在自己的 iPhone 上用 ALink Space 建了三个 ROM，分别叫“测试A”“测试B”“测试C”。每个 ROM 是一台独立的设备，有自己的主屏幕、App 和数据。先说清楚：这不是虚拟机，也不模拟硬件，ROM 里的 App 直接在 iPhone 上原生运行。</p>
+<h2>同一个 App，三份数据</h2>
+<p>小林把自己编译好的、未加密的 .ipa 从“文件”里选出来，分别装进三个 ROM。同一个 App 装进不同的 ROM，各用各的数据，所以三个 ROM 里可以各登录一个测试账号，互不干扰。他在每个 ROM 的设置里给设备起了名字，服务端日志里一眼就能看出消息是从哪台“设备”发出的。</p>
+<h2>通知和控制中心也是分开的</h2>
+<p>他这次要查的问题是：群里有人 @ 你时，通知内容是否正确。每个 ROM 有自己的控制中心和通知，所以“测试B”收到的通知只出现在“测试B”里，不会和“测试C”混在一起，也不会混进他自己手机上的通知。</p>
+<h2>用 ROM 里的“文件” App 看日志</h2>
+<p>他的 App 会把调试日志写成文件。ROM 里自带“文件” App，边栏布局和系统的“文件” App 一样，他直接在里面找到日志文件查看。主屏幕上，他把测试用到的几个 App 归进一个文件夹，其余的到 App 资源库里找；图标可以放在任意位置，中间留空也行。</p>
+<h2>快照：每轮测试回到同一个起点</h2>
+<p>测试前，他给三个 ROM 各拍一个快照。测完一轮，聊天记录和本地数据库都乱了，就回到快照那一刻，再从干净的状态开始下一轮。偶尔要请同事帮忙复现问题，他把整个 ROM 导出成文件发过去，同事在自己的设备上导入就能看到一样的环境。</p>
+<h2>安装和授权</h2>
+<p>ALink Space 1.0.3 一个安装包三种方式都能装：用 TrollStore 直接安装，或者用个人 Apple ID、开发者证书签名后安装。小林用的是开发者证书，设置好以后，App 内自动签名。有效期等限制按签名方式的规则。授权和设备绑定，在 ALink Space 的设置里领取。下载后可以对照官网给出的 SHA-256 核对安装包。</p>
+<h2>实话实说</h2>
+<ul><li>不是每个 App 都能正常运行。</li><li>App Store 下载的加密 App 不能运行。</li><li>ALink Space 不提供任何 App，只能装自己有权使用、未加密的安装包。小林装的是他自己开发的 App。</li><li>需要 iOS 15 或更高版本的 iPhone 或 iPad；窗口化等 iPad 功能在 iPadOS 上。</li><li>ROM、App 和数据只在设备上，不收集使用统计。按官网隐私政策，ALink Space 自己的运行日志会发到 log.alinkgram.com，16 天后自动删除，不含证书、密码、授权码和 App 里的数据。</li></ul>
+<p>详细说明和下载见 <a href="https://alinkgram.com/zh/space/">ALink Space 官网页面</a>。</p>
+<p>本文作者：ALink Space 的开发者 Chao Zhang。</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
