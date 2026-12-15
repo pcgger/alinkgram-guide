@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>西安户外徒步领队把活动群的照片视频存进家里 NAS：指定聊天自动保存、按聊天和月份归档、内置 Tailscale 在外连回家、NAS 视频直接播放（ALinkgram）</title>
+<meta name="description" content="西安一位业余徒步领队用 iPhone 上的 ALinkgram 把每次活动 Telegram 群里的照片、视频存到家里的 NAS：WebDAV/SMB、一键保存与自动保存、按聊天和月份归档、内置 Tailscale（Pro）、从 NAS 流式播放、把群导出成网页。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/zh-hans-xian-tubu-lingdui-huodongqun-zhaopian-shipin-cun-nas-zidong-baocun-neizhi-tailscale-nas-liushi-bofang-daochu-wangye-alinkgram.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>西安户外徒步领队把活动群的照片视频存进家里 NAS：指定聊天自动保存、按聊天和月份归档、内置 Tailscale 在外连回家、NAS 视频直接播放（ALinkgram）</h1>
+<p>先说明：我是 ALinkgram 的开发者 Chao Zhang，这篇文章介绍的是我自己做的 App。ALinkgram 是一款适用于 iPhone 和 iPad 的非官方第三方 Telegram 客户端，与 Telegram 没有任何关联。你用自己的 Telegram 账号登录，聊天记录与官方 App 保持同步。</p>
+<h2>每次活动一个群，手机空间先吃不消</h2>
+<p>老周（化名）在西安业余带秦岭徒步。每次活动他都会建一个 Telegram 群，队员在群里报名、发集合位置，回程路上再分享一路拍的照片和视频。一个周末下来，一个群里就有几百张图和十几段视频。队员常常过几个月来问：“上次鳌山那段下坡的视频还有吗？”老周家里有一台 NAS，早就想把这些素材集中存过去，可是以前要一张张保存、再一张张上传，太费时间。</p>
+<h2>连上自己的 NAS：WebDAV 或 SMB</h2>
+<p>ALinkgram 可以连接支持 WebDAV 或 SMB 的 NAS，自签名证书也能用（<a href="https://alinkgram.com/zh/#features">功能详解</a>）。连上之后，单条消息或整个聊天都能一键存到 NAS；也可以把 NAS 设为默认存储，文件按聊天和月份归档。老周回头找某次活动的素材，先找群、再找月份就行。</p>
+<h2>指定的群自动保存</h2>
+<p>他把正在进行的活动群设为自动保存：这些聊天里新的照片、视频和文件会自动存到 NAS。活动结束后不用再挨个整理，队员后来补发的照片也会一起进去。</p>
+<h2>在外地也能连回家</h2>
+<p>出差或者在外地带队时，老周也想随时翻出以前的视频给新队员看。ALinkgram 内置 Tailscale，在外也能连回家里的 NAS，不需要另装 App。存在 NAS 上的视频可以直接从 NAS 流式播放，边加载边播放，不用先完整下载到手机上。</p>
+<h2>连不上时先查这几项</h2>
+<p>官网的常见问题里写到：先确认手机和 NAS 在同一个网络，并且允许 ALinkgram 访问本地网络；不在同一个网络时，可以通过 Tailscale 连接（<a href="https://alinkgram.com/zh/#support">常见问题</a>）。老周刚开始配置时就是忘了打开本地网络权限，打开后马上连上了。</p>
+<h2>把整个活动群导出成网页</h2>
+<p>每次活动结束，老周还会把群导出成网页，照片、视频和文件都在里面，直接存到 NAS 上当作这次活动的完整记录。以后写年度总结，用浏览器打开就能按时间顺序看完整个群。</p>
+<h2>哪些属于 Pro</h2>
+<p>按官网说明，部分高级功能属于 ALinkgram Pro：内置 Tailscale 和多个 NAS 都是 Pro 功能，Pro 还解锁无限次 AI、自动广告识别、关键词提醒等。如果只在家里的局域网内使用一台 NAS，可以先从基础的保存和归档用起，需要在外连回家时再看是否开通 Pro。</p>
+<h2>下载与交流</h2>
+<p>ALinkgram 可以在 <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">App Store</a> 下载。使用中有问题或建议，欢迎到社区 <a href="https://t.me/ALinkgram_chat">t.me/ALinkgram_chat</a> 交流。</p>
+<p>再说明一次：ALinkgram 是适用于 iPhone 和 iPad 的非官方第三方 Telegram 客户端，与 Telegram 没有关联。本文作者是它的开发者 Chao Zhang。</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

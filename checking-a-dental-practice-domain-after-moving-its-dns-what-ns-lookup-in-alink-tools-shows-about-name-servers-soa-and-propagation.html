@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checking a dental practice domain after moving its DNS: what NS Lookup in ALink Tools shows about name servers, SOA and propagation</title>
+<meta name="description" content="A part-time IT helper verifies a DNS host change with the NS Lookup tool in ALink Tools: authoritative name servers with IPv4 and IPv6, the SOA record, provider detection, cached TTLs, apex versus subdomain, rate limits and what is sent to the server.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/checking-a-dental-practice-domain-after-moving-its-dns-what-ns-lookup-in-alink-tools-shows-about-name-servers-soa-and-propagation.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Checking a dental practice domain after moving its DNS: what NS Lookup in ALink Tools shows about name servers, SOA and propagation</h1>
+<p>Disclosure: I am Chao Zhang, the developer of ALink Tools, and this post is about a tool on my own site. The details below about how the lookup works and its limits are taken from the tool page.</p>
+<h2>The situation</h2>
+<p>Imagine Dev, who helps a small dental practice with its computers a few hours a month. The practice's domain has used the registrar's default DNS for years. The practice now wants its DNS hosted somewhere with a better dashboard, so Dev creates the zone at the new DNS provider and changes the name servers at the registrar. Then the questions start: has the change gone through, are both new name servers answering, and why does the receptionist's laptop still show the old setup?</p>
+<h2>What the tool shows</h2>
+<p>The <a href="https://tools.alinkgram.com/ns-lookup/">NS Lookup tool in ALink Tools</a> finds the authoritative name servers for a domain, their IPv4 and IPv6 addresses, and the zone's Start of Authority (SOA) record. Dev types the practice's domain, without any page path, and runs the lookup. The result lists:</p>
+<ul><li>the NS set, which shows whether the new provider's name servers are now the ones in charge;</li><li>the A and AAAA addresses of each name server, which helps spot a name server without IPv6;</li><li>the SOA record: primary name server, administrator contact, zone serial number and the refresh, retry and expiry timers;</li><li>a provider detection hint. The page explains that custom "vanity" name servers such as ns1.yourcompany.com can hide the provider, so "not matched" is not necessarily an error.</li></ul>
+<h2>Why the old answer can linger</h2>
+<p>According to the page, the lookup runs on a Cloudflare Worker that queries recursive DNS-over-HTTPS (Cloudflare 1.1.1.1, with Google 8.8.8.8 as fallback). That means a recent NS change at the registrar may still show cached values until the old TTLs expire. The FAQ says old NS records can stay cached at the parent TLD and under the previous TTL, typically from a few minutes up to 48 hours. Dev notes the time of the change and checks again later instead of changing settings back and forth.</p>
+<h2>Two details that save confusion</h2>
+<ul><li><strong>Use the apex domain.</strong> A subdomain like www.example.com usually has no NS records of its own unless it is delegated to a separate zone, so the tool returns none. Enter example.com instead.</li><li><strong>Rate limits.</strong> Each IP address can run about 20 lookups per minute and 200 per hour, counted separately in each Cloudflare data center, so the limit is approximate. That is plenty for checking one domain.</li></ul>
+<h2>What leaves your browser</h2>
+<p>Unlike browser-side converters such as HEIC to PNG, this tool needs a server. The page states that what you type is sent to the site's Cloudflare function and from there to the public DNS services it names, that it is not stored in a database or logged on purpose, and that Cloudflare keeps its standard short-lived request logs. For a public domain name that is usually fine, but it is good to know.</p>
+<h2>Next checks after the NS change</h2>
+<p>Once the delegation looks right, Dev uses <a href="https://tools.alinkgram.com/dns-lookup/">DNS Lookup</a> to confirm that the MX and A records were copied correctly to the new zone, the <a href="https://tools.alinkgram.com/dns-propagation/">DNS Propagation Checker</a> to compare answers across public resolvers, and <a href="https://tools.alinkgram.com/whois-lookup/">Whois Lookup</a> to confirm the registrar shows the new name servers. If the practice later enables DNSSEC, the <a href="https://tools.alinkgram.com/dnssec-checker/">DNSSEC Checker</a> is the next stop. All the other webmaster utilities are on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
