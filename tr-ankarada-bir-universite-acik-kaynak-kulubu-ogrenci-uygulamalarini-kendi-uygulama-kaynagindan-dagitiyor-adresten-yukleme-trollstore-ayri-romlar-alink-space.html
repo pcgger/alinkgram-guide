@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ankara’da bir üniversite açık kaynak kulübü öğrenci uygulamalarını kendi uygulama kaynağıyla paylaşıyor: Uygulamalar sayfası, adresten yükleme, TrollStore ve ayrı ROM’lar (ALink Space)</title>
+<meta name="description" content="Ankara’daki bir üniversitenin açık kaynak kulübü, üyelerin yaptığı iOS uygulamalarını ALink Space 1.0.4 ile nasıl deniyor: kulübün kendi uygulama kaynağı, Uygulamalar sayfası, Adresten yükleyin, TrollStore ile imzalama, her proje için ayrı ROM ve gizlilik politikasında yazanlar.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/tr-ankarada-bir-universite-acik-kaynak-kulubu-ogrenci-uygulamalarini-kendi-uygulama-kaynagindan-dagitiyor-adresten-yukleme-trollstore-ayri-romlar-alink-space.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Ankara’da bir üniversite açık kaynak kulübü öğrenci uygulamalarını kendi uygulama kaynağıyla paylaşıyor: Uygulamalar sayfası, adresten yükleme, TrollStore ve ayrı ROM’lar (ALink Space)</h1>
+<p>Açıklama: ALink Space uygulamasının geliştiricisiyim, Chao Zhang, ve kendi uygulamam hakkında yazıyorum. Özellikler, gereksinimler ve sınırlar hakkındaki her şey <a href="https://alinkgram.com/tr/space/">alinkgram.com/tr/space/</a> sayfasından alındı.</p>
+<h2>Kulübün dönem sonu sorunu</h2>
+<p>Ankara’daki bir üniversitenin açık kaynak kulübünde her dönem sonunda öğrenciler küçük iOS uygulamaları gösterir: yemekhane menüsü, ders programı, kampüs servis saatleri. Hepsinin kaynak kodu kulübün açık depolarında durur. Kulüp başkanı Deniz’in derdi şuydu: jüri üyeleri bu uygulamaları nasıl kolayca deneyecek?</p>
+<p>Deniz, kulübün eski iPad’inde ALink Space kullanmaya karar verdi. ALink Space, iOS uygulamalarını iPhone ve iPad’de ROM’lar içinde çalıştırır. Her ROM, kendi Ana Ekranı, uygulamaları ve verileriyle ayrı bir cihazdır. Sanal makine değildir: uygulamalar cihazda yerel olarak çalışır.</p>
+<h2>Kulübün kendi uygulama kaynağı</h2>
+<p>Öğrenciler projelerini derleyip şifrelenmemiş .ipa paketleri olarak kulübün sunucusuna koyuyor. Deniz bunları listeleyen bir uygulama kaynağı hazırladı ve ALink Space’e ekledi.</p>
+<p>Gizlilik politikası bu kısmı açıkça anlatıyor: “Uygulamalar” sayfasını açtığınızda ALink Space, eklediğiniz uygulama kaynaklarını, alinkgram.com üzerindeki ALink kaynağını ve bunların listelediği simgeleri doğrudan kendi adreslerinden indirir. Bir uygulamayı edindiğinizde paket, doğrudan kaynakta yazan adresten indirilir. Kullanım koşullarına göre eklenen kaynaklar kendi sahipleri tarafından işletilir; bu örnekte kaynağın sahibi kulübün kendisi.</p>
+<h2>Tek bir proje için: Adresten yükleyin</h2>
+<p>Bazen bir öğrenci son dakikada yeni bir derleme gönderir. O zaman Deniz kaynağı güncellemeyi beklemiyor: <strong>Adresten yükleyin</strong> seçeneğine paketin adresini yazıyor, ALink Space paketi indirip yüklüyor. Elinde dosya varsa <strong>Dosyalar’dan içe aktarın</strong> ile .ipa’yı seçmek de mümkün.</p>
+<h2>TrollStore ile imzalama</h2>
+<p>Kulübün iPad’inde TrollStore kullanılabiliyor. Sayfadaki üç imzalama yolundan (kişisel Apple ID, geliştirici sertifikası, TrollStore) bunu seçti; kurulum bittikten sonra uygulamalar uygulama içinde otomatik imzalanıyor. Geçerlilik süresi ve diğer sınırlar seçilen yöntemin kurallarına bağlı.</p>
+<h2>Her proje için ayrı ROM</h2>
+<p>Deniz her projeye bir ROM açtı ve ROM’a projenin adını verdi. Böylece bir uygulamanın verisi diğerine karışmıyor; jüri bir ROM’dan çıkıp diğerine geçince temiz bir cihaz görüyor. Sunumlardan önce her ROM’un anlık görüntüsünü alıyor, gösteriden sonra o ana dönüyor. iPad’de uygulamalar pencerelerde açıldığı için jüri iki projeyi yan yana karşılaştırabiliyor.</p>
+<h2>Dürüst olalım</h2>
+<ul><li>ALink Space hiçbir uygulama sunmaz. Kulüp yalnızca öğrencilerin kendi yaptığı, kullanma hakkı olan paketleri yüklüyor.</li><li>Bazı uygulamalar düzgün çalışmaz; App Store’dan indirilen şifreli uygulamalar çalışamaz.</li><li>iOS 15 veya üzeri gerekir; pencereler gibi iPad özellikleri iPadOS’tadır.</li><li>Lisans cihaza bağlıdır ve ALink Space’in Ayarlar bölümünden alınır.</li><li>Uygulama cihazın kendisine yüklendiğinde ALink Space lisans sunucusundan bir yükleme manifestosu ister; istekte yalnızca Bundle ID ve sürüm bulunur, sunucu bunları saklamaz ve paketin kendisi cihazdan çıkmaz.</li><li>Gizlilik politikasına göre ALink Space’in çalışma günlüğü log.alinkgram.com’a gönderilir ve 16 gün sonra silinir; sertifika, parola, lisans kodu veya uygulama verisi içermez.</li></ul>
+<p>İndirme ve ayrıntılar için <a href="https://alinkgram.com/tr/space/">ALink Space</a> sayfasına bakabilirsiniz.</p>
+<p>Bu yazıyı ALink Space’in geliştiricisi Chao Zhang yazdı.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
