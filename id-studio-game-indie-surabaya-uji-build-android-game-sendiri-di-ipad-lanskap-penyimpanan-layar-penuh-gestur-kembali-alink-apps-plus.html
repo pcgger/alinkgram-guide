@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio game indie di Surabaya menguji build Android game buatannya sendiri di iPad: lanskap, penyimpanan yang bisa diatur, layar penuh, gestur kembali dan batasannya (ALink Apps+ 1.2.5)</title>
+<meta name="description" content="Dua pengembang game indie di Surabaya memasang ALink Apps+ 1.2.5 di iPad kantor dengan tanda tangan akun developer untuk mencoba APK game Android buatan mereka: putar otomatis, penyimpanan yang bisa diatur, layar penuh, tombol dan gestur Android, serta batasan yang jujur.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/id-studio-game-indie-surabaya-uji-build-android-game-sendiri-di-ipad-lanskap-penyimpanan-layar-penuh-gestur-kembali-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Studio game indie di Surabaya menguji build Android game buatannya sendiri di iPad: lanskap, penyimpanan yang bisa diatur, layar penuh, gestur kembali dan batasannya (ALink Apps+ 1.2.5)</h1>
+<p>Pengungkapan: saya pengembang ALink Apps+, Chao Zhang, dan tulisan ini tentang app saya sendiri. Fitur, persyaratan, dan batasan di bawah hanya diambil dari halaman resminya: <a href="https://alinkgram.com/id/apps/plus/">alinkgram.com/id/apps/plus/</a>.</p>
+<h2>Situasinya</h2>
+<p>Raka dan Sinta menjalankan studio game kecil di Surabaya. Game pertama mereka adalah puzzle lanskap untuk Android, dan file APK-nya tentu milik mereka sendiri. Penguji di kantor punya iPad, tetapi tidak punya tablet Android yang layarnya sebesar itu. Mereka ingin melihat bagaimana tata letak lanskap dan ukuran tombol game terasa di layar besar sebelum rilis berikutnya.</p>
+<p>Karena iPad kantor tidak bisa memakai TrollStore, mereka memilih jalur tanda tangan dengan akun Apple Developer milik studio.</p>
+<h2>Pemasangan dengan akun developer</h2>
+<p>ALink Apps+ 1.2.5 adalah app terpisah dengan ikon ungu, paketnya sekitar 550 MB, dan butuh iOS 15 atau lebih baru. Langkah yang mereka ikuti dari halaman resmi:</p>
+<ol>
+<li>Menambahkan iPad ke daftar perangkat akun developer (UDID).</li>
+<li>Di developer.apple.com, bagian Certificates, Identifiers &amp; Profiles › Identifiers, mencentang Extended Virtual Addressing dan Increased Memory Limit untuk App ID yang dipakai, lalu menyimpan.</li>
+<li>Membuat provisioning profile baru untuk App ID itu dan memakainya di alat tanda tangan.</li>
+<li>Menandatangani dan memasang paket. Tanda tangan berlaku setahun, jadi tidak perlu diulang setiap minggu.</li>
+</ol>
+<p>Platform Android memerlukan lisensi yang diambil di dalam app atau diaktifkan dengan kode aktivasi; lisensi hanya berlaku di perangkat itu, dan tidak perlu membuat akun.</p>
+<h2>Yang mereka uji</h2>
+<ul><li><strong>Putar otomatis dan iPad</strong>: Game lanskap ikut berputar bersama perangkat, dan di iPad tampilannya menyesuaikan layar yang lebih besar. Di sinilah Sinta menemukan dua tombol menu yang terlalu kecil.</li><li><strong>Layar penuh</strong>: Game memenuhi layar sambil menghindari notch dan Dynamic Island; waktu dan ikon status iOS tetap terlihat di atas, dengan bilah atas dan bawah tembus pandang.</li><li><strong>Penyimpanan yang bisa diatur</strong>: Data level dan aset game cukup besar, jadi Raka memperbesar ukuran penyimpanan Android di Pengaturan.</li><li><strong>Tombol dan gestur</strong>: Tombol Kembali, Beranda, dan Terbaru ada di bawah. Di Terbaru, app di latar belakang bisa ditutup satu per satu atau sekaligus. Geser dari tepi kiri atau kanan untuk kembali, dengan lengkung yang mengikuti jari.</li><li><strong>Papan klip bersama</strong>: Pesan error dari game disalin di Android lalu ditempel ke catatan bug di iOS.</li></ul>
+<p>Ada juga terminal Linux di dalam app; Raka memakainya sebentar untuk melihat-lihat, tetapi pengujian utamanya tetap game.</p>
+<h2>Batasan yang perlu diketahui</h2>
+<ul><li>Tanpa TrollStore, tidak ada terjemahan ke kode asli perangkat, jadi berjalan lebih lambat daripada dengan TrollStore. Untuk game puzzle mereka ini masih cukup, tetapi pengukuran performa tetap dilakukan di ponsel Android sungguhan.</li><li>Tanpa dua kapabilitas di atas, app Android berjalan dalam mode kompatibilitas: lebih lambat dan dengan memori lebih sedikit. Apple ID pribadi juga memakai mode ini, dan tanda tangannya kedaluwarsa setelah 7 hari.</li><li>TrollStore hanya bisa dipakai di versi iOS yang didukungnya.</li><li>Statistik penggunaan dan laporan crash bisa dimatikan di Pengaturan dan tidak pernah memuat apa yang Anda ketik, nama file, atau perintah.</li><li>Pasang hanya APK yang memang Anda punya haknya, seperti build game sendiri.</li></ul>
+<p>Pertanyaan: support@alinkgram.com atau grup Telegram <a href="https://t.me/ALinkApps_chat">t.me/ALinkApps_chat</a>.</p>
+<p>Ditulis oleh pengembang ALink Apps+, Chao Zhang.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

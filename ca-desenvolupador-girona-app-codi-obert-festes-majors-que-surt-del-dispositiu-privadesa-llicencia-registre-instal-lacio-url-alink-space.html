@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un desenvolupador de Girona prova la seva app de codi obert de festes majors en una ROM i abans revisa què surt del dispositiu: privadesa, llicència, registre i instal·lació des d’una URL (ALink Space 1.0.3)</title>
+<meta name="description" content="Un desenvolupador de Girona fa servir ALink Space 1.0.3 per provar la seva app de codi obert d’agenda de festes majors en ROM separades, però primer comprova què es queda al dispositiu i quan es connecta a internet: llicència, signatura, instal·lació des d’una URL i registre d’execució.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/ca-desenvolupador-girona-app-codi-obert-festes-majors-que-surt-del-dispositiu-privadesa-llicencia-registre-instal-lacio-url-alink-space.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Un desenvolupador de Girona prova la seva app de codi obert de festes majors en una ROM i abans revisa què surt del dispositiu: privadesa, llicència, registre i instal·lació des d’una URL (ALink Space 1.0.3)</h1>
+<p>Transparència: soc Chao Zhang, el desenvolupador d’ALink Space, i aquest text parla de la meva pròpia app. Les funcions, els límits i el que es diu sobre privadesa surten només de la pàgina oficial: <a href="https://alinkgram.com/ca/space/">alinkgram.com/ca/space/</a>.</p>
+<h2>La situació</h2>
+<p>En Jordi és desenvolupador a Girona i, als vespres, manté una app de codi obert amb l’agenda de les festes majors de les comarques gironines. Abans de cada estiu vol provar-la en diversos escenaris sense omplir el seu iPhone de proves. Però abans d’instal·lar cap eina nova sempre es llegeix la política de privadesa.</p>
+<p>ALink Space executa apps d’iOS dins de ROM. Cada ROM és un dispositiu independent, amb la seva pròpia pantalla d’inici, les seves apps i dades. No és una màquina virtual: les apps s’executen de manera nativa al dispositiu.</p>
+<h2>Què es queda al dispositiu</h2>
+<p>Segons la pàgina, les ROM, les apps instal·lades, les seves dades, les captures, les instantànies i els ajustos que configures (nom, model, ubicació virtual, servidor intermediari, fus horari) es queden al dispositiu i no es pugen. Els certificats de signatura que importes es guarden al clauer del sistema. ALink Space no recull estadístiques d’ús, no mostra anuncis i no llegeix les dades de les apps de les ROM.</p>
+<h2>Quan es connecta a internet</h2>
+<p>En Jordi s’apunta els casos que descriu la pàgina:</p>
+<ul><li><strong>Llicència</strong>: per comprovar-la, envia una clau pública generada al dispositiu, el codi de llicència i la versió de l’app. El servidor registra l’interval de xarxa (la primera part de l’adreça IP) i l’hora, només per evitar abusos. La llicència està lligada al dispositiu i s’obté a Configuració.</li><li><strong>Signatura amb Apple ID</strong>: es comunica directament amb els servidors d’Apple; la contrasenya no passa per ALink Space.</li><li><strong>Instal·lació a aquest dispositiu</strong>: demana al servidor de llicències un manifest d’instal·lació amb el Bundle ID i la versió; el paquet no surt mai del dispositiu.</li><li><strong>Registre d’execució</strong>: s’envia automàticament a log.alinkgram.com i s’esborra al cap de 16 dies. Hi consten coses com la instal·lació, la signatura, els Bundle ID de les apps obertes, noms de fitxers triats i errors, però no certificats, contrasenyes, codis de llicència ni dades de les apps.</li></ul>
+<h2>Instal·lar des d’una URL</h2>
+<p>El servidor d’integració contínua del projecte publica un .ipa sense xifrar a cada compilació. En Jordi fa servir «Instal·la des d’una URL»: introdueix l’adreça del paquet i ALink Space el baixa directament d’allà i l’instal·la a la ROM, signat automàticament amb el mètode que ha configurat (Apple ID personal, certificat de desenvolupador o TrollStore).</p>
+<h2>Dues ROM, dues festes</h2>
+<p>Crea una ROM amb la data posada al 14 d’agost per provar l’avís de les festes de l’endemà, i una altra amb una ubicació virtual al centre d’Olot per comprovar el filtre per poble. La mateixa app a cada ROM conserva les seves dades. Abans de cada canvi gran fa una instantània, i al final de la temporada exporta la ROM a un fitxer com a còpia de seguretat.</p>
+<h2>Siguem sincers</h2>
+<ul><li>No totes les apps funcionen correctament, i les apps xifrades baixades de l’App Store no es poden executar.</li><li>ALink Space no ofereix cap app: només s’hi instal·len paquets sense xifrar que tens dret a fer servir.</li><li>La caducitat i els altres límits depenen de les regles de la manera de signar.</li><li>Les funcions d’iPad, com les finestres, són a iPadOS.</li></ul>
+<p>ALink Space 1.0.3 es baixa des de la pàgina oficial i necessita iOS 15 o posterior. Dubtes: support@alinkgram.com.</p>
+<p>Escrit pel desenvolupador d’ALink Space, Chao Zhang.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
