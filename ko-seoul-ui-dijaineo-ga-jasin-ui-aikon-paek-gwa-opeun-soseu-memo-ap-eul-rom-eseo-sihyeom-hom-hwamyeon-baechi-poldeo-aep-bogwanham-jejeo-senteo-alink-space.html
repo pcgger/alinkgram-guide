@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서울의 UI 디자이너가 직접 만든 아이콘 팩과 오픈 소스 메모 앱을 ROM에서 시험해 보다: 홈 화면 자유 배치, 폴더와 앱 보관함, 제어 센터 (ALink Space 1.0.6)</title>
+<meta name="description" content="ALink Space 1.0.6 실제 사용 예: 디자이너가 직접 빌드한 오픈 소스 메모 앱을 ROM에 설치하고, 직접 만든 아이콘 팩을 .zip으로 가져와 홈 화면을 꾸며 보는 과정과 한계.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/ko-seoul-ui-dijaineo-ga-jasin-ui-aikon-paek-gwa-opeun-soseu-memo-ap-eul-rom-eseo-sihyeom-hom-hwamyeon-baechi-poldeo-aep-bogwanham-jejeo-senteo-alink-space.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>서울의 UI 디자이너가 직접 만든 아이콘 팩과 오픈 소스 메모 앱을 ROM에서 시험해 보다: 홈 화면 자유 배치, 폴더와 앱 보관함, 제어 센터 (ALink Space 1.0.6)</h1>
+<p>먼저 밝혀 둡니다. 저는 ALink Space 개발자 Chao Zhang입니다. 이 글은 제가 만든 앱에 관한 것입니다. 기능, 설치, 한계에 관한 내용은 모두 <a href="https://alinkgram.com/ko/space/">ALink Space 페이지</a>를 근거로 했습니다.</p>
+<h2>상황</h2>
+<p>지윤 씨(가명)는 서울 성수동의 작은 스튜디오에서 일하는 UI 디자이너입니다. 퇴근 후에는 취미로 iOS용 아이콘 팩을 그리고, 오픈 소스 메모 앱을 소스에서 직접 빌드해 쓰고 있습니다. 문제는 새 아이콘을 시험할 때마다 자기 iPhone의 홈 화면을 뒤집어엎어야 한다는 점이었습니다. 출근 전에 원래대로 돌려놓지 못한 날도 많았습니다.</p>
+<h2>ALink Space란</h2>
+<p>ALink Space는 iPhone과 iPad에서 iOS 앱을 ROM 단위로 실행합니다. ROM마다 홈 화면, 앱, 데이터가 따로 있는 별개의 기기입니다. 페이지에 적힌 대로 가상 머신이 아닙니다. 앱은 기기에서 직접, 네이티브로 실행됩니다. 현재 버전은 1.0.6이고 iOS 15 이상이 필요합니다.</p>
+<h2>시험용 ROM 하나</h2>
+<p>지윤 씨는 '아이콘 테스트'라는 ROM을 하나 만들었습니다. 새 기기를 하나 받은 것과 같아서, 여기서 무엇을 바꿔도 본래 iPhone의 홈 화면은 그대로입니다.</p>
+<p><a href="https://alinkgram.com/ko/space/#features">기능</a> 섹션에 나온 것 중 그녀가 쓴 것은 이렇습니다.</p>
+<ul><li><strong>홈 화면 자유 배치:</strong> 아이콘을 빈칸을 포함해 아무 곳에나 둘 수 있어서, 여백을 살린 배치를 시험해 봤습니다.</li><li><strong>폴더와 앱 보관함:</strong> 폴더 안에서 아이콘이 작게 보일 때 어떻게 보이는지, 앱 보관함에서는 어떤지 확인했습니다.</li><li><strong>사용자 아이콘 팩:</strong> 직접 만든 아이콘 팩을 .zip으로 가져와 ROM 안의 앱 아이콘을 바꿨습니다.</li><li><strong>제어 센터와 알림:</strong> ROM마다 제어 센터와 알림이 따로 있습니다. 메모 앱의 알림 배너에 새 아이콘이 어떻게 나오는지도 봤습니다.</li><li><strong>파일 앱:</strong> ROM마다 자체 파일 앱이 있어서 아이콘 팩 .zip을 여기에 넣어 두었습니다.</li></ul>
+<h2>설치</h2>
+<p><a href="https://alinkgram.com/ko/space/#install">설치</a> 섹션에 따르면 ALink Space는 어떤 앱도 제공하지 않습니다. 사용할 권리가 있는 암호화되지 않은 패키지만 설치합니다. 지윤 씨는 직접 빌드한 메모 앱의 .ipa를 파일에서 골라 ROM에 설치했습니다. 서명은 개인 Apple ID, 개발자 인증서, TrollStore 중 하나를 고르면 되고, 한 번 설정하면 앱 안에서 자동으로 서명됩니다. 그녀는 개인 Apple ID를 쓰기 때문에 유효 기간이 그 방식의 규칙을 따른다는 점을 기억해 둡니다.</p>
+<h2>스냅샷</h2>
+<p>마음에 드는 배치가 나오면 ROM 스냅샷을 찍어 둡니다. 다음 버전의 아이콘을 시험하다가 엉망이 되면 그 스냅샷으로 돌아갑니다.</p>
+<h2>라이선스와 개인정보</h2>
+<p>라이선스는 기기에 묶이며, 받은 뒤에는 그 기기에서 만료되지 않습니다. ALink Space의 Settings에서 받습니다. 페이지에는 ROM, 앱, 데이터가 기기에 남는다고 되어 있습니다. 개인정보 처리방침에는 ALink Space 자체의 실행 로그가 log.alinkgram.com으로 자동 전송되고 16일 뒤 삭제된다는 내용도 있으며, 여기에는 인증서, 비밀번호, 라이선스 코드, 앱 데이터가 포함되지 않습니다.</p>
+<h2>한계</h2>
+<ul><li>모든 앱이 제대로 작동하지는 않습니다.</li><li>App Store에서 받은 암호화된 앱은 실행할 수 없습니다.</li><li>유효 기간 등 서명 관련 제한은 서명 방식의 규칙을 따릅니다.</li></ul>
+<p>문의는 support@alinkgram.com으로, ALink Space를 쓴다고 적어 보내 주세요. 자세한 내용: <a href="https://alinkgram.com/ko/space/">ALink Space</a>.</p>
+<p>글쓴이: ALink Space 개발자 Chao Zhang.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
