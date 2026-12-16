@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>桃園開發者的使用教學 App 依機型顯示不同說明：每個 ROM 自訂裝置名稱和機型，搭配「檔案」App、Dock 與快照逐一檢查（ALink Space）</title>
+<meta name="description" content="一位桃園的獨立開發者用 ALink Space 檢查自己的使用教學 App 會不會依機型顯示正確的說明：每個 ROM 設定不同的裝置名稱和機型，從「檔案」匯入自己的 .ipa，用快照重來，在 iPad 視窗和 Dock 間切換，並照官網寫清安裝方式與限制。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/zh-hant-taoyuan-kaifazhe-de-shiyong-jiaoxue-app-yi-jixing-xianshi-butong-shuoming-mei-ge-rom-zi-ding-zhuangzhi-mingcheng-he-jixing-wenjian-app-dock-kuaizhao-alink-space.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>桃園開發者的使用教學 App 依機型顯示不同說明：每個 ROM 自訂裝置名稱和機型，搭配「檔案」App、Dock 與快照逐一檢查（ALink Space）</h1>
+<p>先說清楚：我是 ALink Space 的開發者 Chao Zhang，這篇寫的是我自己的 App。以下的功能、安裝方式和限制，都取自 <a href="https://alinkgram.com/zh-hant/space/">ALink Space 官網頁面</a>，目前頁面上的版本是 1.0.5，需要 iOS 15 或更新版本。</p>
+<h2>一個「看機型說話」的 App</h2>
+<p>小魏（化名）在桃園做獨立開發，作品是一個給長輩用的手機使用教學 App。App 會讀取裝置回報的機型，顯示對應的說明：有實體 Home 鍵的舊機型，教「按兩下 Home 鍵」；全螢幕的新機型，則教「從底部往上滑」。程式是他自己寫的，安裝檔也是自己編譯的。</p>
+<p>問題在於，他手邊只有一支 iPhone 和一台 iPad，每次改說明文字，都沒辦法確認別的機型看到的是哪一段。</p>
+<h2>每個 ROM 一個機型</h2>
+<p>ALink Space 在 iPhone 和 iPad 上以 ROM 的方式執行 iOS App。每個 ROM 是一台獨立的裝置，有自己的主畫面、App 和資料。官網寫得很清楚：這不是虛擬機器，不模擬硬體，App 在你的裝置上原生執行。</p>
+<p>在<a href="https://alinkgram.com/zh-hant/space/#environment">裝置環境</a>裡，「裝置名稱和機型」這一項可以為 ROM 取名字，並選擇它顯示的機型。小魏建了三個 ROM，名稱就照機型取，各自選一個不同的機型。這些設定只對該 ROM 裡的 App 生效，不會更改他裝置本身的設定。</p>
+<p>要說清楚的是：改的是 ROM 顯示給 App 的機型，螢幕大小和硬體仍然是他手上那台裝置。所以他只拿這個來檢查「哪段說明會出現」，版面還是在實機上看。</p>
+<h2>安裝和重來</h2>
+<p>ALink Space 不提供任何 App，只能安裝自己有權使用、未加密的安裝檔。小魏從「檔案」匯入自己的 .ipa，裝進每個 ROM。簽署方式三選一：個人 Apple ID 自行簽署、開發者憑證或 TrollStore；他用 TrollStore，設定好之後 App 內會自動簽署。</p>
+<p>教學 App 會記住使用者看到哪一課。為了每次都從最前面的課程開始檢查，他在裝好、還沒打開前為每個 ROM 拍快照，檢查完回到快照即可。改了說明文字、重新編譯之後，他再從「檔案」匯入新的 .ipa，三個 ROM 各裝一次，照同樣的順序走一遍：打開 App、看開頭那頁出現的是哪一種操作說明、記下結果。這樣一輪不用十分鐘，比借三支不同的手機輕鬆得多。</p>
+<h2>在 iPad 上切換</h2>
+<p>在 iPad 上，ROM 裡的 App 可以開在視窗裡。小魏把教學 App 和 ROM 內建的「檔案」App 並排，一邊看畫面，一邊打開 App 匯出的檢查紀錄。Dock 上有固定的 App、最近使用的 App 和 App 資源庫，切換很快；整理主畫面時拖移圖示，每一步都能還原和重做。</p>
+<h2>實話實說</h2>
+<ul><li>不是每個 App 都能正常執行；從 App Store 下載的加密 App 無法執行。</li><li>有效期限等限制依你所用簽署方式的規則而定。</li><li>授權與裝置綁定，在 ALink Space 的設定裡領取。</li><li>機型設定只影響 ROM 裡的 App 讀到的資訊，不會讓 iPad 變成另一台手機；觸控手勢、相機等硬體行為，仍要在對應的實機上確認。</li><li>隱私：ROM、App 和資料只留在裝置上，不收集使用統計；為了排除問題，ALink Space 會把自己的執行紀錄送到 log.alinkgram.com，16 天後刪除。執行紀錄會包含 App 自己輸出的除錯資訊，所以他在測試版裡不輸出長輩的個人資料。</li></ul>
+<p>我是 ALink Space 的開發者 Chao Zhang，有問題可以寫信到 support@alinkgram.com。</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
