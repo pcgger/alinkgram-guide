@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Una fotógrafa de bodas en Guadalajara guarda en su NAS los archivos que le mandan sus clientes por Telegram: WebDAV, guardado automático por chat y Tailscale integrado (ALinkgram)</title>
+<meta name="description" content="Ejemplo práctico de ALinkgram en iPhone y iPad: una fotógrafa guarda en su NAS las fotos, videos y documentos que llegan por Telegram, organizados por chat y mes, y se conecta a su casa con Tailscale integrado.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/es-mx-fotografa-de-bodas-en-guadalajara-guarda-los-archivos-de-sus-clientes-en-su-nas-desde-telegram-webdav-guardado-automatico-tailscale-integrado-alinkgram.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Una fotógrafa de bodas en Guadalajara guarda en su NAS los archivos que le mandan sus clientes por Telegram: WebDAV, guardado automático por chat y Tailscale integrado (ALinkgram)</h1>
+<p>Aclaración desde el principio: soy el desarrollador, Chao Zhang, y este texto trata de mi propia app. ALinkgram es un cliente de Telegram de terceros no oficial para iPhone y iPad y no está afiliado a Telegram. Inicias sesión con tu propia cuenta de Telegram y tus chats se mantienen sincronizados con las apps oficiales. Todo lo que describo aparece en las <a href="https://alinkgram.com/es/#features">funciones de ALinkgram</a> y en la sección de <a href="https://alinkgram.com/es/#support">soporte</a> de alinkgram.com.</p>
+<h2>La situación</h2>
+<p>Daniela (nombre cambiado) es fotógrafa de bodas y XV años en Guadalajara. Antes de cada evento, las familias le mandan por Telegram fotos de referencia, la lista de invitados en PDF, videos del salón y, después del evento, a veces sus propias fotos para incluirlas en el álbum. En su casa tiene un NAS donde guarda todo el trabajo, pero bajar cada archivo del teléfono y subirlo al NAS le quitaba tiempo cada semana.</p>
+<h2>Conectar el NAS</h2>
+<p>ALinkgram se conecta a un NAS por WebDAV o SMB y acepta certificados autofirmados, que es justo lo que tiene configurado Daniela. Desde ahí puede:</p>
+<ul><li><strong>Guardar en un toque</strong> un mensaje o un chat completo.</li><li><strong>Usar el NAS como almacenamiento predeterminado</strong>, con los archivos ordenados por chat y por mes. Así cada familia tiene su carpeta y cada mes su subcarpeta.</li><li><strong>Guardar automáticamente</strong> las nuevas fotos, videos y archivos de los chats que ella elige. Activó esto en los chats de las bodas que tiene en curso.</li><li><strong>Ver los videos guardados directamente desde el NAS</strong>, que se reproducen mientras cargan.</li></ul>
+<h2>Desde fuera de casa</h2>
+<p>Daniela pasa los fines de semana en salones y haciendas. Con Tailscale integrado, ALinkgram llega al NAS de su casa desde cualquier lugar sin instalar otra app. En la boda puede abrir el video del recorrido del salón que le mandó la familia hace dos meses, aunque ya no esté en el teléfono.</p>
+<h2>Si algo no conecta</h2>
+<p>La sección de soporte del sitio recomienda revisar que el teléfono y el NAS estén en la misma red y que ALinkgram tenga permiso de acceso a la red local; fuera de casa, usar Tailscale. A Daniela le pasó lo del permiso de red local la primera semana.</p>
+<h2>En el iPad</h2>
+<p>Para revisar con calma, usa el iPad en vista dividida: la lista de chats a un lado y el chat abierto al otro.</p>
+<h2>Lo que hay que saber</h2>
+<ul><li>Tailscale integrado y conectar varios NAS son funciones de ALinkgram Pro, igual que la IA sin límite, la detección automática de anuncios y las alertas por palabra clave. Un NAS por WebDAV o SMB funciona sin Pro.</li><li>Las fotos de los invitados son datos personales; Daniela le dice a cada familia dónde se guardan y cuándo las borra.</li><li>El guardado automático guarda todo lo nuevo del chat, también lo que no necesita. Conviene activarlo sólo en los chats de trabajo.</li></ul>
+<p>ALinkgram está en la <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">App Store</a>. Si tienes preguntas, escríbeme en el <a href="https://t.me/ALinkgram_chat">grupo de soporte en Telegram</a>.</p>
+<p>Divulgación: este artículo lo escribió Chao Zhang, desarrollador de ALinkgram.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

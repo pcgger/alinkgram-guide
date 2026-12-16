@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un nonno a Bologna gioca a scacchi con un’app Android open source sull’iPad: rotazione automatica, tasti Android e app recenti, firma con account sviluppatore (ALink Apps+ 1.2.6)</title>
+<meta name="description" content="Esempio pratico di ALink Apps+ 1.2.6: il nipote installa sull’iPad del nonno un’app Android di scacchi open source (APK) firmando con il proprio account sviluppatore; rotazione, schermo intero, tasti Android e limiti.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/it-un-nonno-a-bologna-gioca-a-scacchi-con-un-app-android-open-source-sull-ipad-orizzontale-tasti-android-recenti-e-firma-sviluppatore-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Un nonno a Bologna gioca a scacchi con un’app Android open source sull’iPad: rotazione automatica, tasti Android e app recenti, firma con account sviluppatore (ALink Apps+ 1.2.6)</h1>
+<p>Lo dico subito: sono lo sviluppatore, Chao Zhang, e questo articolo parla della mia app. Tutte le informazioni su funzioni, installazione e limiti vengono dalla <a href="https://alinkgram.com/it/apps/plus/">pagina di ALink Apps+</a>.</p>
+<h2>La situazione</h2>
+<p>Giorgio (nome di fantasia) ha settantotto anni, vive a Bologna e per anni ha giocato a scacchi su un vecchio tablet Android con un’app open source che conosce a memoria: analisi delle partite, esercizi e una raccolta di aperture salvata da lui. Il tablet si è rotto e la famiglia gli ha regalato un iPad. Il nipote Luca, che fa lo sviluppatore, ha scaricato l’APK pubblicato dal progetto stesso, la cui licenza open source ne consente l’uso.</p>
+<h2>Cos’è ALink Apps+</h2>
+<p>Secondo la pagina, ALink Apps+ è l’edizione di ALink Apps distribuita dal nostro sito. Installa app Android su iPhone e iPad a partire dagli APK che hai, e include un terminale Linux. La versione attuale è la 1.2.6, circa 555 MB, e richiede iOS 15 o successivo. È un’app separata con l’icona viola; le nuove versioni escono sul sito, non sull’App Store.</p>
+<h2>Installazione con firma sviluppatore</h2>
+<p>L’iPad di Giorgio non può usare TrollStore. Tra i <a href="https://alinkgram.com/it/apps/plus/#install">tre modi di installazione</a>, Luca ha scelto la firma con il suo account Apple Developer, che aveva già per lavoro:</p>
+<ol>
+<li>Ha aggiunto l’UDID dell’iPad all’elenco dispositivi del suo account.</li>
+<li>Su developer.apple.com, in Certificates, Identifiers &amp; Profiles › Identifiers, ha attivato per il suo App ID Extended Virtual Addressing e Increased Memory Limit.</li>
+<li>Ha creato un nuovo profilo di provisioning per quell’App ID e l’ha usato nel suo strumento di firma.</li>
+<li>Ha installato il pacchetto e poi, dentro ALink Apps+, l’APK degli scacchi.</li>
+</ol>
+<p>La firma dura un anno, quindi Giorgio non deve chiamare il nipote ogni settimana. La pagina avverte però che senza TrollStore non c’è la traduzione nel codice del dispositivo, quindi tutto gira più lentamente; per una partita a scacchi la differenza non si nota molto.</p>
+<h2>Cosa usa Giorgio</h2>
+<p>Dalle <a href="https://alinkgram.com/it/apps/plus/#features">funzioni</a>:</p>
+<ul><li><strong>Rotazione automatica e iPad:</strong> gioca con l’iPad in orizzontale e la scacchiera si adatta allo schermo più grande.</li><li><strong>Schermo intero:</strong> l’app occupa tutto lo schermo; in alto restano l’ora e le icone di stato di iOS.</li><li><strong>Tasti Android e app recenti:</strong> in basso ci sono Indietro, Home e Recenti, come sul vecchio tablet. In Recenti può chiudere l’app se si blocca.</li><li><strong>Spazio di archiviazione regolabile:</strong> Luca ha aumentato un po’ lo spazio Android nelle Impostazioni per la raccolta di partite.</li></ul>
+<h2>Licenza e privacy</h2>
+<p>La piattaforma Android richiede una licenza, da ottenere nell’app o attivare con un codice; una volta ottenuta non scade e funziona su quel dispositivo. Secondo la pagina, ciò che scrivi, i tuoi file e i dati delle app restano sul dispositivo; statistiche d’uso e rapporti sugli arresti si possono disattivare nelle Impostazioni.</p>
+<h2>Limiti</h2>
+<ul><li>Non tutte le app Android funzionano allo stesso modo; Luca ha provato l’app per qualche giorno prima di consegnare l’iPad.</li><li>Con un Apple ID personale le app Android girano in modalità compatibilità (più lente, meno memoria) e la firma scade dopo 7 giorni.</li><li>Installa solo APK che hai il diritto di usare.</li></ul>
+<p>Domande: support@alinkgram.com oppure il <a href="https://t.me/ALinkApps_chat">gruppo Telegram</a>. Maggiori dettagli: <a href="https://alinkgram.com/it/apps/plus/">ALink Apps+</a>.</p>
+<p>Articolo scritto da Chao Zhang, sviluppatore di ALink Apps+.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
