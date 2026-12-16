@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>부산 웨딩 스냅 작가의 Telegram 파일 관리: 지정한 채팅의 사진·동영상을 NAS에 자동 저장, 채팅별·월별 정리, 내장 Tailscale, 채팅 웹 페이지 내보내기(ALinkgram)</title>
+<meta name="description" content="부산에서 웨딩 스냅을 찍는 작가가 고객·보조 작가와 주고받는 사진과 동영상을 ALinkgram으로 집 NAS에 저장하는 예시. WebDAV/SMB, 자동 저장, 채팅별·월별 정리, NAS 스트리밍, 내장 Tailscale(Pro), 웹 페이지 내보내기, 유형·날짜별 일괄 다운로드.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/ko-busan-wedding-snap-jakga-gogaek-chat-sajin-dongyeongsang-nas-jadong-jeojang-chatbyeol-wolbyeol-jeongni-naejang-tailscale-chat-webpage-naebonaegi-ilgwal-download-alinkgram.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>부산 웨딩 스냅 작가의 Telegram 파일 관리: 지정한 채팅의 사진·동영상을 NAS에 자동 저장, 채팅별·월별 정리, 내장 Tailscale, 채팅 웹 페이지 내보내기(ALinkgram)</h1>
+<p>먼저 밝혀 둡니다. 저는 ALinkgram 개발자 Chao Zhang이고, 이 글은 제가 만든 앱에 관한 글입니다. ALinkgram은 iPhone과 iPad용 비공식 서드파티 Telegram 클라이언트이며 Telegram과 제휴 관계가 없습니다. 내 Telegram 계정으로 로그인하고, 대화는 공식 앱과 계속 동기화됩니다. 아래 기능 설명은 공식 사이트의 <a href="https://alinkgram.com/ko/#features">NAS 저장소 + 내장 Tailscale 소개</a>와 <a href="https://alinkgram.com/ko/#more">더 많은 기능</a>에 적힌 내용을 따랐습니다.</p>
+<h2>휴대폰 용량이 늘 부족한 이유</h2>
+<p>부산 해운대에서 웨딩 스냅을 찍는 지은 씨(가명)는 고객과 보조 작가와의 연락을 Telegram으로 합니다. 고객은 참고 사진과 동선 영상을 보내고, 보조 작가는 촬영 당일 휴대폰으로 찍은 비하인드 영상을 그룹에 올립니다. 한 달에 몇 커플만 맡아도 사진과 동영상이 쌓여 iPhone 용량이 금방 찹니다. 작업실에는 이미 NAS가 있었지만, 파일을 옮기는 일은 늘 미뤄졌습니다.</p>
+<h2>NAS 연결과 자동 저장</h2>
+<p>ALinkgram은 WebDAV와 SMB를 지원하고 자체 서명 인증서도 사용할 수 있습니다. 지은 씨는 작업실 NAS를 WebDAV로 연결한 뒤, 고객별 채팅과 보조 작가 그룹을 골라 새 사진, 동영상, 파일이 자동으로 저장되도록 했습니다. NAS를 기본 저장소로 설정하면 파일이 채팅별, 월별로 정리되기 때문에, 나중에 "10월 광안리 촬영 커플" 폴더를 찾는 데 시간이 덜 걸립니다. 필요한 메시지 하나나 채팅 전체를 한 번의 탭으로 저장할 수도 있습니다.</p>
+<h2>저장된 동영상은 NAS에서 바로 재생</h2>
+<p>고객과 미팅할 때는 지난 촬영의 비하인드 영상을 보여 줄 때가 많습니다. 저장된 동영상은 NAS에서 바로 스트리밍으로 재생되므로 휴대폰에 다시 내려받지 않아도 됩니다. 동영상 플레이어는 다운로드하면서 재생, 배속 조절, 외부 자막, 화면 속 화면, DLNA로 TV에 전송을 지원합니다.</p>
+<h2>촬영 현장에서 집 NAS에 연결</h2>
+<p>야외 촬영지에서는 작업실 네트워크에 직접 연결할 수 없습니다. ALinkgram에는 Tailscale이 내장되어 있어, 앱을 추가로 설치하지 않고도 밖에서 집이나 작업실의 NAS에 연결할 수 있습니다. 단, 공식 사이트에 따르면 내장 Tailscale은 ALinkgram Pro 기능이고, NAS를 여러 대 연결하는 것도 Pro에 포함됩니다. 지은 씨는 NAS 한 대만 씁니다.</p>
+<h2>프로젝트가 끝나면 웹 페이지로 내보내기</h2>
+<p>한 커플의 작업이 끝나면 그 채팅을 사진, 동영상, 파일까지 포함한 웹 페이지로 내보내 NAS에 보관합니다. 몇 년 전 촬영 자료가 필요할 때는 일괄 다운로드로 유형과 날짜를 지정해 한 번에 받습니다.</p>
+<h2>연결이 안 될 때</h2>
+<p>공식 FAQ는 휴대폰과 NAS가 같은 네트워크에 있는지, ALinkgram에 로컬 네트워크 접근이 허용되어 있는지 확인하고, 집 밖에서는 내장 Tailscale을 켜라고 안내합니다. 고객 사진의 보관 기간과 공유 범위는 작가와 고객이 정한 약속에 따라야 하며, 앱이 그 판단을 대신하지는 않습니다.</p>
+<p>ALinkgram은 <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">App Store</a>에서 받을 수 있습니다. 질문이나 의견은 <a href="https://t.me/ALinkgram_chat">t.me/ALinkgram_chat</a>에 남겨 주세요.</p>
+<p>다시 한번: ALinkgram은 iPhone과 iPad용 비공식 서드파티 Telegram 클라이언트이며 Telegram과 제휴 관계가 없습니다. 이 글은 개발자 Chao Zhang이 썼습니다.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

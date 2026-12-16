@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Organizatorka hackathonu w Krakowie: jeden iPad dla jury, osobny ROM dla każdej drużyny, instalacja z adresu URL, okna i Dock, migawka przed oceną i eksport ROM-u (ALink Space)</title>
+<meta name="description" content="Praktyczny przykład z ALink Space 1.0.5 na iPadzie: aplikacje drużyn w osobnych ROM-ach z nazwą i modelem, instalacja z URL, porównywanie w oknach, migawki, eksport ROM-u na drugi iPad i ograniczenia opisane na stronie.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/pl-organizatorka-hackathonu-w-krakowie-jeden-ipad-dla-jury-rom-dla-kazdej-druzyny-instalacja-z-url-okna-dock-migawka-przed-ocena-eksport-rom-alink-space.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Organizatorka hackathonu w Krakowie: jeden iPad dla jury, osobny ROM dla każdej drużyny, instalacja z adresu URL, okna i Dock, migawka przed oceną i eksport ROM-u (ALink Space)</h1>
+<p>Ujawnienie: jestem twórcą ALink Space, Chao Zhang, a ten tekst dotyczy mojej aplikacji. Wszystkie informacje poniżej pochodzą z <a href="https://alinkgram.com/pl/space/">oficjalnej strony ALink Space</a> po polsku.</p>
+<h2>Sytuacja</h2>
+<p>Kasia (imię zmienione) z koła naukowego na krakowskiej uczelni organizuje weekendowy hackathon. Sześć drużyn pisze aplikacje na iOS, a regulamin wymaga, żeby kod był otwarty. W niedzielę jury ma przetestować wszystkie projekty, ale dostaje tylko jeden iPad koła. Instalowanie sześciu aplikacji obok siebie na jednym ekranie początkowym oznaczałoby wymieszane dane i powiadomienia.</p>
+<h2>Jeden ROM na drużynę</h2>
+<p>ALink Space uruchamia aplikacje na iOS na urządzeniach iPhone i iPad w ROM-ach. <a href="https://alinkgram.com/pl/space/#roms">Każdy ROM to osobne urządzenie</a> z własnym ekranem początkowym, aplikacjami i danymi. To nie jest maszyna wirtualna: aplikacje działają natywnie. Kasia tworzy sześć ROM-ów i w ustawieniach urządzenia każdego z nich nadaje nazwę drużyny oraz wybiera model, który ROM ma pokazywać. Te ustawienia dotyczą tylko aplikacji w danym ROM-ie; ustawienia iPada się nie zmieniają.</p>
+<h2>Instalacja paczek drużyn</h2>
+<p>ALink Space nie udostępnia żadnych aplikacji: instaluje się niezaszyfrowane pakiety, do których ma się prawo. Tu każda drużyna dostarcza własny plik .ipa ze swojego otwartego repozytorium. Kasia korzysta z opcji Instalacja z adresu URL: wkleja adres pakietu, a ALink Space go pobiera i instaluje w ROM-ie danej drużyny. Pakiet przyniesiony na pendrivie wybiera po prostu w aplikacji Pliki.</p>
+<p>Podpisywanie odbywa się automatycznie w aplikacji, po jednorazowej konfiguracji. Koło ma certyfikat developerski, więc to on jest wybranym sposobem; do wyboru są też osobisty Apple ID i TrollStore. Okres ważności i inne ograniczenia zależą od zasad wybranego sposobu.</p>
+<h2>Jury przy pulpicie iPada</h2>
+<p>Na dużym ekranie <a href="https://alinkgram.com/pl/space/#ipad">ROM zmienia się w pulpit</a>. Aplikacje otwierają się w oknach, które można przesuwać, zmieniać ich rozmiar, minimalizować i powiększać. Juror może więc otworzyć aplikację drużyny obok jej aplikacji pomocniczej. W Docku są przypięte aplikacje, ostatnio używane i Biblioteka aplikacji. Każdy ROM ma własne Centrum sterowania i własne powiadomienia, więc powiadomienie testowe drużyny 3 nie pojawia się w ROM-ie drużyny 5. Każdy ROM ma też własną aplikację Pliki.</p>
+<h2>Migawka przed oceną</h2>
+<p>W sobotę wieczorem Kasia robi migawkę każdego ROM-u. Po każdym jurorze wraca do niej, więc następna osoba zaczyna od tego samego stanu, bez danych wpisanych przez poprzednika. Gdy trzeba sprawdzić „świeżą” instalację, może też nadać ROM-owi nowy zestaw identyfikatorów urządzenia.</p>
+<h2>Po hackathonie</h2>
+<p>Dwa projekty przechodzą do finału regionalnego. Kasia eksportuje ich ROM-y do plików i przenosi je na drugi iPad, którym jedzie opiekun koła.</p>
+<h2>Szczerze mówiąc</h2>
+<ul><li>Nie każda aplikacja działa prawidłowo, a zaszyfrowane aplikacje pobrane z App Store nie mogą działać.</li><li>Wymagany jest iOS 15 lub nowszy; okna i inne funkcje tabletu działają w iPadOS. Aktualna wersja na stronie to 1.0.5.</li><li>Licencja jest powiązana z urządzeniem i odbiera się ją w Ustawieniach ALink Space.</li></ul>
+<p>W razie problemów napisz na support@alinkgram.com i dopisz, że korzystasz z ALink Space.</p>
+<p>Jeszcze raz: jestem twórcą ALink Space, Chao Zhang.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
