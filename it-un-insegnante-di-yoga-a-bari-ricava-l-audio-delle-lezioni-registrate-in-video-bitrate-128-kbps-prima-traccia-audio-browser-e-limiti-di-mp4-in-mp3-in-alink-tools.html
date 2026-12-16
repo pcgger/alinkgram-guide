@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un’insegnante di yoga a Bari ricava l’audio delle lezioni registrate in video: bitrate, prima traccia audio, requisiti del browser e limiti di “MP4 in MP3” in ALink Tools</title>
+<meta name="description" content="Esempio pratico del convertitore MP4 in MP3 di ALink Tools: salvare l’audio delle lezioni registrate come MP3 da ascoltare in auto, scegliere il bitrate, cosa viene convertito e quali limiti indica la pagina.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/it-un-insegnante-di-yoga-a-bari-ricava-l-audio-delle-lezioni-registrate-in-video-bitrate-128-kbps-prima-traccia-audio-browser-e-limiti-di-mp4-in-mp3-in-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Un’insegnante di yoga a Bari ricava l’audio delle lezioni registrate in video: bitrate, prima traccia audio, requisiti del browser e limiti di “MP4 in MP3” in ALink Tools</h1>
+<p>Trasparenza: sono Chao Zhang, il creatore di ALink Tools, e questo articolo parla di uno strumento che ho realizzato io. Tutte le informazioni vengono dalla pagina del <a href="https://tools.alinkgram.com/it/mp4-to-mp3/">convertitore MP4 in MP3</a> di ALink Tools.</p>
+<h2>La situazione</h2>
+<p>Francesca (nome di fantasia) insegna yoga in una piccola sala a Bari. Durante l’inverno registra con il telefono alcune lezioni di respirazione e rilassamento, in formato MP4. Diverse allieve le hanno chiesto di poterle riascoltare in macchina o durante una passeggiata, senza guardare lo schermo e senza scaricare video da centinaia di megabyte.</p>
+<h2>Come ha fatto</h2>
+<ol>
+<li>Ha aperto lo strumento nel browser del computer e ha trascinato il file MP4 della lezione. La pagina accetta MP4, M4V, MOV, WebM e MKV, un file alla volta.</li>
+<li>Come bitrate ha scelto 128 kbps: la pagina indica che va bene per parlato e podcast, mentre 192 kbps è un buon valore predefinito per la musica e 320 kbps è il massimo dell’MP3.</li>
+<li>Ha premuto «Converti in MP3», ha ascoltato l’anteprima e ha scaricato il file.</li>
+</ol>
+<p>La traccia video viene saltata, quindi la conversione è rapida. Secondo la pagina, l’audio AAC dell’MP4 viene decodificato dal decodificatore WebCodecs del browser e ricodificato con l’encoder MP3 LAME compilato in WebAssembly; la libreria open source mediabunny legge l’MP4 e scrive l’MP3. I tag di base del file di origine, se presenti, vengono copiati, e Francesca ha poi aggiunto titolo e numero della lezione nella sua app musicale.</p>
+<h2>Perché le è sembrato adatto</h2>
+<p>Nelle registrazioni si sentono anche le voci delle allieve. La pagina dice che il video non viene mai caricato: la conversione avviene nella scheda del browser e l’MP3 viene salvato direttamente dalla memoria sul dispositivo.</p>
+<h2>Limiti indicati dalla pagina</h2>
+<ul><li>Serve la decodifica audio WebCodecs: Chrome/Edge 94+, Safari 26+, Firefox 130+.</li><li>Viene convertita solo la prima traccia audio.</li><li>L’MP3 è con perdita: convertire da AAC non può migliorare la qualità, e scegliere un bitrate più alto della sorgente rende solo il file più grande. Per una copia esatta dell’audio originale la pagina consiglia <a href="https://tools.alinkgram.com/it/extract-audio-from-video/">Estrai audio</a> scegliendo M4A.</li><li>I video molto lunghi possono esaurire la memoria sui telefoni: per questo Francesca converte sul computer le lezioni da un’ora.</li></ul>
+<p>Per togliere i minuti di silenzio all’inizio usa poi <a href="https://tools.alinkgram.com/it/trim-audio/">Taglia audio</a>. Tutti gli strumenti sono nella <a href="https://tools.alinkgram.com/it/">home di ALink Tools</a>.</p>
+<p>Ancora una volta: ALink Tools è stato realizzato da Chao Zhang.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
