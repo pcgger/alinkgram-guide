@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un lycéen à Lyon joue à un jeu de réflexion Android open source en paysage sur son iPhone : signature avec le compte développeur de sa sœur, rotation automatique et touches Android (ALink Apps+ 1.2.6)</title>
+<meta name="description" content="Exemple concret d’ALink Apps+ 1.2.6 : installation par signature développeur, deux capacités à activer pour l’App ID, rotation automatique et touches Android pour un jeu open source dont le projet publie l’APK ; limites expliquées honnêtement.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/fr-un-lyceen-a-lyon-joue-a-un-jeu-de-reflexion-android-open-source-en-paysage-sur-iphone-signature-developpeur-rotation-automatique-camera-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Un lycéen à Lyon joue à un jeu de réflexion Android open source en paysage sur son iPhone : signature avec le compte développeur de sa sœur, rotation automatique et touches Android (ALink Apps+ 1.2.6)</h1>
+<p>Je le précise d’emblée : je suis le développeur, Chao Zhang, et cet article parle de ma propre app. Tout ce qui concerne les fonctions, l’installation et les limites vient de la <a href="https://alinkgram.com/fr/apps/plus/">page d’ALink Apps+</a>.</p>
+<h2>La situation</h2>
+<p>Théo (prénom modifié), en terminale dans un lycée de Lyon, joue depuis le collège à un jeu de réflexion Android open source : des niveaux de logique en paysage, avec un éditeur pour créer ses propres grilles. Le projet publie lui-même l’APK et sa licence en autorise l’usage. En passant à un iPhone, il ne voulait pas perdre ses grilles. Sa sœur aînée, développeuse iOS, avait déjà un compte Apple Developer pour son travail.</p>
+<h2>Ce qu’est ALink Apps+</h2>
+<p>D’après la page, ALink Apps+ est l’édition d’ALink Apps distribuée sur notre propre site. Elle installe des apps Android sur iPhone à partir des APK que vous avez, avec un terminal Linux inclus. La version actuelle est la 1.2.6, environ 555 Mo, et elle demande iOS 15 ou ultérieur. C’est une app à part, avec une icône violette ; les nouvelles versions sortent sur le site, pas sur l’App Store.</p>
+<h2>Installation par signature développeur</h2>
+<p>L’iPhone de Théo ne peut pas utiliser TrollStore. Parmi les <a href="https://alinkgram.com/fr/apps/plus/#install">trois façons d’installer</a>, sa sœur a choisi la signature avec son compte développeur :</p>
+<ol>
+<li>Elle a ajouté l’UDID de l’iPhone à la liste des appareils de son compte.</li>
+<li>Sur developer.apple.com, dans Certificates, Identifiers &amp; Profiles › Identifiers, elle a coché pour l’App ID utilisé Extended Virtual Addressing et Increased Memory Limit, puis enregistré.</li>
+<li>Elle a créé un nouveau profil de provisionnement pour cet App ID et l’a utilisé dans son outil de signature.</li>
+<li>Elle a installé le paquet, puis l’APK du jeu dans ALink Apps+.</li>
+</ol>
+<p>La signature dure un an, donc pas besoin de re-signer chaque semaine. La page prévient qu’il n’y a pas de traduction vers le code propre de l’appareil dans ce cas, donc c’est moins rapide qu’avec TrollStore ; pour un jeu de réflexion, Théo ne le remarque presque pas.</p>
+<h2>Ce qu’il utilise</h2>
+<p>Dans les <a href="https://alinkgram.com/fr/apps/plus/#features">fonctions</a> :</p>
+<ul><li><strong>Rotation automatique :</strong> les jeux en paysage tournent avec l’appareil.</li><li><strong>Plein écran :</strong> le jeu occupe tout l’écran autour de l’encoche et de la Dynamic Island ; l’heure et les icônes d’état d’iOS restent en haut.</li><li><strong>Touches Android et apps récentes :</strong> Retour, Accueil et Récents en bas. Dans Récents, il ferme le jeu s’il se fige.</li><li><strong>Geste retour depuis le bord :</strong> un glissement depuis le bord gauche ou droit pour revenir en arrière.</li><li><strong>Presse-papiers partagé :</strong> il copie le code d’une grille dans iOS pour l’envoyer à un ami, et inversement.</li></ul>
+<h2>Licence et confidentialité</h2>
+<p>La plateforme Android demande une licence, obtenue dans l’app ou activée avec un code ; une fois obtenue, elle n’expire pas et fonctionne sur cet appareil. Selon la page, ce que vous tapez, vos fichiers et les données des apps restent sur l’appareil ; les statistiques d’usage et rapports de plantage se désactivent dans Settings.</p>
+<h2>Limites</h2>
+<ul><li>Toutes les apps Android ne fonctionnent pas aussi bien.</li><li>Avec un Apple ID personnel, les apps Android tournent en mode compatibilité (moins rapides, moins de mémoire) et la signature expire au bout de 7 jours.</li><li>N’installez que des APK que vous avez le droit d’utiliser.</li></ul>
+<p>Questions : support@alinkgram.com ou le <a href="https://t.me/ALinkApps_chat">groupe Telegram</a>. Détails : <a href="https://alinkgram.com/fr/apps/plus/">ALink Apps+</a>.</p>
+<p>Article écrit par Chao Zhang, développeur d’ALink Apps+.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
