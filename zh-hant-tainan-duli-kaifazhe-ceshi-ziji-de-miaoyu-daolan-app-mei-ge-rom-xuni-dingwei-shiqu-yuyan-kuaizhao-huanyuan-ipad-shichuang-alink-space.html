@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>台南獨立開發者測試自己的廟宇導覽 App：每個 ROM 各設一個虛擬定位、時區與語言，用快照還原，在 iPad 視窗裡對照（ALink Space）</title>
+<meta name="description" content="一位台南的獨立開發者用 ALink Space 測試自己做的廟宇步行導覽 App：為不同 ROM 設定虛擬定位、時區和語言，測試前拍快照、測完還原，在 iPad 上以視窗同時查看，並照官網寫清安裝方式與限制。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/zh-hant-tainan-duli-kaifazhe-ceshi-ziji-de-miaoyu-daolan-app-mei-ge-rom-xuni-dingwei-shiqu-yuyan-kuaizhao-huanyuan-ipad-shichuang-alink-space.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>台南獨立開發者測試自己的廟宇導覽 App：每個 ROM 各設一個虛擬定位、時區與語言，用快照還原，在 iPad 視窗裡對照（ALink Space）</h1>
+<p>先說清楚：我是 ALink Space 的開發者 Chao Zhang，這篇寫的是我自己的 App。以下的功能、安裝方式和限制，都取自 <a href="https://alinkgram.com/zh-hant/space/">ALink Space 官網頁面</a>，目前頁面上的版本是 1.0.5，需要 iOS 15 或更新版本。</p>
+<h2>一個要「走到現場」才能測的 App</h2>
+<p>阿哲（化名）在台南做獨立開發，最近的作品是一個廟宇步行導覽 App：走到孔廟、赤崁樓或大天后宮附近，App 會跳出那一站的介紹和下一站的路線。程式是他自己寫的，iOS 安裝檔也是他自己編譯的。</p>
+<p>麻煩在於測試。要確認「走進範圍就提醒」這件事，以前他得真的騎車到每個點，或在程式裡塞一段假座標，測完再拿掉，常常忘記。</p>
+<h2>每個 ROM 一個地點</h2>
+<p>ALink Space 在 iPhone 和 iPad 上以 ROM 的方式執行 iOS App。每個 ROM 是一台獨立的裝置，有自己的主畫面、App 和資料。官網特別寫明：這不是虛擬機器，不模擬硬體，App 在你的裝置上原生執行。</p>
+<p>阿哲建了三個 ROM，名稱就叫「孔廟」「赤崁樓」「安平」。在<a href="https://alinkgram.com/zh-hant/space/#environment">裝置環境</a>裡，他為每個 ROM 在地圖上選一個點當虛擬定位，ROM 裡的 App 就會把那裡當作目前位置。這些設定只對該 ROM 裡的 App 生效，他自己 iPad 的定位和設定都不會被改動。</p>
+<h2>時區和語言也一起測</h2>
+<p>導覽 App 有「開放時間」提示，他想看看日本遊客的情境，於是在第三個 ROM 把語言和地區設為日文、日本，時區也改成東京，確認時間顯示和翻譯字串是否正確。每個 ROM 使用自己的語言、地區、時區、日期和時間，和本機不一樣也可以。</p>
+<h2>快照：每輪測試都從同一個起點開始</h2>
+<p>導覽 App 會記住「已走過的站」。為了每次都從頭一站測起，他在安裝完、還沒打開 App 時為每個 ROM 拍一張快照。測完一輪，回到那張快照，狀態就和剛安裝時一樣。要帶去給合作的文史工作者看時，他把整個 ROM 匯出成檔案，拿到另一台裝置。</p>
+<h2>在 iPad 上用視窗</h2>
+<p>在 iPad 上，ROM 裡的 App 可以開在視窗裡，移動、調整大小、最小化，畫面會隨視窗即時變化。阿哲把導覽 App 和 ROM 內建的「檔案」App 並排，一邊走流程，一邊看 App 寫出的紀錄檔。</p>
+<h2>怎麼安裝</h2>
+<p>ALink Space 不提供任何 App，只能安裝自己有權使用、未加密的安裝檔。阿哲從「檔案」匯入自己的 .ipa。簽署方式三選一：個人 Apple ID 自行簽署、開發者憑證或 TrollStore；他用的是開發者憑證，設定好之後 App 內會自動簽署。官網的安裝檔可直接用 TrollStore 安裝，也可以用個人 Apple ID 或開發者憑證簽署後安裝。</p>
+<h2>實話實說</h2>
+<ul><li>不是每個 App 都能正常執行；從 App Store 下載的加密 App 無法執行。</li><li>有效期限等限制依你所用簽署方式的規則而定。</li><li>授權與裝置綁定，在 ALink Space 的設定裡領取。</li><li>虛擬定位只是把地圖上的點交給 App，真正上線前，他還是會到現場走一次。</li><li>隱私：ROM、App 和資料只留在裝置上，不收集使用統計；為了排除問題，ALink Space 會把自己的執行紀錄送到 log.alinkgram.com，16 天後刪除。</li></ul>
+<p>我是 ALink Space 的開發者 Chao Zhang，有問題可以寫信到 support@alinkgram.com。</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
