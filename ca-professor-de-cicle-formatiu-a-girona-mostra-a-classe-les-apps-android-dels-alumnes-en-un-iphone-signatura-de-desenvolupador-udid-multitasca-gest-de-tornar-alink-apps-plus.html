@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un professor de cicle formatiu a Girona mostra a classe les apps d’Android dels alumnes en un iPhone: signatura de desenvolupador, UDID, multitasca i gest de tornar (ALink Apps+)</title>
+<meta name="description" content="Com un professor de Desenvolupament d’Aplicacions Multiplataforma a Girona fa servir ALink Apps+ per provar en un iPhone les APK que creen els alumnes: signatura amb compte d’Apple Developer, llista de dispositius, les dues capacitats de l’App ID, pantalla de multitasca, gest de tornar, càmera i límits.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/ca-professor-de-cicle-formatiu-a-girona-mostra-a-classe-les-apps-android-dels-alumnes-en-un-iphone-signatura-de-desenvolupador-udid-multitasca-gest-de-tornar-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Un professor de cicle formatiu a Girona mostra a classe les apps d’Android dels alumnes en un iPhone: signatura de desenvolupador, UDID, multitasca i gest de tornar (ALink Apps+)</h1>
+<p>Primer de tot, per ser transparent: soc Chao Zhang, el desenvolupador d’ALink Apps+, així que aquest text parla de la meva pròpia app. Tot el que explico sobre funcions, instal·lació i límits ve de la <a href="https://alinkgram.com/ca/apps/plus/">pàgina d’ALink Apps+</a> del nostre web.</p>
+<h2>El context</h2>
+<p>En Jordi (nom inventat) fa classes al cicle formatiu de Desenvolupament d’Aplicacions Multiplataforma en un institut de Girona. Al segon trimestre, cada grup d’alumnes crea una petita app d’Android: una agenda d’entrenaments, un lector de codis per a la biblioteca de l’institut, una app de receptes. A l’hora de presentar els projectes, sempre passa el mateix: la meitat de l’aula porta iPhone, i els companys no poden provar l’app dels altres al seu propi mòbil.</p>
+<h2>Què fa ALink Apps+</h2>
+<p>ALink Apps+ és la versió del nostre web d’ALink Apps: instal·la apps d’Android a l’iPhone o l’iPad a partir de fitxers APK que tens tu, i porta un terminal de Linux. Ara mateix és la versió 1.2.5, d’uns 550 MB, per a iOS 15 o posterior.</p>
+<h2>Per què la signatura de desenvolupador</h2>
+<p>L’institut té un compte d’Apple Developer (subscripció de pagament) que ja feia servir per a altres assignatures, i l’iPhone de proves de l’aula no admet TrollStore. Per això en Jordi va triar la signatura de desenvolupador. La pàgina n’explica bé les condicions:</p>
+<ol>
+<li>Funciona en qualsevol iPhone o iPad amb iOS 15 o posterior, i tant les apps d’Android com el terminal de Linux funcionen.</li>
+<li>La signatura dura un any, així que no cal tornar a signar cada setmana.</li>
+<li>Abans cal afegir el dispositiu a la llista de dispositius del compte (UDID).</li>
+<li>Convé activar dues capacitats a l’App ID: Extended Virtual Addressing i Increased Memory Limit, i després generar un perfil d’aprovisionament nou. Sense elles, les apps funcionen en un mode de compatibilitat més lent i amb menys memòria.</li>
+<li>No hi ha traducció al codi propi del dispositiu, així que va més lenta que amb TrollStore.</li>
+</ol>
+<p>Tots els passos són a l’apartat <a href="https://alinkgram.com/ca/apps/plus/#install">Instal·lació</a>.</p>
+<h2>Una presentació de projectes</h2>
+<ol>
+<li>Cada grup envia la seva APK al correu del professor. En Jordi les obre a l’iPhone i les instal·la amb ALink Apps+.</li>
+<li>L’app de la biblioteca fa servir la càmera de l’iPhone per llegir codis; la pàgina indica que les apps d’Android poden fer servir directament la càmera de l’iPhone i l’iPad.</li>
+<li>Entre presentació i presentació, en Jordi obre la pantalla de multitasca amb els tres botons de baix (enrere, inici i multitasca) i tanca l’app anterior, o les esborra totes d’un cop.</li>
+<li>Els alumnes comproven si la seva app respon bé al botó enrere: a ALink Apps+, lliscar des de la vora esquerra o dreta de la pantalla és tornar enrere, amb una animació en arc que segueix el dit.</li>
+<li>Quan algú vol copiar el text d’un error per corregir-lo després, el porta-retalls es comparteix entre iOS i les apps d’Android.</li>
+</ol>
+<h2>Llicència i privadesa</h2>
+<p>La plataforma Android necessita una llicència, que s’obté a l’app o s’activa amb un codi i només funciona en aquell dispositiu. Les dades de les apps es queden a l’iPhone, les estadístiques d’ús es poden desactivar a Configuració i no cal cap compte.</p>
+<h2>Límits</h2>
+<ul><li>No totes les apps d’Android funcionen; cal provar-les.</li><li>Amb signatura de desenvolupador va més lenta que amb TrollStore.</li><li>Només s’hi han d’instal·lar APK que tinguis dret a fer servir, com els projectes dels alumnes.</li></ul>
+<p>Si alguna cosa falla, escriu a support@alinkgram.com i indica que fas servir ALink Apps+. Més informació a la <a href="https://alinkgram.com/ca/apps/plus/">pàgina d’ALink Apps+</a>.</p>
+<p>Soc Chao Zhang, el desenvolupador d’ALink Apps+.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

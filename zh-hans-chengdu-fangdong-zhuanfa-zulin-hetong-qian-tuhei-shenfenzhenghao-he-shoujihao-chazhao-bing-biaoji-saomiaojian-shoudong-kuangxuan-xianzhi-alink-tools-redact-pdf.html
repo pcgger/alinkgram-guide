@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>成都房东转发租赁合同前，先涂黑身份证号和手机号：查找并标记、扫描件手动框选、元数据清除和限制（ALink Tools 涂黑删密 PDF）</title>
+<meta name="description" content="一位成都房东要把租赁合同 PDF 发给维修师傅和中介，用 ALink Tools 的涂黑删密 PDF 先处理敏感信息：查找并标记、手动框选扫描页、遮挡颜色和 DPI、清除元数据，以及页面写明的限制。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/zh-hans-chengdu-fangdong-zhuanfa-zulin-hetong-qian-tuhei-shenfenzhenghao-he-shoujihao-chazhao-bing-biaoji-saomiaojian-shoudong-kuangxuan-xianzhi-alink-tools-redact-pdf.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>成都房东转发租赁合同前，先涂黑身份证号和手机号：查找并标记、扫描件手动框选、元数据清除和限制（ALink Tools 涂黑删密 PDF）</h1>
+<p>先说明：我是 ALink Tools 的开发者 Chao Zhang，这篇写的是我自己的工具。下面所有细节都来自 ALink Tools 的 <a href="https://tools.alinkgram.com/zh/redact-pdf/">涂黑删密 PDF</a> 页面。</p>
+<h2>要发出去的合同</h2>
+<p>刘先生（化名）在成都有一套出租的两居室。这个月热水器坏了，物业推荐的维修师傅要看租赁合同里关于维修责任的那一页；同时，他打算换一家中介，对方也想先看看原合同的条款。问题是合同 PDF 里有租客的身份证号、手机号和银行卡号，还有他自己的。直接转发显然不合适。</p>
+<h2>为什么不能简单画个黑框</h2>
+<p>页面上专门解释了这一点：在普通 PDF 编辑器里画一个黑色矩形，原来的文字和图片还完整地留在下面，任何人都能复制粘贴或提取出来，那不是真正的删密。这个工具的做法是：把每个有涂黑标记的页面渲染成高分辨率图像，把不透明的遮挡条直接烧进像素，再写出一个不含原始文字、矢量、批注的干净页面。</p>
+<h2>他的操作步骤</h2>
+<ol>
+<li>在电脑浏览器里打开工具，把合同 PDF 拖进去。页面说明，所有操作都在浏览器里运行，文件不会上传。</li>
+<li>合同正文是电子版，有文字层。他在“查找并标记文字”里输入租客的身份证号，勾选“搜索所有页面”，所有匹配处都加上了框。手机号和银行卡号也照此处理。</li>
+<li>合同最后两页是签字后扫描的附件，只是图片，没有文字层。页面写明，“查找并标记”只能搜索文字层，纯扫描页必须手动拖动框选。他逐页把扫描件上的号码和签名旁的手写电话框住。</li>
+<li>遮挡条颜色选黑色；涂黑页面画质用默认的 200 DPI。</li>
+<li>勾选“清除 PDF 元数据（标题、作者、创建程序）”，因为文件属性里原本写着租客的名字。</li>
+<li>点“应用删密并保存”，下载处理后的 PDF。</li>
+</ol>
+<h2>发出去之前再检查一遍</h2>
+<p>常见问题里提醒，字距异常被拆开的文字、旋转的字符或没有文字层的扫描图，可能匹配不到。所以刘先生没有只看“已标记几处”，而是逐页翻了一遍，又在一处表格里补框了一个被拆成两段的号码。</p>
+<h2>页面写明的限制</h2>
+<ul><li>涂黑过的页面会变成图像，这些页上的文字不能再选中，文件也可能变大；未涂黑的页面保持矢量，除非勾选“拼合所有页面”。</li><li>有密码的 PDF 打不开，需要先用 <a href="https://tools.alinkgram.com/zh/unlock-pdf/">解锁 PDF</a> 去掉密码。</li><li>超过 100 MB 或几百页高分辨率页面的 PDF，在手机上可能变慢或内存不足。</li></ul>
+<p>最后，他给发给中介的那份另外用 <a href="https://tools.alinkgram.com/zh/protect-pdf/">用密码保护 PDF</a> 加了密码，通过电话告诉对方。更多工具在 <a href="https://tools.alinkgram.com/zh/">ALink Tools 首页</a>，想照着做一遍可以直接打开 <a href="https://tools.alinkgram.com/zh/redact-pdf/">涂黑删密 PDF</a>。</p>
+<p>作者：ALink Tools 的开发者 Chao Zhang。</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
