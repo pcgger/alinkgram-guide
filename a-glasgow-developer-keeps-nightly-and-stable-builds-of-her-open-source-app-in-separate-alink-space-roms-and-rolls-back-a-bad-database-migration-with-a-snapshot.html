@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Glasgow developer keeps nightly and stable builds of her open-source app in separate ALink Space ROMs, and rolls back a bad database migration with a snapshot</title>
+<meta name="description" content="How an open-source developer in Glasgow uses ALink Space on iPhone and iPad to keep a stable and a nightly build of her own app apart, install builds from a URL, take a snapshot before each upgrade, roll back after a broken migration, and export a ROM to her iPad.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/a-glasgow-developer-keeps-nightly-and-stable-builds-of-her-open-source-app-in-separate-alink-space-roms-and-rolls-back-a-bad-database-migration-with-a-snapshot.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>A Glasgow developer keeps nightly and stable builds of her open-source app in separate ALink Space ROMs, and rolls back a bad database migration with a snapshot</h1>
+<p>A quick disclosure: I am Chao Zhang, the developer of ALink Space, and this post is about my own app. Everything below about features, requirements and limits comes from the <a href="https://alinkgram.com/space/">ALink Space page on our site</a>: version 1.0.5, iOS 15 or later, iPhone and iPad.</p>
+<h2>Two builds, one phone</h2>
+<p>Morag (not her real name) maintains a small open-source recipe-planning app for iOS in her spare time in Glasgow. She ships a stable release and produces a nightly build from the main branch. The trouble: the nightly build rewrites the local database, and once it has done that, going back to the stable build to compare behaviour is a pain.</p>
+<p>ALink Space runs iOS apps on iPhone and iPad in ROMs. Each ROM is a separate device with its own Home Screen, apps and data. It is not a virtual machine: there is no emulated hardware, and the apps in a ROM run natively on the device.</p>
+<h2>A "Stable" ROM and a "Nightly" ROM</h2>
+<p>Morag made two ROMs and named them "Stable" and "Nightly". Because each ROM keeps its own apps and data, the same app installed in both keeps two separate databases. A change made in the nightly build never touches the stable copy.</p>
+<p>To install, she uses two of the options the page lists:</p>
+<ul><li><strong>Import from Files</strong> for the stable release: she picks the .ipa in Files and installs it into the "Stable" ROM.</li><li><strong>Install from URL</strong> for nightlies: she enters the address of the package on her own build server, and ALink Space downloads and installs it into the "Nightly" ROM.</li></ul>
+<p>Signing is set up once; she uses her developer certificate, and apps are then signed for her inside the app. The page lists the alternatives as a personal Apple ID or TrollStore.</p>
+<h2>Snapshot before every upgrade</h2>
+<p>Before installing each new nightly, Morag takes a snapshot of the "Nightly" ROM. Last month a nightly shipped a migration that dropped the shopping-list table. Instead of reinstalling and re-entering test data, she went back to the snapshot from the evening before, confirmed the old data was intact, and had a clean starting point to reproduce the bug.</p>
+<p>She also keeps the ROM's own Control Center and notifications in mind: reminders fired by the nightly build show up inside that ROM, so they are easy to tell apart from the stable build's.</p>
+<h2>Moving the ROM to the iPad</h2>
+<p>To check the layout on a bigger screen, she exports the whole "Nightly" ROM to a file and brings it to her iPad. There, the apps in a ROM open in windows she can move, resize, minimise and zoom, with a Dock for pinned and recent apps.</p>
+<h2>The honest part</h2>
+<ul><li>ALink Space does not provide any apps. You install unencrypted packages you have the right to use; Morag installs nothing but her own builds.</li><li>Not every app works properly, and encrypted apps downloaded from the App Store cannot run.</li><li>Expiry and other signing limits follow the rules of the signing method you choose.</li><li>The licence is tied to the device.</li><li>ROMs, apps and data stay on the device, and no usage statistics are collected. The privacy policy also explains that ALink Space sends its own running log to log.alinkgram.com, where it is deleted after 16 days; it contains no certificates, passwords, licence codes or app data.</li></ul>
+<p>Requirements, privacy and support are in the <a href="https://alinkgram.com/space/#support">support section</a>. If something goes wrong, write to support@alinkgram.com and mention that you use ALink Space.</p>
+<p>Written by Chao Zhang, developer of ALink Space.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
