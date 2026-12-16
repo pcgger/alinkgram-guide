@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İstanbul’da bir test mühendisi kendi uygulamasının ilk açılış akışını tekrar tekrar deniyor: aynı uygulamanın kopyaları, cihaz tanımlayıcılarını sıfırlama ve model adı (ALink Space)</title>
+<meta name="description" content="ALink Space 1.0.5 ile pratik örnek: ekibin kendi iOS uygulamasının karşılama ekranlarını test etmek için ROM başına ayrı kopya, yeni cihaz tanımlayıcı seti, cihaz adı ve modeli, dil ve bölge; sitede yazan sınırlar.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/tr-istanbulda-bir-test-muhendisi-kendi-uygulamasinin-ilk-acilis-akisini-tekrar-tekrar-deniyor-ayni-uygulamanin-kopyalari-cihaz-tanimlayicilarini-sifirla-model-adi-alink-space.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>İstanbul’da bir test mühendisi kendi uygulamasının ilk açılış akışını tekrar tekrar deniyor: aynı uygulamanın kopyaları, cihaz tanımlayıcılarını sıfırlama ve model adı (ALink Space)</h1>
+<p>Açıklama: ALink Space’in geliştiricisi Chao Zhang olarak kendi uygulamamı anlatıyorum. Aşağıdaki her ayrıntı <a href="https://alinkgram.com/tr/space/">ALink Space’in resmî Türkçe sayfasından</a> alınmıştır.</p>
+<h2>İlk açılış her zaman bir kez olur</h2>
+<p>Zeynep (gerçek adı değil), İstanbul’da küçük bir yazılım ekibinde test mühendisi. Ekip, mahalle kütüphaneleri için kendi iOS uygulamasını geliştiriyor. Her sürümde Zeynep’in kontrol etmesi gereken şey, uygulamanın ilk açılış akışı: karşılama ekranları, izin istekleri, dil seçimi. Sorun şu ki bir uygulama bir cihazda yalnızca bir kez “ilk kez” açılır. Her denemede silip yeniden kurmak hem zaman alıyor hem de bazı kayıtlar cihazda kalabiliyor.</p>
+<h2>Her ROM ayrı bir cihaz</h2>
+<p>ALink Space, iOS uygulamalarını iPhone ve iPad’de ROM’lar içinde çalıştırır. Her ROM kendi Ana Ekranı, uygulamaları ve verileriyle ayrı bir cihazdır; sanal makine değildir, uygulamalar cihazda yerel olarak çalışır. Sitedeki <a href="https://alinkgram.com/tr/space/#roms">ROM’lar bölümüne</a> göre aynı uygulamanın birkaç kopyasını, her biri kendi verisiyle çalıştırabilirsiniz.</p>
+<p>Zeynep üç ROM kurdu: “İlk açılış”, “Giriş yapılmış kullanıcı” ve “İngilizce”. Böylece akışın üç hâlini aynı anda yan yana karşılaştırabiliyor; bir kopyada yaptığı değişiklik diğerlerine geçmiyor.</p>
+<h2>Cihaz ayarları yalnızca o ROM için</h2>
+<p><a href="https://alinkgram.com/tr/space/#environment">Cihaz ayarlarında</a> şunları kullandı:</p>
+<ul><li><strong>Cihaz adı ve model:</strong> her ROM’a bir ad verdi ve gösterdiği modeli seçti. Raporlarda hangi ekran görüntüsünün hangi ROM’dan geldiği belli oluyor.</li><li><strong>Dil ve bölge:</strong> “İngilizce” ROM’u, iPhone’un kendisi Türkçe olsa bile İngilizce ve Birleşik Krallık bölgesiyle çalışıyor.</li><li><strong>Cihaz tanımlayıcılarını sıfırla:</strong> ROM’a yeni bir cihaz tanımlayıcı seti veriyor. Zeynep, uygulamanın kendini “yeni cihaz” gibi görüp görmediğini kontrol etmek için her test turundan önce bunu kullanıyor.</li></ul>
+<p>Bu ayarlar yalnızca o ROM’daki uygulamalara uygulanır; iPhone’un kendi ayarları değişmez.</p>
+<h2>Kurulum</h2>
+<p>ALink Space hiçbir uygulama sağlamaz; hakkınız olan şifrelenmemiş paketleri kurarsınız. Zeynep ekibin kendi derlemesini kullanıyor: .ipa dosyasını Dosyalar’dan seçip ROM’a kuruyor. İmzalama için kişisel Apple ID, geliştirici sertifikası veya TrollStore’dan biri bir kez ayarlanıyor, sonra uygulamalar uygulama içinde imzalanıyor.</p>
+<h2>Dürüst olalım</h2>
+<ul><li>Bazı uygulamalar düzgün çalışmaz. App Store’dan indirilen şifreli uygulamalar çalışamaz.</li><li>Geçerlilik süresi ve diğer imzalama sınırları imzalama yönteminizin kurallarına bağlıdır.</li><li>ALink Space bir test cihazı parkının yerini tutmaz; donanıma özgü sorunlar için gerçek cihazlarda da test etmek gerekir.</li></ul>
+<p>Tekrar: bu yazı ALink Space’in geliştiricisi Chao Zhang tarafından yazıldı.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
