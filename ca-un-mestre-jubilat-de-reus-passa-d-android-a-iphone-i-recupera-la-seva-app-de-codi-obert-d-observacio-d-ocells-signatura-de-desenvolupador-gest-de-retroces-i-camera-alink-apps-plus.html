@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un mestre jubilat de Reus passa d’Android a iPhone i recupera la seva app de codi obert per anotar ocells: signatura de desenvolupador, gest de retrocés des de la vora i càmera (ALink Apps+ 1.2.6)</title>
+<meta name="description" content="Cas pràctic d’ALink Apps+ 1.2.6: un mestre jubilat instal·la a l’iPhone, amb la signatura de desenvolupador del seu nét, l’APK d’una app de codi obert per anotar observacions d’ocells, i fa servir el gest de retrocés, Recents, la càmera i el porta-retalls compartit.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/ca-un-mestre-jubilat-de-reus-passa-d-android-a-iphone-i-recupera-la-seva-app-de-codi-obert-d-observacio-d-ocells-signatura-de-desenvolupador-gest-de-retroces-i-camera-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Un mestre jubilat de Reus passa d’Android a iPhone i recupera la seva app de codi obert per anotar ocells: signatura de desenvolupador, gest de retrocés des de la vora i càmera (ALink Apps+ 1.2.6)</h1>
+<p>Primer de tot, per ser transparent: soc Chao Zhang, el desenvolupador d’ALink Apps+, així que aquest text parla de la meva pròpia app. Tot el que explico sobre funcions, instal·lació i límits ve de la <a href="https://alinkgram.com/ca/apps/plus/">pàgina d’ALink Apps+</a> del nostre web.</p>
+<h2>El context</h2>
+<p>En Josep (nom inventat) és mestre jubilat a Reus i surt cada setmana a observar ocells al delta de l’Ebre. Durant anys va fer servir al seu mòbil Android una app de codi obert per anotar observacions: espècie, nombre d’exemplars, lloc i una foto. Aquest any la família li ha regalat un iPhone, i l’app no té versió per a iOS. Té l’APK oficial que publica el projecte, i la llicència de codi obert en permet l’ús.</p>
+<h2>Què és ALink Apps+</h2>
+<p>Segons la pàgina, ALink Apps+ és l’edició d’ALink Apps del nostre propi web. Instal·la apps d’Android a l’iPhone a partir dels APK que tinguis i inclou un terminal de Linux. La versió actual és la 1.2.6, d’uns 555 MB, i demana iOS 15 o posterior. És una app independent amb la icona lila i no passa per l’App Store.</p>
+<h2>La instal·lació</h2>
+<p>A l’iPhone d’en Josep no es pot fer servir TrollStore. El seu nét, que programa i té un compte d’Apple Developer, va triar la <a href="https://alinkgram.com/ca/apps/plus/#install">signatura de desenvolupador</a>:</p>
+<ol>
+<li>Va afegir l’iPhone a la llista de dispositius del compte (UDID).</li>
+<li>A l’App ID amb què signa va marcar les dues capacitats que recomana la pàgina, Extended Virtual Addressing i Increased Memory Limit, i va generar un perfil d’aprovisionament nou.</li>
+<li>Va signar i instal·lar el paquet, i dins d’ALink Apps+ va instal·lar l’APK de l’app d’ocells.</li>
+</ol>
+<p>La signatura dura un any, així que no cal tornar a signar cada setmana. La pàgina avisa que, sense traducció al codi propi del dispositiu, va més lenta que amb TrollStore.</p>
+<h2>El que li fa servei al camp</h2>
+<p>De la secció de <a href="https://alinkgram.com/ca/apps/plus/#features">funcions</a>:</p>
+<ul><li><strong>Gest de retrocés des de la vora:</strong> en Josep tenia el costum d’Android de lliscar des de la vora per tornar enrere, i aquí funciona igual, amb una corba que segueix el dit.</li><li><strong>Botons d’Android i apps recents:</strong> Enrere, Inici i Recents a la part inferior; a Recents tanca l’app si s’ha quedat penjada.</li><li><strong>Càmera:</strong> l’app d’ocells pot fer servir les càmeres de l’iPhone per adjuntar la foto a l’observació.</li><li><strong>Pantalla completa:</strong> l’app ocupa tota la pantalla, respectant la Dynamic Island.</li><li><strong>Porta-retalls compartit:</strong> copia el resum del dia a l’app d’ocells i l’enganxa en un correu a iOS per enviar-lo al grup d’ornitologia.</li></ul>
+<h2>Llicència i privadesa</h2>
+<p>La plataforma Android necessita una llicència, que s’obté a l’app o s’activa amb un codi; un cop obtinguda, no caduca mai i només funciona en aquest dispositiu. La pàgina diu que el que escrius, els teus fitxers i les dades de les apps es queden al dispositiu, i que les estadístiques d’ús i els informes de fallades es poden desactivar a Configuració. No cal cap compte.</p>
+<h2>Límits</h2>
+<ul><li>No totes les apps d’Android funcionen; cal provar-les abans de sortir al camp.</li><li>Amb signatura de desenvolupador va més lenta que amb TrollStore, i el compte d’Apple Developer és de pagament.</li><li>Només s’hi han d’instal·lar APK que tinguis dret a fer servir, com aquesta app de codi obert.</li></ul>
+<p>Si alguna cosa falla, escriu a support@alinkgram.com o al <a href="https://t.me/ALinkApps_chat">grup de Telegram</a> i indica que fas servir ALink Apps+. Més informació a la <a href="https://alinkgram.com/ca/apps/plus/">pàgina d’ALink Apps+</a>.</p>
+<p>Soc Chao Zhang, el desenvolupador d’ALink Apps+.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
