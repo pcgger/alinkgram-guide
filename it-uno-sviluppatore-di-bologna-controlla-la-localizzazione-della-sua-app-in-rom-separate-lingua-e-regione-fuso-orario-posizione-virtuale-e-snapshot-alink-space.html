@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uno sviluppatore di Bologna controlla la localizzazione della sua app in ROM separate: lingua e regione, fuso orario, posizione virtuale e snapshot (ALink Space)</title>
+<meta name="description" content="Esempio pratico di ALink Space 1.0.6: uno sviluppatore indipendente verifica traduzioni, formati di data e contenuti locali della propria app in diverse ROM su un solo iPhone, con limiti indicati onestamente.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/it-uno-sviluppatore-di-bologna-controlla-la-localizzazione-della-sua-app-in-rom-separate-lingua-e-regione-fuso-orario-posizione-virtuale-e-snapshot-alink-space.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Uno sviluppatore di Bologna controlla la localizzazione della sua app in ROM separate: lingua e regione, fuso orario, posizione virtuale e snapshot (ALink Space)</h1>
+<p>Premessa doverosa: sono Chao Zhang, lo sviluppatore di ALink Space, e questo articolo parla della mia app. Funzioni, requisiti e limiti sono presi dalla <a href="https://alinkgram.com/it/space/">pagina di ALink Space</a>.</p>
+<h2>La situazione</h2>
+<p>Luca (nome di fantasia) è uno sviluppatore indipendente di Bologna. Ha scritto un'app iOS per prenotare i campi di un circolo di padel e ora vuole proporla anche a circoli in Spagna, Germania e Portogallo. Prima di farlo deve controllare le traduzioni, il formato di date e orari, i calendari che cambiano con il fuso orario e la mappa dei campi vicini. Ha un solo iPhone e non vuole cambiare ogni volta la lingua e la regione dell'intero telefono.</p>
+<h2>Che cos'è ALink Space</h2>
+<p>Secondo la pagina, ALink Space esegue app iOS su iPhone e iPad dentro delle ROM. Ogni ROM è un dispositivo a sé, con la propria Schermata Home, le proprie app e i propri dati. Non è una macchina virtuale: niente hardware emulato, le app girano in modo nativo sul dispositivo. La versione attuale è la 1.0.6 e serve iOS 15 o successivo.</p>
+<h2>Una ROM per ogni mercato</h2>
+<p>Luca ha creato tre ROM, chiamate «ES», «DE» e «PT». Nelle <a href="https://alinkgram.com/it/space/#environment">impostazioni del dispositivo</a> di ciascuna ha scelto:</p>
+<ul><li><strong>Lingua e regione:</strong> ogni ROM usa le proprie, anche se diverse da quelle del telefono. Così vede subito se un testo tedesco esce dai pulsanti.</li><li><strong>Fuso orario, data e ora:</strong> impostati solo per quella ROM, utili per controllare gli orari delle prenotazioni e il passaggio all'ora legale anticipando la data.</li><li><strong>Posizione virtuale:</strong> sceglie un punto sulla mappa a Siviglia o a Porto, e l'app nella ROM lo considera la posizione attuale, così la lista dei circoli vicini si aggiorna.</li><li><strong>Nome e modello:</strong> dà un nome alla ROM e sceglie il modello mostrato, per vedere come l'app si comporta con quell'informazione.</li></ul>
+<h2>Installare la propria build</h2>
+<p>Nella sezione <a href="https://alinkgram.com/it/space/#install">installazione</a> la pagina descrive due vie: scegliere un file .ipa da File e installarlo in una ROM, oppure inserire l'indirizzo di un pacchetto e lasciare che ALink Space lo scarichi e lo installi. Luca usa la seconda con l'indirizzo della build di test sul suo server. Per firmare si può scegliere tra Apple ID personale, certificato da sviluppatore o TrollStore; una volta configurato, le app vengono firmate dentro l'app. Lui usa il suo certificato da sviluppatore.</p>
+<h2>Snapshot prima di ogni prova</h2>
+<p>Prima di testare la registrazione di un nuovo utente, Luca scatta uno snapshot della ROM e poi ci torna per ripetere la prova da zero. Quando un collaboratore di Madrid gli chiede di vedere lo stesso stato, esporta l'intera ROM in un file.</p>
+<h2>Limiti, detti chiaramente</h2>
+<ul><li>Non tutte le app funzionano correttamente.</li><li>Le app cifrate scaricate dall'App Store non possono essere eseguite; si installano solo pacchetti propri o che si ha diritto di usare.</li><li>Scadenza e altri limiti di firma seguono le regole del metodo scelto.</li><li>La licenza è legata al dispositivo e si attiva nelle Impostazioni di ALink Space.</li></ul>
+<p>ROM, app e dati restano sul dispositivo e non vengono raccolte statistiche d'uso. Per problemi scrivi a support@alinkgram.com indicando che usi ALink Space.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

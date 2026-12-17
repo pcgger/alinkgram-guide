@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>부산의 대학생이 TrollStore를 쓸 수 없는 iPhone에서 개인 Apple ID로 ALink Apps+를 써 본 기록: 호환 방식, 7일 서명, Linux 터미널 (ALink Apps+ 1.2.6)</title>
+<meta name="description" content="ALink Apps+ 1.2.6 실사용 예: 개발자 계정도 TrollStore도 없는 대학생이 개인 Apple ID와 사이드로딩 도구로 설치해 Linux 터미널과 가벼운 오픈소스 Android 앱을 써 봅니다. 한계도 솔직하게 적었습니다.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/ko-busan-daehaksaeng-trollstore-eopsi-gaein-apple-id-ro-alink-apps-plus-sseo-bon-girok-hohwan-bangsik-7il-seomyeong-linux-terminal-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>부산의 대학생이 TrollStore를 쓸 수 없는 iPhone에서 개인 Apple ID로 ALink Apps+를 써 본 기록: 호환 방식, 7일 서명, Linux 터미널 (ALink Apps+ 1.2.6)</h1>
+<p>먼저 밝혀 둡니다. 저는 ALink Apps+ 개발자 Chao Zhang입니다. 이 글은 제가 만든 앱에 대한 이야기이고, 기능과 설치 방법, 한계는 모두 <a href="https://alinkgram.com/ko/apps/plus/">ALink Apps+ 페이지</a>에 적힌 내용을 옮겼습니다.</p>
+<h2>상황</h2>
+<p>민준(가명)은 부산에서 컴퓨터공학을 공부하는 2학년 학생입니다. 운영체제 수업 과제로 셸 스크립트를 자주 써야 하는데, 노트북은 무겁고 손에는 늘 iPhone이 있습니다. 예전에 쓰던 Android 폰에는 오픈소스 메모 앱이 있었고, 그 앱의 APK도 프로젝트 저장소에서 받을 수 있습니다. 다만 그의 iPhone은 TrollStore를 지원하지 않는 iOS 버전이고, 유료 개발자 계정도 없습니다.</p>
+<h2>ALink Apps+란</h2>
+<p>페이지에 따르면 ALink Apps+는 저희 웹사이트에서 배포하는 ALink Apps의 별도 에디션입니다. 내가 가진 APK로 iPhone에 Android 앱을 설치하고, Linux 터미널도 함께 들어 있습니다. 현재 버전은 1.2.6, 용량은 약 555 MB, iOS 15 이상이 필요합니다. 보라색 아이콘의 별도 앱이며 새 버전은 App Store가 아니라 웹사이트에서 나옵니다.</p>
+<h2>개인 Apple ID로 설치하기</h2>
+<p><a href="https://alinkgram.com/ko/apps/plus/#install">설치 방법</a>은 세 가지이고, TrollStore, 개발자 서명, 개인 Apple ID 모두 같은 설치 파일을 씁니다. 민준은 세 번째 방법을 골랐습니다. 개인 Apple ID와 사이드로딩 도구로 서명해 설치하는 방식입니다.</p>
+<p>페이지는 이 방식의 조건을 분명히 적어 둡니다. 개인 계정으로는 Extended Virtual Addressing과 Increased Memory Limit 두 권한을 켤 수 없어서, Android 앱이 호환 방식으로 실행됩니다. 속도가 더 느리고 쓸 수 있는 메모리가 적으며, 큰 앱은 안정성이 떨어질 수 있습니다. 그리고 이 서명은 7일 후 만료되므로 주기적으로 다시 서명해야 합니다.</p>
+<h2>실제로 쓴 것</h2>
+<p>민준에게는 이 조건이 큰 문제가 아니었습니다. 주로 쓰는 것은 가벼운 것들이기 때문입니다.</p>
+<ul><li><strong>Linux 터미널:</strong> 수업 시간에 배운 명령어와 짧은 스크립트를 이동 중에 연습합니다. Linux 플랫폼은 라이선스가 필요 없습니다.</li><li><strong>오픈소스 메모 앱:</strong> APK를 설치해 예전 노트를 다시 엽니다. 호환 방식이라 조금 느리지만 메모 정도는 충분합니다.</li><li><strong>공유 클립보드:</strong> 메모 앱에 적어 둔 명령어를 복사해 iOS 메모나 메시지에 붙여 넣습니다. 반대 방향도 됩니다.</li><li><strong>화면 끝 뒤로 가기 제스처와 Android 키:</strong> 왼쪽이나 오른쪽 화면 끝에서 밀어 뒤로 가고, 아래쪽의 뒤로·홈·최근 키로 익숙하게 조작합니다.</li></ul>
+<p><a href="https://alinkgram.com/ko/apps/plus/#features">기능 목록</a>에 있는 전체 화면, 저장 공간 크기 조절, 카메라, 자동 회전도 쓸 수 있습니다.</p>
+<h2>솔직한 한계</h2>
+<ul><li>호환 방식은 TrollStore나 개발자 서명보다 느리고, 무거운 게임 같은 큰 앱에는 맞지 않을 수 있습니다.</li><li>7일마다 다시 서명하는 일을 잊으면 앱이 열리지 않습니다.</li><li>Android 플랫폼은 앱 안에서 받거나 코드로 활성화하는 라이선스가 필요하며, 그 기기에서만 쓸 수 있습니다.</li><li>모든 Android 앱이 동작한다고 약속하지 않습니다.</li></ul>
+<p>데이터와 파일은 기기 안에 남고, 사용 통계와 오류 보고는 설정에서 끌 수 있습니다. 문제가 생기면 support@alinkgram.com으로 연락하거나 Telegram 그룹에서 ALink Apps+를 쓴다고 알려 주세요.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
