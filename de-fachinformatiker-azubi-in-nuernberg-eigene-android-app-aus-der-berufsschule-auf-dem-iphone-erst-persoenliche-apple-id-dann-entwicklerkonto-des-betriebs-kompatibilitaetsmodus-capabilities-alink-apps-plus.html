@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ein Azubi in Nürnberg bringt seine Android-App aus der Berufsschule aufs iPhone: erst persönliche Apple ID, dann das Entwicklerkonto des Ausbildungsbetriebs – Kompatibilitätsmodus, Capabilities und Linux-Terminal (ALink Apps+)</title>
+<meta name="description" content="Wie ein angehender Fachinformatiker aus Nürnberg ALink Apps+ zuerst mit seiner persönlichen Apple ID im Kompatibilitätsmodus ausprobiert und dann mit dem Entwicklerkonto seines Ausbildungsbetriebs signiert: UDID, zwei Capabilities, Signatur für ein Jahr, Linux-Terminal und Grenzen.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/de-fachinformatiker-azubi-in-nuernberg-eigene-android-app-aus-der-berufsschule-auf-dem-iphone-erst-persoenliche-apple-id-dann-entwicklerkonto-des-betriebs-kompatibilitaetsmodus-capabilities-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Ein Azubi in Nürnberg bringt seine Android-App aus der Berufsschule aufs iPhone: erst persönliche Apple ID, dann das Entwicklerkonto des Ausbildungsbetriebs – Kompatibilitätsmodus, Capabilities und Linux-Terminal (ALink Apps+)</h1>
+<p>Offenlegung vorweg: Ich bin Chao Zhang, der Entwickler von ALink Apps+, und dieser Text handelt von meiner eigenen App. Alle technischen Angaben stammen von der <a href="https://alinkgram.com/de/apps/plus/">ALink-Apps+-Seite</a> auf alinkgram.com.</p>
+<h2>Worum es geht</h2>
+<p>ALink Apps+ ist die Edition von ALink Apps, die man von unserer Website lädt, nicht aus dem App Store. Sie installiert Android-Apps aus eigenen APK-Dateien auf iPhone oder iPad, ein Linux-Terminal ist mit dabei. Auf der Seite steht derzeit Version 1.2.6, das Paket ist etwa 555 MB groß, Voraussetzung ist iOS 15 oder neuer.</p>
+<h2>Jonas und seine Projekt-App</h2>
+<p>Jonas (Name geändert) macht in Nürnberg eine Ausbildung zum Fachinformatiker für Anwendungsentwicklung. Für die Berufsschule hat er mit zwei Mitschülern eine kleine Android-App geschrieben, mit der ihre Klasse Lerngruppen und Raumbuchungen organisiert. Bei der Projektpräsentation will er die App auf seinem eigenen Gerät zeigen – und das ist ein iPhone. TrollStore läuft darauf nicht.</p>
+<h2>Versuch eins: persönliche Apple ID</h2>
+<p>Zuerst probiert er den Weg, den die Seite als <a href="https://alinkgram.com/de/apps/plus/#install">persönliche Apple ID</a> beschreibt: signieren mit seiner eigenen Apple ID und einem Sideloading-Tool. Die App läuft, aber die Seite sagt klar, was das bedeutet: Mit so einem Konto lassen sich die beiden empfohlenen Capabilities nicht aktivieren, Android-Apps laufen deshalb im Kompatibilitätsmodus – langsamer, mit weniger Arbeitsspeicher, und große Apps laufen möglicherweise weniger stabil. Außerdem läuft die Signatur nach 7 Tagen ab und muss regelmäßig erneuert werden. Für ein schnelles Ausprobieren reicht das Jonas, für die Präsentation in drei Wochen ist ihm das zu wackelig.</p>
+<h2>Versuch zwei: Entwicklerkonto des Betriebs</h2>
+<p>Sein Ausbildungsbetrieb hat ein Apple-Entwicklerkonto. Die Ausbilderin trägt die UDID seines iPhones in die Geräteliste ein. Danach setzen die beiden unter <a href="https://alinkgram.com/de/apps/plus/#capabilities">Certificates, Identifiers &amp; Profiles › Identifiers</a> bei der App ID, mit der signiert wird, zwei Häkchen: Extended Virtual Addressing und Increased Memory Limit. Anschließend erstellen sie ein neues Provisioning-Profil und verwenden es im Signier-Tool. Laut Seite gilt die Signatur nun ein Jahr, ein wöchentliches Neusignieren entfällt. Den Nachteil verschweigt die Seite nicht: Ohne TrollStore gibt es keine Übersetzung in den eigenen Code des Geräts, deshalb ist dieser Weg langsamer als mit TrollStore.</p>
+<h2>Was er in der Präsentation zeigt</h2>
+<p>Die Projekt-App läuft im Vollbild rund um die Dynamic Island. Unten sitzen die Android-Tasten Zurück, Home und Übersicht, und vom Bildschirmrand aus funktioniert die Zurück-Geste. Die Raumnummern aus der Mail seiner Lehrerin kopiert er in iOS und fügt sie über die gemeinsame Zwischenablage in die Android-App ein. Nach der Präsentation nutzt er das Linux-Terminal, um die Shell-Übungen aus dem Unterricht nachzuarbeiten.</p>
+<h2>Vorher wissen</h2>
+<ul><li>Die Android-Plattform braucht eine Lizenz, die in der App abgeholt oder per Aktivierungscode aktiviert wird; sie gilt nur für das jeweilige Gerät.</li><li>Nutzungsstatistiken und Absturzberichte lassen sich in den Einstellungen ausschalten; laut Seite enthalten sie nie Eingaben, Dateinamen oder Befehle.</li><li>Installiert werden eigene APKs oder solche, die man nutzen darf – hier die selbst geschriebene Projekt-App.</li></ul>
+<p>Alle drei Installationswege und die Voraussetzungen stehen unter <a href="https://alinkgram.com/de/apps/plus/#install">Installation</a> und im <a href="https://alinkgram.com/de/apps/plus/#support">Support-Bereich</a>. Bei Problemen hilft support@alinkgram.com oder die Telegram-Gruppe.</p>
+<p>Noch einmal zur Offenlegung: Ich bin Chao Zhang, der Entwickler von ALink Apps+.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

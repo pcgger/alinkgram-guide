@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>苏州社区档案志愿者把扫描的九十年代街道简报变成可搜索 PDF：简体中文 + 英语识别、300 DPI、页码范围和限制（ALink Tools OCR PDF）</title>
+<meta name="description" content="苏州一位社区档案志愿者用 ALink Tools 的 OCR PDF 在浏览器里识别扫描版街道简报：选择简体中文和英语、300 DPI 识别小字、先用页码范围试几页、生成带隐藏文字层的可搜索 PDF，并如实说明限制。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/zh-hans-suzhou-shequ-dangan-zhiyuanzhe-ba-saomiao-de-jiubanjiu-jiedao-jianbao-zhuancheng-ke-sousuo-pdf-jianti-zhongwen-yingyu-300dpi-yema-fanwei-xianzhi-alink-tools-ocr-pdf.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>苏州社区档案志愿者把扫描的九十年代街道简报变成可搜索 PDF：简体中文 + 英语识别、300 DPI、页码范围和限制（ALink Tools OCR PDF）</h1>
+<p>先说明：我是 ALink Tools 的开发者 Chao Zhang，这篇写的是我自己做的工具。下面的操作和限制都来自 ALink Tools 的 <a href="https://tools.alinkgram.com/zh/ocr-pdf/">OCR PDF</a> 页面。</p>
+<h2>一摞扫描件，搜不到一个字</h2>
+<p>老陈（化名）退休后在苏州一个社区做档案志愿者。社区把九十年代的街道简报扫描成了几份 PDF，每份几十页。问题是这些 PDF 只有图片：想找“老街改造”是哪一期写的，只能一页页翻。他不想把这些材料传到不知道放在哪里的服务器上，于是在浏览器里打开了 OCR PDF。</p>
+<h2>文件留在电脑上</h2>
+<p>页面上写得很清楚：工具在浏览器中运行，文件不会被上传。PDF 在浏览器里打开和处理，每一页由 pdf.js 渲染，再交给 Tesseract.js 7.0.0 在本地识别。</p>
+<h2>选语言和分辨率</h2>
+<p>简报正文是简体中文，但刊头和一些单位名称夹着英文缩写。老陈把“主要语言”设为简体中文，“第二语言”设为英语。工具一共提供 25 种语言，首次使用某种语言时，会从本站下载对应的 traineddata 模型文件，大约 3–15 MB，之后会用浏览器缓存。</p>
+<p>渲染分辨率有三档：150 DPI 较快，200 DPI 均衡，300 DPI 适合小字。简报的正文字号很小，老陈选了 300 DPI。</p>
+<h2>先试几页</h2>
+<p>页面提醒，OCR 计算量较大，以 300 DPI 处理几十页非常耗时，手机上更明显，大文件建议用页码范围。老陈先在“页面范围”里填了 1-5，看识别效果；确认没问题后，再分几段处理剩下的页。</p>
+<h2>两种结果</h2>
+<p>识别完成后，可以直接复制文字，或者下载 .txt。勾选“生成可搜索 PDF”后，工具会把识别出的文字作为隐藏的文字层叠加到原页面上：页面看起来和扫描件一模一样，但可以用 Ctrl+F 查找、复制。识别到中文时，会自动加载本站托管的 Noto Sans CJK 字体。老陈现在在可搜索 PDF 里搜“老街”，几秒就能跳到那一页。</p>
+<h2>整理成档案</h2>
+<p>老陈给每份可搜索 PDF 按年份和期号重新命名，原始扫描件另外保留一份；导出的 .txt 则用来做一张简单的索引表，记下每一期提到的街巷和单位，方便其他志愿者查找。他也发现，150 DPI 处理同样页数快不少，但小字容易认错，所以正文页仍用 300 DPI，只有大字的封面用 150 DPI。</p>
+<h2>这些情况要注意</h2>
+<ul><li>手写字、扫歪的页、对比度低和复杂的多栏排版，都会降低识别准确率。老陈遇到的几页手写批注就要人工核对。</li><li>受密码保护的 PDF 打不开，需要先移除密码。</li><li>阿拉伯语、印地语、泰语等部分文字无法写入隐藏文字层，但仍会保留在导出的 .txt 里。</li><li>识别结果是辅助，用来引用或整理档案时，仍要对照原扫描页。</li></ul>
+<p>如果 PDF 本身就有文字，用 <a href="https://tools.alinkgram.com/zh/pdf-to-text/">PDF 转文本</a> 更直接；照片或截图可以用<a href="https://tools.alinkgram.com/zh/image-to-text/">图片转文字</a>。更多工具见 <a href="https://tools.alinkgram.com/zh/">ALink Tools 首页</a>。</p>
+<p>再次说明：我是 ALink Tools 的开发者 Chao Zhang。</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
