@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pengembang lepas di Surabaya menguji app kurir buatannya di beberapa ROM: lokasi virtual, bahasa dan wilayah, pengenal perangkat baru, dan snapshot (ALink Space)</title>
+<meta name="description" content="Contoh nyata ALink Space 1.0.7: seorang pengembang memasang app buatannya sendiri di beberapa ROM dan mengatur lokasi virtual, zona waktu, proksi, serta pengenal perangkat per ROM. Batasannya ditulis apa adanya.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/id-pengembang-lepas-di-surabaya-menguji-app-kurir-buatannya-di-beberapa-rom-lokasi-virtual-bahasa-dan-wilayah-pengenal-perangkat-baru-dan-snapshot-alink-space.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Pengembang lepas di Surabaya menguji app kurir buatannya di beberapa ROM: lokasi virtual, bahasa dan wilayah, pengenal perangkat baru, dan snapshot (ALink Space)</h1>
+<p>Terus terang dulu: saya Chao Zhang, pengembang ALink Space, dan tulisan ini tentang app saya sendiri. Fungsi, persyaratan, dan batasannya diambil dari <a href="https://alinkgram.com/id/space/">halaman ALink Space</a>.</p>
+<h2>Situasinya</h2>
+<p>Raka (nama samaran) adalah pengembang lepas di Surabaya. Dia sedang membuat app pelacakan kurir untuk usaha katering klien: pelanggan melihat posisi kurir, perkiraan waktu tiba, dan notifikasi saat pesanan diantar. Dia punya file .ipa yang dia bangun sendiri, tanpa enkripsi. Masalahnya, menguji alur dari sisi pelanggan baru, kurir, dan admin di satu iPhone berarti harus terus keluar-masuk akun dan mengubah pengaturan iPhone-nya sendiri.</p>
+<h2>Apa itu ALink Space</h2>
+<p>Menurut halamannya, ALink Space menjalankan app iOS di iPhone dan iPad lewat ROM. Setiap ROM adalah perangkat terpisah dengan Layar Utama, app, dan data sendiri. Ini bukan mesin virtual: tanpa emulasi perangkat keras, app berjalan secara native di perangkat. Versi saat ini 1.0.7 dan memerlukan iOS 15 atau lebih baru.</p>
+<h2>Satu ROM untuk setiap peran</h2>
+<p>Di <a href="https://alinkgram.com/id/space/#roms">daftar ROM</a> Raka membuat tiga ROM: «Pelanggan», «Kurir», dan «Admin». App yang sama dipasang di ketiganya, dan tiap salinan menyimpan datanya sendiri, jadi tiga akun bisa login bersamaan.</p>
+<h2>Pengaturan perangkat per ROM</h2>
+<p><a href="https://alinkgram.com/id/space/#environment">Pengaturan perangkat</a> hanya berlaku untuk app di ROM tersebut; pengaturan iPhone-nya sendiri tidak diubah. Yang dia pakai:</p>
+<ul><li><strong>Lokasi virtual:</strong> di ROM «Kurir» dia memilih titik di peta dekat Tunjungan, dan di ROM «Pelanggan» titik di Rungkut. App menganggapnya sebagai lokasi saat ini, sehingga perhitungan jarak bisa dicek tanpa keluar rumah.</li><li><strong>Zona waktu, tanggal, dan waktu:</strong> untuk menguji pesanan yang melewati tengah malam.</li><li><strong>Bahasa dan wilayah:</strong> satu ROM berbahasa Inggris untuk memeriksa terjemahan app.</li><li><strong>Proksi jaringan:</strong> proksi HTTP ke alat inspeksi lalu lintas di laptopnya.</li><li><strong>Setel ulang pengenal perangkat:</strong> ROM mendapat set pengenal baru, untuk menguji alur «perangkat baru» saat login.</li><li><strong>Nama dan model perangkat:</strong> tiap ROM diberi nama dan model yang ditampilkan.</li></ul>
+<h2>Snapshot sebelum pengujian</h2>
+<p>Sebelum setiap putaran uji, dia membuat snapshot ROM. Setelah selesai, dia kembali ke kondisi itu. ROM yang sudah siap juga bisa diekspor ke file dan dipindahkan ke perangkat lain, misalnya iPad milik penguji di kantor klien.</p>
+<h2>Pemasangan dan penandatanganan</h2>
+<p>App dipasang dari app File atau dengan memasukkan alamat paket agar ALink Space mengunduh dan memasangnya. Ada tiga cara menandatangani: Apple ID pribadi, sertifikat pengembang, atau TrollStore. Lisensinya terikat pada perangkat dan diambil di Pengaturan ALink Space.</p>
+<h2>Jujur saja</h2>
+<ul><li>Tidak semua app berjalan dengan sempurna.</li><li>App terenkripsi dari App Store tidak bisa berjalan; hanya paket milik sendiri atau yang boleh Anda gunakan.</li><li>Masa berlaku dan batasan penandatanganan lain mengikuti metode yang dipilih.</li></ul>
+<p>ROM, app, dan data tetap di perangkat, dan statistik penggunaan tidak dikumpulkan. Kalau ada masalah, kirim email ke support@alinkgram.com dan sebutkan bahwa Anda memakai ALink Space.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
