@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A hobby developer in Austin runs three builds of an open-source RSS reader side by side on iPad: ROMs, windows, the Dock and Install from URL (ALink Space)</title>
+<meta name="description" content="A practical ALink Space 1.0.6 example: a contributor to an open-source app keeps the release build, a nightly build and his own branch in separate ROMs on one iPad, each with its own data, and compares them in windows.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/en-a-hobby-developer-in-austin-runs-three-builds-of-an-open-source-rss-reader-side-by-side-on-ipad-roms-windows-dock-and-install-from-url-alink-space.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>A hobby developer in Austin runs three builds of an open-source RSS reader side by side on iPad: ROMs, windows, the Dock and Install from URL (ALink Space)</h1>
+<p>A disclosure up front: I’m Chao Zhang, the developer of ALink Space, and this post is about my own app. Every feature, requirement and limitation below comes from the <a href="https://alinkgram.com/space/">ALink Space page</a>.</p>
+<h2>The situation</h2>
+<p>Marcus (name changed) writes backend code for a logistics company in Austin and spends some evenings contributing to an open-source RSS reader for iOS. He builds the app himself from the project’s source, so he has unencrypted .ipa files he is allowed to use. When he reviews a change, he wants three versions open at once: the last release, a nightly build from the project’s server, and his own branch. Each needs its own feed list and reading history, and he has one iPad.</p>
+<h2>What ALink Space is</h2>
+<p>According to the page, ALink Space runs iOS apps on iPhone and iPad in ROMs. Each ROM is a separate device with its own Home Screen, apps and data. It is not a virtual machine: there is no emulated hardware, and the apps run natively on the device. The current version is 1.0.6, and it needs iOS 15 or later.</p>
+<h2>Three ROMs, one app</h2>
+<p>Marcus created three ROMs and named them “release”, “nightly” and “branch”. Because the same app in several ROMs keeps its own data in each copy, the three builds don’t share feeds, read states or settings. A bug in his branch can’t touch the feed list he actually reads in the release build.</p>
+<p>The page lists two ways to <a href="https://alinkgram.com/space/#install">install</a>: pick an .ipa in Files and install it into a ROM, or enter the address of a package and let ALink Space download and install it. He uses Files for his own builds and Install from URL for the nightly. For signing he chose his developer certificate out of the three options (personal Apple ID, developer certificate or TrollStore). Once that is set up, apps are signed for him inside the app.</p>
+<h2>Side by side on iPad</h2>
+<p>The <a href="https://alinkgram.com/space/#ipad">iPad features</a> are what make this practical for him. In a ROM’s desktop, apps open in windows that he can move, resize, minimize and zoom, and the app redraws as the window changes. That lets him check how the reader’s layout responds to different widths. The Dock holds his pinned apps, recently used apps and the App Library. Each ROM also has its own Files app, laid out like the system one, where he keeps exported OPML files for testing imports.</p>
+<p>To tell the ROMs apart at a glance, he imported a different icon pack (.zip) into each one.</p>
+<h2>Snapshots before risky tests</h2>
+<p>Before testing a migration in his branch, he takes a snapshot of that ROM and returns to it if the test corrupts the data. When another contributor asked to reproduce a bug, he exported the whole ROM to a file.</p>
+<h2>Honest limits</h2>
+<ul><li>Not every app works properly.</li><li>Encrypted apps downloaded from the App Store cannot run; ALink Space installs packages you have yourself.</li><li>Expiry and other signing limits follow the rules of your signing method.</li><li>Window features are on iPadOS.</li><li>The licence is tied to the device and is claimed in ALink Space’s Settings.</li></ul>
+<p>ROMs, apps and data stay on the device, and no usage statistics are collected. If something goes wrong, write to support@alinkgram.com and mention that you use ALink Space.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
