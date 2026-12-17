@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>چطور یک طراح وب در شیراز بسته کامل favicon.ico، آیکون‌های PNG، Apple touch و site.webmanifest را در مرورگر می‌سازد (ALink Tools)</title>
+<meta name="description" content="راهنمای عملی ساخت favicon.ico چنداندازه، آیکون‌های PNG تا 512 پیکسل، آیکون 180 پیکسل Apple touch و فایل site.webmanifest به‌صورت محلی در مرورگر با ALink Tools.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/fa-tarrah-web-dar-shiraz-sakht-favicon-ico-png-apple-touch-va-webmanifest-dar-morurgar-alink-tools-favicon-generator.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>چطور یک طراح وب در شیراز بسته کامل favicon.ico، آیکون‌های PNG، Apple touch و site.webmanifest را در مرورگر می‌سازد (ALink Tools)</h1>
+<p><em>توضیح شفافیت: من توسعه‌دهنده این ابزار، Chao Zhang هستم.</em></p>
+
+<p>سارا در شیراز طراحی رابط کاربری وب‌سایت یک کتاب‌فروشی محلی را به پایان رسانده است. پیش از انتشار نسخه نهایی، مشتری لوگوی جدید خود را با فرمت SVG می‌فرستد و از او می‌خواهد آیکون تب مرورگر، آیکون ذخیره روی صفحه اصلی iPhone و فایل مانیفست وب‌اپلیکیشن (PWA) را آماده کند. چون لوگوی جدید هنوز به‌صورت عمومی رونمایی نشده، سارا ترجیح می‌دهد فایل اصلی را روی هیچ سرور خارجی بارگذاری نکند.</p>
+
+<h2>تولید کامل بسته آیکون‌ها به‌صورت محلی در مرورگر</h2>
+<p>او صفحه <a href="https://tools.alinkgram.com/fa/favicon-generator/">سازنده Favicon و ICO در ALink Tools</a> را باز می‌کند. تمام مراحل رسم و رمزگذاری فایل ICO مستقیماً درون مرورگر انجام می‌شود و هیچ فایلی به سرور ارسال نمی‌شود. ابزار دو حالت ورودی در اختیار می‌گذارد: بارگذاری تصویر با فرمت‌های PNG، JPG، WebP یا SVG، و یا حالت متن و اموجی (۱ تا ۳ نویسه یا یک اموجی با انتخاب رنگ متن و فونت‌های پررنگ sans-serif، serif یا monospace).</p>
+<p>سارا فایل SVG مربع لوگو را داخل کادر می‌کشد و از بخش تنظیمات سبک، فاصله داخلی (padding)، شعاع گوشه (corner radius) و رنگ پس‌زمینه (یا پس‌زمینه شفاف) را تنظیم می‌کند. پیش‌نمایش در اندازه‌های مختلف هم‌زمان به‌روزرسانی می‌شود تا بتواند خوانایی نشانه را در ابعاد کوچک بررسی کند.</p>
+
+<h2>خروجی‌ها: از favicon.ico چنداندازه تا site.webmanifest و کد HTML</h2>
+<p>با یک کلیک می‌توان یا فقط فایل <code>favicon.ico</code> را دانلود کرد یا کل بسته فشرده ZIP را دریافت نمود. فایل <code>favicon.ico</code> خروجی شامل سه اندازه ۱۶×۱۶، ۳۲×۳۲ و ۴۸×۴۸ پیکسل (به‌صورت PNG درون ICO) است که مرورگرهای امروزی و ویندوز از آن پشتیبانی می‌کنند. علاوه بر این، بسته ZIP شامل آیکون‌های PNG از ۱۶ تا ۵۱۲ پیکسل، آیکون Apple touch با اندازه ۱۸۰ پیکسل، آیکون maskable با اندازه ۵۱۲ پیکسل و فایل <code>site.webmanifest</code> است و قطعه کد آماده HTML برای قرار دادن در بخش <code>&lt;head&gt;</code> صفحه نیز ارائه می‌شود.</p>
+
+<h2>نکات عملی و محدودیت‌هایی که باید در نظر گرفت</h2>
+<p>پیش از خروجی گرفتن، سارا چند محدودیت واقعی ابزار را در نظر می‌گیرد: تصاویر غیرمربع برش نمی‌خورند بلکه در مرکز قرار گرفته و با حاشیه پر می‌شوند، بنابراین اگر جاگیری دقیق لازم است باید تصویر پیشاپیش مربع برش بخورد. همچنین خطوط بسیار نازک در اندازه ۱۶ پیکسل محو می‌شوند و شکل‌های ساده و ضخیم نتیجه واضح‌تری می‌دهند. در حالت متن نیز فونت‌های نصب‌شده روی سیستم کاربر استفاده می‌شوند، پس ظاهر خروجی ممکن است بین رایانه‌های مختلف کمی متفاوت باشد. برای ابزارهای دیگر تصویر، PDF و وب‌مستر که همه در مرورگر اجرا می‌شوند، می‌توان به صفحه اصلی <a href="https://tools.alinkgram.com/fa/">مجموعه ابزارهای ALink Tools (فارسی)</a> یا نسخه انگلیسی <a href="https://tools.alinkgram.com/">tools.alinkgram.com</a> سر زد.</p>
+</article>
+<footer>
+<p>توسعه‌دهنده: Chao Zhang. ابزار معرفی‌شده: https://tools.alinkgram.com/fa/favicon-generator/</p>
+</footer>
+</body>
+</html>

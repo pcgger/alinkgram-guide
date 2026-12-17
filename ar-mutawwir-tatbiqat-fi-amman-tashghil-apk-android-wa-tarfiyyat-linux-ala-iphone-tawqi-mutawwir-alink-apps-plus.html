@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كيف يشغّل مطوّر في عمّان ملف APK خاصاً به وطرفية Linux على iPhone باستخدام ALink Apps+ 1.2.7: التوقيع بحساب مطوّر Apple، الشاشة الكاملة وحدود التثبيت</title>
+<meta name="description" content="تجربة عملية لتشغيل تطبيقات Android من ملفات APK الخاصة وطرفية Linux على iPhone وiPad عبر ALink Apps+ 1.2.7 مع التوقيع بحساب مطوّر Apple وشرح الخصوصية والحدود.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/ar-mutawwir-tatbiqat-fi-amman-tashghil-apk-android-wa-tarfiyyat-linux-ala-iphone-tawqi-mutawwir-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>كيف يشغّل مطوّر في عمّان ملف APK خاصاً به وطرفية Linux على iPhone باستخدام ALink Apps+ 1.2.7: التوقيع بحساب مطوّر Apple، الشاشة الكاملة وحدود التثبيت</h1>
+<p><em>إفصاح: أنا المطوّر، Chao Zhang. جميع الميزات ومتطلبات التثبيت والحدود المذكورة هنا مأخوذة مباشرة من الصفحة الرسمية للمنتج.</em></p>
+
+<p>يعمل طارق مطوّراً مستقلاً في عمّان، وقد بنى أداة جرد داخلية بصيغة APK لنظام Android لمساعدة متجر عائلي صغير، كما يعتمد يومياً على سطر أوامر Linux لفحص ملفات JSON وCSV. وبما أن جهازه الرئيسي هو iPhone يعمل بإصدار iOS حديث لا يدعم TrollStore، أراد طريقة منظمة لتشغيل ملف APK الذي يملكه إلى جانب طرفية Linux على الجهاز نفسه، فاستخدم <a href="https://alinkgram.com/ar/apps/plus/">ALink Apps+</a> (الإصدار 1.2.7، نحو 505 ميجابايت، يتطلب iOS 15 أو أحدث، وهو تطبيق مستقل بأيقونة بنفسجية يُحمَّل من الموقع الرسمي).</p>
+
+<h2>التوقيع بحساب مطوّر Apple وتفعيل الصلاحيتين المطلوبتين</h2>
+<p>وفقاً لما هو موضح في قسم <a href="https://alinkgram.com/ar/apps/plus/#install">طرق تثبيت ALink Apps+</a>، يتوفر التثبيت عبر TrollStore للأجهزة المدعومة (وهو الخيار الأسرع من حيث ترجمة الشيفرة وذاكرة التشغيل وعدم انتهاء التوقيع)، أو عبر توقيع حزمة .ipa بحساب مطوّر Apple الخاص بالمستخدم. ولأن TrollStore غير متاح على جهاز طارق، وقّع الحزمة بحساب مطوّر Apple.</p>
+<p>قبل إنشاء ملف التوفير (Provisioning Profile)، فتح صفحة Certificates, Identifiers &amp; Profiles ثم Identifiers على developer.apple.com وفعّل الخيارين المذكورين في <a href="https://alinkgram.com/ar/apps/plus/#capabilities">إعدادات App ID</a>: <strong>Extended Virtual Addressing</strong> و<strong>Increased Memory Limit</strong>، ثم أنشأ ملف توفير جديداً واستخدمه في أداة التوقيع. من المهم توضيح الفرق بأمانة: عند استخدام حساب Apple ID شخصي عادي لا يمكن تفعيل هاتين الصلاحيتين، فتعمل تطبيقات Android في وضع التوافق بأداء أبطأ وذاكرة أقل، وقد تصبح التطبيقات الكبيرة أقل استقراراً، كما ينتهي التوقيع بعد 7 أيام ويحتاج إلى تجديد دوري.</p>
+
+<h2>عرض بملء الشاشة وأزرار Android وطرفية Linux في تطبيق واحد</h2>
+<p>بعد تثبيت ملف APK الخاص بمتجره، يفتح التطبيق بملء الشاشة مع تفادي النتوء وDynamic Island وإظهار شريطَي نظام شبه شفافين. في الأسفل تظهر أزرار Android (الرجوع، الشاشة الرئيسية، والتطبيقات الأخيرة لإغلاق التطبيقات بالخلفية)، كما يدعم إيماءة الرجوع من الحافة اليمنى أو اليسرى، وتعديل سعة التخزين الداخلي لـ Android من الإعدادات، واستخدام الكاميرا والحافظة المشتركة مع iOS، مع تدوير تلقائي وتوافق مع شاشة iPad.</p>
+
+<h2>الخصوصية والقيود التي ينبغي معرفتها مسبقاً</h2>
+<p>تبقى الملفات وبيانات التطبيقات والأوامر المكتوبة داخل الطرفية محلياً على الجهاز كما يبيّن قسم <a href="https://alinkgram.com/ar/apps/plus/#privacy">الخصوصية</a>، ويمكن إيقاف إحصاءات الاستخدام وتقارير الأعطال في أي وقت من الإعدادات. يتصل التطبيق بالخادم <code>license-plus.alinkgram.com</code> فقط لترخيص طبقة Android دون الحاجة إلى إنشاء حساب. ولا يُطرح التطبيق عبر App Store، لذا تُنشر التحديثات مباشرة على الموقع الرسمي.</p>
+</article>
+<footer>
+<p>المطوّر: Chao Zhang. الصفحة الرسمية للمنتج: https://alinkgram.com/ar/apps/plus/</p>
+</footer>
+</body>
+</html>
