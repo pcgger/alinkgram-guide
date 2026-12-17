@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un coro amatoriale a Cremona abbassa di due semitoni la base di pianoforte per il solista: semitoni, durata invariata, WAV a 16 bit e limiti dichiarati (Altezza audio di ALink Tools)</title>
+<meta name="description" content="Come il maestro di un coro amatoriale di Cremona usa il Modificatore di altezza audio di ALink Tools nel browser per trasporre una base di pianoforte: spostamento da −12 a +12 semitoni, stessa durata, output WAV, limiti di 50 MB e circa 2 minuti e 47 secondi.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/it-un-coro-amatoriale-a-cremona-abbassa-di-due-semitoni-la-base-di-pianoforte-per-il-solista-semitoni-durata-invariata-wav-e-limiti-alink-tools-altezza-audio.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Un coro amatoriale a Cremona abbassa di due semitoni la base di pianoforte per il solista: semitoni, durata invariata, WAV a 16 bit e limiti dichiarati (Altezza audio di ALink Tools)</h1>
+<p>Premessa: sono Chao Zhang, lo sviluppatore di ALink Tools, e questo testo parla di uno strumento che ho fatto io. Tutto quello che scrivo su come funziona e su dove si ferma viene dalla pagina del <a href="https://tools.alinkgram.com/it/audio-pitch-changer/">Modificatore di altezza audio</a>.</p>
+<h2>Una base troppo alta per il solista</h2>
+<p>Giorgio (nome di fantasia) dirige un coro amatoriale a Cremona. Per il concerto di fine anno c’è un brano con un breve assolo, e la pianista ha registrato la base al telefono durante una prova. Il problema è emerso subito: il solista, un baritono, arriva a fatica alle note più alte. La pianista non può riregistrare prima della prova successiva, quindi Giorgio vuole abbassare la base di due semitoni e mandarla al solista per studiare a casa.</p>
+<h2>Cosa fa lo strumento</h2>
+<p>La pagina lo descrive così: aggiungi un file audio, scegli uno spostamento in semitoni e scarichi un WAV della stessa durata. L’elaborazione resta nella scheda del browser e il file non viene caricato su un server. Dodici semitoni corrispondono a un’ottava.</p>
+<p>I passaggi che ha seguito Giorgio:</p>
+<ol>
+<li>Ha aperto la pagina nel browser del portatile e aggiunto la registrazione della pianista.</li>
+<li>Ha inserito −2 come spostamento. I valori ammessi vanno da −12 a +12 semitoni.</li>
+<li>Ha ascoltato l’anteprima dopo lo spostamento direttamente nella pagina.</li>
+<li>Ha scaricato il WAV e l’ha inviato al solista nel gruppo del coro.</li>
+</ol>
+<p>La sezione su come funziona spiega anche il calcolo: la frequenza viene moltiplicata per 2^(n/12), dove n è lo spostamento in semitoni, e la durata viene poi ripristinata con il time-stretching WSOLA. Per questo il brano resta lungo uguale e il tempo non cambia, cosa importante perché il coro prova con il metronomo.</p>
+<h2>I limiti che hanno contato</h2>
+<p>La pagina elenca i limiti senza giri di parole, e due hanno inciso sul lavoro di Giorgio:</p>
+<ul><li><strong>Lunghezza.</strong> Il massimo è di 16 milioni di campioni in totale, circa 2 minuti e 47 secondi di audio stereo a 48 kHz, e il file non può superare i 50 MB. La registrazione completa era più lunga. Giorgio ha prima isolato la parte dell’assolo con <a href="https://tools.alinkgram.com/it/trim-audio/">Taglia audio</a>, che la pagina indica anche per chi deve cambiare la velocità, poi ha trasposto quel frammento.</li><li><strong>Qualità della voce.</strong> La pagina avverte che spostamenti ampi possono aggiungere artefatti udibili e che i formanti vocali non vengono conservati: non è uno strumento di correzione dell’intonazione da studio. Su una base di solo pianoforte e con due semitoni il risultato è servito allo scopo; Giorgio non lo userebbe su una registrazione della voce del solista.</li></ul>
+<p>Altri dettagli dichiarati: un file alla volta, solo mono o stereo, almeno 0,25 secondi. L’uscita è sempre un WAV PCM a 16 bit, quindi il file scaricato pesa più dell’originale compresso; il file originale non viene sovrascritto. I formati di ingresso dipendono dal decodificatore del browser: di solito WAV, MP3 e OGG, spesso anche M4A, AAC o FLAC. Se il browser non riesce a decodificare il file, la pagina suggerisce di convertirlo prima in WAV.</p>
+<h2>Da dove viene l’elaborazione</h2>
+<p>La pagina indica che l’elaborazione usa SoundTouch (@soundtouchjs/core 2.1.1, licenza MPL-2.0) e rimanda all’avviso con il codice sorgente corrispondente. È la stessa elaborazione dei controlli di tempo e altezza in Taglia audio; questa pagina si limita a cambiare l’altezza lasciando invariata la durata.</p>
+<p>Gli altri strumenti, per immagini, PDF, video e testo, sono nella <a href="https://tools.alinkgram.com/it/">home page italiana di ALink Tools</a>.</p>
+<p>Ancora una volta: sono Chao Zhang, lo sviluppatore di ALink Tools.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

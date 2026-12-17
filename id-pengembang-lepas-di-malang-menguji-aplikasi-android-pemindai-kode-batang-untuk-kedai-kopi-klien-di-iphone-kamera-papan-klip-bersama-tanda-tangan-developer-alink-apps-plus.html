@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pengembang lepas di Malang menguji aplikasi Android pemindai kode batang untuk kedai kopi kliennya di iPhone: kamera, papan klip bersama, layar penuh, dan tanda tangan developer (ALink Apps+)</title>
+<meta name="description" content="Bagaimana seorang pengembang lepas di Malang memasang ALink Apps+ 1.2.6 di iPhone dengan akun Apple Developer sendiri untuk menguji APK aplikasi stok buatannya: kamera, papan klip bersama, layar penuh, tombol Android, privasi, lisensi, dan batasannya.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/id-pengembang-lepas-di-malang-menguji-aplikasi-android-pemindai-kode-batang-untuk-kedai-kopi-klien-di-iphone-kamera-papan-klip-bersama-tanda-tangan-developer-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Pengembang lepas di Malang menguji aplikasi Android pemindai kode batang untuk kedai kopi kliennya di iPhone: kamera, papan klip bersama, layar penuh, dan tanda tangan developer (ALink Apps+)</h1>
+<p>Pengungkapan: saya Chao Zhang, pengembang ALink Apps+, dan tulisan ini membahas aplikasi saya sendiri. Semua fitur, persyaratan, dan batasan di bawah diambil dari <a href="https://alinkgram.com/id/apps/plus/">halaman ALink Apps+ berbahasa Indonesia</a>.</p>
+<h2>Klien pakai Android, pengembangnya pakai iPhone</h2>
+<p>Raka (nama samaran) adalah pengembang lepas di Malang. Kliennya, sebuah kedai kopi kecil, memesan aplikasi Android sederhana untuk mencatat stok biji kopi dan susu: barista memindai kode batang pada kemasan dengan kamera, lalu jumlahnya tercatat. Ponsel di kedai memakai Android, tetapi perangkat harian Raka adalah iPhone. Ia ingin bisa mencoba setiap build APK saat duduk di kedai itu, tanpa membawa ponsel uji kedua.</p>
+<p>Menurut halamannya, ALink Apps+ adalah edisi ALink Apps dari situs web pengembang. App ini menginstal app Android di iPhone dari file APK yang Anda punya, lengkap dengan terminal Linux. Versi saat ini 1.2.6, sekitar 555 MB, untuk iOS 15 atau lebih baru. App ini tidak melalui App Store; versi baru dirilis langsung di halaman tersebut.</p>
+<h2>Memilih cara instal</h2>
+<p>Bagian <a href="https://alinkgram.com/id/apps/plus/#install">Instal</a> menjelaskan tiga cara yang memakai paket yang sama: TrollStore, tanda tangan developer, dan Apple ID pribadi. Versi iOS di iPhone Raka tidak didukung TrollStore, jadi ia memakai akun Apple Developer miliknya (keanggotaan berbayar) yang memang ia pakai untuk pekerjaan.</p>
+<ol>
+<li>Menambahkan UDID iPhone ke daftar perangkat akun developer.</li>
+<li>Di developer.apple.com, pada Certificates, Identifiers &amp; Profiles › Identifiers, mencentang Extended Virtual Addressing dan Increased Memory Limit untuk App ID yang dipakai, lalu menyimpan.</li>
+<li>Membuat provisioning profile baru untuk App ID itu dan memakainya di alat tanda tangan.</li>
+<li>Memasang paket yang sudah ditandatangani.</li>
+</ol>
+<p>Tanda tangan berlaku setahun. Halamannya juga jujur soal kekurangannya: tanpa terjemahan ke kode asli perangkat, app berjalan lebih lambat daripada dengan TrollStore. Dengan Apple ID pribadi, app Android hanya berjalan dalam mode kompatibilitas dan tanda tangannya kedaluwarsa setelah 7 hari.</p>
+<h2>Daftar uji Raka</h2>
+<p>Ia mencocokkan rencana ujinya dengan bagian <a href="https://alinkgram.com/id/apps/plus/#features">Fitur</a>:</p>
+<ul><li><strong>Kamera.</strong> Halaman menyebut app Android dapat memakai kamera iPhone atau iPad. Raka memeriksa apakah layar pemindai di aplikasinya terbuka dan membaca kode batang pada beberapa kemasan nyata.</li><li><strong>Papan klip bersama.</strong> Salin di iOS lalu tempel di app Android, atau sebaliknya. Ia menyalin daftar kode produk dari catatan di iPhone dan menempelkannya ke form input aplikasi.</li><li><strong>Layar penuh.</strong> App memenuhi layar dengan tetap menghindari notch dan Dynamic Island, sehingga ia bisa melihat apakah tombol di bagian atas tertutup.</li><li><strong>Tombol Android dan gestur kembali dari tepi.</strong> Kembali, Beranda, dan Terbaru ada di bawah; geser dari tepi untuk kembali. Ia memakai ini untuk menguji alur kembali dari layar pemindai.</li><li><strong>Penyimpanan yang bisa diatur.</strong> Ukuran penyimpanan Android diatur sendiri di Pengaturan, cukup untuk basis data uji.</li></ul>
+<p>Hasil uji di iPhone tidak menggantikan pengujian di ponsel Android klien; Raka tetap mencoba build akhir di perangkat kedai.</p>
+<h2>Privasi dan lisensi</h2>
+<p>Program, file, dan data app tetap di perangkat. Statistik penggunaan dan laporan crash bisa dimatikan di Pengaturan, dan Raka mematikannya. Untuk mengambil, mengaktifkan, memperpanjang, atau memindahkan lisensi Android, app terhubung ke license-plus.alinkgram.com; tidak perlu akun.</p>
+<p>Platform Android memerlukan lisensi yang hanya berlaku di perangkat tempat lisensi itu diambil. Detailnya ada di bagian <a href="https://alinkgram.com/id/apps/plus/#support">Bantuan</a>, dan pertanyaan bisa diajukan di grup <a href="https://t.me/ALinkApps_chat">t.me/ALinkApps_chat</a>.</p>
+<p>Sekali lagi: saya Chao Zhang, pengembang ALink Apps+.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
