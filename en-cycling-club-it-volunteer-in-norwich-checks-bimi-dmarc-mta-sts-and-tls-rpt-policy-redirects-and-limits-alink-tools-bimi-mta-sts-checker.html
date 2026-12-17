@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A cycling club IT volunteer in Norwich checks BIMI, DMARC, MTA-STS, and TLS-RPT in one pass with the BIMI &amp; MTA-STS Checker in ALink Tools</title>
+<meta name="description" content="Walking through a real domain email-transport check using the BIMI &amp; MTA-STS Checker in ALink Tools: _bimi, _dmarc enforcement, mta-sts.txt no-redirect rules, HEAD probing limits, and Cloudflare lookup rate limits.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/en-cycling-club-it-volunteer-in-norwich-checks-bimi-dmarc-mta-sts-and-tls-rpt-policy-redirects-and-limits-alink-tools-bimi-mta-sts-checker.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>A cycling club IT volunteer in Norwich checks BIMI, DMARC, MTA-STS, and TLS-RPT in one pass with the BIMI &amp; MTA-STS Checker in ALink Tools</h1>
+<p>Disclosure: I am Chao Zhang, the developer of ALink Tools, and this article covers one of my own web tools. Every technical detail and limitation below comes directly from the <a href="https://tools.alinkgram.com/bimi-mta-sts-checker/">BIMI &amp; MTA-STS Checker page</a>.</p>
+<h2>Checking four moving parts after a club domain migration</h2>
+<p>Graham (a fictional name) volunteers to maintain the domain for a regional cycling club in Norwich. After moving the club’s member-newsletter domain to a new mail provider, he wants to tighten incoming mail transport with MTA-STS and TLS-RPT, and see whether the domain is ready for a BIMI logo record.</p>
+<p>Normally that means running separate `dig` commands for four DNS records and then fetching a policy file over HTTPS while checking that no redirect sneaks in. Instead, he opens the <a href="https://tools.alinkgram.com/bimi-mta-sts-checker/">BIMI &amp; MTA-STS Checker</a> on <a href="https://tools.alinkgram.com/">ALink Tools</a>, enters the club’s email domain, and leaves the optional BIMI selector at its default value (`default`).</p>
+<h2>What the single lookup actually queries</h2>
+<p>Unlike the local file converters on <a href="https://tools.alinkgram.com/">ALink Tools</a>, this lookup runs on our Cloudflare server. For the domain Graham enters, the tool performs five checks at once:</p>
+<ol>
+<li><strong>`_bimi` in DNS</strong> — inspects the BIMI brand logo record and any Verified Mark Certificate (`a=` tag) URL.</li>
+<li><strong>`_dmarc` in DNS</strong> — checks the DMARC enforcement prerequisite. Participating mailbox providers will not display a BIMI logo while a domain sits on `p=none`; DMARC must be enforced at `p=quarantine` (100%) or `p=reject`. When Graham needs to inspect DMARC alignment and reporting URIs in more detail, he opens the companion <a href="https://tools.alinkgram.com/dmarc-checker/">DMARC Checker</a>.</li>
+<li><strong>`_mta-sts` in DNS</strong> — looks up the MTA-STS DNS record for the domain.</li>
+<li><strong>`https://mta-sts.&lt;domain&gt;/.well-known/mta-sts.txt`</strong> — fetches the HTTPS policy file (with SSRF protection) and reports the policy mode (`enforce` vs `testing`), authorized MX patterns (exact hostnames such as `mail.example.com` or single-label wildcard prefixes such as `*.mail.protection.outlook.com`), and `max_age`.</li>
+<li><strong>`_smtp._tls` in DNS</strong> — checks SMTP TLS-RPT so sending mail servers have a destination to report TLS negotiation failures.</li>
+</ol>
+<h2>Catching a subtle redirect failure on `mta-sts.txt`</h2>
+<p>On Graham’s initial run, the DNS records pass, yet the HTTPS policy check fails. His static host was issuing an HTTP redirect on `/.well-known/mta-sts.txt`. Under RFC 8461 §3.3, MTA-STS policy fetches must not follow HTTP redirects (to prevent downgrade or redirection attacks), so the checker flags any redirect as a failure. Fixing the host rule to serve `mta-sts.txt` directly clears the error on the next run.</p>
+<h2>Limits to keep in mind before calling a domain finished</h2>
+<p>The <a href="https://tools.alinkgram.com/bimi-mta-sts-checker/">BIMI &amp; MTA-STS Checker</a> is explicit about what it does not validate and how requests are handled:</p>
+<ul><li><strong>HEAD probes for BIMI assets:</strong> Logo and VMC URLs are probed with HTTP `HEAD` requests to check reachability and `Content-Type`. Full SVG Tiny PS schema validation and cryptographic X.509 VMC verification are not performed.</li><li><strong>Server-side lookup and logs:</strong> The domain you type is sent to our Cloudflare function and then to public DNS and HTTPS endpoints. We do not store it in a database or intentionally log it, though Cloudflare keeps its standard short-lived request logs.</li><li><strong>Approximate rate limits:</strong> Each IP address can run roughly 20 lookups per minute and 200 per hour, counted separately per Cloudflare data center.</li></ul>
+<p>For a quick sanity check during DNS rollout, one pass shows whether DMARC enforcement, `mta-sts.txt`, and `_smtp._tls` line up before moving a policy from `testing` to `enforce`.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

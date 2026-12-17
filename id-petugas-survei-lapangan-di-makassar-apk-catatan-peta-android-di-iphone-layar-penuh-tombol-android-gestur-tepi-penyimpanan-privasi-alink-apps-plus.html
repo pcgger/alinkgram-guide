@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petugas survei lapangan di Makassar menjalankan APK catatan peta Android di iPhone lewat ALink Apps+ 1.2.7: layar penuh, navigasi Android, dan tanda tangan developer</title>
+<meta name="description" content="Pengalaman memakai ALink Apps+ 1.2.7 di iPhone dengan akun Apple Developer: dua kapabilitas App ID, tampilan layar penuh, tombol Kembali/Beranda/Terbaru, gestur tepi, penyimpanan yang bisa diatur, dan privasi data lokal.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/id-petugas-survei-lapangan-di-makassar-apk-catatan-peta-android-di-iphone-layar-penuh-tombol-android-gestur-tepi-penyimpanan-privasi-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Petugas survei lapangan di Makassar menjalankan APK catatan peta Android di iPhone lewat ALink Apps+ 1.2.7: layar penuh, navigasi Android, dan tanda tangan developer</h1>
+<p>Pengungkapan: Saya Chao Zhang, pengembang ALink Apps+, dan tulisan ini membahas app buatan saya sendiri. Semua rincian fitur, cara instal, dan batasannya diambil langsung dari <a href="https://alinkgram.com/id/apps/plus/#install">halaman resmi ALink Apps+ bahasa Indonesia</a>. ALink Apps+ dirilis langsung dari situs web kami (bukan melalui App Store) sebagai app terpisah berikon ungu.</p>
+<h2>Membawa satu iPhone untuk survei lapangan</h2>
+<p>Hendra (nama fiktif) bekerja sebagai petugas survei lapangan di Makassar. Timnya sudah lama memakai sebuah app Android internal untuk mencatat titik koordinat dan catatan kondisi jalan secara luring; file APK-nya dikelola sendiri oleh tim mereka. Karena ponsel hariannya adalah iPhone dengan versi iOS yang tidak didukung TrollStore, sebelumnya ia harus membawa ponsel Android cadangan setiap turun ke lokasi.</p>
+<p>Ia lalu memasang <a href="https://alinkgram.com/id/apps/plus/#install">ALink Apps+ versi 1.2.7 (sekitar 505 MB, iOS 15 atau lebih baru)</a> untuk membuka file APK timnya langsung di iPhone, sekaligus memiliki terminal Linux di dalam app yang sama bila perlu memeriksa log berkas.</p>
+<h2>Instalasi lewat akun Apple Developer dan dua kapabilitas App ID</h2>
+<p>Situs web menyediakan satu paket yang sama untuk tiga cara instal: TrollStore, tanda tangan developer, dan Apple ID pribadi. Karena TrollStore tidak tersedia di versi iOS iPhone miliknya, Hendra memilih jalur tanda tangan developer dengan keanggotaan Apple Developer:</p>
+<ol>
+<li>Ia menambahkan UDID iPhone-nya ke daftar perangkat di akun Apple Developer.</li>
+<li>Di `developer.apple.com` pada menu *Certificates, Identifiers &amp; Profiles › Identifiers*, ia mencentang dua kapabilitas untuk App ID yang dipakai menandatangani: <strong>Extended Virtual Addressing</strong> dan <strong>Increased Memory Limit</strong>, lalu membuat provisioning profile baru.</li>
+<li>Ia menandatangani paket dan memasangnya ke iPhone. Tanda tangan ini berlaku satu tahun sehingga tidak perlu diperbarui setiap minggu seperti Apple ID pribadi.</li>
+</ol>
+<p>Batasan jalur ini juga dijelaskan terbuka di <a href="https://alinkgram.com/id/apps/plus/#install">bagian instalasi ALink Apps+</a>: tanpa terjemahan ke kode asli perangkat seperti di TrollStore, kinerja app Android lebih lambat daripada pemasangan via TrollStore. Namun dengan dua kapabilitas tersebut aktif, app tidak jatuh ke mode kompatibilitas yang memorinya lebih sempit.</p>
+<h2>Layar penuh, tombol navigasi, dan penyimpanan yang bisa diatur</h2>
+<p>Saat mencatat titik survei di bawah terik matahari, kenyamanan antarmuka penting. Di <a href="https://alinkgram.com/id/apps/plus/#features">bagian fitur ALink Apps+</a>, Hendra memakai beberapa pengaturan berikut:</p>
+<ul><li><strong>Layar penuh:</strong> App Android mengisi seluruh layar sambil tetap menghindari notch dan Dynamic Island; jam serta ikon status iOS tetap terlihat di bilah atas yang tembus pandang.</li><li><strong>Tombol Android dan gestur tepi:</strong> Di bagian bawah tersedia tombol Kembali, Beranda, dan Terbaru untuk melihat serta menutup app latar belakang satu per satu atau sekaligus. Saat memegang ponsel dengan satu tangan, ia cukup menggeser dari tepi kiri atau kanan layar untuk kembali.</li><li><strong>Penyimpanan yang bisa diatur:</strong> Peta luring memakan ruang cukup besar, sehingga ia menaikkan batas ukuran penyimpanan Android langsung dari Pengaturan.</li><li><strong>Dukungan lebih banyak app:</strong> Peningkatan dukungan bagi app Android yang diproteksi maupun dimodifikasi membantu APK internal timnya terbuka dengan baik.</li></ul>
+<h2>Data lapangan tetap di perangkat</h2>
+<p>Sebelum dipakai untuk pekerjaan, Hendra memeriksa <a href="https://alinkgram.com/id/apps/plus/#privacy">bagian privasi ALink Apps+</a>. Berkas, data app, dan perintah yang diketik tetap tersimpan di perangkat. Statistik penggunaan dan laporan crash bisa dimatikan di Pengaturan dan tidak memuat isi ketikan, nama file, maupun perintah. App hanya menghubungi `license-plus.alinkgram.com` saat mengurus lisensi platform Android (mengambil, mengaktifkan, memperpanjang, atau memindahkan) tanpa memerlukan akun. Jika menemukan kendala, pengguna bisa menulis ke `support@alinkgram.com` atau bergabung ke grup Telegram di situs web.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
