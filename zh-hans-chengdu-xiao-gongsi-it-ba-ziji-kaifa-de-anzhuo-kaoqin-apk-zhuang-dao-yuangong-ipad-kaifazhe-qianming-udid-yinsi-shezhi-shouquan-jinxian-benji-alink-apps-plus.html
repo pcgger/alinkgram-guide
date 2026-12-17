@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>成都一家小公司的 IT，把自己开发的安卓考勤 APK 装到员工 iPad 上：开发者签名、UDID、隐私设置和“授权仅限本机”（ALink Apps+）</title>
+<meta name="description" content="成都一家二十人小公司的 IT 用 ALink Apps+ 在 iPad 上运行自家开发的安卓考勤应用：开发者签名和两项 App ID 权限、全屏与安卓三键、存储空间、隐私设置、授权仅限本机，都按官网写明的内容整理。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/zh-hans-chengdu-xiao-gongsi-it-ba-ziji-kaifa-de-anzhuo-kaoqin-apk-zhuang-dao-yuangong-ipad-kaifazhe-qianming-udid-yinsi-shezhi-shouquan-jinxian-benji-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>成都一家小公司的 IT，把自己开发的安卓考勤 APK 装到员工 iPad 上：开发者签名、UDID、隐私设置和“授权仅限本机”（ALink Apps+）</h1>
+<p>声明：我是 ALink Apps+ 的开发者 Chao Zhang，这篇写的是我自己的 App。下面的功能、安装方式和限制都来自 <a href="https://alinkgram.com/zh/apps/plus/#install">ALink Apps+ 简体中文官网页面</a>。ALink Apps+ 是官网分发版，不经过 App Store，用你手上的 APK 在 iPhone 和 iPad 上安装安卓应用，并附带 Linux 终端。</p>
+<h2>背景：一款只有安卓版的内部应用</h2>
+<p>老周（化名）在成都一家二十人左右的设计公司管 IT。几年前公司请外包做过一个安卓考勤和报修的内部应用，源码和 APK 都在公司手里，但一直只有安卓版。最近前台和会议室换成了三台 iPad，行政希望在 iPad 上也能打开这个应用登记访客和报修。</p>
+<p>重新开发 iOS 版不在预算里，老周决定先用 ALink Apps+ 试一试。</p>
+<h2>安装：开发者签名</h2>
+<p>这几台 iPad 装不了 TrollStore，公司正好有 Apple 开发者帐号，所以老周选了开发者签名。官网写得很清楚：</p>
+<ol>
+<li>先把三台 iPad 的 UDID 加进开发者帐号的设备列表。</li>
+<li>在 developer.apple.com 的 Certificates, Identifiers &amp; Profiles › Identifiers 里，为签名用的 App ID 勾选 Extended Virtual Addressing 和 Increased Memory Limit 两项并保存。</li>
+<li>用这个 App ID 重新生成描述文件，再用签名工具签名安装。</li>
+</ol>
+<p>签名一年有效，不用每周重签。代价是没有代码翻译加速，运行比 TrollStore 慢。如果少了上面两项权限，安卓应用会改用兼容方式，速度更慢、可用内存更少。</p>
+<h2>在 iPad 上用起来</h2>
+<p>考勤应用装好后，老周对照 <a href="https://alinkgram.com/zh/apps/plus/#features">功能介绍</a> 逐项检查：</p>
+<ul><li><strong>全屏显示</strong>：应用铺满屏幕，顶部保留 iOS 的时间和状态图标。</li><li><strong>安卓三键与多任务</strong>：底部有返回、主页、多任务三个键，前台人员在多任务里能一键清理后台应用。</li><li><strong>自动旋转与 iPad</strong>：iPad 横放在前台支架上，画面跟着方向旋转并适配大屏。</li><li><strong>相机</strong>：报修时可以直接用 iPad 摄像头拍故障照片。</li><li><strong>存储空间可调</strong>：在设置里把安卓存储容量调大一些，照片多了也放得下。</li></ul>
+<p>有一点他写进了内部说明：并不是所有安卓应用都能保证正常运行，这个应用能用，是测试过的结果，不代表其他应用也一样。</p>
+<h2>隐私：先看清楚再上线</h2>
+<p>公司对员工数据比较谨慎，老周专门读了 <a href="https://alinkgram.com/zh/apps/plus/#privacy">隐私部分</a>。要点是：输入的内容、文件和应用数据都只在设备上；使用统计和崩溃报告可以在设置里关闭，而且不包含输入内容、文件名和命令。他在三台 iPad 上都把这两项关掉了。只有在领取、激活、续期或转移安卓授权时，App 才会连接 license-plus.alinkgram.com，发送设备上为授权生成的密钥、一个签名和输入的激活码，不需要帐号。</p>
+<p>对行政来说，还有一个实际问题：iPad 偶尔要借给访客填表。老周的做法是在 iPad 上给 ALink Apps+ 单独设好使用规范，访客只用前台那台，考勤数据仍然只在设备上。数据要不要定期导出备份，他按公司原有的流程处理，没有交给 App 去做。</p>
+<h2>授权仅限本机</h2>
+<p>安卓平台需要授权，在 App 里领取或用激活码激活，领取后仅限本机使用。所以三台 iPad 要各自领取，不能一台领了三台共用。</p>
+<h2>小结</h2>
+<p>对于“手上有 APK、只差在 iPad 上打开”的内部工具，开发者签名是一条可行的路。遇到问题，可以发邮件到 support@alinkgram.com，或者加入 Telegram 交流群 <a href="https://t.me/ALinkApps_chat">t.me/ALinkApps_chat</a>，并说明你用的是 ALink Apps+。</p>
+<p>再次说明：我是 ALink Apps+ 的开发者。</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
