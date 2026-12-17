@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pembangun di Ipoh menguji binaan release app Android yang dilindungi berbanding binaan debug pada iPad kaunter: tandatangan pembangun, app terkini dan storan boleh laras (ALink Apps+)</title>
+<meta name="description" content="Seorang pembangun di Ipoh memasang binaan debug dan binaan release yang dilindungi bagi app stok kedainya pada iPad melalui ALink Apps+ dengan tandatangan pembangun: sokongan app dilindungi dalam versi 1.1.4, butang Terkini, storan boleh laras, papan keratan dikongsi dan hadnya.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/ms-pembangun-di-ipoh-menguji-binaan-release-app-android-yang-dilindungi-berbanding-binaan-debug-pada-ipad-kaunter-tandatangan-pembangun-app-terkini-storan-boleh-laras-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Pembangun di Ipoh menguji binaan release app Android yang dilindungi berbanding binaan debug pada iPad kaunter: tandatangan pembangun, app terkini dan storan boleh laras (ALink Apps+)</h1>
+<p>Pendedahan: saya Chao Zhang, pembangun ALink Apps+, dan artikel ini tentang app saya sendiri. Semua butiran teknikal di bawah diambil daripada <a href="https://alinkgram.com/ms/apps/plus/">halaman ALink Apps+</a> di alinkgram.com.</p>
+<h2>Apa itu ALink Apps+</h2>
+<p>ALink Apps+ ialah edisi ALink Apps dari laman web kami, bukan dari App Store. Ia memasang app Android pada iPhone atau iPad daripada fail APK yang anda ada, lengkap dengan terminal Linux. Halaman itu kini menyenaraikan versi 1.2.6, kira-kira 555 MB, untuk iOS 15 atau lebih baharu.</p>
+<h2>Dua binaan, satu masalah</h2>
+<p>Faiz (bukan nama sebenar) menulis app Android untuk semakan stok di kedai perkakasan keluarganya di Ipoh. Binaan debug yang dia uji setiap hari berjalan lancar. Tetapi binaan release dikecilkan dan dikaburkan kodnya, dan ditambah semakan supaya app tidak mudah diubah suai. Pada beberapa peranti, binaan seperti ini kadang-kadang berkelakuan lain daripada binaan debug. Faiz mahu melihat kedua-duanya pada iPad di kaunter kedai, kerana di situlah pekerja akan menggunakannya.</p>
+<h2>Memasang pada iPad tanpa TrollStore</h2>
+<p>iPad kedai tidak boleh menggunakan TrollStore, jadi Faiz memilih <a href="https://alinkgram.com/ms/apps/plus/#install">tandatangan pembangun</a> dengan akaun Apple Developer miliknya:</p>
+<ol>
+<li>UDID iPad ditambah ke senarai peranti akaun pembangun.</li>
+<li>Pada App ID yang digunakan, dia menandakan Extended Virtual Addressing dan Increased Memory Limit di Certificates, Identifiers &amp; Profiles › Identifiers, kemudian membuat profil peruntukan baharu.</li>
+<li>Pakej ditandatangani dan dipasang. Tandatangan sah selama setahun.</li>
+</ol>
+<p>Halaman itu jujur tentang hadnya: tanpa terjemahan kepada kod peranti itu sendiri, ia berjalan lebih perlahan berbanding TrollStore. Kalau Faiz hanya menggunakan Apple ID peribadi, app Android akan berjalan dalam mod keserasian dengan memori lebih terhad, dan tandatangan itu tamat selepas 7 hari.</p>
+<h2>Apa yang membantu ujian</h2>
+<p>Menurut bahagian <a href="https://alinkgram.com/ms/apps/plus/#features">Ciri-ciri</a>, versi 1.1.4 membawa sokongan yang lebih baik untuk app Android yang dilindungi dan diubah suai, supaya lebih banyak app dapat dibuka dan berfungsi dengan betul. Itulah sebab utama Faiz mencuba binaan release di sini. Halaman itu menyebut “lebih banyak app”, bukan semua app, jadi dia tetap menyemak setiap binaan baharu.</p>
+<p>Kedua-dua binaan mempunyai nama pakej berbeza, jadi kedua-duanya boleh dipasang bersebelahan. Faiz membuka binaan debug, kemudian menekan butang Terkini di bahagian bawah untuk bertukar ke binaan release. Dalam Terkini, dia boleh menutup app satu demi satu atau mengosongkan semuanya sekali gus sebelum ujian baharu.</p>
+<p>Pangkalan data stok yang besar memerlukan ruang, jadi Faiz menaikkan saiz storan Android dalam Tetapan. Senarai kod barang untuk ujian disalin daripada Nota di iOS dan ditampal terus ke dalam app Android melalui papan keratan dikongsi. Di iPad, paparan menyesuaikan diri dengan skrin yang lebih besar, dan app memenuhi seluruh skrin.</p>
+<h2>Had yang perlu diketahui</h2>
+<ul><li>Tidak semua app yang dilindungi akan berjalan; sokongan ditambah baik, bukan dijamin.</li><li>Tandatangan pembangun lebih perlahan berbanding TrollStore.</li><li>Platform Android memerlukan lesen yang hanya berfungsi pada peranti tempat ia dituntut atau diaktifkan.</li></ul>
+<p>Jika binaan release tidak dibuka, Faiz menghantar laporan ke support@alinkgram.com dan menyebut bahawa dia menggunakan ALink Apps+. Butiran lain ada di bahagian <a href="https://alinkgram.com/ms/apps/plus/#support">Sokongan</a>, dan kumpulan Telegram ialah <a href="https://t.me/ALinkApps_chat">t.me/ALinkApps_chat</a>.</p>
+<p>Pendedahan sekali lagi: artikel ini ditulis oleh Chao Zhang, pembangun ALink Apps+.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

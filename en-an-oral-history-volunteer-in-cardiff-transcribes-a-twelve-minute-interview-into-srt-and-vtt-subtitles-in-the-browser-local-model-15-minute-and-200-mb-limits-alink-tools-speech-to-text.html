@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An oral-history volunteer in Cardiff turns a twelve-minute interview into a transcript and SRT/VTT subtitles in the browser: the local model, the 15-minute and 200 MB limits, and why live dictation is different (ALink Tools Speech to Text)</title>
+<meta name="description" content="How a community oral-history volunteer uses Speech to Text in ALink Tools to transcribe a recorded interview on her own laptop, download TXT, SRT and VTT, and where the limits are: the 32 MB model download, 200 MB and 15 minutes per file, and live dictation that goes through the browser’s speech service.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/en-an-oral-history-volunteer-in-cardiff-transcribes-a-twelve-minute-interview-into-srt-and-vtt-subtitles-in-the-browser-local-model-15-minute-and-200-mb-limits-alink-tools-speech-to-text.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>An oral-history volunteer in Cardiff turns a twelve-minute interview into a transcript and SRT/VTT subtitles in the browser: the local model, the 15-minute and 200 MB limits, and why live dictation is different (ALink Tools Speech to Text)</h1>
+<p>Disclosure up front: I am Chao Zhang, the developer of ALink Tools, and this post is about a tool I built. Everything below about how it works and where it stops comes from the <a href="https://tools.alinkgram.com/speech-to-text/">Speech to Text</a> page itself.</p>
+<h2>A box of interviews and no time to type</h2>
+<p>Gwen (not her real name) volunteers for a community oral-history project in Cardiff. Members record short interviews with older neighbours about the docks, the chapels and the corner shops, mostly on phones. The project wants a written transcript for every interview and subtitles for the clips it shows at a local exhibition. Typing a twelve-minute interview by hand takes Gwen most of an evening.</p>
+<p>She also has a rule from the project’s consent form: the recordings should not be uploaded to services the interviewees never agreed to.</p>
+<h2>Two different features on one page</h2>
+<p>The page separates two things, and the difference matters for Gwen.</p>
+<p><strong>Transcribing a file.</strong> You choose an existing audio or video recording, and the page says the model runs on your device and your file stays in the browser. ALink Tools does not receive the recording. This is the feature Gwen uses.</p>
+<p><strong>Live dictation.</strong> This uses the Web Speech API provided by the browser. The page warns that live dictation can send microphone audio to the browser’s speech service and its provider. It is unavailable in Firefox and limited in Safari and some mobile browsers. Gwen does not use it for interviews.</p>
+<h2>What she actually does</h2>
+<ol>
+<li>She copies the interview, an M4A from a phone, to her laptop and opens Speech to Text in a desktop browser.</li>
+<li>Under “Transcribe a local audio or video file” she picks the recording. Supported formats include WAV, MP3, M4A, FLAC, Ogg, MP4 and WebM.</li>
+<li>She sets the recording language to English instead of leaving it on automatic detection. The language list does not include Welsh, so two interviews that switch into Welsh are set aside for a human transcriber.</li>
+<li>On initial use, the page downloads a speech model of about 32 MB. After that she can process another recording offline while the page stays open.</li>
+<li>When the transcript is ready she downloads a TXT file for the archive and SRT and VTT files with timestamps for the exhibition clips.</li>
+</ol>
+<h2>The limits, as the page lists them</h2>
+<ul><li>Files up to 200 MB and 15 minutes. A 40-minute interview has to be cut into parts beforehand.</li><li>File transcription needs WebAssembly SIMD and a decoder for the media format. If no usable audio track is found, the page suggests trying a WAV or MP3 copy.</li><li>If transcription fails, the message suggests a browser with more available memory.</li><li>The model may mishear names, numbers or quiet speech. Gwen always checks street names, dates and surnames against her notes, and checks subtitle timing before the exhibition.</li></ul>
+<h2>Small things that help</h2>
+<p>Gwen keeps a running list of names she has to correct in the <a href="https://tools.alinkgram.com/online-notepad/">Online Notepad</a>, which stays in her browser’s localStorage. Other tools are on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+<p>Questions or a bug report: support@alinkgram.com.</p>
+<p>Disclosure again: this post was written by Chao Zhang, the developer of ALink Tools.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

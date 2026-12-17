@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Een freelance ontwikkelaar in Utrecht stapt over op een nieuwe iPhone: van TrollStore naar zijn eigen ontwikkelaarssignatuur, UDID, twee mogelijkheden en een Android-licentie die per apparaat werkt (ALink Apps+)</title>
+<meta name="description" content="Wat een freelance Android-ontwikkelaar in Utrecht moet regelen als hij ALink Apps+ van zijn oude iPhone met TrollStore naar een nieuwe iPhone zonder TrollStore haalt: UDID, Extended Virtual Addressing en Increased Memory Limit, een nieuw provisioning-profiel, de Android-licentie per apparaat en wat de app online doet.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/nl-freelance-ontwikkelaar-in-utrecht-stapt-over-op-een-nieuwe-iphone-van-trollstore-naar-ontwikkelaarssignatuur-udid-twee-mogelijkheden-android-licentie-per-apparaat-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Een freelance ontwikkelaar in Utrecht stapt over op een nieuwe iPhone: van TrollStore naar zijn eigen ontwikkelaarssignatuur, UDID, twee mogelijkheden en een Android-licentie die per apparaat werkt (ALink Apps+)</h1>
+<p>Openheid vooraf: Ik ben Chao Zhang, de ontwikkelaar van ALink Apps+, en dit stuk gaat over mijn eigen app. Alle technische details komen van de <a href="https://alinkgram.com/nl/apps/plus/">ALink Apps+-pagina</a> op alinkgram.com.</p>
+<h2>Wat ALink Apps+ is</h2>
+<p>ALink Apps+ is de editie van ALink Apps van onze eigen website, niet uit de App Store. Het installeert Android-apps op iPhone of iPad vanuit APK-bestanden die je zelf hebt, met een Linux-terminal erbij. Op de pagina staat nu versie 1.2.6, ongeveer 555 MB, iOS 15 of nieuwer. Het is een aparte app met een paars icoon.</p>
+<h2>Daan en zijn twee iPhones</h2>
+<p>Daan (gefingeerde naam) bouwt als freelancer Android-apps voor kleine bedrijven in Utrecht. Op zijn oude iPhone draaide ALink Apps+ via TrollStore: geen ondertekening, geen verloopdatum, en volgens de pagina de snelle variant, omdat programma’s en apps eerst worden vertaald naar de eigen code van het apparaat. Daar test hij al maanden de APK’s van zijn klanten.</p>
+<p>Nu heeft hij een nieuwe iPhone gekocht. De pagina is duidelijk: TrollStore werkt alleen op iOS-versies die TrollStore ondersteunt. Op zijn nieuwe toestel kan hij het niet gebruiken, dus hij kiest de tweede route uit het <a href="https://alinkgram.com/nl/apps/plus/#install">installatieoverzicht</a>: ondertekenen met zijn eigen Apple-ontwikkelaarsaccount.</p>
+<h2>Stap voor stap op het nieuwe toestel</h2>
+<ol>
+<li>Hij voegt de UDID van de nieuwe iPhone toe aan de apparatenlijst van zijn ontwikkelaarsaccount. Zonder die stap installeert het ondertekende pakket niet op dat toestel.</li>
+<li>Op developer.apple.com vinkt hij bij Certificates, Identifiers &amp; Profiles › Identifiers voor zijn App ID de <a href="https://alinkgram.com/nl/apps/plus/#capabilities">twee aanbevolen mogelijkheden</a> aan: Extended Virtual Addressing en Increased Memory Limit.</li>
+<li>Daarna maakt hij een nieuw provisioning-profiel voor die App ID en gebruikt dat in zijn ondertekeningstool.</li>
+<li>Hij ondertekent hetzelfde pakket dat hij eerder met TrollStore installeerde. TrollStore, ontwikkelaarssignatuur en een persoonlijke Apple ID gebruiken namelijk allemaal hetzelfde pakket.</li>
+</ol>
+<p>De handtekening is een jaar geldig, dus hij hoeft niet elke week opnieuw te ondertekenen. Wat hij merkt: zonder vertaling naar de eigen code van het apparaat is het langzamer dan op zijn oude iPhone met TrollStore. Voor het testen van formulieren en lijstweergaven van klantapps is dat voor hem acceptabel.</p>
+<h2>De Android-licentie</h2>
+<p>Het Linux-platform heeft geen licentie nodig, het Android-platform wel. Volgens de pagina haal je die op in de app of activeer je hem met een activeringscode. Eenmaal opgehaald verloopt hij niet, maar hij werkt alleen op dat ene apparaat. Daan moet dus voor de nieuwe iPhone apart regelen dat Android werkt. De pagina noemt ook het overzetten van een licentie, maar beschrijft niet stap voor stap hoe dat gaat; Daan vroeg het daarom na via support@alinkgram.com.</p>
+<h2>Wat de app online doet</h2>
+<p>Daan test apps van klanten, dus hij wil weten wat er van het toestel afgaat. De <a href="https://alinkgram.com/nl/apps/plus/#privacy">privacytekst</a> zegt: wat je typt, je bestanden en de gegevens van je apps blijven op je apparaat. Alleen voor het ophalen, activeren, verlengen of overzetten van de Android-licentie maakt de app verbinding met license-plus.alinkgram.com. Gebruiksstatistieken en crashrapporten kun je uitzetten in Instellingen; ze bevatten nooit wat je typt, bestandsnamen of opdrachten. Een account is niet nodig.</p>
+<h2>Beperkingen op een rij</h2>
+<ul><li>Zonder TrollStore draait alles merkbaar langzamer.</li><li>Elk nieuw toestel moet eerst met zijn UDID in de apparatenlijst.</li><li>Zonder de twee mogelijkheden draaien Android-apps in een compatibiliteitsmodus met minder geheugen.</li><li>De Android-licentie werkt per apparaat.</li></ul>
+<p>Vragen over overstappen? Kijk bij <a href="https://alinkgram.com/nl/apps/plus/#support">Support</a> of stel je vraag in de Telegram-groep <a href="https://t.me/ALinkApps_chat">t.me/ALinkApps_chat</a>.</p>
+<p>Openheid achteraf: dit stuk is geschreven door Chao Zhang, de ontwikkelaar van ALink Apps+.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
