@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koordynatorka wolontariuszy banku żywności w Gdańsku: alerty słów kluczowych z wyrażeniami regularnymi, Webhook dla zespołu, kanał zbiorczy i szybkie odpowiedzi w ALinkgram</title>
+<meta name="description" content="Przykład koordynatorki wolontariuszy z Gdańska, która w ALinkgram ustawia alerty słów kluczowych (funkcja Pro) z wyrażeniami regularnymi i Webhookiem, czyta kanał zbiorczy, wycisza pojedyncze tematy i odpowiada gotowymi odpowiedziami.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/pl-koordynatorka-wolontariuszy-banku-zywnosci-w-gdansku-alerty-slow-kluczowych-wyrazenia-regularne-webhook-kanal-zbiorczy-szybkie-odpowiedzi-alinkgram.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Koordynatorka wolontariuszy banku żywności w Gdańsku: alerty słów kluczowych z wyrażeniami regularnymi, Webhook dla zespołu, kanał zbiorczy i szybkie odpowiedzi w ALinkgram</h1>
+<p>Na początek uczciwie: jestem Chao Zhang, twórca ALinkgram, i piszę o własnej aplikacji. ALinkgram to nieoficjalny klient Telegram innej firmy na iPhone’a i iPada i nie jest powiązany z Telegramem. Logujesz się własnym kontem Telegram, a czaty pozostają zsynchronizowane z oficjalnymi aplikacjami. Opisane niżej funkcje pochodzą z <a href="https://alinkgram.com/pl/#features">opisu funkcji na stronie</a> i z sekcji <a href="https://alinkgram.com/pl/#more">„A to nie wszystko”</a>.</p>
+<h2>Dużo grup, mało czasu</h2>
+<p>Marta (imię zmienione) koordynuje wolontariuszy w gdańskim banku żywności. Odbiory z marketów, dyżury w magazynie i transport do świetlic ustalane są w kilkunastu grupach na Telegramie, a część kierowców pisze do niej prywatnie. Najważniejsze są wiadomości o produktach z krótkim terminem i o problemach z chłodnią, bo na nie trzeba zareagować w ciągu godziny. Reszta może poczekać do wieczora.</p>
+<h2>Alerty słów kluczowych zamiast przewijania</h2>
+<p>W ALinkgram Marta ustawiła alerty słów kluczowych. Według strony obejmują one wszystkie grupy i czaty prywatne, a kanały można dołączyć opcjonalnie. Ponieważ obsługiwane są wyrażenia regularne, jedna reguła łapie różne formy słów, na przykład: (?i)pilne|chłodni\w*|krótki termin. Kiedy któreś z tych słów pojawi się w dowolnym czacie, Marta od razu dostaje powiadomienie i nie musi przeglądać każdej grupy po kolei.</p>
+<p>Alerty słów kluczowych są funkcją ALinkgram Pro. Strona podaje, że Pro odblokowuje też nielimitowane AI, automatyczne wykrywanie reklam, wiele serwerów NAS i wbudowany Tailscale.</p>
+<h2>Webhook, żeby widział cały zespół</h2>
+<p>Marta nie chce być jedyną osobą, która widzi alarm o chłodni. Wolontariusz, który zajmuje się w stowarzyszeniu sprawami IT, przygotował adres Webhook na ich własnym serwerze, a ALinkgram przesyła tam powiadomienia z alertów. Dzięki temu dyżurny magazynier widzi zgłoszenie u siebie, nawet gdy Marta jest akurat na odbiorze w markecie. Co dokładnie dzieje się z danymi po stronie Webhooka, zależy od tego, jak zespół go skonfiguruje.</p>
+<h2>Kanał zbiorczy i wyciszone tematy</h2>
+<p>Bank żywności obserwuje kilka kanałów: lokalnych organizacji, sieci sklepów i urzędu miasta. Zamiast otwierać je osobno, Marta czyta kanał zbiorczy, czyli nowe posty ze wszystkich obserwowanych kanałów na jednej osi czasu. W dużej grupie wolontariuszy z tematami wyciszyła tylko temat „Ogłoszenia towarzyskie”, przytrzymując go palcem; pozostałe tematy dalej dają powiadomienia.</p>
+<h2>Szybkie odpowiedzi, notatki i tagi</h2>
+<p>Na pytanie „gdzie mam podjechać?” Marta wysyła zapisaną odpowiedź z adresem magazynu jednym dotknięciem. Czaty z kierowcami oznaczyła kolorowymi tagami według dzielnic i dodała prywatne notatki, na przykład kto ma samochód z chłodnią. Lista „Do odpowiedzi” zbiera prywatne czaty, na które jeszcze nie odpowiedziała, oraz wiadomości z grup, które ją wspominają.</p>
+<h2>O czym pamiętać</h2>
+<ul><li>Alert to powiadomienie, a nie gwarancja. Marta dalej zagląda wieczorem do najważniejszych grup.</li><li>Do Webhooka trafia treść wiadomości, więc warto ustalić w zespole, kto ma do niego dostęp.</li></ul>
+<p>ALinkgram jest dostępny w <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">App Store</a>. Pytania i uwagi: <a href="https://t.me/ALinkgram_chat">t.me/ALinkgram_chat</a>.</p>
+<p>Jeszcze raz: ALinkgram to nieoficjalny klient Telegram innej firmy na iPhone’a i iPada i nie jest powiązany z Telegramem. Autorem tekstu jest twórca aplikacji, Chao Zhang.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

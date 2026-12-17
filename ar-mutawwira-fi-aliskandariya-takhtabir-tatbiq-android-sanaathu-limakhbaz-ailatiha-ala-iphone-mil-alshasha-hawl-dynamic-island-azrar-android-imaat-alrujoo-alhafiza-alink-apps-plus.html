@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مطوّرة في الإسكندرية تختبر تطبيق Android الذي صنعته لمخبز عائلتها على iPhone: ملء الشاشة حول Dynamic Island، أزرار Android، إيماءة الرجوع من الحافة والحافظة المشتركة (ALink Apps+)</title>
+<meta name="description" content="مطوّرة مستقلة في الإسكندرية تثبّت ALink Apps+ بالتوقيع بحساب المطوّر لتختبر تطبيق الطلبات الذي بنته لمخبز عائلتها: ملء الشاشة، أزرار التنقل والتطبيقات الأخيرة، إيماءة الرجوع، الكاميرا والحافظة المشتركة.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/ar-mutawwira-fi-aliskandariya-takhtabir-tatbiq-android-sanaathu-limakhbaz-ailatiha-ala-iphone-mil-alshasha-hawl-dynamic-island-azrar-android-imaat-alrujoo-alhafiza-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>مطوّرة في الإسكندرية تختبر تطبيق Android الذي صنعته لمخبز عائلتها على iPhone: ملء الشاشة حول Dynamic Island، أزرار Android، إيماءة الرجوع من الحافة والحافظة المشتركة (ALink Apps+)</h1>
+<p>للتوضيح من البداية: أنا Chao Zhang، مطوّر ALink Apps+، وهذا المقال عن تطبيقي. كل التفاصيل التقنية هنا مأخوذة من <a href="https://alinkgram.com/ar/apps/plus/">صفحة ALink Apps+</a> على alinkgram.com.</p>
+<h2>ما هو ALink Apps+</h2>
+<p>ALink Apps+ هو إصدار ALink Apps الذي يُنزَّل من موقعنا مباشرةً وليس من App Store. يثبّت تطبيقات Android على iPhone أو iPad من ملفات APK التي لديك، ومعه طرفية Linux. الإصدار المنشور على الصفحة حاليًا هو 1.2.6، وحجم الحزمة نحو 555 MB، ويتطلب iOS 15 أو أحدث.</p>
+<h2>تطبيق طلبات لمخبز العائلة</h2>
+<p>نور (اسم مستعار) مطوّرة مستقلة في الإسكندرية. بنت لمخبز عائلتها تطبيق Android بسيطًا يسجّل فيه الزبائن طلبات الكعك والبسكويت قبل العيد، ويعرض للعاملين قائمة الطلبات. هاتفها الشخصي iPhone، ولا تريد أن تحمل هاتف Android ثانيًا فقط لتجربة الواجهة بعد كل تعديل.</p>
+<h2>التثبيت بحساب المطوّر</h2>
+<p>لدى نور عضوية مدفوعة في حساب Apple للمطوّرين لأنها تعمل على مشاريع iOS أيضًا، لذلك اختارت <a href="https://alinkgram.com/ar/apps/plus/#install">التوقيع بحساب المطوّر</a> كما تشرحه الصفحة:</p>
+<ol>
+<li>أضافت UDID الخاص بهاتفها إلى قائمة أجهزة حساب المطوّر.</li>
+<li>فعّلت في Certificates, Identifiers &amp; Profiles › Identifiers الصلاحيتين Extended Virtual Addressing وIncreased Memory Limit للـ App ID، ثم أنشأت ملف تعريف تجهيز جديدًا ووقّعت به الحزمة.</li>
+<li>ثبّتت التطبيق، ثم استلمت ترخيص منصة Android من داخل التطبيق، فالصفحة تذكر أن منصة Android تحتاج إلى ترخيص.</li>
+</ol>
+<p>تذكر الصفحة أيضًا أن التوقيع بحساب المطوّر صالح لمدة سنة، لكن لا يوجد تسريع بالترجمة إلى شيفرة الجهاز نفسه، فيعمل أبطأ مما هو عليه مع TrollStore. ولو لم تُفعَّل الصلاحيتان لعملت تطبيقات Android في وضع توافق، أبطأ وبذاكرة أقل.</p>
+<h2>ما الذي تختبره فعلًا</h2>
+<p>بعد أن تنقل ملف APK الجديد إلى الهاتف وتثبّته، تمرّ نور على قائمة قصيرة:</p>
+<ul><li><strong>ملء الشاشة:</strong> تملأ تطبيقات Android الشاشة كلها حول Dynamic Island، ويعرض الجزء العلوي الوقت وأيقونات الحالة من iOS. هكذا ترى إن كان زر «إرسال الطلب» قريبًا أكثر من اللازم من حافة الشاشة.</li><li><strong>أزرار Android والتطبيقات الأخيرة:</strong> في الأسفل أزرار الرجوع والرئيسية والتطبيقات الأخيرة. تغلق التطبيق من قائمة التطبيقات الأخيرة لتتأكد أن سلة الطلب تبقى محفوظة عند فتحه من جديد.</li><li><strong>إيماءة الرجوع من الحافة:</strong> تسحب من الحافة نحو الداخل لتتأكد أن شاشة الدفع عند الاستلام لا تُغلق بالخطأ.</li><li><strong>الكاميرا:</strong> يمكن لتطبيقات Android استخدام كاميرات iPhone، فتجرّب ميزة تصوير الطلب المكتوب بخط اليد.</li><li><strong>الحافظة المشتركة:</strong> تنسخ عنوانًا تجريبيًا من «الملاحظات» في iOS وتلصقه في حقل العنوان داخل التطبيق.</li></ul>
+<h2>ملاحظات قبل التجربة</h2>
+<ul><li>لا يأتي ALink Apps+ بأي تطبيقات Android؛ تثبّت ملفات APK الخاصة بك أو تلك التي يحق لك استخدامها.</li><li>برامجك وملفاتك وبيانات تطبيقاتك تبقى على جهازك، ويمكن إيقاف إحصاءات الاستخدام وتقارير الأعطال من الإعدادات.</li><li>عند حدوث مشكلة، راسل support@alinkgram.com أو انضم إلى مجموعة Telegram واذكر أنك تستخدم ALink Apps+.</li></ul>
+<p>التفاصيل الكاملة لطرق التثبيت والمتطلبات والمزايا في <a href="https://alinkgram.com/ar/apps/plus/#capabilities">قسم المزايا</a> وعلى <a href="https://alinkgram.com/ar/apps/plus/">صفحة ALink Apps+</a>.</p>
+<p>الكاتب: Chao Zhang، مطوّر ALink Apps+.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

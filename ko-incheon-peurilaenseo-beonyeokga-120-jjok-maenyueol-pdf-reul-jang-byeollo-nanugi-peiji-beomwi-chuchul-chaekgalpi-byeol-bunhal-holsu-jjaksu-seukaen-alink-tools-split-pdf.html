@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>인천의 프리랜서 번역가가 120쪽 매뉴얼 PDF를 장별로 나누는 법: 페이지 범위 추출, 책갈피별 분할, 홀수·짝수 스캔 페이지 (ALink Tools PDF 분할)</title>
+<meta name="description" content="인천의 프리랜서 번역가가 ALink Tools의 PDF 분할 도구로 장비 매뉴얼을 동료 번역가와 나눠 맡는 과정: 페이지 범위 추출, 모든 페이지를 ZIP으로, 책갈피별 분할, 홀수·짝수 페이지와 PDF 병합.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/ko-incheon-peurilaenseo-beonyeokga-120-jjok-maenyueol-pdf-reul-jang-byeollo-nanugi-peiji-beomwi-chuchul-chaekgalpi-byeol-bunhal-holsu-jjaksu-seukaen-alink-tools-split-pdf.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>인천의 프리랜서 번역가가 120쪽 매뉴얼 PDF를 장별로 나누는 법: 페이지 범위 추출, 책갈피별 분할, 홀수·짝수 스캔 페이지 (ALink Tools PDF 분할)</h1>
+<p>먼저 밝혀 둡니다. 저는 ALink Tools를 만든 개발자 Chao Zhang이고, 이 글은 제 도구에 대한 글입니다. 아래 내용은 모두 ALink Tools의 <a href="https://tools.alinkgram.com/ko/split-pdf/">PDF 분할</a> 페이지에 적힌 설명을 바탕으로 했습니다.</p>
+<h2>120쪽짜리 매뉴얼을 둘이서</h2>
+<p>인천에서 일하는 프리랜서 번역가 서연 씨(가명)는 산업용 포장 기계의 영문 사용 설명서를 한국어로 옮기는 일을 맡았습니다. 분량이 120쪽이라 마감에 맞추려면 동료 번역가와 나눠야 합니다. 서연 씨가 1장부터 4장까지, 동료가 5장부터 끝까지 맡기로 했습니다. 문제는 원본 PDF 하나에 고객사의 내부 정보가 들어 있어서, 전체 파일을 이름 모를 사이트에 올리고 싶지 않았다는 점입니다.</p>
+<p>PDF 분할 페이지에는 모든 파싱과 페이지 추출이 브라우저 탭 안에서 실행되고, 파일은 업로드되지 않는다고 적혀 있습니다.</p>
+<h2>1. 페이지 범위 추출</h2>
+<p>기본은 페이지 범위 추출입니다. 분할 모드에서 "페이지 범위 추출 (단일 PDF)"을 고르고, 추출할 페이지 칸에 쉼표로 구분한 번호와 범위를 넣습니다. 서연 씨는 동료에게 보낼 부분으로 "61-118"을 입력하고, 용어 정리를 위해 둘 다 봐야 하는 목차와 안전 수칙 페이지를 더해 "2-4, 61-118"로 뽑았습니다. 페이지 설명에 따르면 페이지는 pdf-lib로 PDF 객체 수준에서 그대로 복사되고 다시 렌더링하지 않기 때문에, 텍스트를 선택할 수 있는 상태가 유지됩니다. 번역 지원 도구에 넣어야 하는 서연 씨에게 중요한 부분입니다.</p>
+<h2>2. 책갈피별로 나누기</h2>
+<p>매뉴얼 PDF에는 장마다 책갈피가 달려 있었습니다. 페이지 아래쪽의 "책갈피별로 PDF 분할"에서 책갈피 수준을 정할 수 있는데, 최상위 책갈피만 쓰려면 1, 모든 수준을 쓰려면 0을 입력하라고 안내되어 있습니다. 서연 씨는 1을 넣어 장별 파일을 만들고, 장 단위로 진행 상황을 관리했습니다.</p>
+<h2>3. 모든 페이지를 ZIP으로</h2>
+<p>고객사 담당자가 부품 그림이 있는 부록을 페이지마다 따로 달라고 했습니다. "모든 페이지를 ZIP으로 분할"을 고르면 페이지마다 한 페이지짜리 PDF가 만들어지고, 하나의 ZIP 파일로 내려받을 수 있습니다. 부록 부분만 먼저 범위 추출로 떼어 낸 다음 이 모드를 썼습니다.</p>
+<h2>4. 양면 스캔이 뒤섞였을 때</h2>
+<p>부록 중 몇 쪽은 고객사가 종이를 스캔해서 보낸 것이었는데, 앞면과 뒷면이 따로 스캔되어 순서가 엉켜 있었습니다. 페이지의 자주 묻는 질문에 나온 방법대로 "홀수 페이지만"과 "짝수 페이지만" 프리셋으로 한쪽씩 뽑은 뒤, <a href="https://tools.alinkgram.com/ko/merge-pdf/">PDF 병합</a> 도구에서 순서를 맞춰 다시 합쳤습니다.</p>
+<h2>그 밖의 분할 방식</h2>
+<p>페이지에는 이 밖에도 "파일 크기로 PDF 분할", "텍스트로 PDF 분할"(한 줄에 텍스트 기준점 하나), "스캔한 펼침면 분할" 항목이 있습니다. 이메일 첨부 용량 제한이 있다면 파일 크기 분할을, 펼친 책을 한 장으로 스캔했다면 펼침면 분할을 확인해 볼 만합니다. 파일이 너무 크다면 <a href="https://tools.alinkgram.com/ko/compress-pdf/">PDF 압축</a>도 같은 사이트에 있습니다.</p>
+<h2>정리</h2>
+<p>서연 씨는 결국 원본을 어디에도 올리지 않고 동료용 파일, 장별 파일, 부록 낱장 ZIP을 만들었습니다. 다른 PDF·이미지·텍스트 도구는 <a href="https://tools.alinkgram.com/ko/">ALink Tools 홈</a>에서 찾을 수 있고, 직접 해 보려면 <a href="https://tools.alinkgram.com/ko/split-pdf/">PDF 분할</a>을 열면 됩니다.</p>
+<p>글쓴이: ALink Tools 개발자 Chao Zhang.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
