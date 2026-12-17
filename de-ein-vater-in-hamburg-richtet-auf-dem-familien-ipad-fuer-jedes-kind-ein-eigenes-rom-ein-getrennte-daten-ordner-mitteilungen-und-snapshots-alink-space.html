@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ein Vater in Hamburg richtet auf dem Familien-iPad für jedes Kind ein eigenes ROM ein: getrennte Daten, Ordner, eigene Mitteilungen und Snapshots (ALink Space)</title>
+<meta name="description" content="Praxisbeispiel für ALink Space 1.0.6: ein Entwickler installiert eine selbst gebaute Open-Source-Lern-App in zwei ROMs auf dem Familien-iPad, damit jedes Kind eigene Daten und einen eigenen Home-Bildschirm hat. Grenzen werden offen genannt.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/de-ein-vater-in-hamburg-richtet-auf-dem-familien-ipad-fuer-jedes-kind-ein-eigenes-rom-ein-getrennte-daten-ordner-mitteilungen-und-snapshots-alink-space.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Ein Vater in Hamburg richtet auf dem Familien-iPad für jedes Kind ein eigenes ROM ein: getrennte Daten, Ordner, eigene Mitteilungen und Snapshots (ALink Space)</h1>
+<p>Vorab in eigener Sache: ich bin Chao Zhang, der Entwickler von ALink Space, und dieser Beitrag handelt von meiner eigenen App. Funktionen, Voraussetzungen und Grenzen stammen von der <a href="https://alinkgram.com/de/space/">Seite zu ALink Space</a>.</p>
+<h2>Die Ausgangslage</h2>
+<p>Jan (Name geändert) arbeitet in Hamburg als Softwareentwickler und hat zwei Kinder, acht und elf Jahre alt. Beide üben Vokabeln und Kopfrechnen mit einer Open-Source-Lern-App, die Jan selbst aus dem Quellcode baut; er hat also eine unverschlüsselte .ipa, die er nutzen darf. Es gibt aber nur ein Familien-iPad, und die App speichert nur einen Lernstand. Ständig überschrieb das eine Kind den Fortschritt des anderen, und der Streit darüber war absehbar.</p>
+<h2>Was ALink Space ist</h2>
+<p>Laut der Seite führt ALink Space iOS-Apps auf iPhone und iPad in ROMs aus. Jedes ROM ist ein eigenes Gerät mit eigenem Home-Bildschirm, eigenen Apps und eigenen Daten. Es ist keine virtuelle Maschine: Es wird keine Hardware emuliert, die Apps laufen nativ auf dem Gerät. Die aktuelle Version ist 1.0.6, nötig ist iOS 15 oder neuer.</p>
+<h2>Ein ROM pro Kind</h2>
+<p>In der <a href="https://alinkgram.com/de/space/#roms">ROM-Liste</a> hat Jan zwei ROMs angelegt und nach den Kindern benannt. In beide hat er die Lern-App über „Aus Dateien importieren“ installiert. Dieselbe App in mehreren ROMs behält in jeder Kopie ihre eigenen Daten, also hat jetzt jedes Kind seinen eigenen Lernstand.</p>
+<p>Damit die Kinder sofort sehen, wo sie sind, hat er in jedes ROM ein anderes Symbolpaket (.zip) importiert. Den Home-Bildschirm durften die Kinder selbst gestalten: Symbole lassen sich frei platzieren, auch mit Lücken, und beim Bearbeiten kann jeder Schritt rückgängig gemacht und wiederhergestellt werden. Das hat beim Ausprobieren viel Ärger erspart.</p>
+<h2>Was im Alltag hilft</h2>
+<p>Aus den <a href="https://alinkgram.com/de/space/#features">Funktionen</a>:</p>
+<ul><li><strong>Ordner und App-Mediathek:</strong> Die Lern-App und ein Taschenrechner liegen im Ordner „Schule“.</li><li><strong>Kontrollzentrum und Mitteilungen pro ROM:</strong> Erinnerungen der Lern-App erscheinen nur im ROM des jeweiligen Kindes.</li><li><strong>Dateien-App pro ROM:</strong> Arbeitsblätter als PDF liegen getrennt in jedem ROM.</li><li><strong>Snapshots:</strong> Vor jedem Update der Lern-App macht Jan einen Snapshot beider ROMs. Läuft die neue Version nicht rund, geht er zum vorherigen Stand zurück. Ein ganzes ROM lässt sich außerdem als Datei exportieren, etwa als Sicherung.</li></ul>
+<h2>Signieren</h2>
+<p>ALink Space bietet drei Wege: Selbstsignieren mit einer persönlichen Apple-ID, ein Entwicklerzertifikat oder TrollStore. Ist das einmal eingerichtet, werden Apps in der App signiert. Jan nutzt sein Entwicklerzertifikat. Die Lizenz ist an das Gerät gebunden und wird in den Einstellungen von ALink Space abgerufen.</p>
+<h2>Ehrlich gesagt</h2>
+<ul><li>Nicht jede App funktioniert einwandfrei.</li><li>Verschlüsselte Apps aus dem App Store laufen nicht; installiert werden nur eigene Pakete oder solche, die man nutzen darf.</li><li>Ablauf und andere Signaturgrenzen richten sich nach der gewählten Signiermethode.</li><li>ALink Space ist kein Jugendschutz-Werkzeug; es trennt Daten, mehr nicht.</li></ul>
+<p>ROMs, Apps und Daten bleiben auf dem Gerät, Nutzungsstatistiken werden nicht erhoben. Bei Problemen hilft support@alinkgram.com – bitte erwähnen, dass Sie ALink Space verwenden.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高雄國中老師在 iPad 上用開源的 Android 掃描 App 批改作業：TrollStore 安裝、相機、自動旋轉和共用剪貼簿（ALink Apps+ 1.2.6）</title>
+<meta name="description" content="ALink Apps+ 1.2.6 的實際用法：老師用 TrollStore 在 iPad 上安裝開源 Android 文件掃描 App 的 APK，用 iPad 相機掃作業、橫向批改，限制照官網如實說明。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/zh-hant-kaohsiung-guozhong-laoshi-zai-ipad-shang-yong-kaiyuan-android-saomiao-app-pi-gai-zuoye-trollstore-xiangji-zidong-xuanzhuan-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>高雄國中老師在 iPad 上用開源的 Android 掃描 App 批改作業：TrollStore 安裝、相機、自動旋轉和共用剪貼簿（ALink Apps+ 1.2.6）</h1>
+<p>先說明身分：我是 ALink Apps+ 的開發者 Chao Zhang，這篇介紹的是我自己的 App。功能、安裝方式和限制都取自 <a href="https://alinkgram.com/zh-hant/apps/plus/">ALink Apps+ 官網頁面</a>。</p>
+<h2>情境</h2>
+<p>陳老師（化名）在高雄一所國中教數學。以前她用一台舊的 Android 平板，裡面有一個開源的文件掃描 App：把學生的作業和小考卷拍下來、裁切、轉成 PDF，再依班級歸檔。這個專案自己提供 APK，授權也允許使用。學校後來配發了 iPad，舊平板電池已經撐不了一節課。</p>
+<h2>ALink Apps+ 是什麼</h2>
+<p>官網的說法是：ALink Apps+ 是從我們自己網站發布的 ALink Apps 版本，可以用你手上的 APK 在 iPhone 和 iPad 上安裝 Android App，並內建 Linux 終端機。目前版本 1.2.6，大約 555 MB，需要 iOS 15 或更新版本。它是一個紫色圖示的獨立 App，新版本在網站上發布，不經過 App Store。</p>
+<h2>用 TrollStore 安裝</h2>
+<p>她的 iPad 系統版本支援 TrollStore，這也是官網在 <a href="https://alinkgram.com/zh-hant/apps/plus/#install">三種安裝方式</a> 中推薦的。下載安裝檔後，從「檔案」App 用 TrollStore 開啟並安裝，再在 ALink Apps+ 裡裝上掃描 App 的 APK。</p>
+<p>官網列出的優點：程式和 App 會先轉成裝置本身的程式碼再執行，因此明顯更快；不用簽署、不會過期，也不必隔一陣子重裝；可用記憶體更多，大型 App 更穩定。要注意的是，只有 TrollStore 支援的 iOS 版本才能用這個方式。</p>
+<h2>實際用到的功能</h2>
+<p>出自官網的 <a href="https://alinkgram.com/zh-hant/apps/plus/#features">功能介紹</a>：</p>
+<ul><li><strong>相機：</strong> Android App 可以使用 iPhone 或 iPad 的相機。她直接用 iPad 後鏡頭掃作業。</li><li><strong>自動旋轉與 iPad：</strong> 橫向時畫面跟著轉，在 iPad 上顯示會配合較大的螢幕，批改時看得比較清楚。</li><li><strong>共用剪貼簿：</strong> 在掃描 App 裡複製學生名單，貼到 iOS 的備忘錄；反過來也可以。</li><li><strong>可調整的儲存空間：</strong> 一學期的掃描檔不少，她在設定裡把 Android 的儲存空間調大。</li><li><strong>全螢幕與 Android 按鍵：</strong> App 佔滿整個螢幕，上方保留 iOS 的時間和狀態圖示；底部有返回、主畫面和最近使用按鍵。</li><li><strong>邊緣返回手勢：</strong> 從左右邊緣滑入即可返回上一頁。</li></ul>
+<h2>坦白說</h2>
+<ul><li>不是每個 Android App 都能正常運作，官網說的是對受保護和修改過的 App 支援更好，而不是全部相容。</li><li>Linux 平台不需要授權；Android 平台需要在 App 內領取或用代碼啟用的授權，只能在該裝置上使用。</li><li>不能用 TrollStore 的裝置，可以用自己的 Apple 開發者帳號簽署（較慢，沒有轉碼），或用個人 Apple ID 以相容模式安裝，簽署 7 天後到期。</li><li>程式、檔案和 App 資料都留在裝置上；使用統計和當機報告可以在設定裡關閉。</li></ul>
+<p>遇到問題可以寫信到 support@alinkgram.com，或加入 Telegram 群組，並說明你用的是 ALink Apps+。</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
