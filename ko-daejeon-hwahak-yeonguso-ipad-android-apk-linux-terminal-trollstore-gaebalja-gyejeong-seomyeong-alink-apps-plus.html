@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>대전 연구소 계측 엔지니어가 iPad와 iPhone에서 ALink Apps+로 자체 Android APK와 Linux 터미널을 함께 쓰는 방법</title>
+<meta name="description" content="ALink Apps+ 버전 1.2.7(약 505 MB, iOS 15 이상) 활용 사례: 직접 보유한 Android APK 실행, 내장 Linux 터미널, iPad 가로 화면·공유 클립보드·카메라, TrollStore·개발자 계정 서명·개인 Apple ID 설치 비교.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/ko-daejeon-hwahak-yeonguso-ipad-android-apk-linux-terminal-trollstore-gaebalja-gyejeong-seomyeong-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.7rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.disclosure { font-size: .92rem; padding: .75rem 1rem; border-left: 3px solid #8886; background: #8881; margin: 1.25rem 0; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">← ALinkgram guide</a></nav>
+<article>
+<h1>대전 연구소 계측 엔지니어가 iPad와 iPhone에서 ALink Apps+로 자체 Android APK와 Linux 터미널을 함께 쓰는 방법</h1>
+<p class="disclosure">안내: 저는 개발자 Chao Zhang입니다. 이 글에 적힌 기능, 설치 방법 및 제약 사항은 모두 <a href="https://alinkgram.com/ko/apps/plus/">ALink Apps+ 공식 페이지</a>를 기준으로 작성했습니다. ALink Apps+는 App Store가 아닌 공식 웹사이트에서 직접 배포되는 독립 앱입니다.</p>
+
+<p>대전의 한 연구소에서 계측 장비를 관리하는 민수 씨는 실험실 이동 중 iPad와 iPhone을 주로 사용합니다. 그런데 현장에서 쓰는 센서 교정 유틸리티는 사내에서 빌드한 Android APK로만 제공되고, 측정 후 추출한 CSV 로그를 간단히 정리할 셸 환경도 필요합니다. 민수 씨는 <a href="https://alinkgram.com/ko/apps/plus/">ALink Apps+</a>(버전 1.2.7, 약 505 MB, iOS 15 이상, 보라색 아이콘의 독립 앱)를 설치해 직접 보유한 APK와 내장 Linux 터미널을 한 앱 안에서 함께 쓰고 있습니다.</p>
+
+<h2>iPad와 iPhone에서의 실제 작업 흐름</h2>
+<p>iPad에서는 자동 회전을 지원해 가로 화면으로 계측 그래프를 넓게 볼 수 있으며, 큰 화면에 맞춰 레이아웃이 조정됩니다. iPhone에서는 노치와 Dynamic Island 주변까지 채우는 전체 화면으로 Android 앱이 열리며, 상단에는 iOS 시간과 상태 아이콘이 반투명 바 위에 표시됩니다.</p>
+<ul>
+  <li><strong>Android 내비게이션 버튼과 가장자리 뒤로 가기</strong>: 화면 하단의 뒤로, 홈, 최근 앱 버튼으로 백그라운드 앱을 개별 종료하거나 한 번에 닫을 수 있고, 왼쪽·오른쪽 가장자리에서 안쪽으로 밀어 뒤로 이동할 수 있습니다.</li>
+  <li><strong>공유 클립보드와 카메라 연동</strong>: iOS 메모 앱에서 복사한 장비 설정값을 Android 앱에 그대로 붙여넣거나 반대로 결과를 iOS 보고서로 옮길 수 있습니다. 또한 Android 앱에서 iPhone과 iPad 카메라를 사용할 수 있어 장비 바코드나 라벨을 바로 촬영합니다.</li>
+  <li><strong>조절 가능한 저장 공간과 호환성 개선</strong>: 설정에서 Android 저장 공간 크기를 직접 지정해 큰 앱과 데이터에 대비할 수 있으며, 보호되거나 수정된 Android 앱에 대한 지원도 강화되었습니다.</li>
+  <li><strong>내장 Linux 터미널</strong>: 별도 노트북을 펼치지 않고도 같은 앱 안의 Linux 터미널에서 로그 파일을 필터링하고 스크립트를 실행합니다.</li>
+</ul>
+
+<h2>세 가지 설치 방식과 현실적인 제한</h2>
+<p>TrollStore, 개발자 계정 서명, 개인 Apple ID 모두 동일한 패키지를 사용합니다.</p>
+<ol>
+  <li><strong>TrollStore</strong>: TrollStore를 지원하는 iOS 버전 기기에서 패키지를 내려받아 파일 앱에서 TrollStore로 열면 설치됩니다. 실행 중 코드를 기기 자체 코드로 먼저 변환해 체감 속도가 빠르고, 사용 가능한 메모리가 넉넉하며, 주기적인 재서명이 필요 없습니다. 다만 TrollStore가 지원하는 iOS 버전에서만 사용할 수 있습니다.</li>
+  <li><strong>개인 Apple 개발자 계정 서명</strong>: TrollStore를 쓸 수 없는 기기에서는 유료 개발자 멤버십으로 서명해 iOS 15 이상 모든 iPhone과 iPad에 설치합니다. 기기 UDID를 등록하고, developer.apple.com의 Certificates, Identifiers &amp; Profiles › Identifiers에서 해당 App ID에 <em>Extended Virtual Addressing</em>과 <em>Increased Memory Limit</em> 두 가지 Capabilities를 켠 뒤 새 프로비저닝 프로파일을 만들어 서명합니다. 서명은 1년간 유지되며 Android 앱과 Linux 터미널 모두 동작하지만, 기기 코드 변환이 없어 TrollStore보다는 느립니다.</li>
+  <li><strong>개인 Apple ID(호환 모드)</strong>: 사이드로딩 도구로 서명할 수 있으나 위 두 가지 Capabilities를 켤 수 없어 호환 모드로 실행됩니다. 속도가 느리고 메모리가 적어 큰 앱은 안정성이 떨어질 수 있으며, 서명은 7일마다 갱신해야 합니다.</li>
+</ol>
+<p>프로그램, 파일 및 앱 데이터는 기기 안에 머물며, 사용 통계와 충돌 보고서는 설정에서 언제든 끌 수 있습니다.</p>
+</article>
+<footer><a href="./">ALinkgram guide</a></footer>
+</body>
+</html>
