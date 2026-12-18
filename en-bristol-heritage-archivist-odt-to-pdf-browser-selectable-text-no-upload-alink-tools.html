@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How a Bristol Heritage Society Archivist Turns ODT Minutes into Selectable-Text PDFs in the Browser with ALink Tools</title>
+<meta name="description" content="Converting OpenDocument Text (.odt) minutes and survey notes to selectable-text PDFs locally in the browser with ALink Tools ODT to PDF, without uploads or LibreOffice.">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 740px; margin: 2rem auto; padding: 0 1.25rem; line-height: 1.68; }
+nav { margin-bottom: 1.5rem; font-size: .95rem; }
+h1 { font-size: 1.75rem; line-height: 1.25; }
+h2 { font-size: 1.25rem; margin-top: 1.8rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">← ALinkgram Guide</a></nav>
+<article>
+<h1>How a Bristol Heritage Society Archivist Turns ODT Minutes into Selectable-Text PDFs in the Browser with ALink Tools</h1>
+<p>A volunteer archivist for a local heritage society in Bristol receives committee minutes, building survey notes, and grant drafts written in LibreOffice Writer as <code>.odt</code> (OpenDocument Text) files. When she works on a shared library laptop that does not have LibreOffice installed, or needs to circulate a readable file to trustees on phones, converting those documents without uploading private committee drafts to an external server becomes a recurring chore.</p>
+<p>She uses the browser-based <a href="https://tools.alinkgram.com/odt-to-pdf/">ODT to PDF Converter</a> on <a href="https://tools.alinkgram.com/">ALink Tools</a>. Because an <code>.odt</code> file is a ZIP archive holding XML text and embedded images, the page unpacks and reads the document directly inside the browser; the file is never uploaded.</p>
+<h2>Page setup and selectable text</h2>
+<p>The workflow takes one <code>.odt</code> file at a time. After dropping the file onto the page, she picks the layout options before generating the PDF:</p>
+<ul>
+<li><strong>Page size</strong>: A4 (her standard for UK committee packs) or US Letter.</li>
+<li><strong>Margins</strong>: Narrow (0.5 in), Normal (0.75 in), or Wide (1 in).</li>
+<li><strong>Base font size</strong>: 10 pt, 11 pt, 12 pt, or 14 pt.</li>
+<li><strong>Page numbers</strong>: an optional toggle to add page numbers automatically.</li>
+</ul>
+<p>Under the hood, the tool rebuilds headings, paragraphs, bold, italic, underline, strikethrough, text colors and sizes, alignment, indents, bulleted and numbered lists, tables (including merged cells), footnotes, and embedded images, then generates a PDF with selectable text via pdfmake.</p>
+<h2>Handling non-Latin scripts and honest layout limits</h2>
+<p>The built-in PDF font (Roboto) covers Latin, Greek, Cyrillic, and Vietnamese text. Whenever an exhibition note includes Chinese, Japanese, Korean, Arabic, Hebrew, Indic, or Thai passages, she uses the <strong>Print / Save as PDF</strong> button instead, which opens the browser’s print dialog with the device’s own fonts so she can choose Save as PDF.</p>
+<p>It helps to know what the converter does not attempt. The output is a clean re-layout rather than a pixel-for-pixel replica: original custom fonts, multi-column sections, text boxes, headers and footers, and exact page breaks are not reproduced, and charts, shapes, Math formulas, comments, and tracked changes are omitted. When a formal publication needs exact typography, headers, or tracked changes preserved, exporting directly from LibreOffice (<em>File › Export as PDF</em>) remains the right choice. For fast, local conversion of text-and-table minutes into shareable PDFs, the browser tool on <a href="https://tools.alinkgram.com/odt-to-pdf/">ALink Tools ODT to PDF</a> handles the job without installing anything.</p>
+</article>
+<footer>
+<p>Published in ALinkgram Guide. Questions: <a href="https://t.me/ALinkgram_chat">t.me/ALinkgram_chat</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
