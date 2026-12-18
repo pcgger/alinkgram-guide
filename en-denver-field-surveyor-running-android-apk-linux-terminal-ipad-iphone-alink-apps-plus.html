@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a Denver Field Surveyor Runs an Offline Android APK and Linux Terminal on iPad and iPhone with ALink Apps+ 1.2.9</title>
+<meta name="description" content="Practical walkthrough of running your own Android APK and Linux terminal on iPhone and iPad using ALink Apps+ 1.2.9, including install methods and honest limits.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/en-denver-field-surveyor-running-android-apk-linux-terminal-ipad-iphone-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>How a Denver Field Surveyor Runs an Offline Android APK and Linux Terminal on iPad and iPhone with ALink Apps+ 1.2.9</h1>
+<p>A land and utility surveyor working around Denver carries an iPad and an iPhone for site drawings, aerial maps, and client notes. One legacy coordinate-logging utility used by his local contractor team is distributed strictly as an Android APK, and converting its exported text logs into clean CSV tables at the end of a shift is quickest with standard Linux shell utilities. Rather than packing a second handset and a laptop for short site visits, he installed <a href="https://alinkgram.com/apps/plus/">ALink Apps+</a> version 1.2.9.</p>
+
+<h2>Android APKs and a Linux terminal inside one iOS package</h2>
+<p>ALink Apps+ is the direct-download edition from the official website (about 552 MB, requiring iOS 15 or later, identified by its purple icon). It installs Android apps from APK files you already hold and pairs them with a built-in Linux terminal on the same iPhone or iPad. On site, the Android coordinate logger fills the entire screen around the notch or Dynamic Island with translucent top and bottom bars, Android navigation keys, recent apps switching, and edge back gestures.</p>
+<p>When working on the iPad in the truck, the interface adapts to the larger display and supports auto-rotation for landscape tables. Android apps can also access the iPhone or iPad camera when capturing marker photos, and the shared clipboard lets the surveyor copy a parcel ID from iOS Notes and paste it directly into the Android app or the Linux terminal. In Settings, Android storage size can be adjusted so larger offline map tiles and project files fit cleanly.</p>
+
+<h2>Three installation paths and practical trade-offs</h2>
+<p>The same downloadable package works with three installation options described on the <a href="https://alinkgram.com/apps/plus/#install">ALink Apps+ install page</a>, each with clear trade-offs:</p>
+<ul>
+<li><strong>TrollStore:</strong> Recommended when supported by the device's iOS version. Because programs and apps are translated into the device's own code before running, performance is noticeably faster, more memory is available for heavier apps, and there is no signature expiry. The limit is that TrollStore applies only to compatible iOS versions.</li>
+<li><strong>Apple Developer account signing:</strong> Works on any iPhone or iPad running iOS 15 or later, with a one-year signature. The device UDID must be registered in your developer account, and enabling two capabilities on the App ID — Extended Virtual Addressing and Increased Memory Limit — avoids compatibility mode. Without code translation, execution is slower than under TrollStore.</li>
+<li><strong>Personal Apple ID sideloading:</strong> Uses a sideloading tool with a personal Apple ID. Because those two memory capabilities cannot be enabled on a personal account, Android apps run in compatibility mode with lower speed and less available memory, and the signature must be renewed every 7 days.</li>
+</ul>
+
+<h2>Privacy, licence model, and support</h2>
+<p>Typed commands, files, and Android app data remain on the device. Usage statistics and crash reports can be turned off in Settings and never include typed text, commands, or file names. The Linux platform works without a licence, while the Android platform uses a device-bound licence activated inside the app (connecting to license-plus.alinkgram.com with a device key and no user account). For troubleshooting, feedback can be sent to support@alinkgram.com with a note mentioning ALink Apps+.</p>
+
+<p><em>Disclosure: I'm the developer, Chao Zhang.</em></p>
+</article>
+<footer><a href="./">ALinkgram guide</a> · 2026-12-18</footer>
+</body>
+</html>
