@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo un ingeniero de soporte en campo en Guadalajara usa su APK propia de Android y una terminal Linux en iPhone y iPad con ALink Apps+ 1.2.9</title>
+<meta name="description" content="ALink Apps+ 1.2.9 en iPhone y iPad: cómo ejecutar tu propia APK de Android y una terminal Linux en campo, con TrollStore, cuenta de Apple Developer o Apple ID personal.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/es-mx-guadalajara-ingeniero-campo-apk-android-terminal-linux-iphone-ipad-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram guide</a></nav>
+<article>
+<h1>Cómo un ingeniero de soporte en campo en Guadalajara usa su APK propia de Android y una terminal Linux en iPhone y iPad con ALink Apps+ 1.2.9</h1>
+<p>Un ingeniero de soporte en campo en Guadalajara atiende instalaciones de telecomunicaciones y control industrial en distintas naves del área metropolitana. Varias herramientas internas de diagnóstico que usa su equipo solo existen como archivos APK para Android, pero sus planos, bitácoras y reportes se manejan en iPhone y iPad. Con <a href="https://alinkgram.com/es/apps/plus/">ALink Apps+</a> (versión 1.2.9, alrededor de 552 MB, para iPhone y iPad con iOS 15 o posterior, identificada por su ícono morado como app independiente), puede instalar sus propios archivos APK de Android y abrir una terminal Linux dentro de la misma aplicación, sin cargar un segundo teléfono.</p>
+<h2>Experiencia práctica de uso en campo</h2>
+<p>Al trabajar junto a racks de red o tableros eléctricos, la ergonomía en pantalla marca la diferencia. En ALink Apps+, las apps de Android y la terminal Linux conviven con controles pensados para el uso diario en iOS y iPadOS:</p>
+<ul>
+<li><strong>Pantalla completa y navegación de tres botones</strong>: las apps de Android ocupan toda la pantalla evitando la muesca o la Dynamic Island, con la barra inferior de Atrás, Inicio y Multitarea para revisar o cerrar procesos en segundo plano uno por uno o todos juntos.</li>
+<li><strong>Gesto de regreso desde el borde</strong>: deslizar hacia adentro desde el borde izquierdo o derecho funciona igual que en un teléfono Android convencional.</li>
+<li><strong>Cámara, rotación automática y portapapeles compartido</strong>: la APK de diagnóstico puede abrir la cámara del iPhone o iPad para escanear etiquetas y códigos; el contenido horizontal gira automáticamente y aprovecha la pantalla grande del iPad, mientras que el portapapeles compartido permite copiar comandos o números de serie entre iOS y Android sin pasos intermedios.</li>
+<li><strong>Almacenamiento ajustable y terminal Linux</strong>: desde los ajustes se define cuánto espacio asignar al entorno Android para guardar bases de datos locales o apps pesadas, y la terminal Linux incluida ayuda a inspeccionar archivos de registro o correr scripts ligeros en el sitio.</li>
+</ul>
+<h2>Métodos de instalación y limitaciones reales</h2>
+<p>ALink Apps+ se distribuye directamente desde el sitio oficial —no a través de la App Store— y el mismo paquete sirve para los tres métodos explicados en la <a href="https://alinkgram.com/es/apps/plus/#install">guía de instalación de ALink Apps+</a>:</p>
+<ul>
+<li><strong>TrollStore</strong>: disponible solo en versiones de iOS compatibles con TrollStore. Ofrece mayor velocidad porque traduce el código al del propio dispositivo al ejecutarse, dispone de más memoria y no vence ni exige refirmar cada semana.</li>
+<li><strong>Firma con cuenta de Apple Developer</strong>: funciona en cualquier iPhone o iPad con iOS 15 o posterior y la firma dura un año. Es necesario registrar el UDID del dispositivo y activar las capacidades <code>Extended Virtual Addressing</code> e <code>Increased Memory Limit</code> en el App ID dentro de developer.apple.com antes de regenerar el perfil de aprovisionamiento. Sin la aceleración de TrollStore, el desempeño es más moderado.</li>
+<li><strong>Apple ID personal (modo compatible)</strong>: como no permite habilitar esas dos capacidades, las apps de Android corren en modo compatible, con menor velocidad y menos memoria disponible, por lo que aplicaciones grandes pueden volverse inestables; además, la firma vence a los 7 días y requiere renovarse periódicamente.</li>
+</ul>
+<p>Todos los programas, archivos y datos permanecen en el dispositivo, y las estadísticas de uso o reportes de fallos pueden desactivarse en los ajustes en cualquier momento. Aviso de transparencia: soy el desarrollador, Chao Zhang.</p>
+</article>
+<footer><p><a href="./">ALinkgram guide</a></p></footer>
+</body>
+</html>
