@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como uma candidata em Curitiba reduz fotos 3x4 e assinaturas para menos de 50 KB direto no navegador com o ALink Tools</title>
+<meta name="description" content="Cenário prático em Curitiba: ajustar foto de documento e assinatura digitalizada abaixo do limite exato de 50 KB no navegador usando o compressor de 50 KB do ALink Tools.">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/pt-br-curitiba-candidata-concurso-comprimir-foto-assinatura-50kb-navegador-alink-tools.html">
+<style>
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.7; max-width: 740px; margin: 2rem auto; padding: 0 1.25rem; color: #1b1b1b; }
+nav { margin-bottom: 1.5rem; font-size: .95rem; }
+h1 { line-height: 1.3; margin-bottom: 1rem; }
+h2 { margin-top: 1.8rem; line-height: 1.35; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Como uma candidata em Curitiba reduz fotos 3x4 e assinaturas para menos de 50 KB direto no navegador com o ALink Tools</h1>
+<p>Quem se inscreve em concursos públicos, processos seletivos de pós-graduação ou portais de emissão de vistos em Curitiba conhece bem um obstáculo técnico recorrente: o formulário exige o envio de uma foto de rosto ou de uma assinatura digitalizada com limite rigoroso de 50 KB. Uma fotografia tirada hoje em qualquer celular costuma passar facilmente de 3 MB a 5 MB. Quando a candidata tenta reduzir o arquivo em um editor comum no chute, ora o arquivo fica em 62 KB e o portal recusa o envio, ora cai para 8 KB e a assinatura perde a legibilidade ou fica abaixo do piso mínimo de 10 KB exigido por alguns sistemas.</p>
+
+<h2>Ajuste exato abaixo de 50 KB sem tentativa e erro</h2>
+<p>Para resolver esse passo antes do prazo de inscrição, ela passou a usar a ferramenta <a href="https://tools.alinkgram.com/pt-br/compress-image-to-50kb/">Comprimir imagem para 50 KB</a> do <a href="https://tools.alinkgram.com/pt-br/">ALink Tools</a>. O valor de 50 KB já vem preenchido como tamanho-alvo padrão, mas também pode ser ajustado em quilobytes se outro edital pedir um teto diferente. Em vez de aplicar uma compressão cega, a ferramenta faz primeiro uma busca binária de qualidade mantendo as dimensões originais da imagem; se mesmo assim o arquivo não couber no limite, ela reduz as dimensões em passos graduais de cerca de 15% até encontrar a versão mais nítida que fique abaixo dos 50 KB.</p>
+
+<h2>Privacidade local, lote e controle de transparência</h2>
+<p>Como fotos de identificação e assinaturas são dados sensíveis, o processamento inteiramente local no navegador faz diferença: os arquivos não são enviados para nenhum servidor remoto. A ferramenta aceita arquivos JPG, PNG e WebP, inclusive em lote, o que permite preparar de uma só vez a foto de rosto, a assinatura e eventuais anexos de comprovante. Para quem exporta a assinatura em PNG com fundo transparente e precisa convertê-la para JPG (.jpg) ou WebP (.webp), existe a opção de definir a cor de fundo para as áreas transparentes, evitando que a assinatura fique com fundo preto ilegível após a conversão.</p>
+<p>Assim que o processamento termina, a lista de resultados mostra ao lado de cada item o tamanho final em KB, o nível de qualidade alcançado e as dimensões em pixels. Isso permite conferir visualmente se o rosto e os traços da assinatura continuam claros antes de baixar os arquivos individualmente ou salvar todo o conjunto em um único pacote ZIP. Todo o fluxo funciona tanto no computador quanto no navegador do celular, sem instalar extensões extras.</p>
+
+<h2>Quando revisar o arquivo antes do envio</h2>
+<p>Mesmo com o tamanho garantido abaixo de 50 KB, vale sempre conferir duas exigências comuns dos editais: a proporção solicitada (por exemplo, formato vertical 3x4) e a iluminação uniforme do documento original. Fazer o recorte antes e depois passar a imagem pelo compressor de tamanho-alvo ajuda a preservar o máximo de detalhe útil no rosto e na assinatura.</p>
+
+<p><em>Divulgação: sou o desenvolvedor, Chao Zhang.</em></p>
+</article>
+<footer>
+<p>Published by ALinkgram · <a href="https://alinkgram.com/">alinkgram.com</a></p>
+</footer>
+</body>
+</html>
