@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>台中獨立咖啡館與市集攤主如何在瀏覽器本機製作永久靜態 Wi-Fi 與菜單 QR 碼（ALink Tools）</title>
+<meta name="description" content="實作範例：使用 ALink Tools 的靜態 QR 碼產生器在瀏覽器本機製作店內 Wi-Fi、菜單網址與聯絡信箱 QR 碼，匯出高解析 PNG 與向量 SVG 且不經伺服器。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/zh-hant-taichung-kafeiguan-jingtai-wifi-wangzhi-qr-code-liulanqi-benji-alink-tools-qr-code-generator.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram guide</a></nav>
+<article>
+<h1>台中獨立咖啡館與市集攤主如何在瀏覽器本機製作永久靜態 Wi-Fi 與菜單 QR 碼（ALink Tools）</h1>
+<p>在台中經營獨立咖啡館，週末偶爾還會到草悟道周邊市集擺攤的老闆，幾乎每季都要更新桌牌上的店內 Wi-Fi 登入卡與季節菜單連結。過去他曾隨手找線上網站產生 QR 碼，印了一批壓克力立牌和紙本傳單後，才發現對方的連結其實包了一層轉址服務，幾個月後掃描就跳出失效頁面，只好整批重印。為了避免這類問題，他改用 <a href="https://tools.alinkgram.com/zh-hant/qr-code-generator/">ALink Tools 的靜態 QR 碼產生器</a>，直接在瀏覽器本機完成製作。</p>
+
+<h2>三種常用內容與瀏覽器本機運算</h2>
+<p>這項工具完全在瀏覽器記憶體中於本機計算 QR 矩陣，產生的網址內容和店內 Wi-Fi 密碼不會傳送到任何伺服器，也沒有第三方短連結或日後過期的風險。它把實際文字直接編碼進圖案中，即使離線也能被手機相機讀取。</p>
+<p>在咖啡館與市集的實際流程中，主要會用到三種模式：</p>
+<ul>
+<li><strong>Wi-Fi 網路模式：</strong>輸入網路名稱（SSID）、密碼，並選擇安全性（WPA / WPA2 / WPA3、WEP 或開放網路），工具會自動整理成標準的 <code>WIFI:T:...;S:...;P:...;;</code> 字串，客人用 iOS 相機或 Android 手機一掃就能直接加入店內 Wi-Fi，省去反覆口頭報密碼的時間。</li>
+<li><strong>網址或純文字模式：</strong>直接填入線上菜單頁面或市集品牌介紹頁的完整網址，確保掃描後直達目標頁，不經過追蹤轉址。</li>
+<li><strong>電子郵件模式（mailto:）：</strong>在批發合作小卡上填入收件人信箱與選用主旨，讓有興趣的廠商掃描後直接開啟寄信畫面。</li>
+</ul>
+
+<h2>尺寸、錯誤更正等級與 PNG / SVG 匯出選擇</h2>
+<p>製作完內容後，可以即時預覽並依印刷材質調整細節。若是社群貼文、簡報或數位圖片，可以直接下載 PNG，提供 256 × 256 px、512 × 512 px 與 1024 × 1024 px 三種尺寸；若要交給印刷廠做市集立牌、門貼或菜單排版，則選用可無限縮放且不出現鋸齒的向量 SVG。</p>
+<p>錯誤更正等級提供 L（7%）、M（15%）、Q（25%）與 H（30%）四段。一般螢幕顯示或乾淨的室內紙卡用 M（15%）即可；但貼在戶外攤車、咖啡杯套或容易磨損的桌角貼紙，他會切到 Q（25%）或 H（30%）來保留更高的辨識容錯。前景與背景色雖然可自訂，但仍須維持深色前景搭配淺色背景的明確對比，並先用不同手機實掃確認。除了 QR 碼產生器，日常圖片壓縮、PDF 整理或單位換算也能在 <a href="https://tools.alinkgram.com/zh-hant/">ALink Tools 首頁</a> 找到對應的瀏覽器本機工具。</p>
+
+<p><strong>開發者揭露：</strong>揭露：我是 ALink Tools 的開發者 Chao Zhang。</p>
+</article>
+<footer>
+<p><a href="./">ALinkgram guide</a></p>
+</footer>
+</body>
+</html>
