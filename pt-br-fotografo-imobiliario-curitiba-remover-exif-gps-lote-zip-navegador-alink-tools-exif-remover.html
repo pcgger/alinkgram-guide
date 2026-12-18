@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como um fotógrafo imobiliário em Curitiba limpa coordenadas GPS e metadados EXIF em lote no navegador com o Removedor de EXIF do ALink Tools</title>
+<meta name="description" content="Fluxo prático em Curitiba para remover GPS, horário de captura e dados da câmera de fotos JPG, PNG e WebP localmente no navegador usando o Removedor de EXIF do ALink Tools, com exportação em ZIP.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/pt-br-fotografo-imobiliario-curitiba-remover-exif-gps-lote-zip-navegador-alink-tools-exif-remover.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.7rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.disclosure { font-size: .92rem; padding: .75rem 1rem; border-left: 3px solid currentColor; opacity: .9; margin: 1.25rem 0; }
+footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid rgba(127,127,127,.35); font-size: .9rem; }
+</style>
+</head>
+<body>
+<nav><a href="index.html">← ALinkgram guide</a></nav>
+<article>
+<h1>Como um fotógrafo imobiliário em Curitiba limpa coordenadas GPS e metadados EXIF em lote no navegador com o Removedor de EXIF do ALink Tools</h1>
+<div class="disclosure">Transparência: sou Chao Zhang, o desenvolvedor do ALink Tools.</div>
+<p>Quem fotografa apartamentos e casas para locação ou venda em Curitiba conhece um detalhe que costuma passar despercebido: as fotos tiradas no celular ou em câmera DSLR carregam metadados EXIF com latitude e longitude exatas do GPS, data e hora da captura, marca e modelo do equipamento, metadados de série da lente, versão do software e até miniaturas incorporadas. Mesmo quando algumas plataformas sociais removem parte desses campos, aplicativos de mensagem, fóruns, marketplaces e anexos de e-mail frequentemente encaminham o arquivo original intacto.</p>
+<p>Para evitar expor o endereço exato de imóveis desocupados ou a rotina de visitas antes de enviar as imagens ao corretor, o fotógrafo passou a usar o <a href="https://tools.alinkgram.com/pt-br/exif-remover/">Removedor de EXIF e metadados do ALink Tools</a> diretamente no navegador antes de entregar cada pasta.</p>
+
+<h2>Limpeza sem envio para servidores e sem recomprimir pixels JPEG</h2>
+<p>Subir fotos contendo coordenadas GPS para um servidor externo iria contra o próprio motivo da limpeza. No Removedor de EXIF, toda a inspeção e remoção ocorre estritamente na memória do navegador, sem envio das fotos para fora do dispositivo.</p>
+<p>Para arquivos <strong>JPEG</strong>, a ferramenta remove os segmentos de metadados diretamente no nível do contêiner — incluindo APP1 (EXIF/XMP), APP12, APP13 (IPTC) e comentários COM — sem recodificar os pixels da imagem por padrão. Isso preserva a qualidade visual original do arquivo entregue ao cliente. Caso o fotógrafo também queira achatar a rotação de orientação ou retirar perfis de cor ICC, há uma caixa opcional para recodificar os pixels JPEG via Canvas.</p>
+
+<h2>Conferência de tags com piexifjs, suporte a PNG/WebP e pacote ZIP</h2>
+<p>Antes e depois da limpeza, cada JPEG é reanalisado localmente com <code>piexifjs</code> para mostrar na tela a contagem exata de tags EXIF detectadas antes da remoção em comparação com o resultado final (0 restantes). Se o lote incluir imagens em <strong>PNG</strong> ou <strong>WebP</strong>, elas também são limpas via HTML5 Canvas, eliminando blocos incorporados de texto, <code>eXIf</code> e XMP.</p>
+<p>O fluxo diário leva menos de um minuto:</p>
+<ol>
+<li>Arrastar todo o lote de fotos JPG, PNG ou WebP da visita para a área de inspeção.</li>
+<li>Revisar a quantidade de tags EXIF encontradas e os destaques removidos em cada arquivo.</li>
+<li>Baixar as imagens limpas individualmente ou clicar em <strong>Baixar tudo (ZIP)</strong> para enviar um único pacote pronto ao corretor.</li>
+</ol>
+<p>Quando o mesmo trabalho exige ainda ajustar dimensões ou converter formatos no próprio navegador, todas as utilidades ficam reunidas na página inicial do <a href="https://tools.alinkgram.com/pt-br/">ALink Tools em português</a>, mantendo o processamento local do início ao fim.</p>
+</article>
+<footer>Divulgação: artigo escrito por Chao Zhang, desenvolvedor do ALink Tools.</footer>
+</body>
+</html>
