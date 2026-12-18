@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geodeta z Krakowa uruchamia własny plik APK do obliczeń i terminal Linux na iPhonie oraz iPadzie przez ALink Apps+ 1.2.8</title>
+<meta name="description" content="Praktyczny przykład użycia ALink Apps+ 1.2.8 na iPhonie i iPadzie: własny plik APK z Androida, terminal Linux, aparat, wspólny schowek oraz uczciwe omówienie instalacji przez TrollStore i konto dewelopera.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/pl-geodeta-w-krakowie-wlasny-plik-apk-android-i-terminal-linux-na-iphone-i-ipadzie-trollstore-konto-dewelopera-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.7rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.disclosure { font-size: .92rem; padding: .75rem 1rem; border-left: 3px solid #8886; background: #8881; margin: 1.25rem 0; }
+footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid #8884; font-size: .88rem; }
+</style>
+</head>
+<body>
+<nav><a href="./index.html">← All notes</a></nav>
+<article>
+<h1>Geodeta z Krakowa uruchamia własny plik APK do obliczeń i terminal Linux na iPhonie oraz iPadzie przez ALink Apps+ 1.2.8</h1>
+<div class="disclosure">Ujawnienie: jestem autorem aplikacji, Chao Zhang.</div>
+
+<p>Podczas prac pomiarowych w okolicach Krakowa geodeta korzysta z niewielkiego firmowego narzędzia na Androida do szybkiego przeliczania układów współrzędnych oraz ze skryptów powłoki do porządkowania plików tekstowych z tachimetru. Na co dzień nosi jednak iPhone'a i iPada z systemem iOS 15 lub nowszym. Aby nie zabierać w teren osobnego smartfona tylko dla jednej aplikacji, sięgnął po <a href="https://alinkgram.com/pl/apps/plus/">ALink Apps+</a> (wersja 1.2.8, ok. 505 MB, osobna aplikacja z fioletową ikoną dostępna bezpośrednio na stronie projektu).</p>
+
+<h2>Własny plik APK i terminal Linux w jednym miejscu</h2>
+<p>ALink Apps+ instaluje aplikacje Androida bezpośrednio z posiadanych przez użytkownika plików APK, a obok udostępnia lokalny terminal Linux. Dzięki temu geodeta wczytuje plik pomiarowy, uruchamia krótkie polecenie filtrujące kolumny w terminalu, a wynik sprawdza w narzędziu Androida — wszystko na tym samym urządzeniu. Programy, pliki i dane aplikacji pozostają na iPhonie lub iPadzie, a raporty użycia i awarii można w każdej chwili wyłączyć w ustawieniach.</p>
+
+<h2>Codzienna obsługa w terenie i w biurze</h2>
+<ul>
+  <li><strong>Pełny ekran i przyciski nawigacji:</strong> aplikacje Androida wypełniają ekran wokół wcięcia lub Dynamic Island, oferując pasek Wstecz, Ekran główny i Ostatnie aplikacje oraz gest powrotu od lewej lub prawej krawędzi.</li>
+  <li><strong>Wspólny schowek i aparat:</strong> skopiowane w iOS współrzędne można wkleić w aplikacji Androida i odwrotnie, a aparat iPhone'a działa wewnątrz aplikacji do skanowania oznaczeń stanowisk.</li>
+  <li><strong>Obrót ekranu, iPad i regulowana pamięć:</strong> w biurze na iPadzie interfejs dostosowuje się do większego ekranu i orientacji poziomej, a rozmiar przestrzeni dyskowej Androida można zwiększyć w ustawieniach pod większe zestawy danych.</li>
+</ul>
+
+<h2>Trzy sposoby instalacji i realne ograniczenia</h2>
+<p>ALink Apps+ nie jest dystrybuowane w App Store; każdy wariant korzysta z tego samego pakietu pobranego z <a href="https://alinkgram.com/pl/apps/plus/">oficjalnej strony ALink Apps+</a>:</p>
+<ol>
+  <li><strong>TrollStore:</strong> wariant najszybszy, ponieważ aplikacje są tłumaczone na natywny kod urządzenia. Nie wymaga odnawiania podpisu i daje większy zapas pamięci dla rozbudowanych aplikacji, ale działa wyłącznie na wersjach iOS obsługiwanych przez TrollStore.</li>
+  <li><strong>Własne konto Apple Developer:</strong> działa na każdym iPhonie i iPadzie z iOS 15 lub nowszym. Wymaga dodania UDID urządzenia do konta, podpis jest ważny przez rok, lecz brak natywnego tłumaczenia oznacza wolniejsze działanie niż przez TrollStore. Dla używanego App ID na developer.apple.com zaleca się włączenie uprawnień <em>Extended Virtual Addressing</em> oraz <em>Increased Memory Limit</em> i wygenerowanie nowego profilu provisioning.</li>
+  <li><strong>Osobisty Apple ID (tryb zgodności):</strong> nie pozwala włączyć powyższych dwóch uprawnień pamięciowych, więc aplikacje Androida działają wolniej, z mniejszą ilością pamięci i mniejszą stabilnością przy dużych pakietach, a podpis wygasa co 7 dni.</li>
+</ol>
+
+<p>Warto również pamiętać, że środowisko Androida w aplikacji wymaga licencji przypisanej do urządzenia (pobieranej w aplikacji lub aktywowanej kodem). Znając z góry te ograniczenia, łatwo dopasować sposób instalacji do posiadanej wersji iOS.</p>
+
+</article>
+<footer>
+<p>Published in alinkgram-guide. Questions: <a href="https://t.me/ALinkgram_chat">t.me/ALinkgram_chat</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

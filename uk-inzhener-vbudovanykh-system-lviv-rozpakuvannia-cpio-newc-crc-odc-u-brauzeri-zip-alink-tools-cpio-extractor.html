@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Інженер вбудованих систем у Львові розпаковує архів CPIO прямо в браузері через ALink Tools</title>
+<meta name="description" content="Як швидко перевірити вміст архіву CPIO (newc, CRC, odc) локально у браузері без вивантаження на сервер і завантажити файли як ZIP за допомогою інструмента Розпакування CPIO на ALink Tools.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/uk-inzhener-vbudovanykh-system-lviv-rozpakuvannia-cpio-newc-crc-odc-u-brauzeri-zip-alink-tools-cpio-extractor.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.7rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.disclosure { font-size: .92rem; padding: .75rem 1rem; border-left: 3px solid #8886; background: #8881; margin: 1.25rem 0; }
+footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid #8884; font-size: .88rem; }
+</style>
+</head>
+<body>
+<nav><a href="./index.html">← All notes</a></nav>
+<article>
+<h1>Інженер вбудованих систем у Львові розпаковує архів CPIO прямо в браузері через ALink Tools</h1>
+<div class="disclosure">Розкриття інформації: я розробник, Chao Zhang.</div>
+
+<p>Під час налагодження прошивок або образів початкового завантаження Linux інженери вбудованих систем часто отримують архіви формату CPIO. Якщо під рукою саме робоча машина з обмеженими правами, ноутбук із Windows або планшет, встановлювати окремі консольні пакети лише заради того, щоб перевірити один конфігураційний файл усередині архіву, буває незручно.</p>
+
+<p>У такій ситуації інженер у Львові відкриває сторінку <a href="https://tools.alinkgram.com/uk/cpio-extractor/">Розпакування CPIO</a> у браузері. Інструмент працює локально на пристрої користувача: файли не вивантажуються на сторонній сервер і не потребують створення облікового запису, що важливо під час роботи з внутрішніми збірками або службовими конфігураціями.</p>
+
+<h2>Покроковий сценарій перевірки архіву</h2>
+<p>Процес складається з трьох простих дій безпосередньо на сторінці інструмента:</p>
+<ol>
+  <li><strong>Завантажити файл:</strong> вибрати локальний архів CPIO з диска пристрою.</li>
+  <li><strong>Розпакувати архів:</strong> браузер локально зчитує структуру звичайних файлів і каталогів.</li>
+  <li><strong>Завантажити ZIP:</strong> отримати розпаковані файли й папки єдиним ZIP-архівом, який відкривається стандартними засобами будь-якої операційної системи.</li>
+</ol>
+
+<h2>Які формати підтримуються та які є обмеження</h2>
+<p>Перед використанням корисно знати точні технічні межі, зазначені на сторінці інструмента, щоб не витрачати час на несумісні образи:</p>
+<ul>
+  <li><strong>Формати CPIO:</strong> підтримуються звичайні файли та каталоги в архівах форматів <code>newc</code>, <code>CRC</code> та <code>odc</code>.</li>
+  <li><strong>Обмеження за кількістю та обсягом:</strong> до 2 000 елементів, не більше 32 MiB на один файл і до 64 MiB розпакованих даних загалом.</li>
+  <li><strong>Спеціальні об'єкти:</strong> символічні посилання (symlinks) та спеціальні файли пристроїв відхиляються. Це робить інструмент доречним для інспекції конфігів, скриптів і невеликих наборів даних, але не для повного відтворення великих кореневих файлових систем із вузлами пристроїв.</li>
+</ul>
+
+<h2>Інші локальні утиліти поруч</h2>
+<p>Після витягнення потрібного конфігураційного файлу інженер часто перевіряє його контрольну суму або структуру тексту. На головній сторінці <a href="https://tools.alinkgram.com/uk/">ALink Tools</a> зібрані інші браузерні утиліти тієї ж серії — зокрема генератор хешів (MD5, SHA-1, SHA-256, SHA-384, SHA-512), форматування JSON, кодування Base64, робота з ZIP та конвертери зображень і документів. Оскільки обробка виконується локально в браузері, такий набір зручно тримати в закладках для швидких перевірок без встановлення додаткового програмного забезпечення.</p>
+
+</article>
+<footer>
+<p>Published in alinkgram-guide. Questions: <a href="https://t.me/ALinkgram_chat">t.me/ALinkgram_chat</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
