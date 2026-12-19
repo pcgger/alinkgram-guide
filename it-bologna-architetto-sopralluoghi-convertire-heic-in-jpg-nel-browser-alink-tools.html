@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Come un architetto a Bologna converte in locale le foto HEIC di sopralluogo da iPhone in JPG direttamente nel browser con ALink Tools</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/it-bologna-architetto-sopralluoghi-convertire-heic-in-jpg-nel-browser-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram guide</a></nav>
+<article>
+<h1>Come un architetto a Bologna converte in locale le foto HEIC di sopralluogo da iPhone in JPG direttamente nel browser con ALink Tools</h1>
+<p><em>2026-12-19 · ALink Tools · Browser · Italiano</em></p>
+
+<p>Durante un sopralluogo in cantiere o una perizia immobiliare a Bologna, scattare decine di fotografie con iPhone o iPad è il modo più rapido per documentare prospetti, impianti e dettagli strutturali. Per impostazione predefinita, tuttavia, i dispositivi Apple salvano le immagini in formato HEIC (High Efficiency Image Container). Quando arriva il momento di allegare le foto a un portale catastale, a un gestionale Windows datato o a una relazione tecnica condivisa con l'impresa, capita spesso che i file <code>.heic</code> non vengano accettati.</p>
+
+<h2>Conversione HEIC in JPG interamente nel browser</h2>
+<p>Per evitare di caricare fotografie di interni privati o cantieri su server remoti, lo strumento <a href="https://tools.alinkgram.com/it/heic-to-jpg/">Convertitore HEIC in JPG di ALink Tools</a> esegue la decodifica direttamente all'interno della scheda del browser tramite una build WebAssembly locale di <code>libheif</code>. I file restano nella memoria del dispositivo e non vengono trasmessi in rete, quindi l'elaborazione parte subito senza code di caricamento.</p>
+
+<h2>Flusso pratico per un lotto di foto di cantiere</h2>
+<p>Il passaggio da una cartella di scatti HEIC a immagini pronte per la consegna richiede tre passaggi essenziali:</p>
+<ol>
+  <li><strong>Impostare formato e qualità:</strong> prima di aggiungere i file si sceglie il formato di uscita (JPG oppure PNG) e si regola il cursore della qualità JPEG (impostato di base al 90%) per bilanciare nitidezza dei dettagli architettonici e peso del file.</li>
+  <li><strong>Trascinare il lotto di immagini:</strong> si trascinano uno o più file <code>.heic</code> o <code>.heif</code> nell'area dedicata, oppure li si seleziona dal computer o dal telefono.</li>
+  <li><strong>Scaricare i risultati:</strong> le immagini convertite si salvano singolarmente oppure tutte insieme in un archivio tramite il pulsante <em>Scarica tutto (ZIP)</em>.</li>
+</ol>
+
+<h2>Accorgimenti utili sui lotti numerosi</h2>
+<p>Poiché la decodifica WebAssembly utilizza la CPU e la RAM del dispositivo, la dimensione del lotto dipende dalla memoria disponibile nella scheda del browser. Come indicato nella guida tecnica dello strumento, lavorare con gruppi da 10 a 30 fotografie alla volta garantisce un comportamento più stabile sia su laptop sia su smartphone, soprattutto quando si gestiscono scatti ad alta risoluzione.</p>
+
+<h2>Altri strumenti locali per documenti e immagini</h2>
+<p>Dopo la conversione in JPG, se serve ridimensionare le immagini, rimuovere i metadati EXIF prima della pubblicazione o assemblare gli allegati della pratica in un unico documento, l'intera raccolta di utility locali è accessibile dalla home di <a href="https://tools.alinkgram.com/it/">ALink Tools in italiano</a>. Anche in questo caso l'interfaccia è pronta all'uso dal browser senza installazioni aggiuntive.</p>
+</article>
+<footer>
+<p>Nota operativa su <a href="https://tools.alinkgram.com/it/heic-to-jpg/">ALink Tools — HEIC in JPG</a> e <a href="https://tools.alinkgram.com/it/">ALink Tools</a> (famiglia ALink, sviluppatore Chao Zhang).</p>
+</footer>
+</body>
+</html>
