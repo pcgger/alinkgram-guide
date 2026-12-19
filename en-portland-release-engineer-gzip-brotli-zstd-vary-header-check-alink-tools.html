@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How a Release Engineer in Portland Verifies Brotli, Gzip, Zstd and Vary Headers After Proxy Changes — ALink Tools</title>
+<meta name="description" content="Practical walkthrough of checking Content-Encoding (br, gzip, zstd) and Vary: Accept-Encoding headers on HTML, CSS, JS, JSON and SVG URLs with ALink Tools Gzip & HTTP Compression Checker.">
+<meta name="robots" content="index, follow">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 740px; margin: 2rem auto; padding: 0 1.25rem; line-height: 1.72; }
+h1 { font-size: 1.65rem; line-height: 1.3; }
+h2 { font-size: 1.2rem; margin-top: 1.7rem; }
+.meta { opacity: 0.72; font-size: 0.92rem; margin-bottom: 1.5rem; }
+.note { border-left: 3px solid currentColor; padding-left: 0.9rem; opacity: 0.85; font-size: 0.94rem; margin-top: 1.8rem; }
+a { word-break: break-word; }
+</style>
+</head>
+<body>
+<article>
+<h1>How a Release Engineer in Portland Verifies Brotli, Gzip, Zstd and Vary Headers After Proxy Changes — ALink Tools</h1>
+<p class="meta">2026-12-18 · ALink Tools · Gzip & HTTP Compression Checker · Webmaster Workflow</p>
+<p>After updating an Nginx reverse proxy or adjusting CDN rules before a release in Portland, text assets can quietly lose compression or ship without a proper <code>Vary: Accept-Encoding</code> header. Browser developer tools sometimes obscure what happened on the wire because runtimes decompress bodies automatically or serve cached variants. To inspect the raw compression response from outside the office network, I use the <a href="https://tools.alinkgram.com/gzip-http-checker/">Gzip &amp; HTTP Compression Checker</a> on <a href="https://tools.alinkgram.com/">ALink Tools</a>.</p>
+
+<h2>Checking Content-Encoding, size reduction and Vary: Accept-Encoding</h2>
+<p>When a release touches HTML templates, CSS bundles, JavaScript chunks, JSON endpoints or SVG icons, compressing those text payloads with Brotli, Gzip or Zstd typically shrinks transfer size by 60–80%, which noticeably cuts load times on mobile and slower connections. At the same time, shared caches and CDNs depend on <code>Vary: Accept-Encoding</code> so a compressed copy is never handed to a client that requested plain text.</p>
+<p>With the <a href="https://tools.alinkgram.com/gzip-http-checker/">Gzip &amp; HTTP Compression Checker</a>, you paste a public URL and run the check. The lookup executes from a Cloudflare server that sends <code>Accept-Encoding: br, gzip, zstd, deflate</code> with manual response body handling so it can read the raw <code>Content-Encoding</code> header before any runtime decompression occurs. If the server returns no <code>Content-Encoding</code> header on the combined request, the tool probes <code>br</code>, <code>gzip</code> and <code>deflate</code> individually before concluding the response is uncompressed. It reads up to 1 MiB of the response body and reports the compression and caching header details side by side.</p>
+
+<h2>Practical boundaries and how Cloudflare-proxied targets are handled</h2>
+<p>Knowing the tool's limits avoids misreading a staging test:</p>
+<ul>
+<li><strong>Ports and reachability:</strong> testing covers public <code>http</code> and <code>https</code> URLs on ports 80, 443, 8080 and 8443, and at most 1 MiB of the response body is read.</li>
+<li><strong>Rate limits:</strong> each IP address can run roughly 20 lookups per minute and 200 per hour, counted separately per Cloudflare data center.</li>
+<li><strong>Cloudflare-proxied domains:</strong> outbound <code>fetch()</code> subrequests from a Cloudflare Worker to another Cloudflare-proxied domain travel over internal edge routing and often omit Brotli or Gzip headers even when regular browsers receive <code>Content-Encoding: br</code>. Rather than flagging a false failure, the checker marks those targets as unverified instead of uncompressed.</li>
+<li><strong>Data handling:</strong> the URL you enter is sent to the Cloudflare function and the target server; it is not stored in a database or intentionally logged beyond standard short-lived Cloudflare request logs.</li>
+</ul>
+<p>Keeping this single-purpose check alongside the rest of the webmaster utilities on <a href="https://tools.alinkgram.com/">ALink Tools</a> makes post-deploy verification quick whenever compression rules or caching headers change.</p>
+
+<p class="note"><strong>Disclosure:</strong> I'm the developer, Chao Zhang.</p>
+</article>
+</body>
+</html>
