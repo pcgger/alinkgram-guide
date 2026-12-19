@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cara Jurutera Backend di Pulau Pinang Menyahkod JWT dan Menyemak Tandatangan Dalam Pelayar dengan ALink Tools</title>
+<meta name="description" content="Aliran kerja praktikal menggunakan Penyahkod JWT di tools.alinkgram.com/ms/jwt-decoder/ dalam pelayar: baca pengepala dan muatan JSON, semak tandatangan HS/RS/PS/ES dengan Web Crypto, serta fahami had keselamatannya.">
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.75; color: #1f2937; max-width: 760px; margin: 0 auto; padding: 28px 18px 64px; background: #fff; }
+  h1 { font-size: 1.75rem; line-height: 1.3; margin-bottom: 0.75rem; color: #111827; }
+  h2 { font-size: 1.25rem; margin-top: 1.8rem; margin-bottom: 0.5rem; color: #111827; }
+  p { margin: 0.85rem 0; }
+  ul { padding-left: 1.3rem; }
+  li { margin: 0.45rem 0; }
+  a { color: #1d4ed8; }
+  .note { background: #f3f4f6; border-left: 4px solid #374151; padding: 12px 16px; margin: 1.2rem 0; font-size: 0.95rem; }
+  footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid #e5e7eb; font-size: 0.9rem; color: #4b5563; }
+</style>
+</head>
+<body>
+<article>
+<h1>Cara Jurutera Backend di Pulau Pinang Menyahkod JWT dan Menyemak Tandatangan Dalam Pelayar dengan ALink Tools</h1>
+<div class="note"><strong>Pendedahan:</strong> Saya ialah pembangunnya, Chao Zhang.</div>
+
+<p>Seorang jurutera backend di Pulau Pinang yang menyenggara API pengesahan sering berdepan ralat 401 ketika menyepadukan perkhidmatan baharu. Puncanya kerap tersembunyi di dalam token JWT: tuntutan khalayak (<code>aud</code>) tidak sepadan, masa tamat tempoh (<code>exp</code>) terlalu singkat, atau pengepala algoritma menggunakan nilai yang tidak dijangka. Untuk menyemak struktur token dengan cepat tanpa menghantar token sesi ke pelayan pihak ketiga, jurutera memerlukan alat yang berjalan terus di dalam pelayar.</p>
+
+<h2>Menyahkod pengepala dan muatan JWT secara setempat</h2>
+<p><a href="https://tools.alinkgram.com/ms/jwt-decoder/">Penyahkod JWT di ALink Tools</a> menerima token JWT tiga bahagian Base64URL yang dipisahkan titik, lalu memaparkan pengepala dan muatan dalam bentuk JSON yang mudah dibaca. Semua pemprosesan berlangsung dalam pelayar anda. Selepas dinyahkod, muatan boleh disalin terus atau dimuat turun sebagai fail <code>.json</code> untuk dilampirkan dalam catatan penyahpepijatan dalaman.</p>
+<p>Jika jurutera juga ingin memastikan token benar-benar ditandatangani dengan kunci yang betul, ruang kunci pilihan membolehkan semakan tandatangan melalui Web Crypto API pelayar. Algoritma yang disokong meliputi <code>HS256</code>, <code>HS384</code>, dan <code>HS512</code> menggunakan rahsia HMAC UTF-8, serta <code>RS256/384/512</code>, <code>PS256/384/512</code>, dan <code>ES256/384/512</code> menggunakan kunci awam PEM atau JWK.</p>
+
+<h2>Perkara yang alat ini tidak lakukan — had yang jelas</h2>
+<p>Memahami batas alat penyahkodan amat penting agar tidak tersalah anggap tentang keselamatan aplikasi:</p>
+<ul>
+  <li><strong>Menyahkod bukan mengesahkan, dan mengesahkan bukan mempercayai:</strong> tuntutan yang dinyahkod tidak dipercayai secara lalai. Nilai seperti <code>exp</code>, <code>nbf</code>, <code>iss</code>, <code>aud</code>, <code>typ</code>, <code>sub</code>, skop, dan peranan hanya dipaparkan sebagai data, bukannya dikuatkuasakan sebagai keputusan akses.</li>
+  <li><strong>Tanpa kunci, tandatangan tidak diperiksa:</strong> meninggalkan ruang kunci kosong bermaksud alat hanya menyahkod Base64URL. Token dengan <code>alg: "none"</code> tidak boleh disahkan dan akan ditandakan dengan jelas.</li>
+  <li><strong>Tiada penyahsulitan JWE dan tiada panggilan rangkaian JWKS:</strong> token JWE tersulit tidak dinyahsulit, dan halaman ini tidak mengambil URL JWKS atau berhubung dengan penyedia identiti.</li>
+  <li><strong>Had saiz input:</strong> saiz token dihadkan kepada 512 KB, manakala input teks UTF-8 dihadkan kepada 2 MB (atau 8 MB apabila memuatkan fail) bagi mengelakkan memori tab pelayar telefon kehabisan.</li>
+</ul>
+
+<h2>Rujukan alat berkaitan</h2>
+<p>Anda boleh membuka alat ini terus di <a href="https://tools.alinkgram.com/ms/jwt-decoder/">tools.alinkgram.com/ms/jwt-decoder/</a>, atau meneroka utiliti teks, kod, imej, PDF, dan penukaran fail lain yang turut berjalan dalam pelayar di halaman utama <a href="https://tools.alinkgram.com/ms/">ALink Tools (tools.alinkgram.com/ms/)</a>.</p>
+
+<p><em>Pendedahan: saya ialah pembangunnya, Chao Zhang.</em></p>
+</article>
+<footer>
+<p><a href="index.html">← Index</a></p>
+</footer>
+</body>
+</html>
