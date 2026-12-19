@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="be">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Як распрацоўшчык API у Гродне кадуе і дэкадуе UTF-8, URL-safe Base64 і лакальныя файлы ў браўзеры з ALink Tools</title>
+<meta name="description" content="Практычны прыклад працы з Кадавальнікам Base64 у ALink Tools: лакальная апрацоўка UTF-8 і кірыліцы ў браўзеры, URL-safe Base64 для JWT, канвертацыя файлаў і Data URI без адпраўкі даных на сервер.">
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.75; color: #1f2937; max-width: 760px; margin: 0 auto; padding: 28px 18px 64px; background: #ffffff; }
+  h1 { font-size: 1.75rem; line-height: 1.3; margin-bottom: 0.5rem; color: #111827; }
+  h2 { font-size: 1.25rem; margin-top: 2rem; color: #111827; }
+  p { margin: 1rem 0; }
+  ul { padding-left: 1.3rem; }
+  li { margin: 0.45rem 0; }
+  a { color: #1d4ed8; text-decoration: underline; }
+  .meta { font-size: 0.9rem; color: #6b7280; margin-bottom: 1.5rem; }
+  .disclosure { margin-top: 2rem; padding: 14px 16px; background: #f8fafc; border-left: 3px solid #94a3b8; font-size: 0.95rem; color: #334155; }
+  footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid #e5e7eb; font-size: 0.9rem; color: #6b7280; }
+</style>
+</head>
+<body>
+<article>
+<h1>Як распрацоўшчык API у Гродне кадуе і дэкадуе UTF-8, URL-safe Base64 і лакальныя файлы ў браўзеры з ALink Tools</h1>
+<div class="meta">2026-12-18 · ALink Tools · Base64 · Беларуская</div>
+
+<p>Пры адладцы вэб-сэрвісаў і інтэграцый у Гродне распрацоўшчыку часта трэба хутка праверыць загаловак HTTP Basic Auth, расшыфраваць карысную нагрузку токена JWT або перавесці невялікі лагатып SVG ці PNG у радок Data URI для ўстаўкі ў CSS. Устаўляць службовыя токены, тэставыя ключы ці ўнутраныя файлы ў выпадковыя анлайн-сэрвісы з сервернай апрацоўкай небяспечна, бо даныя сыходзяць на чужы сервер.</p>
+
+<h2>Афлайн-апрацоўка ў памяці браўзера і карэктны UTF-8</h2>
+<p><a href="https://tools.alinkgram.com/be/base64-encoder-decoder/">Кадавальнік і дэкадавальнік Base64 у ALink Tools</a> выконвае ўсе пераўтварэнні лакальна прама ў браўзеры, таму токены і працоўныя радкі застаюцца на прыладзе карыстальніка. Адна з тыповых праблем пры працы з беларускім ці іншым шматбайтавым тэкстам — псаванне кірыліцы і эмодзі пры наіўным пераўтварэнні радкоў. Тут тэкст спачатку кадуецца праз <code>TextEncoder</code> у байты UTF-8, і толькі пасля гэтага фарміруецца Base64, таму сімвалы па-за ASCII захоўваюцца без скажэнняў.</p>
+
+<h2>Рэжым URL-safe Base64, файлы і дадатковыя фарматы</h2>
+<p>У штодзённай распрацоўцы зручна, што адна старонка пакрывае адразу некалькі задач:</p>
+<ul>
+  <li><strong>URL-safe Base64:</strong> пераключальнік замяняе стандартныя сімвалы на <code>-</code> і <code>_</code> без завяршальных знакаў <code>=</code>, што патрэбна для токенаў JWT і параметраў у радку запыту. Пры дэкадаванні інструмент аўтаматычна прымае як звычайны Base64, так і варыянт URL-safe.</li>
+  <li><strong>Праца з файламі і Data URI:</strong> кнопка «Кадаваць файл» ператварае лакальную выяву або двайковы файл у радок Base64, а «Спампаваць як файл» дазваляе захаваць дэкадаваныя даныя назад на дыск.</li>
+  <li><strong>Дадатковыя кадаванні:</strong> на той жа старонцы даступны варыянты Base32, Base58 і Hex для праверкі ідэнтыфікатараў і тэхнічных радкоў.</li>
+</ul>
+
+<h2>Іншыя браўзерныя ўтыліты побач</h2>
+<p>Калі пасля праверкі Base64 трэба адфарматаваць JSON, праверыць HTTP-загалоўкі ці сціснуць выяву перад публікацыяй, усе гэтыя інструменты сабраны на галоўнай старонцы <a href="https://tools.alinkgram.com/be/">ALink Tools</a>. Каб вярнуцца менавіта да працы з радкамі і файламі Base64, дастаткова дадаць у закладкі <a href="https://tools.alinkgram.com/be/base64-encoder-decoder/">старонку кадавальніка Base64</a>.</p>
+
+<div class="disclosure">
+<strong>Раскрыццё інфармацыі:</strong> я распрацоўшчык гэтага сэрвісу, Chao Zhang. Апісанне адпавядае функцыям, даступным на старонцы інструмента Base64 у ALink Tools.
+</div>
+
+</article>
+<footer>
+<p><a href="index.html">← Назад да спіса кіраўніцтваў</a></p>
+</footer>
+</body>
+</html>
