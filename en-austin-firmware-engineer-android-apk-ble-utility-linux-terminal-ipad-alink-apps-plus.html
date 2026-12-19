@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How an Embedded Firmware Engineer in Austin Runs an Internal Android APK and Linux Terminal on iPad and iPhone with ALink Apps+ 1.2.10</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/en-austin-firmware-engineer-android-apk-ble-utility-linux-terminal-ipad-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram guide</a></nav>
+<article>
+<h1>How an Embedded Firmware Engineer in Austin Runs an Internal Android APK and Linux Terminal on iPad and iPhone with ALink Apps+ 1.2.10</h1>
+<p><em>2026-12-19 · ALink Apps+ 1.2.10 · iPhone & iPad · English</em></p>
+
+<p>Hardware and firmware teams in Austin often maintain a small companion Android app for field calibration, sensor flashing, or BLE packet inspection, simply because internal engineering utilities are quick to distribute as standalone APK files. Yet many engineers carry an iPhone as their daily phone and an iPad for schematics, datasheets, and lab notes. Keeping a spare Android handset charged solely to run one diagnostic APK becomes an ongoing friction point during bench tests and customer site visits.</p>
+
+<h2>Installing Your Own Android APK Alongside a Built-In Linux Terminal</h2>
+<p><a href="https://alinkgram.com/apps/plus/">ALink Apps+</a> (version 1.2.10, about 552 MB, requiring iOS 15 or later, delivered as a separate app with a purple icon) lets you install Android apps from your own APK files directly on an iPhone or iPad, and includes a Linux terminal in the same package. In a lab workflow, that means you can open your internal Android calibration APK to capture a log dump, then switch to the Linux terminal to run shell scripts, inspect hex output, or reformat CSV sensor traces without reaching for a laptop.</p>
+
+<h2>Practical iPad and iPhone Workflow Details</h2>
+<p>On an iPad, ALink Apps+ adapts to the larger screen and supports auto-rotate for landscape layouts, which makes dense diagnostic tables easier to read. On both iPhone and iPad, apps run full screen around the notch and Dynamic Island with translucent top and bottom bars, Android Back/Home/Recents navigation keys at the bottom, and edge back gestures from the left or right side. The shared clipboard lets you copy a device serial number or JSON payload in iOS Notes and paste it straight into the Android utility (or the reverse). In Settings, you can adjust the allocated Android storage size when an app needs room for firmware images or log archives, and Android apps can also access the iPhone or iPad camera when barcode or QR scanning is part of provisioning.</p>
+
+<h2>Installation Methods and Honest Trade-Offs</h2>
+<p>ALink Apps+ is distributed directly from the <a href="https://alinkgram.com/apps/plus/">official ALink Apps+ website</a> rather than through the App Store. Choosing the right installation path matters because performance and maintenance differ significantly:</p>
+<ul>
+<li><strong>TrollStore (recommended when supported):</strong> On iOS versions supported by TrollStore, programs and Android apps are translated into the device's own code before running, resulting in noticeably faster execution, more available memory for larger apps, and no signature expiry.</li>
+<li><strong>Signing with your own Apple Developer account:</strong> On any iPhone or iPad running iOS 15 or later where TrollStore is unavailable, you can sign and install the downloaded package with your own paid Apple Developer account. You need to register the device UDID, enable both <em>Extended Virtual Addressing</em> and <em>Increased Memory Limit</em> on your App ID in Certificates, Identifiers &amp; Profiles, and build a fresh provisioning profile. The signature lasts a year, though apps run slower than with TrollStore because dynamic code translation is not available.</li>
+<li><strong>Personal Apple ID (compatibility mode):</strong> Sideloading with a personal Apple ID cannot enable those two memory capabilities, so Android apps run in a slower compatibility mode with less memory (large apps may be less stable) and require re-signing every 7 days.</li>
+</ul>
+
+<h2>Local Data and Scope</h2>
+<p>Your programs, files, and Android app data stay on your device, and usage statistics or crash reports can be turned off in Settings at any time. For engineers who already own their APKs and want occasional Android utility access plus a Linux terminal on iPad or iPhone, understanding the TrollStore versus developer-signing trade-off upfront keeps expectations realistic.</p>
+
+</article>
+<footer>
+<p>Disclosure: I'm the developer, Chao Zhang.</p>
+</footer>
+</body>
+</html>
