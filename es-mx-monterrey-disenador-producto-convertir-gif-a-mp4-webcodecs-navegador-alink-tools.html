@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo un diseñador de producto en Monterrey convierte GIF animados en MP4 desde el navegador con WebCodecs en ALink Tools</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/es-mx-monterrey-disenador-producto-convertir-gif-a-mp4-webcodecs-navegador-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram guide</a></nav>
+<article>
+<h1>Cómo un diseñador de producto en Monterrey convierte GIF animados en MP4 desde el navegador con WebCodecs en ALink Tools</h1>
+<p><em>2026-12-19 · ALink Tools · GIF a MP4 · Español (México)</em></p>
+
+<p>En un equipo de diseño de producto en Monterrey, las microinteracciones de interfaz suelen grabarse como GIF animados para compartirlas rápido en revisiones internas. Sin embargo, cuando llega el momento de subir esas capturas a Slack, presentaciones de clientes o redes sociales como X e Instagram, el formato GIF se queda corto: está limitado a 256 colores, pesa demasiado y en varias plataformas ni siquiera se reproduce con fluidez. Para resolverlo sin instalar programas ni mandar archivos internos a un servidor externo, el <a href="https://tools.alinkgram.com/es/gif-to-mp4/">conversor de GIF a MP4 de ALink Tools</a> codifica el video directamente dentro del navegador.</p>
+
+<h2>Codificación local con WebCodecs y sin subidas</h2>
+<p>La herramienta utiliza el <code>VideoEncoder</code> de WebCodecs integrado en navegadores modernos para codificar video H.264, junto con la biblioteca <code>mp4-muxer</code> con licencia MIT para generar un archivo MP4 estándar. Todo ocurre en el dispositivo del usuario: no se sube el GIF a ningún servidor y tampoco se descarga un binario pesado de ffmpeg. En capturas de pantalla y clips con degradados, pasar de un GIF de 256 colores a un video H.264 suele reducir el peso entre 5 y 10 veces mientras recupera color completo.</p>
+
+<h2>Control de repeticiones, tiempos y transparencia</h2>
+<p>A diferencia de un GIF que se repite automáticamente en bucle, un archivo MP4 se reproduce una sola vez por defecto. Para demostraciones cortas de botones o transiciones de 2 segundos, la interfaz permite elegir cuántas veces repetir la animación antes de exportar: una vez, 2 veces, 3 veces o 5 veces. Cada fotograma del GIF conserva su tiempo exacto de visualización, de modo que la velocidad de la animación no se altera.</p>
+<p>Como el video MP4 no admite canal alfa transparente, el conversor permite elegir un color de fondo sólido para rellenar las áreas transparentes antes de codificar. Además, dado que H.264 requiere dimensiones pares, si el GIF original tiene un ancho o alto impar, la herramienta añade un píxel de relleno automáticamente para evitar errores de codificación.</p>
+
+<h2>Detalles técnicos y límites del navegador</h2>
+<p>La conversión procesa un archivo GIF a la vez y muestra una vista previa del MP4 antes de descargarlo. Si el navegador actual no cuenta con un codificador H.264 disponible, la herramienta cambia automáticamente a VP9 dentro de MP4 y avisa al usuario. En navegadores antiguos sin soporte de WebCodecs (por ejemplo, versiones antiguas de Safari o Firefox), la página no puede crear el video y muestra un aviso claro en pantalla.</p>
+<p>Además del conversor de GIF a MP4, el catálogo completo de utilidades locales para imágenes, video, PDF y texto se puede consultar directamente en la portada en español de <a href="https://tools.alinkgram.com/es/">ALink Tools</a>.</p>
+
+<p><strong>Divulgación:</strong> soy el desarrollador, Chao Zhang.</p>
+
+</article>
+<footer>
+<p>Publicado por ALink. Herramienta: <a href="https://tools.alinkgram.com/es/gif-to-mp4/">tools.alinkgram.com/es/gif-to-mp4/</a>.</p>
+</footer>
+</body>
+</html>
