@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="be">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Як інжынер тэлеметрыі ў Брэсце запускае ўласны APK для Android і тэрмінал Linux на iPad і iPhone праз ALink Apps+ 1.2.10</title>
+<meta name="description" content="Практычны сцэнарый выкарыстання ALink Apps+ 1.2.10 на iPhone і iPad: уласныя APK Android, тэрмінал Linux, усталяванне праз TrollStore або ўліковы запіс распрацоўшчыка.">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/be-brest-inzhyner-telemetrii-apk-android-terminal-linux-trollstore-ipad-iphone-alink-apps-plus.html">
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.75; color: #1f2937; max-width: 760px; margin: 0 auto; padding: 28px 18px 64px; background: #fff; }
+  h1 { font-size: 1.75rem; line-height: 1.3; margin-bottom: 0.75rem; color: #111827; }
+  h2 { font-size: 1.25rem; margin-top: 1.8rem; margin-bottom: 0.5rem; color: #111827; }
+  p { margin: 0.85rem 0; }
+  ul { padding-left: 1.3rem; }
+  li { margin: 0.45rem 0; }
+  a { color: #1d4ed8; }
+  .note { background: #f3f4f6; border-left: 4px solid #374151; padding: 12px 14px; margin: 1.2rem 0; font-size: 0.95rem; }
+  footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid #e5e7eb; font-size: 0.9rem; color: #4b5563; }
+</style>
+</head>
+<body>
+<article>
+<h1>Як інжынер тэлеметрыі ў Брэсце запускае ўласны APK для Android і тэрмінал Linux на iPad і iPhone праз ALink Apps+ 1.2.10</h1>
+<p class="note"><strong>Заўвага:</strong> я распрацоўшчык гэтага дадатку, Chao Zhang.</p>
+
+<p>Пры абслугоўванні датчыкаў ацяплення і аўтаматыкі ў Брэсце інжынерам нярэдка даводзіцца карыстацца вузкаспецыялізаванымі ўтылітамі вытворцаў, якія існуюць толькі ў выглядзе файлаў APK для Android. Калі асноўныя працоўныя прылады — гэта iPhone і iPad, дадатковы смартфон для адной службовай праграмы стварае лішнія клопаты з зарадкай і пераносам справаздач.</p>
+
+<p><a href="https://alinkgram.com/be/apps/plus/">ALink Apps+</a> (версія 1.2.10, памер пакета каля 552 МБ, патрабуецца iOS 15 або навейшая) — гэта выданне ALink Apps, якое публікуецца непасрэдна на афіцыйным сайце і мае асобны фіялетавы значок. Яно дазваляе ўсталёўваць дадаткі Android з вашых уласных файлаў APK на iPhone і iPad і ўключае ўбудаваны тэрмінал Linux у тым жа асяроддзі.</p>
+
+<h2>Практычны працоўны працэс: счытванне логаў APK і апрацоўка ў Linux</h2>
+<p>На аб’екце спецыяліст дадае свой службовы файл APK у ALink Apps+. Поўнаэкранны рэжым выкарыстоўвае ўсю плошчу экрана вакол выраза або Dynamic Island, а знізу размешчаны звыклыя кнопкі навігацыі Android («Назад», «Дадому», «Апошнія праграмы») і жэст вяртання ад краёў экрана. На iPad інтэрфейс падладжваецца пад вялікі экран і падтрымлівае аўтапаварот у альбомнай арыентацыі, што зручна для прагляду графікаў тэлеметрыі.</p>
+
+<p>Праз агульны буфер абмену паміж iOS і Android скапіяваныя паказанні датчыкаў можна адразу ўставіць у тэрмінал Linux і адфільтраваць патрэбныя падзеі стандартнымі камандамі. Калі праграме Android патрабуецца адсканаваць серыйны нумар на корпусе прыбора, яна можа выкарыстоўваць камеры iPhone або iPad. Пры працы з вялікімі архівамі даных памер сховішча Android можна змяніць у наладах.</p>
+
+<h2>Спосабы ўсталявання</h2>
+<p>Адзін і той жа пакет <code>.ipa</code> з афіцыйнай старонкі <a href="https://alinkgram.com/be/apps/plus/">ALink Apps+</a> можна ўсталяваць трыма спосабамі на iPhone або iPad з iOS 15 і вышэй:</p>
+<ul>
+  <li><strong>TrollStore:</strong> на сумяшчальных прыладах, дзе дазволена генерацыя кода падчас выканання, дадаткі і праграмы транслююцца ва ўласны код прылады і працуюць прыкметна хутчэй.</li>
+  <li><strong>Уліковы запіс распрацоўшчыка Apple:</strong> калі TrollStore недаступны, пакет можна падпісаць сваім уліковым запісам распрацоўшчыка — дадаткі Android і тэрмінал Linux працягваюць працаваць.</li>
+  <li><strong>Асабісты Apple ID:</strong> той жа пакет можна падпісаць праз асабісты Apple ID з улікам стандартных правілаў дзеяння подпісу.</li>
+</ul>
+
+<h2>Абмежаванні і прыватнасць</h2>
+<p>ALink Apps+ распаўсюджваецца не праз App Store і не ўключае гатовыя файлы APK — вы выкарыстоўваеце ўласныя файлы. Усе файлы, праграмы і даныя дадаткаў застаюцца на вашай прыладзе; статыстыку выкарыстання і справаздачы пра збоі можна адключыць у наладах, і яны не ўтрымліваюць уведзены тэкст, імёны файлаў ці каманды. Платформа Android патрабуе ліцэнзіі, якая атрымліваецца ў дадатку або актывуецца кодам (пры гэтым праграма звяртаецца толькі да <code>license-plus.alinkgram.com</code> без стварэння акаўнта). Перад выездам на важны аб’ект варта загадзя праверыць сумяшчальнасць канкрэтнага APK.</p>
+</article>
+<footer>
+<p><a href="./index.html">All notes</a></p>
+</footer>
+</body>
+</html>

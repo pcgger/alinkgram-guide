@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Come un tecnico di prototipazione 3D a Bologna converte mesh STL in OBJ nel browser con anteprima 3D e conversione Z-up/Y-up — ALink Tools</title>
+<meta name="description" content="Convertire file STL binari o ASCII in OBJ nel browser con ALink Tools: anteprima 3D, conversione Z-up/Y-up e limiti dei formati.">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/it-bologna-modellatore-3d-convertire-stl-in-obj-browser-anteprima-z-up-y-up-alink-tools.html">
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.75; color: #1f2937; max-width: 760px; margin: 0 auto; padding: 28px 18px 64px; background: #fff; }
+  h1 { font-size: 1.75rem; line-height: 1.3; margin-bottom: 0.75rem; color: #111827; }
+  h2 { font-size: 1.25rem; margin-top: 1.8rem; margin-bottom: 0.5rem; color: #111827; }
+  p { margin: 0.85rem 0; }
+  ul { padding-left: 1.3rem; }
+  li { margin: 0.45rem 0; }
+  a { color: #1d4ed8; }
+  .note { background: #f3f4f6; border-left: 4px solid #374151; padding: 12px 14px; margin: 1.2rem 0; font-size: 0.95rem; }
+  footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid #e5e7eb; font-size: 0.9rem; color: #4b5563; }
+</style>
+</head>
+<body>
+<article>
+<h1>Come un tecnico di prototipazione 3D a Bologna converte mesh STL in OBJ nel browser con anteprima 3D e conversione Z-up/Y-up — ALink Tools</h1>
+<p class="note"><strong>Nota:</strong> sono lo sviluppatore, Chao Zhang.</p>
+
+<p>In uno studio di prototipazione meccanica e stampa 3D a Bologna capita spesso di ricevere file STL esportati da software CAD per la stampa additiva e doverli passare rapidamente a un collega che lavora in Blender, Maya o in un motore di gioco per preparare render o scene interattive. Installare un convertitore pesante solo per trasformare un paio di mesh — oppure caricare modelli riservati di clienti su server esterni — rallenta il lavoro e crea dubbi sulla riservatezza dei file.</p>
+
+<p>Lo strumento <a href="https://tools.alinkgram.com/it/stl-to-obj/">Convertitore STL in OBJ</a> su <a href="https://tools.alinkgram.com/it/">ALink Tools</a> esegue l’intera operazione nel browser, senza mai caricare il file STL su un server remoto. Dietro le quinte utilizza <code>STLLoader</code> e <code>OBJExporter</code> open source di three.js direttamente sul dispositivo dell’utente.</p>
+
+<h2>Flusso pratico: controllo della mesh, assi Z-up/Y-up e download</h2>
+<p>Il passaggio richiede tre azioni lineari:</p>
+<ul>
+  <li><strong>Caricamento locale del file STL:</strong> si trascina il file nella pagina o lo si seleziona dal disco. Il convertitore riconosce automaticamente sia i file STL binari sia quelli ASCII.</li>
+  <li><strong>Orientamento degli assi:</strong> i file provenienti da CAD e slicer di stampa 3D usano quasi sempre l’asse verticale Z-up, mentre glTF e molti motori di gioco lavorano in Y-up. L’opzione dedicata permette di convertire tra Z-up e Y-up prima di esportare, evitando modelli sdraiati al momento dell’importazione.</li>
+  <li><strong>Verifica nell’anteprima 3D interattiva:</strong> prima di scaricare l’OBJ si può orbitare attorno al modello, fare zoom, spostare la vista, attivare la modalità wireframe o la rotazione automatica e controllare i contatori di vertici, triangoli, mesh e bounding box nelle unità del modello.</li>
+</ul>
+
+<h2>Cosa viene mantenuto e limiti tecnici da conoscere</h2>
+<p>Il formato STL descrive una superficie come elenco di triangoli con le relative normali di faccia. Durante la conversione in OBJ la geometria viene preservata in modo esatto: ogni triangolo STL diventa una faccia OBJ con posizioni dei vertici e normali pronte per gli editor 3D.</p>
+
+<p>Conviene però tenere presenti alcuni limiti intrinseci dei due formati, indicati chiaramente anche nella pagina dello strumento:</p>
+<ul>
+  <li>Lo STL standard non memorizza colori, materiali o texture, quindi l’OBJ generato contiene solo la geometria e le normali.</li>
+  <li>Poiché lo STL salva i tre vertici per ciascun triangolo separatamente, gli spigoli condivisi restano ripetuti e il numero di vertici nell’OBJ risulta pari al triplo del numero di triangoli.</li>
+  <li>Nessuno dei due formati salva esplicitamente l’unità di misura: la maggior parte degli STL per stampa 3D è in millimetri, quindi occorre impostare la scala di importazione corretta nell’applicazione di destinazione.</li>
+  <li>I formati CAD parametrici come STEP e IGES non sono supportati da questo convertitore.</li>
+</ul>
+
+<p>Per lavorare su altri formati 3D, immagini o documenti sempre nel browser, puoi partire direttamente dalla pagina principale di <a href="https://tools.alinkgram.com/it/">ALink Tools</a> o aprire subito il <a href="https://tools.alinkgram.com/it/stl-to-obj/">convertitore STL in OBJ</a>.</p>
+</article>
+<footer>
+<p><a href="./index.html">All notes</a></p>
+</footer>
+</body>
+</html>
