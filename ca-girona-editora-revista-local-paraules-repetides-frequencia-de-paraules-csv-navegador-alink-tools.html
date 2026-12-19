@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Com una editora d'una revista local a Girona revisa les paraules que es repeteixen als seus articles amb el comptador de freqüència de paraules d'ALink Tools</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/ca-girona-editora-revista-local-paraules-repetides-frequencia-de-paraules-csv-navegador-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram guide</a></nav>
+<article>
+<h1>Com una editora d'una revista local a Girona revisa les paraules que es repeteixen als seus articles amb el comptador de freqüència de paraules d'ALink Tools</h1>
+<p><em>2026-12-19 · ALink Tools · Català</em></p>
+<p>Una editora d'una revista local a Girona rep cada mes articles de col·laboradors sobre el barri vell, les fires, les entitats i la història de la ciutat. Quan rellegeix els textos abans de tancar el número, sovint té la sensació que una mateixa paraula apareix massa vegades en un mateix article, però comptar-la a mà és lent i fàcil d'equivocar. Per fer aquesta revisió fa servir el <a href="https://tools.alinkgram.com/ca/word-frequency/">comptador de freqüència de paraules d'ALink Tools</a>, una eina que mostra quines paraules es repeteixen, amb recomptes i percentatges que es poden ordenar i baixar en CSV.</p>
+
+<h2>Enganxar el text o carregar un fitxer</h2>
+<p>El primer pas és enganxar el text de l'article al quadre de text, o carregar un fitxer local .txt o .md si el col·laborador l'ha enviat en aquest format. També hi ha botons per carregar un exemple i per esborrar el contingut. L'eina s'executa dins la pestanya del navegador, i el que s'hi escriu o enganxa no es puja, no es registra ni es desa als servidors, cosa útil quan els articles encara no s'han publicat.</p>
+
+<h2>Filtres abans de llegir la taula</h2>
+<p>Abans de mirar el resultat es poden aplicar tres filtres. El primer ignora majúscules i minúscules, de manera que «Girona» i «girona» es compten juntes. El segon omet paraules buides de l'anglès; la pàgina avisa que aquesta llista és petita i només serveix per a l'anglès, així que per a textos en català convé desactivar-la per no descartar paraules equivocades. El tercer amaga les paraules més curtes que una longitud mínima definida, cosa que ajuda a deixar de banda articles, preposicions i pronoms curts.</p>
+
+<h2>Llegir, ordenar i baixar</h2>
+<p>La taula de freqüències té tres columnes: la paraula, el recompte i la quota. Es pot ordenar per recompte, per paraula o per proporció. Ordenada per recompte, l'editora veu de seguida si un adjectiu o un verb es repeteix més del que voldria i pot proposar sinònims al col·laborador. Si vol conservar el resultat, pot baixar-lo en CSV i obrir-lo en un full de càlcul, per exemple per comparar dos articles del mateix autor. La taula mostra fins a 5.000 paraules úniques perquè la pàgina continuï sent usable, mentre que la descàrrega CSV inclou la llista filtrada completa.</p>
+
+<h2>Límits de l'eina</h2>
+<p>La tokenització és mecànica. Una paraula és una seqüència de lletres o números Unicode, opcionalment amb un apòstrof intern; la puntuació i els guions separen paraules, i els compostos amb guionet es divideixen pel guionet. No és un analitzador lingüístic: dues formes del mateix verb es compten com a paraules diferents i els noms propis no s'agrupen. Els textos de més d'uns 500.000 caràcters es rebutgen perquè la pestanya no es pengi; en aquest cas cal dividir la feina en parts més petites. L'eina compta només paraules individuals, no frases ni n-grames. Si el que es busca és el total de paraules i caràcters, la pàgina remet al comptador de paraules, que dona totals i una barra curta de paraules clau principals.</p>
+
+<p>El catàleg complet d'eines és a la <a href="https://tools.alinkgram.com/ca/">pàgina principal d'ALink Tools en català</a>.</p>
+</article>
+<footer>
+<p>Divulgació: soc el desenvolupador, Chao Zhang.</p>
+</footer>
+</body>
+</html>
