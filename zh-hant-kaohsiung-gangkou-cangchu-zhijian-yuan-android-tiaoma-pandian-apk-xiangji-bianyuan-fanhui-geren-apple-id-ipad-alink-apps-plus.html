@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高雄港口倉儲的品檢員如何在 iPad 上使用自己的 Android 條碼盤點 APK：ALink Apps+ 1.2.10 的相機、邊緣返回手勢，以及個人 Apple ID 簽署的限制</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/zh-hant-kaohsiung-gangkou-cangchu-zhijian-yuan-android-tiaoma-pandian-apk-xiangji-bianyuan-fanhui-geren-apple-id-ipad-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram guide</a></nav>
+<article>
+<h1>高雄港口倉儲的品檢員如何在 iPad 上使用自己的 Android 條碼盤點 APK：ALink Apps+ 1.2.10 的相機、邊緣返回手勢，以及個人 Apple ID 簽署的限制</h1>
+<p><em>2026-12-19 · ALink Apps+ 1.2.10 · iPhone 和 iPad · 繁體中文</em></p>
+<p>高雄港口附近一間倉儲公司的品檢員，平日負責核對進倉貨物的條碼和外箱標示。公司資訊人員用 Android 寫了一個小型盤點 App，只以 APK 檔提供給內部使用：掃描條碼後顯示貨號，並讓品檢員拍下外箱照片附在紀錄裡。品檢員手上的是公司配發的 iPad，想直接在 iPad 上開啟這個 APK。他使用的是 <a href="https://alinkgram.com/zh-hant/apps/plus/">ALink Apps+</a>，也就是 ALink Apps 的官網發行版：能用手上的 APK 在 iPhone 和 iPad 上安裝 Android 應用程式，還附帶 Linux 終端機。</p>
+
+<h2>先用個人 Apple ID 試裝</h2>
+<p>1.2.10 版需要 iOS 15 或更新版本的 iPhone 或 iPad，安裝檔約 552 MB。三種安裝方式使用同一個安裝檔。品檢員一開始用個人 Apple ID 和側載工具簽署安裝，想先確認盤點 App 能不能正常開啟。這種方式要注意兩點：個人帳號無法開啟 App ID 建議的兩項權限（Extended Virtual Addressing 和 Increased Memory Limit），所以 Android 應用程式會以相容模式執行，速度較慢、可用記憶體較少，大型應用程式可能不夠穩定；另外，這種簽署 7 天就會過期，需要定期重新簽署。</p>
+
+<h2>改用 TrollStore 或開發者帳號簽署</h2>
+<p>如果裝置能安裝 TrollStore，這是建議的方式：下載安裝檔後，在「檔案」App 中用 TrollStore 開啟並安裝。程式和應用程式會先轉譯成裝置自己的程式碼再執行，所以執行明顯較快；不用簽署，不會過期，也不用定期重新安裝，可用記憶體較多，大型應用程式也較穩定。不過這只適用於 TrollStore 支援的 iOS 版本。</p>
+<p>如果裝置無法使用 TrollStore，可以用自己的 Apple 開發者帳號簽署安裝，iOS 15 或更新版本的 iPhone 和 iPad 都能安裝，Android 應用程式和 Linux 終端機都能使用，簽署有效一年。要注意的是，這種方式沒有轉譯加速，執行比 TrollStore 慢；而且要先把裝置加入開發者帳號的裝置清單（UDID）。簽署用的 App ID 建議勾選上面那兩項權限，少了這兩項，Android 應用程式也能執行，只是會改用相容模式。</p>
+
+<h2>盤點時用到的相機與操作</h2>
+<p>Android 應用程式可以直接使用 iPhone 和 iPad 的相機，因此盤點 App 能在掃描後拍下外箱照片。Android 應用程式會鋪滿整個螢幕，避開瀏海和動態島；底部有返回、主畫面、多工三個按鍵，在多工畫面中可以查看背景執行的應用程式，逐一關閉或一鍵全部清除。從螢幕左邊或右邊向內滑就是返回，並帶有跟手的弧形動畫，戴著工作手套操作時比較容易找到。在 iPad 上畫面會適應大螢幕，方便同時看條碼紀錄和照片。剪貼簿可以在 iOS 和 Android 應用程式之間互通，例如把 iOS 試算表裡的貨號複製到盤點 App。更多說明見官方的 <a href="https://alinkgram.com/zh-hant/apps/plus/">ALink Apps+ 頁面</a>。</p>
+
+<h2>匯出紀錄與限制</h2>
+<p>盤點 App 匯出的文字紀錄，可以用附帶的 Linux 終端機檢查，例如計算某一天的紀錄筆數。儲存空間可在設定裡自行調整，照片累積多了也能放下。不過，並非所有 Android 應用程式都能正常執行；1.1.4 版改善了加固或修改過的應用程式的相容性，但內部 APK 仍應先實際測試。Linux 平台不需要授權；Android 平台需要授權，可在 App 內領取或用啟用碼啟用。輸入的內容、檔案和應用程式資料都只留在裝置上，使用統計和當機報告可以在設定中關閉。</p>
+</article>
+<footer>
+<p>揭露：我是開發者 Chao Zhang。</p>
+</footer>
+</body>
+</html>

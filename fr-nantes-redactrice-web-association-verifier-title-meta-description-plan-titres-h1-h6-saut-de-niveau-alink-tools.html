@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comment une rédactrice web d'une association à Nantes vérifie le title, la méta description et le plan des titres H1–H6 de ses pages avec l'extracteur de ALink Tools</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/fr-nantes-redactrice-web-association-verifier-title-meta-description-plan-titres-h1-h6-saut-de-niveau-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram guide</a></nav>
+<article>
+<h1>Comment une rédactrice web d'une association à Nantes vérifie le title, la méta description et le plan des titres H1–H6 de ses pages avec l'extracteur de ALink Tools</h1>
+<p><em>2026-12-19 · ALink Tools · Français</em></p>
+<p>Une rédactrice web bénévole d'une association culturelle à Nantes met à jour le site de l'association : pages d'ateliers, programme des expositions, appels à bénévoles et comptes rendus d'assemblée. Plusieurs personnes écrivent dans l'éditeur du site, et la structure des pages devient peu à peu irrégulière. Certaines pages n'ont plus de titre principal visible, d'autres passent d'un sous-titre à un niveau plus bas sans étape intermédiaire, et les descriptions affichées dans les résultats de recherche sont parfois trop longues ou absentes. Avant de publier une série de pages, elle les passe en revue avec l'<a href="https://tools.alinkgram.com/fr/heading-extractor/">extracteur de titre, méta et balises H1–H6 d'ALink Tools</a>. L'outil extrait la balise title d'une page, la méta description, la directive robots et le plan complet des titres H1–H6, à partir d'une URL ou de HTML collé.</p>
+
+<h2>Deux façons de fournir la page</h2>
+<p>La première consiste à saisir l'URL d'une page en ligne. Dans ce cas, la page indique que la recherche s'exécute sur le serveur Cloudflare d'ALink Tools : l'adresse saisie est envoyée à cette fonction pour récupérer le HTML. La seconde consiste à coller du HTML brut, ce qui s'exécute localement dans le navigateur, sans requête vers le serveur. Pour une page déjà publiée, l'URL suffit ; pour une page encore en brouillon dans l'éditeur, la rédactrice copie le code HTML et le colle, ce qui évite d'envoyer quoi que ce soit.</p>
+
+<h2>Title, méta description et aperçu</h2>
+<p>Une fois l'extraction lancée, l'outil affiche le titre de la page et la méta description, avec un aperçu de leur apparence dans les résultats de recherche et le nombre de caractères. La page précise que les comptages de caractères, de 10 à 60 pour les titres et de 50 à 160 pour les descriptions, sont une règle pratique indicative, car la troncature d'un extrait dépend de la largeur en pixels et du contexte de la requête. Elle s'en sert pour repérer les descriptions vides ou trop longues.</p>
+
+<h2>Auditer le plan H1–H6</h2>
+<p>Le plan des titres reprend chaque titre dans l'ordre du document, du H1 au H6. L'outil signale automatiquement les erreurs de structure courantes : un H1 manquant, plusieurs H1, ou un saut de niveau, par exemple un passage direct de H1 à H3, ou de H2 à H4. Selon la foire aux questions de la page, HTML permet plusieurs H1 et les moteurs de recherche les gèrent, mais garder un seul H1 principal clair par page reste plus propre pour l'accessibilité et la structure. Un saut de niveau, lui, complique la navigation dans le plan du document pour les personnes qui utilisent des technologies d'assistance.</p>
+
+<h2>Limites à connaître</h2>
+<p>Pour les recherches par URL, chaque adresse IP peut effectuer environ 20 recherches par minute et 200 par heure ; la limite est comptée séparément dans chaque centre de données Cloudflare, elle est donc approximative. Au maximum 1 Mio de HTML est téléchargé et analysé, et les titres ou balises rendus uniquement par JavaScript côté client après le chargement ne sont pas exécutés. D'autres outils pour les sites web et les fichiers sont listés sur la <a href="https://tools.alinkgram.com/fr/">page d'accueil d'ALink Tools</a>.</p>
+
+<p>En pratique, elle vérifie d'abord le title et la description, puis lit le plan des titres, corrige dans l'éditeur les pages avec un H1 manquant ou un saut de niveau, et relance l'extraction pour voir si les avertissements ont disparu.</p>
+</article>
+<footer>
+<p>Divulgation : je suis le développeur, Chao Zhang.</p>
+</footer>
+</body>
+</html>
