@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>基隆一位釣船船長把記錄潮汐與漁獲的 Android App 以 APK 裝到 iPhone：ALink Apps+ 1.2.10 的 TrollStore 或開發者帳號簽署、共用剪貼簿、相機、邊緣返回手勢與 Linux 終端機</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/zh-hant-keelung-diaoyu-chuan-chuanzhang-android-chaoxi-yuchang-jilu-apk-zhuang-dao-iphone-alink-apps-plus-trollstore-kaifazhe-zhanghao-qianshu-gongxiang-jianqietie-xiangji-bianyuan-fanhui-shoushi-linux-zhongduanji.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram guide</a></nav>
+<article>
+<h1>基隆一位釣船船長把記錄潮汐與漁獲的 Android App 以 APK 裝到 iPhone：ALink Apps+ 1.2.10 的 TrollStore 或開發者帳號簽署、共用剪貼簿、相機、邊緣返回手勢與 Linux 終端機</h1>
+<p><em>2026-12-20 · ALink Apps+ 1.2.10 · iPhone 與 iPad · 繁體中文</em></p>
+<p>基隆一位釣船船長每天出海前會查看潮汐，回港後把當天的漁獲、釣點和天氣記在一個簡單的 Android App 裡。這個 App 是幾年前請人做的，只在他的 Android 手機上使用。後來他換用 iPhone 聯絡釣客、處理訂位，卻不想放棄累積多年的紀錄格式，也還保存著 APK 檔。看過 <a href="https://alinkgram.com/zh-hant/apps/plus/">ALink Apps+ 官方網站</a>後，他決定試試在 iPhone 上開啟這個 App。</p>
+
+<h2>用自己的 APK 在 iPhone 上安裝 Android App</h2>
+<p>根據官方網站，ALink Apps+ 是 ALink Apps 在自家網站發布的版本：可以用你手上的 APK 在 iPhone 和 iPad 上安裝 Android App，並內建 Linux 終端機。目前版本是 1.2.10，需要 iOS 15 或更新版本，是一個有紫色圖示的獨立 App。它不經由 App Store，新版本直接在網站上發布。船長把 APK 傳到 iPhone 的「檔案」App，再把這個 Android App 加入 ALink Apps+。程式、檔案和 App 資料都留在裝置上；使用統計和當機報告可以在設定中關閉。</p>
+
+<h2>安裝方式</h2>
+<ul>
+<li>TrollStore：適用於可以執行 TrollStore 的裝置，而且只限 TrollStore 支援的 iOS 版本。程式和 App 會先轉譯成裝置本身的程式碼，因此執行較快；不需簽署、不會到期，可用的記憶體也較多。下載套件後，從「檔案」App 用 TrollStore 開啟並安裝。</li>
+<li>用自己的 Apple 開發者帳號簽署：適用於無法使用 TrollStore 的裝置。任何搭載 iOS 15 或更新版本的 iPhone 或 iPad 都能使用，Android App 和 Linux 終端機都能運作，簽署有效期一年。因為沒有轉譯成裝置本身的程式碼，速度比 TrollStore 慢；裝置必須先加入開發者帳號的裝置清單（UDID）。</li>
+<li>個人 Apple ID：搭配側載工具簽署。Android App 會以相容模式執行，速度較慢、記憶體較少，大型 App 可能較不穩定；簽署每 7 天需要更新一次。</li>
+</ul>
+<p>使用開發者帳號時，要在 developer.apple.com 的 Certificates, Identifiers &amp; Profiles 中，為簽署用的 App ID 開啟兩項功能：Extended Virtual Addressing 和 Increased Memory Limit，再重新建立佈建描述檔。沒有這兩項，Android App 仍可執行，但會處於相容模式。</p>
+
+<h2>出海前記錄：相機與共用剪貼簿</h2>
+<p>Android App 可以使用 iPhone 或 iPad 的相機。船長回港後可以直接在紀錄 App 裡拍下漁獲，照片就存在當天的紀錄中。共用剪貼簿讓他在 iOS 複製內容後貼到 Android App，或反過來操作；例如把釣客在訊息裡傳來的釣點名稱，貼到紀錄 App 的備註欄。</p>
+
+<h2>操作方式：全螢幕、Android 按鍵與邊緣手勢</h2>
+<ul>
+<li>全螢幕：Android App 會填滿瀏海和動態島周圍的整個畫面，上方顯示 iOS 的時間和狀態圖示，上下兩側的列是半透明的。</li>
+<li>Android 按鍵與最近使用的 App：返回、主畫面和最近使用的按鍵位於底部。在最近使用的畫面中，可以看到背景中的 App，逐一關閉或一次全部清除。</li>
+<li>邊緣返回手勢：從左邊緣或右邊緣向內滑動即可返回，曲線會跟著手指移動。</li>
+<li>可調整的儲存空間：Android 的儲存空間大小可以在設定中自行設定，方便放入大型 App 和較多的紀錄照片。</li>
+<li>自動旋轉與 iPad：橫向影片和遊戲會隨裝置旋轉，在 iPad 上畫面會配合較大的螢幕。</li>
+</ul>
+
+<h2>Linux 終端機</h2>
+<p>ALink Apps+ 內建 Linux 終端機，可以用來處理檔案，例如把匯出的紀錄依月份整理。官網說明 Linux 平台不需要授權，Android 平台則需要授權，可在 App 內領取或用代碼啟用，授權只在該裝置上有效。</p>
+
+<h2>需要先了解的限制</h2>
+<p>執行速度取決於安裝方式：TrollStore 較快，開發者帳號簽署較慢，個人 Apple ID 則以相容模式執行。TrollStore 只適用於它支援的 iOS 版本。有問題時，官網提供 support@alinkgram.com 和 Telegram 群組。安裝方式與功能的完整說明見 <a href="https://alinkgram.com/zh-hant/apps/plus/">ALink Apps+ 官方頁面</a>。</p>
+<p>揭露：我是開發者 Chao Zhang。</p>
+</article>
+<footer>
+<p>揭露：我是開發者 Chao Zhang。</p>
+</footer>
+</body>
+</html>
