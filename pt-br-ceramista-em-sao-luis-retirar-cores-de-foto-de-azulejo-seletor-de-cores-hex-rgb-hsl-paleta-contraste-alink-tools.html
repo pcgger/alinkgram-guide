@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uma ceramista em São Luís tira as cores de uma foto de azulejo no navegador com o seletor de cores do ALink Tools: HEX, RGB, HSL, paleta da imagem e contraste</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/pt-br-ceramista-em-sao-luis-retirar-cores-de-foto-de-azulejo-seletor-de-cores-hex-rgb-hsl-paleta-contraste-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram guide</a></nav>
+<article>
+<h1>Uma ceramista em São Luís tira as cores de uma foto de azulejo no navegador com o seletor de cores do ALink Tools: HEX, RGB, HSL, paleta da imagem e contraste</h1>
+<p><em>2026-12-19 · ALink Tools · Português (Brasil)</em></p>
+<p>Em São Luís, uma ceramista reproduz padrões de azulejos antigos em peças pequenas para uma loja de artesanato. Antes de misturar os esmaltes, ela fotografa o azulejo e precisa anotar as cores principais: o azul do desenho, o branco do fundo e um tom mais claro nas bordas. Anotar a cor “no olho” gera diferença entre uma peça e outra. Para ler os valores a partir da foto, ela usa o <a href="https://tools.alinkgram.com/pt-br/color-picker/">seletor de cores do ALink Tools</a>, que roda no navegador.</p>
+
+<h2>Carregar a foto e clicar em um pixel</h2>
+<p>A página aceita JPG, PNG, WebP, GIF, BMP, AVIF e SVG. A imagem pode ser solta na área indicada ou escolhida pelo botão. Depois, passar o cursor sobre a imagem mostra uma prévia da cor, e um clique escolhe o pixel. A ferramenta mostra os valores HEX, RGB, HSL, HSV e CMYK, cada um com um botão para copiar.</p>
+<p>HEX e RGB descrevem as quantidades de vermelho, verde e azul. HSL informa matiz, saturação e luminosidade, o que ajuda quando ela quer um tom um pouco mais claro do mesmo azul sem mudar a família da cor. As últimas escolhas ficam em um histórico, então ela pode voltar a uma cor anotada alguns cliques antes.</p>
+
+<h2>A paleta da imagem</h2>
+<p>Além do pixel escolhido, a página monta uma paleta com as cores principais da imagem. A imagem é amostrada e cores parecidas são agrupadas. Os maiores grupos aparecem ordenados pela parte da imagem que cobrem. Para a foto de um azulejo, isso ajuda a ver quais cores ocupam mais área, em vez de depender de um único pixel que pode estar numa sombra ou num reflexo.</p>
+
+<h2>Conta-gotas da tela</h2>
+<p>Se a cor estiver em outro lugar da tela, e não num arquivo, existe a opção de escolher da tela. O navegador mostra uma lupa, e o clique pode ser em qualquer ponto da tela, inclusive fora da janela. Essa opção precisa do Chrome, do Edge ou do Opera em um computador. Em outros navegadores, ainda dá para escolher a partir de uma imagem carregada.</p>
+
+<h2>Contraste entre duas cores</h2>
+<p>A mesma página tem uma verificação de contraste entre uma cor de primeiro plano e uma cor de fundo, com referência à WCAG 2.2, níveis AA e AAA, para texto normal, texto grande e contraste não textual. A ceramista usa isso quando prepara uma etiqueta impressa para a peça: se o nome da peça for escrito sobre a cor do fundo do azulejo, ela confere se o contraste passa antes de imprimir. O resultado pode ser baixado em JSON.</p>
+
+<h2>Limites descritos na página</h2>
+<p>A imagem não é enviada a um servidor: ela é desenhada em um canvas no navegador, e os valores dos pixels são lidos localmente. Os valores CMYK são uma conversão simples, sem perfil de cor, então são aproximados para impressão. As cores são lidas da imagem exibida em sRGB; originais de gama ampla ou com gerenciamento de cor podem diferir um pouco. Por isso, para uma mistura de esmalte, ela trata os números como referência e compara a peça pronta com o azulejo, em vez de tomar o valor como medida de impressão.</p>
+<p>A lista das outras ferramentas no navegador está na <a href="https://tools.alinkgram.com/pt-br/">página inicial do ALink Tools</a>.</p>
+</article>
+<footer>
+<p>Divulgação: eu sou o desenvolvedor, Chao Zhang.</p>
+</footer>
+</body>
+</html>
