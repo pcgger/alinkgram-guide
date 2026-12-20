@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>台南一位社區報編輯在瀏覽器裡把 Word 稿轉成 PDF：ALink Tools 的 Word 轉 PDF、批次處理與需要先知道的限制</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/zh-hant-tainan-shequ-bao-bianji-word-zhuan-pdf-liulanqi-libreoffice-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram guide</a></nav>
+<article>
+<h1>台南一位社區報編輯在瀏覽器裡把 Word 稿轉成 PDF：ALink Tools 的 Word 轉 PDF、批次處理與需要先知道的限制</h1>
+<p><em>2026-12-19 · ALink Tools · 繁體中文</em></p>
+<p>台南一位社區報編輯每個月要把幾篇 Word 稿轉成可以交給印刷店的 PDF。稿件裡有里民投稿、活動時間表和照片說明，有些檔案帶著修訂記錄。她在桌上型電腦的瀏覽器裡使用 <a href="https://tools.alinkgram.com/zh-hant/word-to-pdf/">ALink Tools 的 Word 轉 PDF</a>。這個頁面說明，它用在瀏覽器中執行的 LibreOffice，把 DOCX、DOC、ODT 和 RTF 轉成 PDF，文件不會離開裝置。</p>
+
+<h2>加入檔案再下載 PDF</h2>
+<p>使用方式分成三步。先拖入一個或多個 Word 檔案，或從裝置中選擇。轉換器第一次載入後，每個檔案由瀏覽器內的 LibreOffice 開啟並匯出為 PDF，逐個處理。完成後可以單獨下載每個 PDF，或把它們全部下載為一個 ZIP。頁面也支援批次，並寫明也支援 Microsoft Publisher（.pub）文件。</p>
+<p>她把當期的投稿一次拖進去。活動時間表和里民來稿各自產生 PDF，再一起下載成 ZIP，交給負責拼版的同事。輸出格式除了 PDF，介面上還列出 DOC、DOCX、ODT、RTF，她這次只需要 PDF。</p>
+
+<h2>文件留在自己的裝置上</h2>
+<p>頁面寫道，檔案由瀏覽器讀取，並在裝置上轉換。會下載的是 LibreOffice 轉換程式本身，來自 ZetaOffice CDN，而不是把稿件上傳到伺服器。轉換器是編譯為 WebAssembly 的 LibreOffice。第一次加入檔案時會下載約 55 MB，在記憶體中解包後大約 260 MB。瀏覽器保留快取後，以後再造訪會比較快。之後，一般文件只需一兩秒即可轉換。</p>
+<p>社區報的稿件有時包含尚未公開的活動名單。她選擇在本機轉換，是因為文件本身不會被上傳。這一點以工具頁的說明為準：下載的只是轉換程式。</p>
+
+<h2>版面不一定和 Word 完全一樣</h2>
+<p>PDF 看起來通常和 Microsoft Word 裡非常接近，但不能保證完全一樣。LibreOffice 用自己的排版引擎處理 Word 檔案，並替換它沒有的字型，因此換行或頁數可能略有不同，尤其是複雜版面。修訂記錄和批註會按 LibreOffice 的預設顯示方式匯出；如果不希望它們出現在 PDF 中，要先接受或刪除。嵌入的巨集不會被執行。疊在圖片上的文字框、SmartArt、少見的字型，可能會略有偏移。</p>
+<p>包含中文、日文或韓文的文件，在直接拖放時會自動下載本站託管的 Noto Sans CJK 字體，約 5.5–10.2 MB。如果此前點了「立即載入轉換器」，頁面建議重新整理後再直接拖放檔案。她交稿前會打開 PDF，核對標題換行和頁碼，而不是只看檔案有沒有產生。</p>
+
+<h2>裝置和檔案的限制</h2>
+<p>這個轉換器需要較新的桌上型瀏覽器，並有足夠的可用記憶體，頁面建議 4 GB 或更多。手機和平板可能無法載入，或會記憶體不足。受密碼保護的 Office 檔案無法轉換。支援的格式包括 DOCX、DOC、DOCM、DOTX、ODT 和 RTF。如果瀏覽器或裝置無法執行它，頁面會告知，而不是產生損壞的檔案。</p>
+<p>她在桌上型電腦上處理當期稿件。若同事用手機打開同一頁，不一定能完成轉換，所以她把 PDF 做好再傳出去。若之後還要把 PDF 合併或壓縮，可以回到工具列表另選對應的頁面。其他瀏覽器工具列在 <a href="https://tools.alinkgram.com/zh-hant/">ALink Tools 首頁</a>。</p>
+</article>
+<footer>
+<p>揭露：我是開發者 Chao Zhang。</p>
+</footer>
+</body>
+</html>
