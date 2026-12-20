@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Um arquivista de uma irmandade em Tiradentes converte planilhas de inventário de Excel para PDF com o conversor do ALink Tools, que usa o LibreOffice no navegador, e confere área de impressão, fórmulas e limites</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/pt-br-arquivista-de-uma-irmandade-em-tiradentes-converte-planilhas-de-inventario-de-excel-para-pdf-libreoffice-no-navegador-area-de-impressao-limites-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram guide</a></nav>
+<article>
+<h1>Um arquivista de uma irmandade em Tiradentes converte planilhas de inventário de Excel para PDF com o conversor do ALink Tools, que usa o LibreOffice no navegador, e confere área de impressão, fórmulas e limites</h1>
+<p><em>2026-12-20 · ALink Tools · português do Brasil</em></p>
+<p>Em Tiradentes, o arquivista de uma irmandade organiza o inventário de alfaias, livros de atas e peças de sacristia em planilhas. A diretoria pede uma cópia para leitura em reunião, sem alterar células. Ele quer um PDF de cada planilha, gerado no computador da secretaria. Para isso usa o <a href="https://tools.alinkgram.com/pt-br/excel-to-pdf/">conversor de Excel para PDF</a> do ALink Tools. A página converte planilhas XLSX, XLS, ODS e CSV para PDF com o LibreOffice Calc rodando no navegador. O arquivo da planilha não é enviado: o documento permanece no dispositivo.</p>
+
+<h2>O que entra e o que sai</h2>
+<p>Os formatos aceitos são XLSX, XLSM, XLS, ODS e CSV. Pastas de trabalho protegidas por senha não são suportadas. A conversão em lote é suportada: dá para soltar mais de um arquivo e baixar cada PDF, ou todos em um único ZIP. Toda planilha não vazia é exportada, na ordem, para um único PDF.</p>
+
+
+<h2>A impressão segue o que já está na planilha</h2>
+<p>Áreas de impressão, quebras de página e dimensionamento definidos na planilha são usados. O PDF também segue margens, orientação, cabeçalhos e rodapés armazenados no arquivo. Planilhas largas sem configurações de impressão podem ser divididas em várias páginas estreitas. Nesse caso, a orientação da própria página é abrir o arquivo no Excel ou no LibreOffice, definir a área de impressão e “Ajustar a 1 página de largura”, salvar e converter de novo.</p>
+<p>Uma das planilhas do inventário tem muitas colunas: número, descrição, material, estado, localização e observação. Sem ajuste, o PDF saiu repartido. Ele definiu “Ajustar à página” na largura, salvou o XLSX e converteu outra vez. Os gráficos, quando existem, são convertidos como gráficos vetoriais.</p>
+
+<h2>Fórmulas e fontes</h2>
+<p>Um PDF contém somente os valores calculados. As fórmulas são recalculadas pelo LibreOffice; algumas funções exclusivas do Excel podem mostrar erros. Antes de mandar o PDF, o arquivista confere se os totais de peças batem com a planilha original.</p>
+
+
+<h2>O que o navegador precisa carregar</h2>
+<p>O conversor é o LibreOffice compilado para WebAssembly. No primeiro uso, cerca de 55 MB são baixados da CDN da ZetaOffice, e cerca de 260 MB ficam na memória depois de descompactado. O próprio documento não sai do dispositivo; apenas o programa conversor é baixado. As visitas seguintes são mais rápidas enquanto o navegador mantém esse programa em cache.</p>
+<p>A página pede um navegador de computador recente, com memória livre suficiente; recomendam-se 4 GB de RAM ou mais. Celulares e tablets podem falhar ao carregar ou ficar sem memória. Por isso ele faz a conversão no computador da secretaria, não no celular.</p>
+
+<h2>Passos</h2>
+<ol>
+<li>Abrir o <a href="https://tools.alinkgram.com/pt-br/excel-to-pdf/">Excel para PDF</a> e adicionar um ou mais arquivos.</li>
+<li>Esperar o conversor carregar na primeira vez e a conversão de cada arquivo, um após o outro.</li>
+<li>Baixar cada PDF, ou todos em um ZIP.</li>
+<li>Se a planilha larga virou muitas páginas estreitas, ajustar a impressão no aplicativo de planilha e converter de novo.</li>
+</ol>
+<p>A lista das outras ferramentas está na <a href="https://tools.alinkgram.com/pt-br/">página inicial do ALink Tools em português do Brasil</a>.</p>
+<p>Divulgação: sou o desenvolvedor, Chao Zhang.</p>
+</article>
+<footer>
+<p>Divulgação: sou o desenvolvedor, Chao Zhang. <a href="https://tools.alinkgram.com/pt-br/excel-to-pdf/">Excel para PDF</a> · <a href="https://tools.alinkgram.com/pt-br/">ALink Tools</a></p>
+</footer>
+</body>
+</html>
