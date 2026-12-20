@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kastamonu'da bir ahşap oyuncak atölyesi sahibi ürün listesini Excel'den JSON'a dönüştürüyor: ilk satırı anahtar olarak kullanma, sayfalar, 8 MB ve satır sınırları ile ALink Tools'ta Excel'den JSON'a dönüştürücünün sınırları</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/tr-kastamonuda-bir-ahsap-oyuncak-atolyesi-sahibi-urun-listesini-excelden-jsona-donusturuyor-ilk-satir-anahtar-sayfalar-8-mb-sinirlari-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram guide</a></nav>
+<article>
+<h1>Kastamonu'da bir ahşap oyuncak atölyesi sahibi ürün listesini Excel'den JSON'a dönüştürüyor: ilk satırı anahtar olarak kullanma, sayfalar, 8 MB ve satır sınırları ile ALink Tools'ta Excel'den JSON'a dönüştürücünün sınırları</h1>
+<p><em>2026-12-20 · ALink Tools · Türkçe</em></p>
+<p>Kastamonu'da küçük bir ahşap oyuncak atölyesinin sahibi, ürünlerini bir Excel çalışma kitabında tutuyor. Bir sayfada oyuncakların adı, ahşap türü, ölçüleri ve yaş aralığı var; başka bir sayfada ise fuarlarda dağıttığı toptan fiyat listesi. Atölyenin küçük web sitesini hazırlayan kişi, ürün bilgilerini siteye eklemek için bu listeyi JSON biçiminde istedi. Çalışma kitabını olduğu gibi göndermek yerine, sahibi <a href="https://tools.alinkgram.com/tr/excel-to-json/">ALink Tools'taki Excel'den JSON'a dönüştürücüyü</a> kullanarak dosyayı tarayıcıda JSON'a çevirdi.</p>
+
+<h2>Çalışma kitabını eklemek</h2>
+<p>Araç, elektronik tabloyu okur ve çalışma kitabını yüklemeden JSON'u indirmenizi sağlar. Tarayıcıda çalışır ve dosyalar hiçbir zaman yüklenmez. Sayfaya bir .xlsx veya .xls dosyası bırakılır ya da tıklanarak dosya seçilir; dosya en fazla 8 MB olabilir. Atölye sahibinin çalışma kitabı bu sınırın çok altında kaldı, çünkü içinde yalnızca metin ve sayılar vardı.</p>
+<p>Adımlar kısadır: bir çalışma kitabı eklenir, çıktının şekli seçilir, sonra sonuç kopyalanır veya indirilir. Her sayfa, JSON nesnesinde bir anahtar olur. Böylece ürünler sayfası ve toptan fiyat sayfası aynı JSON dosyasında ayrı anahtarlar altında yer aldı.</p>
+
+<h2>İlk satırı anahtar olarak kullanmak</h2>
+<p>Sayfada "İlk satırı nesne anahtarları olarak kullan" seçeneği bulunur. Bu seçenek açıkken ilk satırdaki başlıklar, her satır için oluşturulan nesnenin anahtarları olur. Atölye sahibi bu seçeneği açık bıraktı, çünkü ilk satırda "Ürün", "Ahşap", "Ölçü" ve "Yaş" gibi başlıklar vardı. Böylece siteyi hazırlayan kişi her ürünü başlık adıyla okuyabildi.</p>
+<p>Seçenek kapalıyken ham satır dizileri korunur. Başlık satırı olmayan bir liste için bu şekil daha uygundur. Sahibi, başlıkların doğru okunduğunu görmek için önce ilk birkaç ürünü kontrol etti.</p>
+
+<h2>Formüller ve tarihler</h2>
+<p>Araç sayfasına göre formüller sıfırdan yeniden hesaplanmaz; dosyada zaten saklanan hesaplanmış değerler dışa aktarılır. Toptan fiyat sayfasında adet ile birim fiyatı çarpan bir sütun vardı. Sahibi, dosyayı en son kaydettiğinde bu sütunun doğru hesaplandığını Excel'de kontrol etti, çünkü JSON'a yazılan değer dosyada kayıtlı olan değerdir.</p>
+<p>Tarihler, dosyada saklanan değerleri izler. Nesne kipinde sondaki boş satırlar atlanır; listenin sonunda kalan boş satırlar çıktıyı uzatmadı.</p>
+
+<h2>Dosya cihazda kalır</h2>
+<p>Ayrıştırma tarayıcıda yapılır ve çalışma kitabı bir sunucuya gönderilmez. Toptan fiyat listesi henüz herkese açık olmadığı için sahibi, listeyi başka bir hizmete yüklemeden dönüştürebilmeyi tercih etti.</p>
+
+<h2>Bilmeniz gereken sınırlar</h2>
+<ul>
+<li>Sayfa başına en fazla 8 MB, 20.000 satır ve 80 sütun işlenir.</li>
+<li>Makrolar, VBA, grafikler ve özet tablo önbellekleri yok sayılır.</li>
+<li>Formüller yeniden hesaplanmaz; dosyada saklanan değerler dışa aktarılır.</li>
+<li>Tarihler, dosyada saklanan değerleri izler.</li>
+</ul>
+<p>Tersi yönde, bir JSON dizisini Excel çalışma kitabına dönüştürmek gerekirse <a href="https://tools.alinkgram.com/tr/json-to-excel/">JSON'dan Excel'e dönüştürücü</a> kullanılabilir. Her sayfayı CSV olarak almak için Excel'den CSV'ye dönüştürücü, çıkan JSON'u biçimlendirmek ve sözdizimini denetlemek için de JSON biçimlendirici vardır.</p>
+<p>Aynı koleksiyondaki diğer araçlar <a href="https://tools.alinkgram.com/tr/">ALink Tools Türkçe ana sayfasında</a> listelenir. Atölye sahibi, dönüştürdüğü JSON dosyasını siteyi hazırlayan kişiye gönderdi ve asıl çalışma kitabını Excel biçiminde saklamaya devam etti.</p>
+<p>Açıklama: Ben geliştiriciyim, Chao Zhang.</p>
+</article>
+<footer>
+<p>Açıklama: Ben geliştiriciyim, Chao Zhang. Araç bilgileri ALink Tools'taki Excel'den JSON'a sayfasından alınmıştır.</p>
+</footer>
+</body>
+</html>
