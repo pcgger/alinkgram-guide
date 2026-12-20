@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pracownia pierników w Toruniu sprawdza laboratoryjną szybkość strony z ofertą warsztatów: test PageSpeed Insights w ALink Tools, wynik Lighthouse, LCP i CLS, urządzenia mobilne i komputer oraz limity</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/pl-pracownia-piernikow-w-toruniu-sprawdza-laboratoryjna-szybkosc-strony-z-oferta-warsztatow-pagespeed-insights-lighthouse-lcp-cls-limity-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram guide</a></nav>
+<article>
+<h1>Pracownia pierników w Toruniu sprawdza laboratoryjną szybkość strony z ofertą warsztatów: test PageSpeed Insights w ALink Tools, wynik Lighthouse, LCP i CLS, urządzenia mobilne i komputer oraz limity</h1>
+<p><em>2026-12-20 · ALink Tools · język polski</em></p>
+<p>W Toruniu niewielka pracownia pierników prowadzi stronę z ofertą warsztatów zdobienia. Osoba, która tę stronę aktualizuje, chce przed sezonem sprawdzić, jak strona wypada w laboratoryjnym teście szybkości, i porównać widok mobilny z widokiem na komputerze. Do tego służy <a href="https://tools.alinkgram.com/pl/page-speed-test/">Test szybkości strony</a> w ALink Tools. Narzędzie uruchamia laboratoryjny test Google PageSpeed Insights dla publicznej strony. Wynik to ocena Lighthouse z centrum danych Google, a nie dane rzeczywistych użytkowników.</p>
+
+<h2>Jak przebiega test</h2>
+<p>Najpierw wkleja się publiczny adres http(s). Adresy prywatne, loopback i niepubliczne są odrzucane. Akceptowane są wyłącznie publiczne adresy http(s) na portach 80, 443, 8080 lub 8443. Przed uruchomieniem trzeba ukończyć weryfikację bota Cloudflare Turnstile. Jeśli sekret serwera nie jest skonfigurowany, narzędzie zgłasza brak konfiguracji zamiast uruchamiać test.</p>
+<p>Strategię testu można ustawić na urządzenia mobilne, co jest ustawieniem domyślnym, albo na komputer. Serwer wywołuje API Google PageSpeed Insights v5. Uruchomienie Lighthouse trwa zwykle 20–55 sekund, z limitem czasu do około 55 sekund i jedną automatyczną ponowną próbą przy odpowiedzi 429 lub 5xx.</p>
+
+<h2>Co pokazuje raport</h2>
+<p>Raport podaje wynik wydajności oraz metryki laboratoryjne, takie jak LCP i CLS. Pokazuje też całkowity rozmiar strony i liczbę żądań, a także największe szacowane oszczędności, jeśli są raportowane. Wyniki dla tego samego adresu i tej samej strategii są buforowane przez około 30 minut.</p>
+<p>Pracownia uruchomiła test osobno dla urządzeń mobilnych i dla komputera, a potem porównała wynik wydajności, LCP i CLS. Ponieważ oba przebiegi są laboratoryjne, służą do porównania warunków testu, a nie do opisania tego, jak stronę odbierają konkretni odwiedzający.</p>
+
+<h2>Czego ten test nie mierzy</h2>
+<p>PageSpeed Insights uruchamia Lighthouse w centrum danych Google ze stałym profilem sieci i urządzenia. Nie są to dane terenowe prawdziwych użytkowników, indeksowanie całej witryny ani prognoza pozycji. Dane terenowe Chrome UX Report są wyświetlane tylko wtedy, gdy Google je dołączy. To ta sama rodzina audytu laboratoryjnego co Lighthouse w Chrome DevTools, ale działa w centrum danych Google z własnym profilem urządzenia i sieci, więc liczby nie będą dokładnie identyczne z testem na laptopie.</p>
+<p>Na tej samej stronie jest osobna część dotycząca historii rzeczywistych wizyt z raportu Chrome UX. Wymaga ona własnego klucza API raportu Chrome UX, a przeglądarka wysyła ten klucz bezpośrednio do Google. To osobny krok, niezależny od laboratoryjnego testu szybkości.</p>
+
+<h2>Limity</h2>
+<p>Każdy adres IP może wykonać około 20 wyszukiwań na minutę i 200 na godzinę. Limit jest liczony osobno w każdym centrum danych Cloudflare, więc jest przybliżony. Klucz Google API używany przez narzędzie ma współdzielony dzienny limit, więc przy dużym ruchu test może zwrócić HTTP 429 z komunikatem, by spróbować później. Taki komunikat dotyczy limitu puli Google API, a nie samej sprawdzanej strony.</p>
+<p>To, co wpisujesz, jest wysyłane do funkcji Cloudflare, a stamtąd do publicznych usług wymienionych na stronie narzędzia. Nie jest to przechowywane w bazie danych ani celowo zapisywane w dziennikach; Cloudflare prowadzi swoje standardowe, krótkotrwałe dzienniki żądań.</p>
+
+<h2>Gdzie znaleźć narzędzie</h2>
+<p>Test szybkości strony jest dostępny pod adresem <a href="https://tools.alinkgram.com/pl/page-speed-test/">tools.alinkgram.com/pl/page-speed-test/</a>. Pozostałe narzędzia są zebrane na <a href="https://tools.alinkgram.com/pl/">stronie głównej ALink Tools po polsku</a>.</p>
+<p>Ujawnienie: jestem deweloperem, Chao Zhang.</p>
+</article>
+<footer>
+<p>Ujawnienie: jestem deweloperem, Chao Zhang. <a href="https://tools.alinkgram.com/pl/page-speed-test/">Test szybkości strony</a> · <a href="https://tools.alinkgram.com/pl/">ALink Tools</a></p>
+</footer>
+</body>
+</html>
