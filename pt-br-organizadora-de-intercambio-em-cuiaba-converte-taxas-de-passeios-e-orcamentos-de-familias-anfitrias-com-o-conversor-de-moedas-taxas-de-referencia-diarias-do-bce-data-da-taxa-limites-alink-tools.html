@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uma organizadora de intercâmbio em Cuiabá converte valores de passeios e orçamentos de famílias anfitriãs com o conversor de moedas do ALink Tools: taxas de referência diárias do BCE, data da taxa e limites</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/pt-br-organizadora-de-intercambio-em-cuiaba-converte-taxas-de-passeios-e-orcamentos-de-familias-anfitrias-com-o-conversor-de-moedas-taxas-de-referencia-diarias-do-bce-data-da-taxa-limites-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram guide</a></nav>
+<article>
+<h1>Uma organizadora de intercâmbio em Cuiabá converte valores de passeios e orçamentos de famílias anfitriãs com o conversor de moedas do ALink Tools: taxas de referência diárias do BCE, data da taxa e limites</h1>
+<p><em>2026-12-20 · ALink Tools · Conversor de Moedas · Português (Brasil)</em></p>
+<p>Em Cuiabá, uma voluntária organiza a chegada de estudantes de intercâmbio que passam um semestre em escolas da cidade. Antes da viagem, as famílias dos estudantes, que moram em países diferentes, mandam perguntas sobre o custo de passeios de fim de semana, material escolar e transporte. As famílias anfitriãs, por sua vez, querem ter uma ideia de quanto representam em reais os valores que recebem para ajudar nas despesas. Para responder com uma ordem de grandeza, sem prometer um valor exato, ela passou a usar o <a href="https://tools.alinkgram.com/pt-br/currency-converter/">conversor de moedas do ALink Tools</a>.</p>
+
+<h2>O que a página faz</h2>
+<p>A página converte entre cerca de 30 moedas principais usando as taxas de referência diárias do Banco Central Europeu. A própria página avisa que essas taxas são publicadas uma vez a cada dia útil do BCE e que não são taxas de mercado ou bancárias em tempo real, nem servem para negociação. Para a organizadora, isso basta: ela quer dizer a uma família, por exemplo, que um passeio de barco pelo Pantanal fica “em torno de” certo valor na moeda dela, e não fechar uma cobrança.</p>
+
+<h2>Como ela usa</h2>
+<ol>
+<li>Informa o valor e escolhe as moedas de origem e destino. O botão de inverter troca as duas moedas, o que ajuda quando a pergunta vem no sentido contrário, de reais para a moeda da família.</li>
+<li>Toca em converter. A página carrega as taxas de referência mais recentes do BCE, por meio da API Frankfurter, e converte o valor.</li>
+<li>Confere a data da taxa. Cada resultado mostra a data da taxa do BCE e lembra que se trata de uma referência diária, não de um preço de negociação. Ela copia essa data junto com a resposta, para que a família saiba de quando é o número.</li>
+</ol>
+
+<h2>Responder orçamentos das famílias anfitriãs</h2>
+<p>Quando uma família anfitriã pergunta quanto vale, na moeda do estudante, o valor mensal combinado para alimentação, a organizadora faz a conversão e responde com o resultado e a data da taxa. Como bancos, emissores de cartões e serviços de remessa usam suas próprias taxas de compra e venda, com spread e variação ao longo do dia, ela sempre acrescenta que o valor recebido de fato pode ser diferente. A página também diz que não se deve usar o conversor para liquidar negociações, faturas ou transferências, e ela segue essa orientação.</p>
+
+<h2>Limites que ela anotou</h2>
+<ul>
+<li>As taxas cobrem cerca de 30 moedas principais da cesta de referência do BCE. Criptomoedas e muitas moedas regionais não estão incluídas. Uma família de um país cuja moeda não aparece na lista precisa de outra fonte.</li>
+<li>A consulta é executada no servidor Cloudflare do ALink Tools, e o documento de taxas fica em cache na borda por cerca de seis horas. Por isso, o número pode ser uma cópia em cache do arquivo daquele dia.</li>
+<li>Há um limite aproximado de cerca de 20 consultas por minuto e 200 por hora por endereço IP, contado separadamente em cada data center da Cloudflare.</li>
+<li>As taxas são atualizadas geralmente uma vez por dia útil do BCE, por volta das 16:00 CET. Em fins de semana, vale olhar a data mostrada no resultado.</li>
+</ul>
+
+<h2>Por que a data importa</h2>
+<p>Num grupo de mensagens com várias famílias, uma resposta antiga pode ser lida semanas depois. Ao incluir a data da taxa, a organizadora evita que alguém tome um valor de referência antigo como se fosse atual. Quando a moeda de uma família não está disponível, ela explica que a página só traz as moedas para as quais o BCE publica uma taxa de referência diária em euro.</p>
+
+<h2>Outras ferramentas</h2>
+<p>A página do conversor aponta ferramentas relacionadas, como o conversor de unidades e o conversor de temperatura, úteis quando as famílias perguntam sobre medidas ou sobre o calor da região. A lista completa está na <a href="https://tools.alinkgram.com/pt-br/">página inicial do ALink Tools em português</a>.</p>
+<p>Divulgação: eu sou o desenvolvedor, Chao Zhang.</p>
+</article>
+<footer>
+<p>Divulgação: eu sou o desenvolvedor, Chao Zhang. Descrição e limites conforme a página do conversor de moedas do ALink Tools.</p>
+</footer>
+</body>
+</html>
