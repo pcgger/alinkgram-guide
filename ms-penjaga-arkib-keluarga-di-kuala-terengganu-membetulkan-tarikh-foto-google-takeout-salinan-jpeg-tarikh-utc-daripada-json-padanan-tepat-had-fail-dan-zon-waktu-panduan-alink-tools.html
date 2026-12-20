@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seorang penjaga arkib keluarga di Kuala Terengganu membetulkan tarikh foto lama daripada Google Takeout dengan panduan ALink Tools: semak metadata dahulu, salinan JPEG dengan tarikh UTC daripada JSON yang sepadan tepat, had fail dan zon waktu yang tidak dapat dipulihkan</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/ms-penjaga-arkib-keluarga-di-kuala-terengganu-membetulkan-tarikh-foto-google-takeout-salinan-jpeg-tarikh-utc-daripada-json-padanan-tepat-had-fail-dan-zon-waktu-panduan-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram guide</a></nav>
+<article>
+<h1>Seorang penjaga arkib keluarga di Kuala Terengganu membetulkan tarikh foto lama daripada Google Takeout dengan panduan ALink Tools: semak metadata dahulu, salinan JPEG dengan tarikh UTC daripada JSON yang sepadan tepat, had fail dan zon waktu yang tidak dapat dipulihkan</h1>
+<p><em>2026-12-20 · ALink Tools · Bahasa Melayu</em></p>
+<p>Di Kuala Terengganu, seorang penjaga arkib keluarga menyimpan foto lama keluarga besarnya: gambar kenduri, rumah kampung, dan perjalanan beberapa generasi. Selama bertahun-tahun foto itu dimuat naik ke Google Photos oleh beberapa ahli keluarga, dan baru-baru ini dia memuat turun semuanya melalui Google Takeout untuk menyusunnya dalam pustaka foto di komputer rumah. Selepas diekstrak, sebahagian foto tersusun mengikut tarikh fail yang baharu, bukan tarikh gambar itu diambil, lalu gambar tahun 1990-an muncul bersebelahan dengan gambar tahun ini. Dia membaca <a href="https://tools.alinkgram.com/ms/guides/takeout-photo-dates/">panduan ALink Tools tentang membetulkan tarikh foto Google Takeout</a> sebelum mengubah apa-apa.</p>
+
+<h2>Tarikh fail baharu tidak bermaksud tarikh asal hilang</h2>
+<p>Panduan itu menjelaskan bahawa tarikh penciptaan fail yang baharu tidak membuktikan tarikh foto diambil telah hilang. Google mengekalkan metadata asal yang terbenam dalam fail, manakala metadata tambahan Google Photos mungkin disertakan dalam fail sampingan JSON. Jadi langkah pertama ialah memeriksa, bukan membetulkan.</p>
+
+<h2>Langkah yang dicadangkan panduan</h2>
+<ol>
+<li>Simpan arkib yang dimuat turun tanpa perubahan. Ekstrak salinan kerja dan pilih tiga fail sampel, termasuk foto yang telah disunting dan video.</li>
+<li>Bandingkan tarikh terbenam dalam foto dengan JSON padanannya dan tarikh yang dipaparkan dalam Google Photos. Panduan menyediakan arahan ExifTool baca sahaja untuk sampel: <code>exiftool -time:all -a -G0:1 -s sample.jpg</code>.</li>
+<li>Padankan fail sampingan dalam folder asalnya. Nama fail yang sama dalam album berlainan, salinan suntingan dan nama yang dipendekkan boleh dipadankan dengan fail yang salah, jadi imej dan zon waktu perlu disahkan secara manual.</li>
+<li>Uji sebarang pembetulan pada salinan sahaja, kemudian import sampel kecil itu ke pustaka foto sasaran. Semak susunan, zon waktu dan tarikh video sebelum memproses kelompok seterusnya.</li>
+</ol>
+<p>Penjaga arkib itu memilih tiga sampel: satu foto kenduri yang tidak pernah disunting, satu foto yang pernah dipotong, dan satu video pendek. Dia mendapati tarikh terbenam pada foto kenduri masih ada, dan JSON padanannya menunjukkan tarikh yang sama seperti dalam Google Photos.</p>
+
+<h2>Apa yang dilakukan alat pada salinan JPEG</h2>
+<p>Alat dalam panduan ini memproses folder Takeout yang diekstrak secara setempat. Untuk JSON yang sepadan tepat, alat memberikan tarikh UTC kepada salinan JPEG baharu; fail asal dan piksel tidak berubah. Foto yang sudah mempunyai tarikh, padanan yang kabur, serta fail PNG, HEIC dan video dilangkau. Fail dan nama fail tidak dimuat naik. Hasilnya ialah ZIP yang mengandungi salinan dan laporan, supaya laporan itu boleh disemak sebelum salinan digunakan.</p>
+<p>Dia memilih folder yang diekstrak, mencipta salinan dibaiki untuk satu folder kecil dahulu, kemudian memuat turun salinan dan laporan. Selepas itu dia mengimport sampel kecil ke pustaka foto sasaran dan menyemak susunannya.</p>
+
+<h2>Had yang dinyatakan</h2>
+<ul>
+<li>Sehingga 1,000 fail media atau jumlah 256 MiB bagi setiap proses; 20 MiB bagi setiap JPEG dan 256 KiB bagi setiap JSON. Arkib yang lebih besar perlu dibahagikan kepada beberapa folder.</li>
+<li>JPEG sehingga 40 MP.</li>
+<li>Zon waktu tempatan asal dan tarikh penciptaan fail tidak dapat dipulihkan. Tarikh yang ditulis ialah UTC, jadi waktu pada foto mungkin berbeza beberapa jam daripada waktu tempatan semasa gambar diambil.</li>
+<li>PNG, HEIC dan video dilangkau, jadi tarikhnya perlu disemak dengan cara lain.</li>
+</ul>
+
+<h2>Privasi</h2>
+<p>Panduan itu menasihatkan supaya foto peribadi dan metadata lokasi disimpan pada peranti sendiri, dan supaya kedua-dua fail asal dan JSON dikekalkan sehingga pustaka sasaran disahkan. Penjaga arkib itu menyimpan arkib asal Takeout di pemacu berasingan dan hanya bekerja pada salinan. Alat lain untuk imej, PDF dan fail ada di <a href="https://tools.alinkgram.com/ms/">laman utama ALink Tools</a>.</p>
+<p>Pendedahan: saya pembangunnya, Chao Zhang.</p>
+</article>
+<footer>
+<p>Pendedahan: saya pembangunnya, Chao Zhang. Langkah dan had diambil daripada panduan ALink Tools.</p>
+</footer>
+</body>
+</html>
