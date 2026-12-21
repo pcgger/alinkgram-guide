@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uma produtora de podcast de histórias locais em Diamantina organiza as tags dos episódios em MP3 com o Editor de tags MP3 do ALink Tools: campos ID3, capa em JPEG ou PNG, gravação em ID3v2.3 e limites</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/pt-br-produtora-de-podcast-de-historias-locais-em-diamantina-organiza-as-tags-dos-episodios-em-mp3-editor-de-tags-mp3-id3v2-3-capa-jpeg-png-limites-de-80-mb-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram guide</a></nav>
+<article>
+<h1>Uma produtora de podcast de histórias locais em Diamantina organiza as tags dos episódios em MP3 com o Editor de tags MP3 do ALink Tools: campos ID3, capa em JPEG ou PNG, gravação em ID3v2.3 e limites</h1>
+<p><em>2026-12-21 · ALink Tools · Editor de tags MP3 · Português (Brasil)</em></p>
+<p>Em Diamantina, Minas Gerais, uma produtora grava um podcast com histórias contadas por moradores antigos: lembranças de festas, ofícios que quase desapareceram e causos de família. Cada episódio sai da edição como um arquivo MP3. O problema aparece quando os arquivos chegam ao celular de quem ouve ou ao acervo da biblioteca comunitária que guarda as gravações: o título aparece como “episodio_final_v3”, o nome do álbum fica vazio e a capa é a de outro programa. Ela passou a revisar as tags de cada episódio com o <a href="https://tools.alinkgram.com/pt-br/mp3-tag-editor/">Editor de tags MP3</a> do <a href="https://tools.alinkgram.com/pt-br/">ALink Tools</a>, que funciona no navegador.</p>
+
+<h2>O que a página edita</h2>
+<p>A página abre um MP3, permite alterar as tags ID3 e baixar o arquivo editado. Os campos disponíveis são título, artista, álbum, artista do álbum, ano, faixa, gênero, comentário e capa. Para o podcast, ela usa o título para o nome do episódio, por exemplo o tema e o número, o artista para o nome do programa e o álbum para a temporada. O número da faixa serve para manter a ordem dos episódios dentro da temporada, e o campo de comentário recebe uma linha curta sobre quem contou a história, quando a pessoa autorizou.</p>
+<p>Segundo a página, o arquivo não sai da aba do navegador: a leitura, a edição e a gravação da tag ocorrem ali mesmo. Isso é útil quando as gravações trazem entrevistas feitas na casa dos moradores e ela prefere não enviar os arquivos para outro serviço só para mudar um título.</p>
+
+<h2>Como ela faz, passo a passo</h2>
+<ol>
+<li>Adiciona um MP3. A página aceita arquivos de no máximo 80 MB e lê as tags ID3v2.2, ID3v2.3, ID3v2.4 ou ID3v1 que já existirem.</li>
+<li>Corrige os campos de texto. Se o episódio tiver uma capa própria, substitui a capa; se a capa antiga estiver errada, pode removê-la. As capas devem ser JPEG ou PNG, de no máximo 5 MB.</li>
+<li>Baixa o MP3. Ao salvar, uma nova tag ID3v2.3 é gravada e os dados de áudio são mantidos. Uma tag ID3v1 no final do arquivo é removida.</li>
+</ol>
+<p>Como se trabalha com um MP3 por vez, ela mantém ao lado uma lista com o título e o número de cada episódio da temporada, para não misturar a ordem.</p>
+
+<h2>Como as tags são lidas e gravadas</h2>
+<p>O editor lê os frames de texto ID3v2 comuns, os comentários e uma capa JPEG ou PNG. Se esses frames não existirem, uma tag ID3v1 no final do arquivo é usada como reserva. O áudio não é recodificado, então a revisão das tags não altera o som do episódio.</p>
+<p>Ao salvar, a página sempre grava uma nova tag ID3v2.3 em UTF-16, colocada antes do áudio original. A tag ID3v1 no final é removida para que os players não mantenham valores antigos dessa versão.</p>
+
+<h2>Limites e mensagens de erro</h2>
+<ul>
+<li>Um MP3 por vez, com no máximo 80 MB. Episódios longos exportados com taxa de bits alta podem passar desse tamanho; nesse caso, a página informa que o MP3 é maior que 80 MB.</li>
+<li>A capa deve ser JPEG ou PNG e ter no máximo 5 MB.</li>
+<li>O ano deve ser um número de quatro dígitos, ou ficar em branco.</li>
+<li>Arquivos que não são um MP3 válido são recusados, e há aviso quando a tag existente não pôde ser lida ou quando a versão de ID3 não é compatível.</li>
+<li>Somente os campos mostrados na página são gravados. Frames que ela não exibe, como letras não sincronizadas, campos TXXX personalizados ou imagens extras, não são preservados ao salvar.</li>
+<li>A ferramenta é apenas para tags ID3 de MP3; não edita tags de WAV, FLAC ou M4A.</li>
+</ul>
+<p>O último ponto sobre os frames não exibidos merece atenção: se um arquivo tiver informações extras gravadas por outro programa, elas se perdem quando a tag é salva. Por isso, ela guarda o arquivo original antes de editar e confere o resultado no player que a biblioteca usa.</p>
+<p>Divulgação: eu sou o desenvolvedor, Chao Zhang.</p>
+</article>
+<footer>
+<p>Divulgação: eu sou o desenvolvedor, Chao Zhang. As funções e os limites seguem o que diz a página da ferramenta.</p>
+</footer>
+</body>
+</html>
