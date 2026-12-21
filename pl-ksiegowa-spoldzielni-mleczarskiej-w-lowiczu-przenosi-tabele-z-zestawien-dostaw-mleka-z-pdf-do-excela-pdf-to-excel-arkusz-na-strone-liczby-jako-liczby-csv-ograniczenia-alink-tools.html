@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Księgowa spółdzielni mleczarskiej w Łowiczu przenosi tabele z zestawień dostaw mleka z PDF do Excela: konwerter PDF na Excel w ALink Tools, arkusz na stronę, liczby zapisane jako liczby, CSV i ograniczenia</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/pl-ksiegowa-spoldzielni-mleczarskiej-w-lowiczu-przenosi-tabele-z-zestawien-dostaw-mleka-z-pdf-do-excela-pdf-to-excel-arkusz-na-strone-liczby-jako-liczby-csv-ograniczenia-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram guide</a></nav>
+<article>
+<h1>Księgowa spółdzielni mleczarskiej w Łowiczu przenosi tabele z zestawień dostaw mleka z PDF do Excela: konwerter PDF na Excel w ALink Tools, arkusz na stronę, liczby zapisane jako liczby, CSV i ograniczenia</h1>
+<p><em>2026-12-20 · ALink Tools · Polski</em></p>
+<p>W Łowiczu księgowa niewielkiej spółdzielni mleczarskiej co miesiąc dostaje zestawienia dostaw mleka od okolicznych gospodarstw. Zestawienia przychodzą jako pliki PDF wyeksportowane z programu, więc zawierają prawdziwy tekst, a nie skan. W środku są tabele z datą, numerem dostawcy, liczbą litrów i kwotą. Żeby policzyć sumy i porównać miesiące, księgowa potrzebuje tych liczb w arkuszu kalkulacyjnym. Przepisywanie ręczne zajmuje dużo czasu i łatwo przy nim o pomyłkę w przecinku. Do przeniesienia tabel używa narzędzia <a href="https://tools.alinkgram.com/pl/pdf-to-excel/">PDF na Excel</a> w ALink Tools.</p>
+
+<h2>Co robi konwerter PDF na Excel</h2>
+<p>Narzędzie wyciąga tabele i liczby z tekstowego pliku PDF do skoroszytu Excel. Wiersze i kolumny są wykrywane na podstawie układu tekstu, a cała praca odbywa się w przeglądarce. Na stronie narzędzia zaznaczono, że pliki nigdy nie są przesyłane, co ma znaczenie przy zestawieniach z danymi dostawców.</p>
+
+<h2>Jak przebiega konwersja</h2>
+<ol>
+<li><strong>Dodanie pliku PDF:</strong> plik upuszcza się na stronę albo wybiera z urządzenia. Jednorazowo przetwarzany jest jeden plik PDF. W polu stron można wpisać zakres, a puste pole oznacza wszystkie strony.</li>
+<li><strong>Wybór układu arkuszy:</strong> domyślnie każda strona PDF trafia do osobnego arkusza. Można też umieścić wszystkie strony na jednym arkuszu, rozdzielone pustym wierszem. Księgowa zostawia domyślne ustawienie, bo każde zestawienie tygodniowe jest na osobnej stronie i chce je przeglądać osobno.</li>
+<li><strong>Pobranie pliku XLSX:</strong> przed pobraniem można przejrzeć wyodrębniony tekst, a potem pobrać skoroszyt.</li>
+</ol>
+
+<h2>Liczby zapisane jako liczby</h2>
+<p>Opcja „Przechowuj liczby jako liczby” zamienia zapisy takie jak 1,234.50 na 1234.5, więc można je od razu sumować. Księgowa włącza tę opcję, żeby w kolumnie z litrami i w kolumnie z kwotami działały formuły sumy. Liczby w nawiasach, na przykład (45), również mogą zostać zapisane jako liczby.</p>
+<p>Narzędzie ma też opcję wykrywania wyrównanych tabel. Wynik można zapisać jako CSV: jedna tabela trafia bezpośrednio do pliku CSV, a wiele tabel do pliku ZIP.</p>
+
+<h2>Jak narzędzie rozpoznaje tabelę</h2>
+<p>Według opisu na stronie, pdf.js odczytuje położenie każdego fragmentu tekstu na stronie. Tekst na tej samej linii bazowej tworzy wiersz, duże poziome odstępy dzielą wiersz na komórki, a komórki są układane w kolumny według lewej krawędzi. Dlatego narzędzie dobrze radzi sobie z prostymi tabelami, wyciągami i raportami eksportowanymi z programów, takimi jak miesięczne zestawienia dostaw.</p>
+
+<h2>Ograniczenia opisane na stronie</h2>
+<ul>
+<li>Komórki są wykrywane na podstawie poziomych przerw między wyrazami. Tabele ze scalonymi komórkami, zawijanym tekstem lub bez wyraźnych odstępów między kolumnami mogą trafić do złych kolumn, więc wynik trzeba sprawdzić.</li>
+<li>Formatowanie, obramowania i formuły nie są odtwarzane, przenoszone są tylko wartości.</li>
+<li>Narzędzie działa z tekstowymi plikami PDF. Zeskanowane pliki PDF lub zdjęcia stron nie zawierają tekstu, a narzędzie nie ma OCR, więc wynik jest wtedy pusty.</li>
+<li>Układ jest odtwarzany na podstawie pozycji tekstu, więc kolumny, tabele, przypisy i pola tekstowe mogą nie wyjść dokładnie tak jak w PDF.</li>
+<li>Niektóre pliki PDF używają czcionek bez poprawnego mapowania znaków, przez co tekst może wyjść jako błędne lub nieczytelne znaki.</li>
+<li>Pliki PDF chronione hasłem trzeba najpierw odblokować. Bardzo duże pliki, liczące setki stron, mogą działać wolno lub wyczerpać pamięć na telefonie.</li>
+</ul>
+<p>Księgowa po każdej konwersji porównuje kilka wierszy z oryginalnym PDF, zwłaszcza tam, gdzie nazwa gospodarstwa jest długa i zawija się do drugiej linii.</p>
+
+<h2>Gdzie znaleźć narzędzie</h2>
+<p>Konwerter PDF na Excel jest dostępny pod adresem <a href="https://tools.alinkgram.com/pl/pdf-to-excel/">tools.alinkgram.com/pl/pdf-to-excel</a>. Pozostałe narzędzia są zebrane na <a href="https://tools.alinkgram.com/pl/">stronie głównej ALink Tools po polsku</a>.</p>
+<p>Ujawnienie: jestem deweloperem, Chao Zhang.</p>
+</article>
+<footer>
+<p>Ujawnienie: jestem deweloperem, Chao Zhang. <a href="https://tools.alinkgram.com/pl/pdf-to-excel/">PDF na Excel</a> · <a href="https://tools.alinkgram.com/pl/">ALink Tools</a></p>
+</footer>
+</body>
+</html>
