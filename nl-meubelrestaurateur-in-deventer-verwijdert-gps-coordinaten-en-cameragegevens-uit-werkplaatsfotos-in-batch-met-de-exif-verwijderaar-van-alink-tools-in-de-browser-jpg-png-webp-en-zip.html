@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meubelrestaurateur in Deventer verwijdert GPS-coördinaten en cameragegevens uit werkplaatsfoto's in batch met de EXIF-verwijderaar van ALink Tools in de browser: JPG, PNG, WebP en ZIP</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/nl-meubelrestaurateur-in-deventer-verwijdert-gps-coordinaten-en-cameragegevens-uit-werkplaatsfotos-in-batch-met-de-exif-verwijderaar-van-alink-tools-in-de-browser-jpg-png-webp-en-zip.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram guide</a></nav>
+<article>
+<h1>Meubelrestaurateur in Deventer verwijdert GPS-coördinaten en cameragegevens uit werkplaatsfoto's in batch met de EXIF-verwijderaar van ALink Tools in de browser: JPG, PNG, WebP en ZIP</h1>
+<p><em>2026-12-22 · ALink Tools · EXIF verwijderen · Nederlands</em></p>
+<p>Een meubelrestaurateur in Deventer fotografeert opgeknapte eiken kasten, stoelen en tafels direct in de eigen werkplaats aan huis. Zodra een meubelstuk klaar is, gaan de foto's via e-mail naar potentiële kopers, naar een lokaal advertentieplatform en naar berichtenapps. Veel smartphones schrijven standaard exacte GPS-coördinaten, opnametijdstippen, het cameramodel, lensmetadata en soms een ingesloten miniatuurvoorbeeld in het JPEG-bestand. Zelfs wanneer sommige sociale netwerken een deel van die velden weghalen, geven e-mailbijlagen, forums en marktplaatsen het oorspronkelijke bestand vaak ongewijzigd door.</p>
+
+<h2>Lokaal inspecteren en opschonen zonder uploaden</h2>
+<p>Om te voorkomen dat het thuisadres van de werkplaats via fotobestanden wordt meegestuurd, gebruikt de restaurateur de <a href="https://tools.alinkgram.com/nl/exif-remover/">EXIF-verwijderaar van ALink Tools</a>. Omdat het verwijderen van EXIF-gegevens draait om privacy, gebeurt zowel het inspecteren als het opschonen uitsluitend lokaal in het geheugen van de browser: de foto's met GPS-coördinaten worden nooit naar een externe server geüpload.</p>
+<p>De werkwijze is rechttoe rechtaan: de restaurateur sleept een reeks JPG-, PNG- of WebP-foto's tegelijk naar het invoervak. De tool ondersteunt batchverwerking, zodat tien of twintig detailfoto's van één kast in één keer worden behandeld. Na afloop kunnen de opgeschoonde afbeeldingen afzonderlijk worden opgeslagen of samen als één ZIP-bestand worden gedownload.</p>
+
+<h2>Behoud van JPEG-kwaliteit en controle op 0 overgebleven tags</h2>
+<p>Bij het kiezen van een tool voor productfoto's speelt beeldkwaliteit een grote rol: houtnerf en lakglans mogen niet wazig worden door onnodige hercompressie. Voor JPEG-bestanden verwijdert de EXIF-verwijderaar de metadatasegmenten (APP1 EXIF/XMP, APP12, APP13 IPTC en COM-commentaar) rechtstreeks op containerniveau in het browsergeheugen, zonder de JPEG-pixels opnieuw te coderen. Daardoor blijft de oorspronkelijke beeldkwaliteit behouden. Alleen wanneer iemand ook een ICC-kleurprofiel wil weglaten of de oriëntatie vast wil leggen, kan het optionele selectievakje voor opnieuw coderen via Canvas worden ingeschakeld.</p>
+<p>Voor en na het opschonen scant de pagina elke JPEG lokaal opnieuw met piexifjs en toont het precieze aantal gevonden tags vóór verwijdering tegenover het aantal daarna (0 over). Ook PNG- en WebP-afbeeldingen worden ondersteund: die worden via HTML5 Canvas opnieuw gecodeerd zodat ingesloten tekst-, eXIf- en XMP-metadatablokken verdwijnen.</p>
+
+<h2>Verdere browserhulpmiddelen</h2>
+<p>Wanneer foto's naast het verwijderen van metadata ook kleiner gemaakt of bijgesneden moeten worden voor een advertentie, biedt de startpagina van <a href="https://tools.alinkgram.com/nl/">ALink Tools</a> aanvullende browsertools zoals afbeeldingen comprimeren, formaat wijzigen en HEIC naar JPG omzetten.</p>
+</article>
+<footer>
+<p>Openbaarmaking: ik ben de ontwikkelaar, Chao Zhang.</p>
+</footer>
+</body>
+</html>
