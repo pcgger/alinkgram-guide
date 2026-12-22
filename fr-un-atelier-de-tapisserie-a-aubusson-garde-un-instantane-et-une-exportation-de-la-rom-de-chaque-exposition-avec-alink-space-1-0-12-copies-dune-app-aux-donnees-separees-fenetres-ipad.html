@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un atelier de tapisserie à Aubusson garde un instantané et une exportation de la ROM de chaque exposition avec ALink Space 1.0.12 : copies d'une app aux données séparées, nom de la ROM et fenêtres sur iPad</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/fr-un-atelier-de-tapisserie-a-aubusson-garde-un-instantane-et-une-exportation-de-la-rom-de-chaque-exposition-avec-alink-space-1-0-12-copies-dune-app-aux-donnees-separees-fenetres-ipad.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram guide</a></nav>
+<article>
+<h1>Un atelier de tapisserie à Aubusson garde un instantané et une exportation de la ROM de chaque exposition avec ALink Space 1.0.12 : copies d'une app aux données séparées, nom de la ROM et fenêtres sur iPad</h1>
+<p><em>2026-12-22 · ALink Space 1.0.12 · iPhone et iPad · Français</em></p>
+<p>À Aubusson, dans la Creuse, un petit atelier de tapisserie prépare chaque année une exposition de cartons et de pièces tissées avec une association locale. Pour suivre les pièces et leur emplacement dans la salle, l’atelier utilise sa propre app iOS à code ouvert, dont il garde le .ipa. La licière et le régisseur veulent chacun retrouver leurs notes, et l’atelier veut garder une copie de l’état de l’app à la fin de chaque exposition. L’iPad de l’atelier sert donc avec <a href="https://alinkgram.com/fr/space/">ALink Space</a> 1.0.12. ALink Space exécute des apps iOS sur iPhone et iPad dans des ROM. Chaque ROM est un appareil indépendant, avec son propre écran d’accueil, ses apps et ses données. Ce n’est pas une machine virtuelle : les apps s’exécutent nativement sur l’appareil.</p>
+
+<h2>Une ROM pour l’exposition, une autre pour le régisseur</h2>
+<p>L’atelier crée une ROM pour l’exposition en cours et y installe son app de suivi. Pour le régisseur, il crée une seconde ROM avec la même app. Si la même app est installée dans plusieurs ROM, chaque copie conserve ses propres données, si bien que les notes du régisseur ne se mélangent pas avec celles de la licière.</p>
+
+<h2>Instantanés et exportation</h2>
+<p>On peut prendre un instantané d’une ROM et y revenir en cas de besoin, ou exporter une ROM entière dans un fichier pour la sauvegarder ou la passer sur un autre appareil. À la fin du montage, l’atelier prend un instantané de la ROM de l’exposition. Si une modification ultérieure des notes pose problème, il peut revenir à cet état. La ROM de l’exposition terminée est exportée dans un fichier et conservée comme copie.</p>
+
+<h2>Nom de la ROM et réglages</h2>
+<p>Chaque ROM a ses propres réglages d’appareil, qui ne s’appliquent qu’aux apps de cette ROM ; les réglages de l’appareil ne sont pas modifiés. On peut donner un nom à la ROM et choisir le modèle qu’elle affiche.</p>
+
+<h2>Installation et signature</h2>
+<p>ALink Space ne fournit aucune app. On installe des paquets non chiffrés que l’on a le droit d’utiliser. On choisit son propre .ipa dans l’app Fichiers et on l’installe dans une ROM, ou l’on saisit l’adresse d’un paquet, et ALink Space le télécharge et l’installe. Pour la signature, on choisit l’auto-signature avec un Apple ID personnel, un certificat de développeur ou TrollStore ; une fois la méthode configurée, les apps sont signées automatiquement dans l’app. La version actuelle est la 1.0.12, pour iPhone et iPad sous iOS 15 ou version ultérieure.</p>
+
+<h2>Sur l’iPad</h2>
+<p>Sur le grand écran de l’iPad, les apps d’une ROM s’ouvrent dans des fenêtres, ce qui permet d’en utiliser plusieurs à la fois. Les fenêtres peuvent être déplacées, redimensionnées, réduites et agrandies, et l’app se redessine quand la fenêtre change.</p>
+
+<h2>Prérequis et limites</h2>
+<p>Il faut un iPhone ou un iPad sous iOS 15 ou version ultérieure ; les fonctions iPad, comme les fenêtres, sont disponibles sur iPadOS. Il faut aussi une méthode de signature : un Apple ID personnel, un certificat de développeur ou TrollStore. Toutes les apps ne fonctionnent pas correctement, et les apps chiffrées téléchargées depuis l’App Store ne peuvent pas être exécutées. L’expiration et les autres limites de la signature dépendent des règles de la méthode choisie. Les ROM, les apps et les données restent sur l’appareil.</p>
+<p>Les ROM, les instantanés, l’exportation et l’installation sont décrits sur la <a href="https://alinkgram.com/fr/space/">page officielle d’ALink Space en français</a>.</p>
+<p>Divulgation : je suis le développeur, Chao Zhang.</p>
+</article>
+<footer>
+<p>Divulgation : je suis le développeur, Chao Zhang.</p>
+</footer>
+</body>
+</html>

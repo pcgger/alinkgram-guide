@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uma oficina de maquetes em Tiradentes converte peças de casarios modeladas no Blender de OBJ para STL: codificação binária ou ASCII, eixos Z-up e Y-up, unidades e limites do Conversor de OBJ para STL do ALink Tools</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/pt-br-oficina-de-maquetes-em-tiradentes-converte-pecas-de-casarios-modeladas-no-blender-de-obj-para-stl-codificacao-binaria-ou-ascii-eixos-unidades-e-limites-do-conversor-de-obj-para-stl-do-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram guide</a></nav>
+<article>
+<h1>Uma oficina de maquetes em Tiradentes converte peças de casarios modeladas no Blender de OBJ para STL: codificação binária ou ASCII, eixos Z-up e Y-up, unidades e limites do Conversor de OBJ para STL do ALink Tools</h1>
+<p><em>2026-12-22 · ALink Tools · Conversor de OBJ para STL · Português (Brasil)</em></p>
+<p>Em Tiradentes, Minas Gerais, uma pequena oficina de maquetes produz réplicas de casarios coloniais para uma exposição sobre a arquitetura da cidade. As peças, como janelas, beirais e portadas, são modeladas no Blender e guardadas como arquivos OBJ. Para imprimir essas peças em 3D, o fatiador da impressora precisa de um arquivo STL. Para preparar os modelos, a oficina usa o <a href="https://tools.alinkgram.com/pt-br/obj-to-stl/">Conversor de OBJ para STL</a> do ALink Tools. A página descreve a ferramenta como um meio de converter modelos OBJ do Blender, de apps de escultura ou de bibliotecas on-line em arquivos STL que o fatiador da impressora 3D consegue abrir.</p>
+
+<h2>Por que o fatiador pede STL</h2>
+<p>Segundo a página, os fatiadores leem STL porque é a descrição mais simples possível de uma superfície imprimível: uma lista de triângulos. Arquivos OBJ podem conter quadriláteros, n-ágonos, vários objetos, coordenadas de textura e referências a arquivos de material .mtl. Durante a conversão, os polígonos são triangulados, todos os objetos são combinados e os dados de textura e material são descartados, porque o STL não consegue armazená-los.</p>
+
+<h2>Adicionar o OBJ e escolher a codificação</h2>
+<p>O arquivo OBJ (Wavefront, texto) é solto na página ou escolhido no dispositivo. Quadriláteros e polígonos são triangulados automaticamente, e grupos e objetos são unidos em uma única malha imprimível. A codificação STL pode ser binária ou ASCII. O STL binário é marcado como menor e recomendado; a página diz que ele é cerca de cinco vezes menor e carrega mais rápido nos fatiadores, enquanto o ASCII é texto legível e só é útil para inspecionar ou editar os triângulos em um editor de texto.</p>
+
+<h2>Eixos e prévia</h2>
+<p>A página traz a opção “Converter entre Z-up e Y-up” e explica que arquivos de CAD e de impressão 3D geralmente são Z-up, enquanto glTF e a maioria dos motores de jogos são Y-up. Depois da conversão, a prévia do modelo aparece ao lado. É possível arrastar para orbitar, beliscar ou rolar para aproximar, e arrastar com o botão direito ou com dois dedos para deslocar. A prévia tem os controles Estrutura de arame, Rotação automática e Redefinir vista, e mostra vértices, triângulos, malhas e a caixa delimitadora em unidades do modelo. A oficina confere a contagem de triângulos e a prévia antes de baixar o STL.</p>
+
+<h2>Limites descritos na página</h2>
+<ul>
+<li>A conversão não repara a geometria. Se o OBJ tiver buracos, normais invertidas ou partes sobrepostas, o STL também terá; a maioria dos fatiadores repara automaticamente problemas pequenos. O conversor não corrige malhas não manifold.</li>
+<li>Nem OBJ nem STL armazenam unidades. Modelos do Blender muitas vezes estão em metros, então uma peça pode parecer minúscula no fatiador; nesse caso, a página orienta escalar por 1000 (ou 0,001) no fatiador.</li>
+<li>Texturas e cores são descartadas, porque STL é um formato só de geometria. Para impressão em várias cores, a página sugere as ferramentas de pintura do fatiador ou um formato como 3MF.</li>
+<li>Só a geometria .obj é lida; o arquivo .mtl complementar não é necessário.</li>
+<li>A ferramenta executa no navegador, e os arquivos nunca são enviados.</li>
+</ul>
+
+<h2>Ferramentas relacionadas</h2>
+<p>A página lista como ferramentas relacionadas o Conversor de STL para OBJ, que converte malhas STL binárias ou ASCII para Wavefront OBJ; o Conversor de OBJ para GLB, que empacota modelos OBJ como um único arquivo GLB para web e RA; o Visualizador de modelos 3D, que abre arquivos STL, OBJ, GLB/glTF e PLY; e o Conversor de PLY para STL, para malhas PLY de escaneamento 3D.</p>
+<p>As outras ferramentas de navegador estão listadas na <a href="https://tools.alinkgram.com/pt-br/">página inicial do ALink Tools em português</a>.</p>
+<p>Divulgação: sou o desenvolvedor, Chao Zhang.</p>
+</article>
+<footer>
+<p>Divulgação: sou o desenvolvedor, Chao Zhang.</p>
+</footer>
+</body>
+</html>
