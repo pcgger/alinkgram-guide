@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A model-making workshop in York brings 3D-printed STL parts into a SketchUp shopfront layout: units, axes, triangle faces, softened edges and the limits of the STL to SKP Converter in ALink Tools</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/en-a-model-making-workshop-in-york-brings-3d-printed-stl-parts-into-a-sketchup-shopfront-layout-units-axes-triangle-faces-and-the-limits-of-the-stl-to-skp-converter-in-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram guide</a></nav>
+<article>
+<h1>A model-making workshop in York brings 3D-printed STL parts into a SketchUp shopfront layout: units, axes, triangle faces, softened edges and the limits of the STL to SKP Converter in ALink Tools</h1>
+<p><em>2026-12-22 · ALink Tools · STL to SKP Converter · English</em></p>
+<p>A small model-making workshop in York builds display models of historic shopfronts for a local heritage centre. Its 3D printer produces small parts such as lamp brackets and chimney pots, which are kept as STL files exported from CAD or from a scan. When a new shopfront model is planned, the designer lays out the building in SketchUp and wants to place the printed parts into that layout to check their size and position. To bring an STL into SketchUp, the designer uses the <a href="https://tools.alinkgram.com/stl-to-skp/">STL to SKP Converter</a> in ALink Tools. The page describes it as a way to open a 3D-printing or CAD STL in SketchUp by converting it to a .skp file.</p>
+
+<h2>Adding the STL and checking the preview</h2>
+<p>The STL file, binary or ASCII, is dropped onto the page or picked from the device. The mesh is read in the browser and shown in a 3D preview with its triangle count. It supports orbit, zoom and pan, offers Wireframe, Auto-rotate and Reset view, and shows vertices, triangles, materials and size in meters. The designer uses the preview to confirm the right part was loaded.</p>
+
+<h2>Units and axes</h2>
+<p>STL files store triangles only, with no colors, units or up-axis. The page says the defaults assume millimeters and Z-up, matching most CAD and 3D-printing exports, so the model is not rotated unless the Y-up option is ticked. The source unit can be meters, centimeters, millimeters (marked for 3D printing) or inches, SketchUp's internal unit. According to the FAQ, if the model comes out 1000 times too big or too small, change the source unit and convert again. With "source model is Y-up" ticked, axes are converted to SketchUp's Z-up.</p>
+
+<h2>Creating the SKP</h2>
+<p>Each triangle is written as a SketchUp face with the open-source OpenSKP writer. Before the download, the new file is read back with OpenSKP to make sure it parses. The designer then imports the .skp into the shopfront layout.</p>
+
+<h2>Triangle edges</h2>
+<p>Mesh formats store triangles, so each triangle becomes its own SketchUp face and the triangle edges are visible. Ticking "Soften and smooth edges between triangles" hides those lines in SketchUp, or SketchUp's Soften Edges panel can be used afterwards.</p>
+
+<h2>Limits stated on the page</h2>
+<ul>
+<li>The tool runs only in the browser, and the file is never uploaded to a server.</li>
+<li>The .skp is written in SketchUp 2017 classic format. SketchUp 2017 and newer should open it, but the page says opening these files in desktop SketchUp has not been tested, and older versions such as SketchUp 2016 cannot open it.</li>
+<li>Only the mesh and basic colors are written. Components, groups, layers/tags, textures, scenes and dimensions are not created; every triangle becomes a separate face.</li>
+<li>STL has no colors, so all faces get one gray material.</li>
+<li>There is a soft limit of about 100,000 triangles, and meshes over 500,000 triangles are refused. Zero-area triangles are skipped.</li>
+</ul>
+<p>The page notes that SketchUp files are read and written with OpenSKP (MIT), built by reverse engineering the file format and not affiliated with or endorsed by Trimble or SketchUp.</p>
+
+<h2>Related conversions</h2>
+<p>For parts available as OBJ or GLB, the page lists the OBJ to SKP Converter and the GLB to SKP Converter as related tools. For the other direction, the SKP to STL Converter turns SketchUp models into STL files for 3D printing.</p>
+<p>The tool and its options are described on the <a href="https://tools.alinkgram.com/stl-to-skp/">STL to SKP page</a>, and other browser tools are listed on the <a href="https://tools.alinkgram.com/">ALink Tools homepage</a>.</p>
+<p>Disclosure: I'm the developer, Chao Zhang.</p>
+</article>
+<footer>
+<p>Disclosure: I'm the developer, Chao Zhang.</p>
+</footer>
+</body>
+</html>
