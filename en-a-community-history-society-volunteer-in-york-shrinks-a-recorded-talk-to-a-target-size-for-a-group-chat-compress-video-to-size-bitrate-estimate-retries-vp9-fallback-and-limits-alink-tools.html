@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A community history society volunteer in York shrinks a recorded talk to a target size for a group chat: bitrate estimate, retries, VP9 fallback and the limits of Compress Video to Target Size in ALink Tools</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/en-a-community-history-society-volunteer-in-york-shrinks-a-recorded-talk-to-a-target-size-for-a-group-chat-compress-video-to-size-bitrate-estimate-retries-vp9-fallback-and-limits-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram guide</a></nav>
+<article>
+<h1>A community history society volunteer in York shrinks a recorded talk to a target size for a group chat: bitrate estimate, retries, VP9 fallback and the limits of Compress Video to Target Size in ALink Tools</h1>
+<p><em>2026-12-21 · ALink Tools · Browser · English</em></p>
+<p>A volunteer who films talks for a small community history society in York often ends an evening with a phone video of a guest speaker. Members like to receive the clip in a group chat, but a recording of twenty or thirty minutes can be too large to send comfortably, and some members have limited mobile data. The volunteer wanted to bring the file down to a chosen size, such as 25 MB, without installing an editor. She tried the <a href="https://tools.alinkgram.com/compress-video-to-size/">Compress Video to Target Size</a> page in ALink Tools, which runs in the browser.</p>
+<h2>Choosing the video and the target</h2>
+<p>The page takes one video at a time. The file can be at most 512 MB and between 0.25 seconds and 30 minutes long. Typical formats include MP4, MOV and WebM; other types work only if the browser can decode them. She added the MOV file recorded on her phone.</p>
+<p>For the target size, the page offers 8 MB, 10 MB, 15 MB, 25 MB and 50 MB, or a custom size between 0.25 MB and 512 MB. She picked 25 MB for the group chat. There is also an option to keep the audio, which is encoded as 96 kbps AAC. Dropping the soundtrack leaves more of the size budget for the picture, which can help for a clip where the sound is not important, but for a talk the speech matters, so she kept it.</p>
+<h2>What happens during compression</h2>
+<p>The page estimates a video bitrate from the target size and the length of the clip, then re-encodes the video in the same browser tab. The estimate allows for MP4 container overhead and keeps a safety margin. If the first result is still over the target, the bitrate is lowered and the clip is encoded again, up to three attempts. The resolution may also be reduced when the budget is too small for the original frame size.</p>
+<p>The output is an MP4 file. AVC (H.264) is preferred; if the browser cannot encode AVC, the file is written with VP9 in an MP4, and the page says so. Processing uses the mediabunny library together with the browser's WebCodecs encoder, so the browser must support WebCodecs.</p>
+<h2>Checking the result</h2>
+<p>The result may be slightly under or over the target, because browser encoders do not hit a bitrate exactly. The page aims to stay at or under the target, but the size is an estimate, not a guarantee. If the file is still over the target after the retries, the smallest result is still offered and the page explains that. A preview is shown and the MP4 can be downloaded. She watched part of the preview to check that the speaker's slides were still readable before sending it.</p>
+<p>If the video is already at or under the target size, it is not re-encoded, since re-encoding a smaller file would not help and could reduce quality.</p>
+<h2>Limits to keep in mind</h2>
+<ul>
+<li>One file at a time, at most 512 MB, and between 0.25 seconds and 30 minutes.</li>
+<li>The target must be between 0.25 MB and 512 MB. A very small target on a long clip may be impossible, and the page reports this.</li>
+<li>Very large files can run out of memory, especially on phones.</li>
+<li>Input formats depend on what the browser can decode. If a file cannot be read, the page suggests trying MP4, MOV or WebM.</li>
+</ul>
+<p>The file stays in the browser tab: probing, bitrate planning and encoding all run locally, and nothing is uploaded. For quality presets such as low, medium and high instead of a target size, ALink Tools has a separate Compress Video page.</p>
+<p>The steps and limits are described on the <a href="https://tools.alinkgram.com/compress-video-to-size/">Compress Video to Target Size page</a>. Other tools are listed on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+<p>Disclosure: I'm the developer, Chao Zhang.</p>
+</article>
+<footer>
+<p>Disclosure: I'm the developer, Chao Zhang.</p>
+</footer>
+</body>
+</html>
