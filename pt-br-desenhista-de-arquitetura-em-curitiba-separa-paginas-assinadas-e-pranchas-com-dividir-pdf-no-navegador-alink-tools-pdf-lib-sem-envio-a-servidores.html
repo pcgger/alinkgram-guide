@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Como um desenhista de arquitetura em Curitiba separa folhas assinadas e pranchas com Dividir PDF no navegador usando ALink Tools</title>
+<meta name="description" content="Fluxo prático em Curitiba com a ferramenta Dividir PDF do ALink Tools: extrair intervalos de páginas, separar páginas duplas digitalizadas e dividir por marcadores localmente via pdf-lib sem enviar arquivos a servidores.">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="index.html">← ALinkgram guide</a></nav>
+<article>
+<h1>Como um desenhista de arquitetura em Curitiba separa folhas assinadas e pranchas com Dividir PDF no navegador usando ALink Tools</h1>
+
+<p><em>Divulgação: sou o desenvolvedor, Chao Zhang.</em></p>
+<p>Quem trabalha com desenho arquitetônico e regularização de obras em Curitiba costuma lidar diariamente com cadernos de PDF de trinta ou quarenta páginas que misturam memorial descritivo, plantas técnicas, ART e folhas de assinatura. Quando a prefeitura ou um cliente pede apenas duas folhas assinadas — ou quando um conjunto de faturas precisa ser entregue com cada página em seu próprio arquivo —, enviar o documento inteiro para um servidor externo expõe dados de proprietários, endereços e detalhamentos de projeto que não deveriam sair da máquina.</p>
+<p>Para resolver essa rotina diretamente no navegador, a ferramenta <a href="https://tools.alinkgram.com/pt-br/split-pdf/">Dividir PDF no ALink Tools</a> lê o arquivo na memória usando <code>pdf-lib</code>, copia apenas os objetos das páginas escolhidas para novos documentos PDF e entrega o resultado sem envio a servidores de terceiros. Como não há rasterização forçada das páginas, a seleção de texto e as linhas vetoriais das plantas continuam intactas.</p>
+<h2>Modos de divisão para diferentes entregas de projeto</h2>
+<p>No dia a dia de um escritório pequeno, nem toda separação segue o mesmo padrão. A página reúne vários modos no mesmo fluxo:</p>
+<ul>
+<li><strong>Extrair intervalo de páginas em um único PDF:</strong> basta indicar números e intervalos separados por vírgula (por exemplo, <code>1-3, 5, 8-10</code>) para montar um caderno enxuto só com as folhas necessárias.</li>
+<li><strong>Dividir cada página em ZIP:</strong> gera um arquivo compactado com cada folha separada, útil quando um portal exige envio individual por prancha.</li>
+<li><strong>Somente páginas ímpares ou somente pares:</strong> facilita separar frente e verso quando uma digitalização manual saiu intercalada.</li>
+<li><strong>Dividir por tamanho de arquivo (KiB):</strong> define um limite máximo em KiB por parte quando sistemas de protocolo impõem teto rígido por anexo.</li>
+<li><strong>Dividir por marcadores ou por texto:</strong> permite quebrar um caderno extenso seguindo os marcadores de nível superior (nível 1) ou todos os níveis (nível 0), ou ainda usando âncoras de texto, uma por linha.</li>
+<li><strong>Separar páginas duplas digitalizadas:</strong> divide digitalizações em página dupla com escolha de direção (da esquerda para a direita ou de cima para baixo) e opção de ordem inversa.</li>
+</ul>
+<h2>Uso direto em três passos e o que observar</h2>
+<p>O processo é direto: soltar o arquivo <code>.pdf</code> na área de trabalho (ou clicar para escolher), selecionar o modo desejado e clicar em <em>Dividir / extrair PDF</em> para baixar o novo PDF ou o pacote ZIP na hora. Como tudo roda na memória do navegador, arquivos muito grandes dependem da memória disponível no computador ou tablet em uso; testar em lotes menores ajuda quando o caderno contém imagens de alta resolução.</p>
+<p>Além da divisão de PDFs, o portal <a href="https://tools.alinkgram.com/pt-br/">ALink Tools em português do Brasil</a> reúne utilitários de navegador para juntar e comprimir PDF, converter imagens, tratar mídia e trabalhar com texto, todos acessíveis sem instalação de programas extras.</p>
+
+</article>
+<footer><p><a href="index.html">ALinkgram guide</a> · 2026-12-22</p></footer>
+</body>
+</html>

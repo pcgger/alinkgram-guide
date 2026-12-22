@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comment un atelier de lutherie à Mirecourt sépare dossiers clients et environnement d’essai dans deux ROM sur iPad avec ALink Space 1.0.12</title>
+<meta name="description" content="Retour pratique à Mirecourt : utiliser ALink Space 1.0.12 sur iPhone et iPad pour faire tourner deux copies indépendantes d’une même app iOS en exécution native, avec fenêtres iPadOS, proxy, instantanés et exportation.">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="index.html">← ALinkgram guide</a></nav>
+<article>
+<h1>Comment un atelier de lutherie à Mirecourt sépare dossiers clients et environnement d’essai dans deux ROM sur iPad avec ALink Space 1.0.12</h1>
+
+<p><em>Divulgation : je suis le développeur, Chao Zhang.</em></p>
+<p>Dans un atelier de lutherie à Mirecourt, un même iPad sert aussi bien à consigner les mesures de violons confiés par des musiciens qu’à tester de nouveaux formulaires ou préparer des présentations pour des salons à l’étranger. Lorsque deux comptes doivent utiliser la même application iOS sur un seul appareil, basculer sans cesse d’une session à l’autre finit par mélanger les fichiers locaux, les réglages régionaux et les notifications.</p>
+<p><a href="https://alinkgram.com/fr/space/">ALink Space 1.0.12</a> (compatible iPhone et iPad sous iOS 15 ou version ultérieure) répond à ce besoin en créant plusieurs ROM distinctes sur un même appareil. Chaque ROM se comporte comme un appareil séparé, doté de son propre écran d’accueil, de ses applications et de ses données. Il ne s’agit pas d’une machine virtuelle : les applications s’exécutent de manière native directement sur l’iPhone ou l’iPad.</p>
+<h2>Une même application dans deux ROM, sans mélange de données</h2>
+<p>L’atelier configure une première ROM pour le suivi courant des instruments en français, et une seconde ROM pour les démonstrations et essais. La même application iOS — importée au format <code>.ipa</code> depuis l’app Fichiers ou installée depuis une adresse URL — peut être installée dans les deux ROM, chaque copie conservant ses propres données.</p>
+<p>Pour chaque ROM, on peut définir séparément le nom et le modèle d’appareil affiché, la langue et la région, le fuseau horaire ainsi que la date et l’heure, une localisation virtuelle choisie sur la carte, un proxy réseau HTTP ou SOCKS5, ou encore réinitialiser les identifiants de l’appareil. Sous iPadOS, les applications d’une ROM s’ouvrent dans des fenêtres déplaçables, redimensionnables, réduites ou agrandies avec redessin dynamique, accompagnées d’un Dock, de dossiers, d’une Bibliothèque d’apps, d’un Centre de contrôle, de notifications propres et d’une app Fichiers reprenant la barre latérale du système. On peut même importer un pack d’icônes en <code>.zip</code> pour distinguer visuellement l’atelier de production de l’espace d’essai.</p>
+<h2>Instantanés avant manipulation et exportation complète</h2>
+<p>Avant d’essayer une nouvelle mise en page de fiches ou d’importer un lot de documents, le luthier crée un instantané de la ROM afin de revenir à l’état précédent en cas d’erreur. Pour archiver l’environnement complet ou le transférer sur un second iPad, une ROM entière peut être exportée dans un fichier.</p>
+<h2>Méthodes de signature, confidentialité et limites connues</h2>
+<p>ALink Space propose trois options de signature : l’auto-signature avec un Apple ID personnel, un certificat de développeur ou TrollStore. Une fois la méthode choisie, la signature des applications s’effectue directement dans l’app. Le fichier d’installation <code>.ipa</code> de la version 1.0.12 (ou l’installation TrollStore en un geste sur les appareils compatibles) se trouve sur <a href="https://alinkgram.com/fr/space/">la page officielle d’ALink Space</a>.</p>
+<p>Les limites doivent être prises en compte avant d’adopter l’outil : toutes les applications iOS ne fonctionnent pas correctement dans une ROM, les applications chiffrées téléchargées depuis l’App Store ne peuvent pas être exécutées, et la durée de validité ainsi que les autres restrictions dépendent des règles de votre méthode de signature. Côté confidentialité, vos ROM, vos applications, vos données, vos instantanés et vos certificats restent sur votre appareil et aucune statistique d’utilisation n’est collectée ; l’app ne se connecte que pour vérifier la licence liée à l’appareil en transmettant une clé publique générée localement, le code de licence et la version.</p>
+
+</article>
+<footer><p><a href="index.html">ALinkgram guide</a> · 2026-12-22</p></footer>
+</body>
+</html>
