@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un régisseur de théâtre associatif à Arles convertit les MP3 des ambiances sonores en WAV : lots, fréquence d’échantillonnage, mono et limites du convertisseur MP3 vers WAV d’ALink Tools</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/fr-un-regisseur-de-theatre-associatif-a-arles-convertit-les-mp3-des-ambiances-sonores-en-wav-frequence-echantillonnage-mono-limites-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram guide</a></nav>
+<article>
+<h1>Un régisseur de théâtre associatif à Arles convertit les MP3 des ambiances sonores en WAV : lots, fréquence d’échantillonnage, mono et limites du convertisseur MP3 vers WAV d’ALink Tools</h1>
+<p><em>2026-12-21 · ALink Tools · Français</em></p>
+<p>À Arles, le régisseur d’un petit théâtre associatif prépare les bandes sonores des spectacles : ambiances de rue, bruitages de portes, extraits enregistrés pendant les répétitions. Une partie de ces sons arrive sous forme de fichiers MP3, envoyés par les compagnies ou récupérés dans les archives de l’association. Le logiciel de montage audio utilisé en régie, ainsi que l’échantillonneur qui déclenche les bruitages pendant le spectacle, demandent des fichiers WAV. Il lui faut donc convertir plusieurs MP3 avant chaque répétition, sans installer de logiciel supplémentaire sur l’ordinateur prêté par la salle. Il utilise le convertisseur <a href="https://tools.alinkgram.com/fr/mp3-to-wav/">MP3 vers WAV d’ALink Tools</a>, qui fonctionne dans le navigateur.</p>
+<h2>Convertir plusieurs fichiers à la fois</h2>
+<p>L’outil accepte un lot de fichiers MP3. On les dépose dans la zone prévue ou on clique pour les parcourir. Chaque fichier est traité, puis les résultats s’affichent dans la seconde partie de la page. On peut écouter les fichiers WAV obtenus, les télécharger un par un ou tout télécharger dans une archive ZIP. Pour un spectacle, le régisseur dépose ensemble les ambiances et les bruitages d’un même acte, puis récupère l’archive pour la copier sur l’ordinateur de régie.</p>
+<h2>Fréquence d’échantillonnage et canaux</h2>
+<p>La fréquence d’échantillonnage peut rester celle du fichier d’origine, ou être réglée sur 48 kHz, 44,1 kHz, 32 kHz, 22,05 kHz, 16 kHz ou 8 kHz. Les canaux peuvent aussi rester ceux de l’original, ou passer en stéréo ou en mono. Le régisseur garde la fréquence d’origine pour les ambiances destinées au montage. Pour un message diffusé par un système qui attend un fichier mono, il choisit le mono et une fréquence plus basse.</p>
+<p>La page précise que les standards téléphoniques et certains matériels exigent du WAV mono à 8 ou 16 kHz, et que ces réglages conviennent aux serveurs vocaux interactifs et aux passerelles. Le WAV stocke des échantillons PCM bruts que les programmes audio ouvrent sans décodeur. Le MP3 est décodé dans le navigateur et écrit en WAV PCM 16 bits.</p>
+<h2>Limites à connaître</h2>
+<p>Les fichiers WAV pèsent environ dix fois plus que le MP3, soit environ 10 Mo par minute d’audio stéréo à 44,1 kHz. Il faut donc prévoir de la place sur le disque de régie quand un spectacle compte beaucoup d’ambiances longues.</p>
+<p>Convertir un MP3 en WAV n’améliore pas la qualité. La conversion retire seulement l’enveloppe de compression ; les artefacts déjà présents dans le MP3 restent audibles. C’est utile lorsqu’un logiciel exige du WAV, pas pour améliorer le son. Si une compagnie n’a gardé qu’un MP3 très compressé, le fichier WAV obtenu aura les mêmes défauts.</p>
+<p>La sortie est uniquement en PCM 16 bits ; les formats 24 bits et 32 bits flottants ne sont pas proposés. Chaque fichier est traité en mémoire. Les fichiers de plus d’environ 1 Go ou de plusieurs heures peuvent saturer la mémoire d’un téléphone ; sur un téléphone, mieux vaut convertir les enregistrements les plus longs un par un.</p>
+<h2>Les fichiers restent sur l’appareil</h2>
+<p>L’audio est décodé et encodé directement dans l’onglet du navigateur. Rien n’est envoyé à un serveur : les enregistrements restent sur l’appareil. C’est utile pour des bandes sonores encore en préparation, qui ne doivent pas circuler avant la première.</p>
+<p>Après la conversion, d’autres outils de la même rubrique peuvent servir : <a href="https://tools.alinkgram.com/fr/">ALink Tools</a> propose par exemple de découper l’audio ou de fusionner plusieurs fichiers. Le régisseur vérifie d’abord chaque WAV dans le logiciel de montage, puis place les bruitages dans l’ordre des tops du spectacle.</p>
+<p>Les formats, réglages et limites sont décrits sur la page <a href="https://tools.alinkgram.com/fr/mp3-to-wav/">MP3 vers WAV</a>, et la liste complète se trouve sur la <a href="https://tools.alinkgram.com/fr/">page d’accueil française d’ALink Tools</a>.</p>
+<p>Divulgation : je suis le développeur, Chao Zhang.</p>
+</article>
+<footer>
+<p>Divulgation : je suis le développeur, Chao Zhang.</p>
+</footer>
+</body>
+</html>
