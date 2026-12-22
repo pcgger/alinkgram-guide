@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Come un tecnico Linux embedded a Bologna ispeziona archivi CPIO (newc, CRC, odc) direttamente nel browser e li scarica in ZIP con ALink Tools</title>
+<meta name="description" content="Guida pratica all'Estrattore CPIO di ALink Tools: estrazione locale nel browser di file e cartelle da archivi CPIO newc, CRC e odc con esportazione ZIP, senza caricamento su server e con limiti chiari.">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="index.html">← ALinkgram guide</a></nav>
+<article>
+<h1>Come un tecnico Linux embedded a Bologna ispeziona archivi CPIO (newc, CRC, odc) direttamente nel browser e li scarica in ZIP con ALink Tools</h1>
+<p><em>Nota di trasparenza: sono lo sviluppatore, Chao Zhang.</em></p>
+<p>Chi lavora su schede Linux embedded, immagini di avvio <code>initramfs</code> o pacchetti di aggiornamento firmware in un laboratorio tecnico a Bologna si imbatte spesso in file archiviati in formato CPIO. Quando si è davanti a una postazione condivisa, a un portatile aziendale bloccato o a un tablet e serve verificare rapidamente la struttura delle cartelle o leggere un file di configurazione dentro un archivio CPIO, installare utility da riga di comando o caricare firmware interno su un server esterno non è una buona idea.</p>
+<p>L'<a href="https://tools.alinkgram.com/it/cpio-extractor/">Estrattore CPIO di ALink Tools</a> risolve questo passaggio interamente nel browser: permette di estrarre file regolari e cartelle in locale e scaricare il contenuto risultante come archivio ZIP, senza che i file vengano mai caricati su server esterni e senza dover creare alcun account.</p>
+<h2>Flusso in tre passaggi per controllare un archivio CPIO</h2>
+<p>Il funzionamento è lineare e pensato per verifiche rapide:</p>
+<ol>
+<li><strong>Carica file:</strong> si seleziona l'archivio CPIO dal proprio dispositivo locale.</li>
+<li><strong>Estrai archivio:</strong> il browser analizza la struttura dell'archivio localmente, supportando file regolari e cartelle nei formati CPIO <code>newc</code>, <code>CRC</code> e <code>odc</code>.</li>
+<li><strong>Scarica ZIP:</strong> al termine dell'elaborazione si salva subito il pacchetto ZIP contenente i file estratti, pronto per essere aperto con qualsiasi gestore di archivi di sistema.</li>
+</ol>
+<p>Se durante la verifica ci si accorge di aver selezionato il file sbagliato, sono disponibili i controlli di annullamento e reimpostazione per ripartire subito senza ricaricare la pagina.</p>
+<h2>Limiti tecnici dichiarati e sicurezza locale</h2>
+<p>Per evitare che archivi malformati o troppo pesanti blocchino la scheda del browser, lo strumento applica vincoli precisi che conviene conoscere prima di aprire immagini di grandi dimensioni:</p>
+<ul>
+<li>Fino a <strong>2.000 voci</strong> per archivio.</li>
+<li>Fino a <strong>32 MiB</strong> per singolo file estratto.</li>
+<li>Fino a <strong>64 MiB</strong> di dati estratti complessivi.</li>
+<li>I collegamenti simbolici (symlink) e i file speciali vengono rifiutati, così da mantenere sicura e prevedibile l'estrazione nel browser.</li>
+</ul>
+<p>Poiché l'intera elaborazione avviene nella memoria locale del browser, file di configurazione riservati o script di diagnostica non lasciano il dispositivo durante la lettura.</p>
+<h2>Altri strumenti locali per il lavoro quotidiano</h2>
+<p>Quando dopo aver estratto un archivio CPIO serve anche controllare gli hash SHA-256 dei file estratti, creare un archivio ZIP o formattare un file JSON di configurazione, l'intero catalogo di utility locali è raccolto nella pagina principale di <a href="https://tools.alinkgram.com/it/">ALink Tools</a>, sempre con esecuzione nel browser.</p>
+<p><em>Nota di trasparenza: sono lo sviluppatore, Chao Zhang.</em></p>
+</article>
+<footer><a href="index.html">← ALinkgram guide</a></footer>
+</body>
+</html>
