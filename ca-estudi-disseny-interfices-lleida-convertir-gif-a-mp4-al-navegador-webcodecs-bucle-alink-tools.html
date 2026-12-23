@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Com un estudi de disseny d’interfícies a Lleida converteix captures animades GIF a MP4 al navegador amb WebCodecs</title>
+<meta name="description" content="Cas pràctic d’un estudi de disseny a Lleida que transforma GIF pesants d’interaccions en clips MP4 H.264 locals amb repeticions controlades mitjançant l’eina GIF a MP4 d’ALink Tools.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/ca-estudi-disseny-interfices-lleida-convertir-gif-a-mp4-al-navegador-webcodecs-bucle-alink-tools.html">
+<style>
+body { font: 16px/1.65 system-ui, -apple-system, sans-serif; max-width: 44rem; margin: 2rem auto; padding: 0 1.2rem; color: #1b1b1b; }
+h1 { font-size: 1.55rem; line-height: 1.3; margin-bottom: .5rem; }
+h2 { font-size: 1.15rem; margin-top: 1.8rem; }
+a { overflow-wrap: anywhere; }
+.meta { color: #555; font-size: .9rem; margin-bottom: 1.5rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<article>
+<h1>Com un estudi de disseny d’interfícies a Lleida converteix captures animades GIF a MP4 al navegador amb WebCodecs</h1>
+<p class="meta">2026-12-23</p>
+
+<p>En un petit estudi de disseny d’interfícies a Lleida, cada revisió de prototips genera desenes de microinteraccions gravades en format GIF: menús desplegables, transicions de targetes o animacions de càrrega. El problema arriba quan toca compartir aquests clips en canals de documentació o xarxes socials: el format GIF, nascut als anys vuitanta i limitat a 256 colors, produeix fitxers molt pesants i amb bandes de color visibles en degradats o captures de pantalla fotogràfiques.</p>
+
+<p>Per reduir el pes sense enviar material intern de clients a servidors externs, l’equip utilitza el conversor de <a href="https://tools.alinkgram.com/ca/gif-to-mp4/">GIF a MP4 d’ALink Tools</a>, que forma part del conjunt d’utilitats de navegador disponibles a <a href="https://tools.alinkgram.com/ca/">tools.alinkgram.com</a>. Transparència: soc el desenvolupador, Chao Zhang.</p>
+
+<h2>Conversió local amb WebCodecs i reducció de mida en H.264</h2>
+<p>L’eina decodifica el GIF i codifica un vídeo MP4 en H.264 directament dins del navegador mitjançant l’API WebCodecs, de manera que el fitxer es processa localment al dispositiu sense pujar-lo a cap servidor ni requerir cap compte. En gravacions de pantalla i clips fotogràfics, el mateix contingut en H.264 sol quedar entre 5 i 10 vegades més petit que el GIF original i manté el color complet (en animacions molt simples de dibuix pla el guany de compressió pot ser més moderat). Com que el format GIF no conté mai so, el fitxer MP4 resultant té una única pista de vídeo sense àudio.</p>
+
+<h2>Repetició en bucle per a plataformes amb durada mínima</h2>
+<p>Una diferència pràctica entre GIF i MP4 és el comportament del bucle: un reproductor de vídeo només repeteix el clip si la plataforma o el reproductor ho indiquen explícitament. A més, diverses plataformes —com Instagram— rebutgen vídeos massa curts, per sota d’uns tres segons. Quan una microinteracció dura només un segon i mig, el conversor de <a href="https://tools.alinkgram.com/ca/gif-to-mp4/">GIF a MP4</a> permet repetir l’animació 2, 3 o 5 vegades dins del mateix fitxer MP4 abans de descarregar-lo, de manera que el clip supera el llindar mínim i es pot revisar comodament sense haver de prémer reproduir cada segon.</p>
+
+<h2>Compatibilitat de navegadors i límits</h2>
+<p>El processament depèn de WebCodecs, present a Chrome, Edge i Opera actuals en escriptori i Android, a Safari 16.4 o posterior en Mac i iPhone, i a Firefox 130 o posterior. Si s’obre la pàgina en una versió antiga de Safari o Firefox sense suport de WebCodecs, l’eina mostra un avís clar en lloc d’entregar un fitxer danyat. Per a tasques complementàries com retallar captures o ajustar relacions d’aspecte abans de publicar, l’estudi també accedeix a la resta d’utilitats locals des de <a href="https://tools.alinkgram.com/ca/">la pàgina principal d’ALink Tools</a>.</p>
+
+</article>
+<footer><a href="https://pcgger.github.io/alinkgram-guide/">ALinkgram guide</a></footer>
+</body>
+</html>
