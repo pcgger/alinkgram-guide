@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Come una redazione di guide locali a Bologna usa due account della stessa app iOS in ROM separate su iPad e iPhone con ALink Space 1.0.12</title>
+<meta name="description" content="Caso d'uso pratico di ALink Space 1.0.12 su iPhone e iPad: esecuzione nativa in ROM separate, dati isolati, lingua e fuso orario per ROM, posizione virtuale, proxy, istantanee ed esportazione.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/it-bologna-redazione-viaggi-due-account-stessa-app-ios-due-rom-separate-istantanee-esportazione-proxy-ipad-iphone-alink-space-1-0-12.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="index.html">&larr; ALinkgram guide</a></nav>
+<article>
+<h1>Come una redazione di guide locali a Bologna usa due account della stessa app iOS in ROM separate su iPad e iPhone con ALink Space 1.0.12</h1>
+<p><em>Dichiarazione: sono lo sviluppatore, Chao Zhang.</em></p>
+<p>Una piccola redazione di guide gastronomiche e culturali a Bologna gestisce due profili editoriali separati all'interno della propria app iOS interna non cifrata: uno dedicato alle bozze dei collaboratori locali e l'altro alla verifica dell'edizione per lettori all'estero. Fino a poco tempo fa, ogni controllo su iPad richiedeva di uscire dall'account, cambiare lingua di sistema e ricaricare gli archivi. Con <a href="https://alinkgram.com/it/space/">ALink Space</a> (versione 1.0.12, per iPhone e iPad con iOS 15 o successivo), la redazione mantiene invece due ROM indipendenti sullo stesso dispositivo.</p>
+<h2>ROM separate con esecuzione nativa, non una macchina virtuale</h2>
+<p>ALink Space esegue le app iOS all'interno di ROM, dove ogni ROM si comporta come un dispositivo distinto: ha la propria Schermata Home, le proprie cartelle, la Libreria app, il proprio Centro di Controllo, notifiche dedicate, una propria app File e dati completamente separati. Non si tratta di una macchina virtuale né di hardware emulato: le app girano in modo nativo sull'iPhone o sull'iPad. Installando la stessa app in due ROM diverse, ogni copia conserva sessioni e contenuti indipendenti, senza sovrascrivere i dati dell'altra.</p>
+<h2>Impostazioni dispositivo per singola ROM e finestre su iPad</h2>
+<p>Per verificare come appaiono orari di apertura, formattazione delle date e mappe per i lettori fuori dall'Italia, la redazione sfrutta le impostazioni dedicate della seconda ROM senza toccare le impostazioni reali dell'iPad. Ogni ROM può avere nome e modello del dispositivo personalizzati, lingua e regione proprie, fuso orario, data e ora dedicati, una posizione virtuale scelta sulla mappa e un proxy di rete HTTP o SOCKS5, oltre alla possibilità di reimpostare gli ID del dispositivo della singola ROM.</p>
+<p>Sullo schermo dell'iPad, la ROM funziona come una scrivania: le app si aprono in finestre ridimensionabili e spostabili con Dock integrato e app File interna, così il redattore può confrontare bozze e immagini fianco a fianco. Prima di importare un aggiornamento dell'app editoriale, il team salva un'istantanea della ROM per poter tornare allo stato precedente se qualcosa non funziona, oppure esporta l'intera ROM in un file di backup da archiviare o spostare su un altro iPad. Tutti i dettagli tecnici sono disponibili sulla <a href="https://alinkgram.com/it/space/">pagina ufficiale di ALink Space</a>.</p>
+<h2>Installazione, firma e limiti dichiarati</h2>
+<p>Il pacchetto <code>.ipa</code> di ALink Space si scarica dal sito ufficiale e si installa con TrollStore oppure firmandolo con il proprio certificato sviluppatore o Apple ID personale. All'interno di ALink Space l'utente installa solo pacchetti <code>.ipa</code> non cifrati di cui possiede i diritti d'uso (importandoli dall'app File o tramite URL), poiché ALink Space non fornisce app. È bene conoscere i limiti reali: non tutte le app funzionano correttamente dentro una ROM, le app cifrate scaricate dall'App Store non possono essere eseguite, e le scadenze o restrizioni di firma seguono sempre le regole del metodo di firma scelto. Tutte le ROM e i dati restano sul dispositivo.</p>
+</article>
+<footer>
+<p>Published 2026-12-22 &middot; <a href="index.html">ALinkgram guide</a></p>
+</footer>
+</body>
+</html>

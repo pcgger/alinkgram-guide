@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jak instalator fotowoltaiki z Krakowa uruchamia plik APK narzędzia serwisowego na iPadzie dzięki ALink Apps+ 1.3.2</title>
+<meta name="description" content="Praktyczny przykład użycia ALink Apps+ 1.3.2 na iPadzie i iPhonie: instalacja aplikacji Android z własnego pliku APK, wbudowany terminal Linux oraz sposoby instalacji przez TrollStore lub konto Apple Developer.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/pl-krakow-serwis-fotowoltaiki-instaluje-apk-android-diagnostyki-falownika-na-ipadzie-alink-apps-plus-1-3-2-trollstore-konto-developera-terminal-linux.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="index.html">&larr; ALinkgram guide</a></nav>
+<article>
+<h1>Jak instalator fotowoltaiki z Krakowa uruchamia plik APK narzędzia serwisowego na iPadzie dzięki ALink Apps+ 1.3.2</h1>
+<p><em>Ujawnienie: jestem twórcą tej aplikacji, Chao Zhang.</em></p>
+<p>Technik serwisujący domowe instalacje fotowoltaiczne w okolicach Krakowa zabiera w teren iPada do dokumentacji zdjęciowej i przeglądania schematów elektrycznych. Problem pojawia się przy starszych falownikach, których aplikacja konfiguracyjna producenta jest dostępna wyłącznie jako plik APK na Androida. Aby nie wozić dodatkowego telefonu tylko do odczytu parametrów falownika, serwisant zainstalował potrzebny plik APK bezpośrednio na swoim iPadzie w <a href="https://alinkgram.com/pl/apps/plus/">ALink Apps+</a> (wersja 1.3.2, pakiet ok. 552 MB, wymagany iOS 15 lub nowszy).</p>
+<h2>Własne pliki APK i terminal Linux w jednej aplikacji</h2>
+<p>ALink Apps+ to osobna aplikacja z fioletową ikoną, pobierana bezpośrednio ze strony producenta. Instaluje aplikacje na Androida z posiadanych przez użytkownika plików APK i zawiera wbudowany terminal Linux. Podczas przeglądu na dachu lub w rozdzielni technik otwiera narzędzie serwisowe Androida na pełnym ekranie (z obsługą wcięcia i Dynamic Island oraz półprzezroczystymi paskami), a po zgraniu logów przełącza się na terminal Linux w tej samej aplikacji, aby przejrzeć raporty błędów.</p>
+<p>W codziennej pracy przydają się także pozostałe funkcje: dolny pasek z przyciskami Androida (Wstecz, Ekran główny, Ostatnie aplikacje), gest cofania od krawędzi ekranu, regulowany rozmiar pamięci Androida w ustawieniach, dostęp aplikacji Android do aparatu iPada (przydatny przy skanowaniu tabliczek znamionowych), automatyczny obrót dopasowany do większego ekranu iPada oraz wspólny schowek między iOS a Androidem. Dzięki wspólnemu schowkowi numer seryjny skopiowany z notatki w iOS można od razu wkleić do formularza w aplikacji Android.</p>
+<h2>Sposoby instalacji: TrollStore, konto developera lub osobisty Apple ID</h2>
+<p>Ten sam pakiet <code>.ipa</code> pobrany ze <a href="https://alinkgram.com/pl/apps/plus/">strony ALink Apps+</a> obsługuje trzy ścieżki instalacji — wybór zależy od wersji iOS i posiadanego konta:</p>
+<ul>
+<li><strong>TrollStore:</strong> na urządzeniach obsługujących TrollStore programy i aplikacje są tłumaczone na kod samego urządzenia w trakcie działania, co daje wyraźnie wyższą szybkość, więcej pamięci dla większych aplikacji oraz brak wygasania podpisu. Ograniczeniem jest konieczność posiadania wersji iOS zgodnej z TrollStore.</li>
+<li><strong>Własne konto Apple Developer:</strong> działa na każdym iPhonie i iPadzie z iOS 15 lub nowszym. Przed podpisaniem pakietu trzeba dodać UDID urządzenia do konta developera; podpis zachowuje ważność przez rok. Aby poprawić stabilność pamięci, warto włączyć w identyfikatorze App ID na <code>developer.apple.com</code> opcje <em>Extended Virtual Addressing</em> oraz <em>Increased Memory Limit</em> i wygenerować nowy profil udostępniania. Bez tłumaczenia kodu dostępnego w TrollStore aplikacje działają wolniej.</li>
+<li><strong>Osobisty Apple ID (tryb zgodności):</strong> pozwala zainstalować pakiet narzędziem do sideloadingu, lecz bez obu powyższych opcji pamięci; aplikacje Android uruchamiają się w trybie zgodności (wolniej, z mniejszą ilością pamięci), a podpis wymaga odnawiania co 7 dni.</li>
+</ul>
+<h2>Dane na urządzeniu i realne ograniczenia</h2>
+<p>Programy, pliki i dane aplikacji pozostają lokalnie na iPhonie lub iPadzie, a statystyki użycia i raporty awarii można wyłączyć w ustawieniach. Platforma Android wymaga licencji aktywowanej wewnątrz aplikacji bez zakładania konta. Warto uczciwie pamiętać o ograniczeniach: sam pakiet zajmuje ok. 552 MB, a na urządzeniach bez TrollStore wymagające aplikacje Android będą działać zauważalnie wolniej.</p>
+</article>
+<footer>
+<p>Published 2026-12-22 &middot; <a href="index.html">ALinkgram guide</a></p>
+</footer>
+</body>
+</html>
