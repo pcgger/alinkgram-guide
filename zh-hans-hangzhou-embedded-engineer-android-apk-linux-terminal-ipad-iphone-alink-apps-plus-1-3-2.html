@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>杭州嵌入式工程师如何在 iPad 和 iPhone 上用 ALink Apps+ 1.3.2 运行蓝牙调试 APK 与 Linux 终端</title>
+<meta name="description" content="介绍在 iPhone 与 iPad 上通过 ALink Apps+ 1.3.2 安装自有安卓 APK 并使用内置 Linux 终端的实际流程，说明 TrollStore、自有开发者帐号签名与个人 Apple ID 兼容方式的差异与限制。">
+<style>
+:root { color-scheme: light dark; }
+body { font: 16px/1.65 system-ui, -apple-system, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="index.html">← ALinkgram guide</a></nav>
+<article>
+<h1>杭州嵌入式工程师如何在 iPad 和 iPhone 上用 ALink Apps+ 1.3.2 运行蓝牙调试 APK 与 Linux 终端</h1>
+<p><em>声明：我是开发者 Chao Zhang。</em></p>
+
+<p>在杭州从事物联网硬件研发的一名嵌入式工程师，平时出门调试设备常带一台 iPad 和一部 iPhone。实际到客户现场排查串口日志和蓝牙固件时，常会遇到一个小麻烦：合作芯片厂提供的蓝牙测试工具只有安卓 APK 安装包，而解析十六进制报文和跑脚本又习惯用 Linux 命令行。为了减少随身携带额外备用机的负担，他在运行 iOS 15 及更高版本的 iPad 与 iPhone 上，通过官网页面安装了 <a href="https://alinkgram.com/zh/apps/plus/">ALink Apps+ 1.3.2</a>。</p>
+
+<h2>同一款 App 内运行自有安卓 APK 与 Linux 终端</h2>
+<p>ALink Apps+ 是独立分发的紫色图标版本（1.3.2 版本约 552 MB），直接从官网页面发布而不经过 App Store。它可以在 iPhone 和 iPad 上用你手头已有的 APK 文件安装安卓应用，同时附带可用的 Linux 终端。在现场调试时，安卓工具以全屏方式铺满画面，自动避开刘海或灵动岛，底部提供返回、主页与多任务三键，并支持从屏幕左右边缘向内滑动返回；在 iPad 上能够适配大屏并随横竖屏自动旋转。扫描电路板上的条码或二维码时，安卓应用可以直接调用 iPhone 和 iPad 的摄像头。若固件镜像或测试数据较大，还可在设置里自定义安卓存储空间容量。工程师自己的程序、文件和应用数据均保留在本地设备上；使用统计和崩溃报告可以在设置里随时关闭。</p>
+
+<h2>安装方式与权限配置说明</h2>
+<p>根据设备当前的系统版本和签名条件，从 <a href="https://alinkgram.com/zh/apps/plus/">ALink Apps+ 官网</a>下载安装包后，可以通过以下方式安装：</p>
+<ul>
+<li><strong>TrollStore 安装</strong>：如果设备的 iOS 版本支持 TrollStore，在“文件”App 里用 TrollStore 打开安装包即可安装。在允许运行时生成代码的设备上，程序和应用会先翻译成设备原生代码再执行，运行速度明显更快、可用内存更充裕，且无需签名或定期重装。</li>
+<li><strong>自有 Apple 开发者帐号签名</strong>：对于无法使用 TrollStore 的 iOS 15 及以上设备，将设备 UDID 加入你自己的 Apple 开发者帐号列表后进行签名安装，安卓应用与 Linux 终端都可正常使用，签名有效期为一年。建议在 developer.apple.com 的 Identifiers 页面中，为签名所用 App ID 勾选 <em>Extended Virtual Addressing</em>（扩展虚拟寻址）和 <em>Increased Memory Limit</em>（提高内存上限）两项权限并重新生成描述文件。缺少这两项权限时仍可运行，但会回退到兼容方式，速度较慢且可用内存减少。由于没有 TrollStore 的代码翻译加速，开发者签名版的整体运行速度会低于 TrollStore。</li>
+<li><strong>个人 Apple ID 兼容方式</strong>：借助侧载工具使用个人 Apple ID 也能签名安装，但无法开启上述两项内存权限，安卓应用会以兼容方式运行，速度更慢、可用内存更少，大型应用可能不够稳定，且签名 7 天后过期需要定期重新签名。</li>
+</ul>
+
+<h2>授权与使用边界</h2>
+<p>Linux 终端开箱即可使用；安卓平台部分需要在 App 内领取或通过激活码完成本机授权，激活过程仅连接授权服务器校验设备密钥与签名，无需注册额外帐号。虽然 1.1.4 及后续版本已增强对部分加固或修改过 APK 的兼容能力，但受限于系统环境与应用自身机制，并不能保证所有安卓应用都能无差别运行，建议提前用自己的 APK 在测试机上验证后再带去现场。</p>
+
+<p><em>开发者声明：Chao Zhang。</em></p>
+</article>
+<footer><a href="index.html">ALinkgram guide</a> · 2026-12-23</footer>
+</body>
+</html>

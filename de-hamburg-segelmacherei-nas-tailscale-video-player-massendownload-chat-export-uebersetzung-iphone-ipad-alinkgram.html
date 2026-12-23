@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wie eine Hamburger Segelmacherei Inspektionsvideos aus Telegram auf iPhone und iPad per NAS mit Tailscale und Chat-Export archiviert</title>
+<meta name="description" content="Praxisbericht aus einer Werkstatt in Hamburg: Telegram-Videos über WebDAV/SMB und integriertes Tailscale auf das eigene NAS sichern, direkt streamen und Chats auf iPhone und iPad übersetzen.">
+<style>
+:root { color-scheme: light dark; }
+body { font: 16px/1.65 system-ui, -apple-system, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="index.html">← ALinkgram guide</a></nav>
+<article>
+<h1>Wie eine Hamburger Segelmacherei Inspektionsvideos aus Telegram auf iPhone und iPad per NAS mit Tailscale und Chat-Export archiviert</h1>
+<p><em>Hinweis: ALinkgram ist ein inoffizieller Drittanbieter-Client für Telegram und steht in keiner Verbindung zu Telegram. Offenlegung: Ich bin der Entwickler, Chao Zhang.</em></p>
+
+<p>In einer kleinen Segelmacherei und Taklerei in Hamburg laufen viele Schadensmeldungen von Bootseignern über Telegram ein: kurze Inspektionsvideos von gerissenen Nähten, Fotos von Beschlägen und Sprachnachrichten direkt vom Steg. Bisher lagen diese Aufnahmen verstreut in einzelnen Chats, während der Speicher auf dem Werkstatt-iPad und den iPhones der Monteure schnell knapp wurde. Mit <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">ALinkgram im App Store</a> hat der Betrieb einen geordneten Ablauf für iPhone und iPad eingerichtet.</p>
+
+<h2>NAS-Archivierung über WebDAV/SMB und integriertes Tailscale</h2>
+<p>Über die NAS-Anbindung in ALinkgram lassen sich Server per WebDAV oder SMB einbinden, einschließlich selbstsignierter Zertifikate im eigenen Netzwerk. Einzelne Nachrichten oder vollständige Chats können mit einem Tippen gesichert werden; alternativ lässt sich das NAS als Standardspeicher festlegen, sodass Dateien sauber nach Chat und Monat abgelegt werden. Für ausgewählte Projektchats werden neue Fotos, Videos und Dokumente automatisch übertragen. Wenn ein Mitarbeiter unterwegs in einem anderen Hafen arbeitet, stellt das integrierte Tailscale (Pro-Funktion) ohne zusätzliche App eine Verbindung zum Werkstatt-NAS her. Wer mehrere NAS-Ziele für Werkstatt und Büro trennt, nutzt dafür die Mehrfach-NAS-Option (Pro). Gespeicherte Videos streamen direkt vom NAS und beginnen noch während des Ladens mit der Wiedergabe. Die Einzelheiten dazu stehen in der <a href="https://alinkgram.com/de/#features">Funktionsübersicht von ALinkgram</a>.</p>
+
+<h2>Massendownload, Chat-Export und zweistufige Speicherordner</h2>
+<p>Nach Abschluss eines Auftrags müssen alle freigegebenen Fotos, Maßskizzen und Absprachen in die Projektakte wandern. Statt jede Datei einzeln anzutippen, sammelt der Massendownload alle Medien und Anhänge eines Auftragschats in einem Durchgang. Der Chat-Export erzeugt daraus ein eigenständiges Archiv, das sich unabhängig von Telegram ablegen lässt. Wiederkehrende Tabellen für Tuchgewichte, Lieferantenkontakte und Pflegehinweise ordnet das Team in zweistufigen Ordnern unter „Gespeichert“ (Kategorie und Unterkategorie), die ohne zusätzlichen Server über die eigene Telegram-Cloud synchron bleiben. Im eigenen „Gespeichert“-Tab lassen sich Fotos und Videos ordnerweise im Vollbild durchsehen oder nach Anhangstyp exportieren.</p>
+
+<h2>Automatische Übersetzung und Videoplayer für unterwegs</h2>
+<p>Da in der Saison regelmäßig Eigner aus Skandinavien, den Niederlanden oder Großbritannien anfragen, hilft die automatische Chat-Übersetzung beim schnellen Einordnen fremdsprachiger Schadensbeschreibungen; ausgehende Antworten können direkt vor dem Versand übersetzt werden. Der integrierte Videoplayer erleichtert die genaue Prüfung von Detailaufnahmen auf iPhone und iPad. Weitere Alltagswerkzeuge wie OCR-Texterkennung auf dem Gerät und Sprach-zu-Text sind unter <a href="https://alinkgram.com/de/#more">Weitere Funktionen</a> dokumentiert.</p>
+
+<h2>Überblick zu Pro-Funktionen und Austausch</h2>
+<p>ALinkgram läuft auf iPhone und iPad. Bestimmte erweiterte Funktionen gehören zum Pro-Umfang: Kurzvideo-Modus, unbegrenzte KI-Nutzung, automatische Werbeerkennung, Stichwort-Benachrichtigungen, mehrere NAS-Ziele sowie das integrierte Tailscale. Fragen zur Einrichtung oder Rückmeldungen aus dem Alltag lassen sich in der <a href="https://t.me/ALinkgram_chat">ALinkgram-Community auf Telegram</a> besprechen.</p>
+
+<p><em>Wichtiger Hinweis: ALinkgram ist ein inoffizieller Drittanbieter-Telegram-Client und nicht mit Telegram verbunden. Offenlegung: Entwickler Chao Zhang.</em></p>
+</article>
+<footer><a href="index.html">ALinkgram guide</a> · 2026-12-23</footer>
+</body>
+</html>
