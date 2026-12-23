@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zwei Konten derselben iOS-App auf einem iPad testen: Praxisbericht aus Freiburg mit ALink Space 1.0.12</title>
+<meta name="description" content="Wie eine Mobile-QA-Testerin in Freiburg mit ALink Space 1.0.12 auf iPhone und iPad dieselbe iOS-App nativ in zwei getrennten ROMs mit eigener Sprache, Zeitzone, Proxy und Schnappschüssen prüft.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/de-freiburg-mobile-qa-zwei-konten-getrennte-roms-native-ausfuehrung-proxy-schnappschuesse-ipad-iphone-alink-space-1-0-12.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">← ALinkgram guide</a></nav>
+<article>
+<h1>Zwei Konten derselben iOS-App auf einem iPad testen: Praxisbericht aus Freiburg mit ALink Space 1.0.12</h1>
+<p><em>Hinweis zur Offenlegung: Ich bin der Entwickler, Chao Zhang.</em></p>
+
+<p>Im Alltag einer Mobile-QA-Testerin in Freiburg taucht regelmäßig dasselbe Problem auf: Eine iOS-App soll gleichzeitig mit zwei unterschiedlichen Testkonten geprüft werden – einmal für den deutschsprachigen Standardablauf und einmal für eine andere Region mit abweichender Zeitzone, anderer Sprache und einem eigenen Test-Proxy. Wer dafür auf einem einzigen Gerät ständig zwischen Konten wechselt oder die Systemeinstellungen ändert, verliert Zeit und riskiert vermischte Caches.</p>
+
+<p>Mit <a href="https://alinkgram.com/de/space/">ALink Space (Version 1.0.12)</a> lässt sich diese Trennung direkt auf einem iPhone oder iPad ab iOS 15 umsetzen. Die App organisiert iOS-Apps in sogenannten ROMs: Jedes ROM verhält sich wie ein eigenständiges Gerät mit eigenem Home-Bildschirm, eigenen Apps und vollständig getrennten Daten.</p>
+
+<h2>Native Ausführung statt virtueller Maschine</h2>
+
+<p>Ein wichtiger technischer Punkt vorweg: ALink Space ist keine virtuelle Maschine und emuliert keine Hardware. Die Apps innerhalb eines ROMs laufen nativ direkt auf dem vorhandenen iPhone oder iPad. Für den Freiburger QA-Ablauf sieht ein typischer Testlauf so aus:</p>
+
+<ol>
+  <li>Es werden zwei separate ROMs angelegt, etwa „QA-DE-Konto-A“ und „QA-Region-B“.</li>
+  <li>Dieselbe selbst gebaute oder berechtigt bereitgestellte <code>.ipa</code>-Datei wird in beiden ROMs installiert. Jede Kopie speichert ihre Anmeldedaten und lokalen Dateien strikt getrennt.</li>
+  <li>In den jeweiligen ROM-Einstellungen lassen sich Gerätename und Gerätemodell, Sprache und Region, Zeitzone sowie Datum und Uhrzeit unabhängig vom Host-Gerät festlegen. Zusätzlich stehen pro ROM ein virtueller Standort auf der Karte, ein HTTP- oder SOCKS5-Netzwerkproxy sowie das Zurücksetzen der Gerätekennungen zur Verfügung.</li>
+</ol>
+
+<h2>Schnappschüsse, Export und Fenster-Desktop auf dem iPad</h2>
+
+<p>Vor einem Regressionstest erstellt die Testerin einen Schnappschuss des sauber eingerichteten ROMs. Nach dem Durchlauf genügt ein Schritt, um exakt zu diesem Zustand zurückzukehren, ohne Testdaten erneut von Hand anzulegen. Ganze ROMs lassen sich zudem als Datei exportieren, um sie zu sichern oder auf ein anderes Gerät zu übertragen. Auf dem iPad öffnet ALink Space die Apps eines ROMs in frei verschieb- und skalierbaren Fenstern samt Dock, Rückgängig/Wiederholen beim Anordnen der Symbole und einer integrierten Dateien-App.</p>
+
+<h2>Installation und ehrliche Grenzen</h2>
+
+<p>ALink Space wird nicht über den App Store, sondern als <code>.ipa</code> direkt über die offizielle Website bereitgestellt. Die Installation und Signierung erfolgt wahlweise über TrollStore oder durch eigenes Signieren der <code>.ipa</code>-Datei mit einem Apple-Developer-Zertifikat beziehungsweise der eigenen Apple ID.</p>
+
+<p>Zwei Rahmenbedingungen sollten dabei klar sein: Erstens liefert ALink Space selbst keinerlei Apps mit; installiert werden dürfen ausschließlich <code>.ipa</code>-Pakete, zu deren Nutzung man berechtigt ist (zum Beispiel eigene Builds, zulässige Open-Source-Pakete oder vom Rechteinhaber freigegebene Dateien). Zweitens lässt sich aufgrund von iOS-Einschränkungen und individuellen App-Mechanismen nicht garantieren, dass jede einzelne App fehlerfrei läuft oder keine Daten verloren gehen – wichtige Stände sollten daher regelmäßig per Schnappschuss oder ROM-Export gesichert werden. Alle technischen Details und der Download finden sich unter <a href="https://alinkgram.com/de/space/">alinkgram.com/de/space/</a>.</p>
+</article>
+<footer>
+<p>Published 2026-12-22</p>
+</footer>
+</body>
+</html>
