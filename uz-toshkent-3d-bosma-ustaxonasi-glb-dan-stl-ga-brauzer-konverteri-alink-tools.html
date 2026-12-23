@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Toshkentdagi 3D bosma ustaxonasi Sketchfab GLB modellarini brauzerning oʻzida STL formatiga qanday oʻgiradi (ALink Tools)</title>
+  <meta name="description" content="Toshkentdagi 3D chop etish ustaxonasi tajribasi: ALink Tools orqali GLB va joylashtirilgan maʼlumotli glTF fayllarini brauzerda STL ga aylantirish, Y-up dan Z-up ga oʻgirish va 3D koʻrinishni tekshirish.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/uz-toshkent-3d-bosma-ustaxonasi-glb-dan-stl-ga-brauzer-konverteri-alink-tools.html">
+  <style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 46rem; margin: 2rem auto; padding: 0 1.25rem; }
+    nav { font-size: 0.9rem; margin-bottom: 1.5rem; }
+    h1 { font-size: 1.65rem; line-height: 1.3; }
+    h2 { font-size: 1.2rem; margin-top: 1.8rem; }
+    p, li { margin: 0.75rem 0; }
+    a { color: #0969da; overflow-wrap: anywhere; }
+    .meta { color: #57606a; font-size: 0.9rem; margin-bottom: 1.5rem; }
+    .note { background: #f6f8fa; border-left: 3px solid #0969da; padding: 0.85rem 1rem; margin: 1.25rem 0; color: #24292f; }
+    footer { margin-top: 2.5rem; font-size: 0.9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+  </style>
+</head>
+<body>
+  <nav><a href="index.html">← ALinkgram guide</a></nav>
+  <article>
+    <h1>Toshkentdagi 3D bosma ustaxonasi Sketchfab GLB modellarini brauzerning oʻzida STL formatiga qanday oʻgiradi (ALink Tools)</h1>
+    <p class="meta">Published 2026-12-23 · Language: uz</p>
+    <div class="note">
+      <strong>Oshkoralik:</strong> men ushbu vosita dasturchisiman, Chao Zhang.
+    </div>
+    <p>Toshkentda kichik prototiplar va meʼmoriy maketlar tayyorlaydigan 3D bosma ustaxonasi buyurtmachilardan tez-tez veb-kataloglar, oʻyin resurslari yoki 3D skanerlardan olingan <code>.glb</code> va <code>.gltf</code> fayllarini oladi. Biroq ustaxonadagi slayser dasturlari chop etish uchun toʻgʻridan-toʻgʻri STL toʻrini talab qiladi. Har bir kichik model uchun ogʻir 3D muharrirni ishga tushirish oʻrniga, ustaxona <a href="https://tools.alinkgram.com/uz/glb-to-stl/">ALink Tools GLB dan STL ga konverteri</a>dan foydalanadi.</p>
+    <h2>Brauzerning oʻzida ishlash va 3D koʻrinishda tekshirish</h2>
+    <p>Konverter toʻliq foydalanuvchi brauzerida ishlaydi: fayllar hech qachon tashqi serverga yuklanmaydi, bu esa buyurtmachilarning mualliflik maketlari uchun qulay. Ustaxona xodimi ikkilik <code>.glb</code> yoki joylashtirilgan buferli <code>.gltf</code> faylini sahifaga tashlaydi va darhol interaktiv 3D koʻrinishda modelni aylantirib, yaqinlashtirib yoki wireframe rejimida tekshiradi. Sahifada choʻqqilar, uchburchaklar, meshlar soni hamda chegaraviy quti (bounding box) koʻrsatiladi.</p>
+    <p>glTF formati odatda Y-up oʻqidan foydalanadi, 3D chop etish va CAD slayserlari esa Z-up oʻqini kutadi. Konverterda Y-up dan Z-up ga oʻgirish opsiyasini yoqilgan qoldirish orqali model slayser stolida yonboshlab qolmasdan tik holatda chiqadi. Yuklab olishdan oldin kichikroq hajmdagi ikkilik (Binary) STL yoki matn koʻrinishidagi ASCII STL kodlashini tanlash mumkin.</p>
+    <h2>Amaliy cheklovlar va slayserga tayyorlash boʻyicha eslatmalar</h2>
+    <p>Ustaxona ish jarayonida bir nechta texnik cheklovlarni oldindan hisobga oladi:</p>
+    <ul>
+      <li><strong>Faqat uchburchaklar saqlanadi:</strong> STL formati ranglar, materiallar, teksturalar, UV xaritalar yoki animatsiyalarni saqlamaydi; GLB ichidagi barcha toʻrlar tugun transformatsiyalari saqlangan holda bitta STL fayliga birlashtiriladi.</li>
+      <li><strong>Oʻlchov birligi:</strong> glTF fayllari koʻpincha metrda saqlanadi, slayserlar esa millimetrni kutadi. Agar model slayserda juda kichik koʻrinsa, uni 1000 marta kattalashtirish kerak.</li>
+      <li><strong>Toʻr tuzatilmaydi:</strong> konverter teshiklarni, ustma-ust tushgan qismlarni yoki manifold boʻlmagan qirralarni avtomatik tuzatmaydi — ular boricha yoziladi.</li>
+      <li><strong>Qoʻllab-quvvatlanmaydigan fayllar:</strong> Draco yoki Meshopt bilan siqilgan GLB fayllari hamda alohida <code>.bin</code> yoki tekstura fayllariga tayanadigan <code>.gltf</code> fayllar qoʻllab-quvvatlanmaydi.</li>
+    </ul>
+    <p>3D konvertatsiyadan tashqari rasm, PDF va matn bilan ishlash uchun boshqa brauzer utilitalari ham <a href="https://tools.alinkgram.com/uz/">ALink Tools bosh sahifasi</a>da jamlangan.</p>
+    <p><em>Oshkoralik: men dasturchiman, Chao Zhang.</em></p>
+  </article>
+  <footer>
+    <p><a href="index.html">← ALinkgram guide</a></p>
+  </footer>
+</body>
+</html>
