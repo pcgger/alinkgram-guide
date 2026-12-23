@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Como uma gráfica editorial em Curitiba converte arquivos WebP e AVIF de clientes em PNG com transparência direto no navegador</title>
+<meta name="description" content="Uma pequena gráfica em Curitiba usa o conversor de WebP e AVIF para PNG do ALink Tools para preparar logotipos e ilustrações com transparência preservada localmente no navegador.">
+<style>
+body { font: 16px/1.65 system-ui, -apple-system, sans-serif; max-width: 44rem; margin: 2rem auto; padding: 0 1.2rem; color: #1b1b1b; }
+h1 { font-size: 1.55rem; line-height: 1.3; margin-bottom: .5rem; }
+h2 { font-size: 1.15rem; margin-top: 1.8rem; }
+a { overflow-wrap: anywhere; }
+.meta { color: #555; font-size: .9rem; margin-bottom: 1.5rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<article>
+<h1>Como uma gráfica editorial em Curitiba converte arquivos WebP e AVIF de clientes em PNG com transparência direto no navegador</h1>
+<p class="meta">2026-12-23</p>
+<p>Em uma pequena gráfica editorial de Curitiba que diagrama catálogos culturais, capas de livros e convites, é cada vez mais comum receber imagens de clientes salvas diretamente da web nos formatos <code>.webp</code> e <code>.avif</code>. Embora esses formatos reduzam o tamanho das páginas na internet, vários programas antigos de diagramação, fluxos de pré-impressão e editores de desktop ainda recusam esses arquivos ou descartam o fundo transparente ao importá-los.</p>
+
+<p>Para resolver esse gargalo sem instalar programas pesados nem enviar arquivos de clientes para servidores externos, a equipe pode recorrer ao <a href="https://tools.alinkgram.com/pt-br/webp-to-png/">Conversor de WebP e AVIF para PNG no ALink Tools</a>. Divulgação: sou o desenvolvedor, Chao Zhang.</p>
+
+<h2>Conversão local no navegador com transparência preservada</h2>
+<p>A ferramenta funciona inteiramente no navegador do próprio computador, apoiada no decodificador nativo de imagens do navegador e na API HTML5 Canvas. Isso significa que logotipos de editoras, selos de patrocínio e ilustrações recortadas são reexportados para <code>.png</code> diretamente na máquina local, sem trafegar para nenhum servidor externo.</p>
+
+<p>No fluxo de trabalho da gráfica, preservar o canal alfa faz toda a diferença: ao escolher PNG como formato de saída, as áreas transparentes dos arquivos WebP e AVIF continuam intactas para aplicação sobre fundos coloridos ou texturas de papel. Quando o cliente precisa apenas de uma prova leve para aprovação por e-mail e o fundo transparente não é necessário, também é possível alternar a saída para <code>.jpg</code>; nesse caso, a ferramenta preenche automaticamente as áreas transparentes com branco, já que o formato JPEG não suporta transparência.</p>
+
+<h2>Processamento em lote, exportação em ZIP e suporte a AVIF</h2>
+<p>Quando uma editora manda vinte selos e retratos de autores de uma só vez, converter arquivo por arquivo consome tempo de produção. Basta escolher o formato de saída, arrastar vários arquivos <code>.webp</code> ou <code>.avif</code> para a área de trabalho da página e baixar cada resultado individualmente ou exportar o pacote inteiro em um único arquivo ZIP.</p>
+
+<p>Como a decodificação usa os recursos integrados do navegador, arquivos WebP funcionam amplamente e o formato AVIF é decodificado nativamente nas versões atuais de Chrome, Edge, Firefox e Safari 16 ou posterior, sem exigir o download de codecs extras. Se alguém abrir a página em um navegador mais antigo sem suporte nativo a AVIF, a interface exibe um aviso claro de compatibilidade na própria tela em vez de falhar silenciosamente.</p>
+
+<h2>Outras ferramentas no mesmo ambiente</h2>
+<p>Depois de transformar os arquivos em PNG, o mesmo posto de atendimento pode precisar redimensionar imagens, remover metadados EXIF ou juntar provas em PDF. Todo o conjunto de utilitários de navegador para imagens, PDFs, texto e áudio fica reunido na página inicial do <a href="https://tools.alinkgram.com/pt-br/">ALink Tools</a>, mantendo o processamento local simples e direto no dia a dia do estúdio.</p>
+</article>
+<footer><a href="index.html">ALinkgram guide</a> · 2026-12-23</footer>
+</body>
+</html>

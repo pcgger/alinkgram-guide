@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Installare un APK Android di controllo irrigazione e usare il terminale Linux su iPad e iPhone con ALink Apps+ 1.3.2</title>
+<meta name="description" content="Un tecnico dell'irrigazione a Verona usa ALink Apps+ 1.3.2 su iPad e iPhone per eseguire un'app Android da file APK e ispezionare i log dei sensori nel terminale Linux integrato.">
+<style>
+body { font: 16px/1.65 system-ui, -apple-system, sans-serif; max-width: 44rem; margin: 2rem auto; padding: 0 1.2rem; color: #1b1b1b; }
+h1 { font-size: 1.55rem; line-height: 1.3; margin-bottom: .5rem; }
+h2 { font-size: 1.15rem; margin-top: 1.8rem; }
+a { overflow-wrap: anywhere; }
+.meta { color: #555; font-size: .9rem; margin-bottom: 1.5rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<article>
+<h1>Installare un APK Android di controllo irrigazione e usare il terminale Linux su iPad e iPhone con ALink Apps+ 1.3.2</h1>
+<p class="meta">2026-12-23</p>
+<p>Nelle campagne intorno a Verona, un tecnico che segue gli impianti di irrigazione a goccia nei vigneti porta spesso con sé un iPad per consultare mappe catastali e schemi delle valvole. Capita però che la centralina di un campo disponga soltanto di un'utilità Android distribuita come file APK dal produttore. Per eseguire quel pacchetto sul dispositivo che ha già in mano e controllare al volo i file CSV dei sensori di umidità, può usare <a href="https://alinkgram.com/it/apps/plus/">ALink Apps+</a>. Nota di trasparenza: sono lo sviluppatore, Chao Zhang.</p>
+
+<h2>App Android da file APK e terminale Linux su iPhone e iPad</h2>
+<p>ALink Apps+ (versione 1.3.2, circa 552 MB, richiede iOS 15 o successivo) è un'app separata con icona viola distribuita direttamente dal sito ufficiale. Permette di installare app Android su iPhone e iPad a partire dai propri file APK e integra un terminale Linux nello stesso ambiente. Durante un sopralluogo, l'app Android serve a leggere i parametri della centralina, mentre il terminale Linux aiuta a filtrare registri testuali o verificare la raggiungibilità di un gateway locale.</p>
+
+<p>Su iPad l'interfaccia si adatta allo schermo più ampio e ruota automaticamente in orizzontale quando serve. Le app Android possono girare a schermo intero con i tasti Android (Indietro, Home, Panoramica), il gesto indietro dal bordo, lo spazio di archiviazione regolabile nelle impostazioni, l'accesso alle fotocamere di iPhone o iPad e gli appunti condivisi tra iOS e Android per copiare codici seriali senza riscriverli a mano.</p>
+
+<h2>Modalità di installazione e limiti da considerare</h2>
+<p>Dalla <a href="https://alinkgram.com/it/apps/plus/">pagina ufficiale di ALink Apps+</a> si scarica un unico pacchetto valido per tre percorsi di installazione:</p>
+<ul>
+<li><strong>TrollStore</strong>: disponibile solo sulle versioni di iOS supportate da TrollStore. I programmi e le app vengono tradotti prima nel codice nativo del dispositivo, offrendo esecuzione più rapida, più memoria disponibile e nessuna scadenza della firma.</li>
+<li><strong>Account Apple Developer</strong>: funziona su qualsiasi iPhone o iPad con iOS 15 o successivo registrando prima l'UDID del dispositivo. La firma vale un anno, ma senza traduzione in codice del dispositivo le app Android girano più lentamente rispetto a TrollStore. Per ridurre i limiti di memoria conviene attivare sul proprio App ID le due capability <em>Extended Virtual Addressing</em> e <em>Increased Memory Limit</em> e rigenerare il profilo di provisioning.</li>
+<li><strong>Apple ID personale (modalità compatibilità)</strong>: consente il sideloading senza account sviluppatore, ma senza le due capability indicate; le app Android risultano più lente, dispongono di meno memoria, possono essere meno stabili con pacchetti pesanti e richiedono il rinnovo della firma ogni sette giorni.</li>
+</ul>
+
+<h2>Dati locali e licenza</h2>
+<p>Programmi, file e dati delle app restano sul dispositivo. Le statistiche di utilizzo e i rapporti di arresto anomalo non includono testi digitati, nomi di file o comandi e si possono disattivare in Impostazioni. La piattaforma Android richiede una licenza legata al dispositivo gestita tramite <code>license-plus.alinkgram.com</code>, senza bisogno di creare un account.</p>
+</article>
+<footer><a href="index.html">ALinkgram guide</a> · 2026-12-23</footer>
+</body>
+</html>
