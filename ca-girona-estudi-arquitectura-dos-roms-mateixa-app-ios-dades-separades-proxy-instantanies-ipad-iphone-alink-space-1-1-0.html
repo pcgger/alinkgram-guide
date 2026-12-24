@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Com un estudi d'arquitectura a Girona executa la mateixa app iOS en dues ROM separades amb dades aïllades i instantànies amb ALink Space 1.1.0</title>
+<meta name="description" content="Cas pràctic d'ALink Space 1.1.0 a iPhone i iPad: dues ROM independents per a dos clients, execució nativa sense màquina virtual, ajustos per ROM, proxy, instantànies i finestres d'escriptori a l'iPad.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/ca-girona-estudi-arquitectura-dos-roms-mateixa-app-ios-dades-separades-proxy-instantanies-ipad-iphone-alink-space-1-1-0.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram guide</a></nav>
+<article>
+<h1>Com un estudi d'arquitectura a Girona executa la mateixa app iOS en dues ROM separades amb dades aïllades i instantànies amb ALink Space 1.1.0</h1>
+<p><em>Transparència: sóc el desenvolupador, Chao Zhang.</em></p>
+
+<p>Un petit estudi d'arquitectura i visualització a Girona col·labora simultàniament amb dues promotores que utilitzen la mateixa aplicació iOS de revisió de plànols i comentaris d'obra. Per motius de confidencialitat i ordre intern, cada compte ha de mantenir els seus projectes, arxius locals, idioma de la interfície i configuració de xarxa totalment separats. Tancar sessió i tornar-hi a entrar abans de cada reunió provocava pèrdues de temps i risc de mostrar esborranys equivocats a l'iPad davant del client.</p>
+
+<h2>Dues ROM independents amb execució nativa a iPhone i iPad</h2>
+<p>Amb <a href="https://alinkgram.com/ca/space/">ALink Space 1.1.0</a> (requereix iOS 15 o posterior, compatible amb iPhone i iPad), l'estudi crea una ROM dedicada per a cada client dins del mateix dispositiu. Cada ROM funciona com un dispositiu independent amb la seva pròpia pantalla d'inici, les seves aplicacions i les seves dades separades. ALink Space no és una màquina virtual ni emula maquinari: les aplicacions iOS dins de cada ROM s'executen de manera nativa directament a l'iPhone o l'iPad. Així, la mateixa aplicació de revisió pot estar instal·lada en dues ROM alhora, cadascuna amb el seu compte i el seu historial local intacte.</p>
+
+<h2>Configuració pròpia per ROM, instantànies i escriptori a l'iPad</h2>
+<p>Cada ROM disposa d'ajustos de dispositiu propis que només afecten les aplicacions d'aquella ROM, sense modificar la configuració general del vostre iPhone o iPad. Es pot definir un nom i model de dispositiu, idioma i regió específics, fus horari i data/hora, ubicació virtual al mapa, proxy de xarxa HTTP o SOCKS5 i restabliment d'identificadors del dispositiu.</p>
+<p>Abans d'una presentació important, l'equip fa una instantània (snapshot) de la ROM per poder tornar exactament a aquell estat si cal fer proves durant la reunió; també es pot exportar una ROM sencera en un fitxer per a còpia de seguretat o per traslladar-la a un altre dispositiu. A l'iPad, ALink Space ofereix un escriptori amb finestres: diverses aplicacions es poden moure, redimensionar, minimitzar i ampliar simultàniament, amb Dock propi, organització lliure d'icones amb desfer/refer, Centre de control, notificacions i la seva pròpia app Fitxers dins de cada ROM.</p>
+
+<h2>Instal·lació i límits reals</h2>
+<p>El paquet <code>.ipa</code> d'ALink Space es descarrega directament des de la pàgina oficial d'<a href="https://alinkgram.com/ca/space/">ALink Space</a> i s'instal·la mitjançant TrollStore o signant l'<code>.ipa</code> amb el vostre propi compte de desenvolupador d'Apple. Pel que fa als límits, convé tenir clar que ALink Space no proporciona aplicacions: només hi podeu instal·lar paquets <code>.ipa</code> no xifrats sobre els quals tingueu dret d'ús, ja sigui important-los des de Fitxers o des d'un URL. Igualment, mantenir diverses ROM i instantànies ocupa espai d'emmagatzematge local al dispositiu.</p>
+</article>
+<footer>
+<p>Transparència: sóc el desenvolupador, Chao Zhang. Pàgina oficial: <a href="https://alinkgram.com/ca/space/">alinkgram.com/ca/space/</a>.</p>
+</footer>
+</body>
+</html>
