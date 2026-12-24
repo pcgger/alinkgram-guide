@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jak zespół QA we Wrocławiu uruchamia dwie kopie tej samej aplikacji iOS z osobnymi danymi, proxy i migawkami na iPadzie i iPhonie w ALink Space 1.1.0</title>
+<meta name="description" content="Praktyczny przykład z Wrocławia: ALink Space 1.1.0 na iPhone i iPad (iOS 15+) — dwa osobne ROM-y, natywne działanie bez maszyny wirtualnej, osobny język, strefa czasowa, proxy, migawki i eksport.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/pl-wroclaw-zespol-qa-aplikacji-mobilnych-dwa-romy-ta-sama-aplikacja-ios-osobne-dane-proxy-migawki-ipad-iphone-alink-space-1-1-0.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">← ALinkgram guide</a></nav>
+<article>
+<h1>Jak zespół QA we Wrocławiu uruchamia dwie kopie tej samej aplikacji iOS z osobnymi danymi, proxy i migawkami na iPadzie i iPhonie w ALink Space 1.1.0</h1>
+<p><em>Ujawnienie: jestem deweloperem, Chao Zhang.</em></p>
+
+<p>Niewielki zespół QA we Wrocławiu testuje aplikację iOS do obsługi miejskich stacji ładowania i wypożyczalni rowerów. Podczas weryfikacji nowej wersji testerzy muszą jednocześnie sprawdzać dwa scenariusze: konto testowe z lokalnym serwerem proxy, inną strefą czasową i symulowaną lokalizacją oraz czyste konto nowego użytkownika bez zapisanych danych. Zamiast ciągłego wylogowywania się lub utrzymywania dwóch fizycznych telefonów przy każdym biurku, zespół rozdziela oba środowiska na jednym iPadzie i iPhonie za pomocą <a href="https://alinkgram.com/pl/space/">ALink Space 1.1.0</a>.</p>
+
+<h2>Dwa osobne ROM-y, natywne działanie i rozdzielone dane</h2>
+<p>ALink Space uruchamia aplikacje iOS na urządzeniach iPhone i iPad (iOS 15 lub nowszy; funkcje okien dla iPada działają w iPadOS) wewnątrz ROM-ów. Każdy ROM zachowuje się jak oddzielne urządzenie z własnym ekranem początkowym, własnymi aplikacjami i własnymi danymi odizolowanymi od pozostałych ROM-ów. To nie jest maszyna wirtualna ani emulacja sprzętu — aplikacje w ROM-ie działają natywnie bezpośrednio na iPhonie lub iPadzie.</p>
+
+<p>W codziennej praktyce we Wrocławiu ten sam niezaszyfrowany pakiet testowy <code>.ipa</code> trafia do dwóch ROM-ów:</p>
+<ul>
+<li><strong>ROM 1 (Środowisko staging z proxy):</strong> ma własne ustawienia modelu urządzenia, języka, strefy czasowej, lokalizacji oraz serwera proxy. Ustawienia te dotyczą wyłącznie aplikacji w tym ROM-ie i nie zmieniają konfiguracji systemowej samego iPada.</li>
+<li><strong>ROM 2 (Czysty profil użytkownika):</strong> uruchamia drugą kopię tej samej aplikacji z oddzielnymi danymi sesji, co ułatwia porównanie procesu rejestracji i komunikatów błędów krok po kroku.</li>
+</ul>
+
+<h2>Migawki i eksport ROM-u do odtwarzania błędów</h2>
+<p>Przed uruchomieniem testu płatności lub synchronizacji map tester zapisuje migawkę ROM-u. Jeśli błąd pojawi się w połowie scenariusza, powrót do migawki przywraca dokładny stan sprzed błędu bez ręcznego konfigurowania konta od zera. Gdy programista na innym iPadzie potrzebuje zbadać ten sam przypadek, cały ROM można wyeksportować do pliku jako kopię zapasową lub przenieść na drugie urządzenie.</p>
+
+<h2>Instalacja, podpisywanie i uczciwe ograniczenia</h2>
+<p>ALink Space nie dostarcza żadnych aplikacji — użytkownik importuje niezaszyfrowane pakiety <code>.ipa</code>, do których używania ma prawo, z aplikacji Pliki lub przez adres URL. Na stronie <a href="https://alinkgram.com/pl/space/#install">instalacji ALink Space</a> dostępny jest jeden pakiet obsługujący trzy sposoby podpisu: TrollStore, certyfikat deweloperski lub samodzielne podpisywanie osobistym Apple ID. Po konfiguracji aplikacje są podpisywane wewnątrz ALink Space, a okres ważności i limity zależą od wybranej metody podpisywania.</p>
+
+<p>Warto pamiętać o wyraźnych ograniczeniach: zaszyfrowane aplikacje pobrane z App Store nie będą działać, a nie każda aplikacja iOS funkcjonuje poprawnie w środowisku ROM. W kwestii prywatności ROM-y, aplikacje i dane pozostają wyłącznie na urządzeniu bez zbierania statystyk użycia; połączenie sieciowe służy jedynie do weryfikacji licencji przypisanej do urządzenia.</p>
+</article>
+<footer><p><a href="./">← ALinkgram guide</a></p></footer>
+</body>
+</html>
