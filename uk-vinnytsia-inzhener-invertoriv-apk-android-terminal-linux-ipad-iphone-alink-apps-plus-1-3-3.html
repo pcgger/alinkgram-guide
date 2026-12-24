@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Як інженер з обслуговування сонячних інверторів у Вінниці запускає власний Android APK і термінал Linux на iPad та iPhone з ALink Apps+ 1.3.3</title>
+  <meta name="description" content="Практичний сценарій у Вінниці: запуск власного Android APK для діагностики інверторів і робота в терміналі Linux на iPhone та iPad через ALink Apps+ 1.3.3.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/uk-vinnytsia-inzhener-invertoriv-apk-android-terminal-linux-ipad-iphone-alink-apps-plus-1-3-3.html">
+  <style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 46rem; margin: 2rem auto; padding: 0 1.25rem; }
+    nav { font-size: 0.9rem; margin-bottom: 1.5rem; }
+    h1 { font-size: 1.65rem; line-height: 1.3; }
+    h2 { font-size: 1.2rem; margin-top: 1.8rem; }
+    p, li { margin: 0.75rem 0; }
+    a { color: #0969da; overflow-wrap: anywhere; }
+    blockquote { border-left: 3px solid #8886; margin: 1rem 0; padding: 0.25rem 1rem; opacity: 0.9; }
+    footer { margin-top: 2.5rem; font-size: 0.9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+  </style>
+</head>
+<body>
+  <nav><a href="https://pcgger.github.io/alinkgram-guide/">&larr; ALinkgram guide</a></nav>
+  <article>
+    <h1>Як інженер з обслуговування сонячних інверторів у Вінниці запускає власний Android APK і термінал Linux на iPad та iPhone з ALink Apps+ 1.3.3</h1>
+    <blockquote>
+      <p><strong>Розкриття інформації:</strong> я розробник, Chao Zhang. Усі технічні деталі та завантаження пакета доступні на офіційній сторінці <a href="https://alinkgram.com/uk/apps/plus/">ALink Apps+</a> (версія 1.3.3).</p>
+    </blockquote>
+    <p>Під час виїзного обслуговування гібридних сонячних інверторів і систем накопичення енергії у Вінниці та області інженеру доводиться працювати з різним обладнанням. Частина виробників надає сервісні утиліти для зчитування кодів помилок і налаштування параметрів батарей лише у вигляді файлів APK для Android, а перевірка мережевих маршрутів логерів і локальних Modbus-шлюзів виконується в терміналі Linux. Замість того щоб носити окремий Android-смартфон і ноутбук, інженер може об'єднати ці інструменти на своєму iPad або iPhone за допомогою <strong>ALink Apps+ 1.3.3</strong>.</p>
+    <h2>Робота з власним файлом APK і терміналом Linux на iPad та iPhone</h2>
+    <p>ALink Apps+ (версія 1.3.3, близько 553 МБ, iOS 15 або новіша, окремий застосунок із фіолетовою іконкою) дозволяє встановлювати Android-застосунки з ваших власних APK-файлів і містить <strong>вбудований термінал Linux</strong>. Після імпорту сервісного APK інтерфейс відкривається на весь екран навколо вирізу чи Dynamic Island, із класичними кнопками Android («Назад», «Додому», «Недавні») та жестом повернення від краю екрана.</p>
+    <p>На великому екрані iPad з автоповоротом зручно переглядати графіки напруги фаз і журнал аварійних подій у горизонтальній орієнтації. Якщо потрібно відсканувати штрихкод на корпусі інвертора або сфотографувати схему підключення, Android-застосунки можуть використовувати камери iPhone чи iPad. <strong>Спільний буфер обміну</strong> дає змогу скопіювати серійний номер або фрагмент журналу з Android-утиліти й одразу вставити його в термінал Linux чи в звіт у iOS. Обсяг сховища для Android можна налаштувати вручну в параметрах, якщо сервісні бази займають багато місця.</p>
+    <h2>Способи встановлення та чесні обмеження</h2>
+    <p>Пакет <code>.ipa</code> завантажується напряму з офіційної сторінки <a href="https://alinkgram.com/uk/apps/plus/">ALink Apps+</a> і підтримує три варіанти встановлення:</p>
+    <ul>
+      <li><strong>TrollStore (рекомендовано на підтримуваних версіях iOS):</strong> забезпечує найвищу швидкодію, оскільки програми й застосунки перед виконанням транслюються у власний код пристрою. Підпис не має строку дії, а застосунки отримують більше пам'яті. Обмеження полягає в тому, що TrollStore працює лише на сумісних версіях iOS.</li>
+      <li><strong>Підпис власним обліковим записом Apple Developer:</strong> підходить для будь-якого iPhone або iPad з iOS 15 і новіше, підпис діє протягом року. Потрібно додати UDID пристрою до облікового запису розробника та увімкнути для App ID дві можливості — <em>Extended Virtual Addressing</em> і <em>Increased Memory Limit</em> — перед створенням профілю. Без трансляції в нативний код швидкодія нижча, ніж із TrollStore.</li>
+      <li><strong>Особистий Apple ID (режим сумісності):</strong> дає змогу встановити <code>.ipa</code> через інструмент sideloading, але без двох зазначених можливостей пам'яті. Android-застосунки працюють у режимі сумісності — повільніше та з меншим обсягом пам'яті, а підпис потребує оновлення кожні 7 днів.</li>
+    </ul>
+    <h2>Приватність і ліцензування</h2>
+    <p>Ваші файли, команди термінала та дані застосунків зберігаються локально на пристрої. Збір статистики використання й звітів про збої можна вимкнути в налаштуваннях у будь-який момент; вони ніколи не містять введеного тексту, назв файлів чи команд. Для Android-платформи потрібна ліцензія, прив'язана до пристрою, яка активується безпосередньо в застосунку без створення облікового запису.</p>
+  </article>
+  <footer>Опубліковано 2026-12-23 · <a href="https://alinkgram.com/uk/apps/plus/">ALink Apps+ (офіційний сайт)</a> · Розкриття інформації: Chao Zhang (розробник).</footer>
+</body>
+</html>
