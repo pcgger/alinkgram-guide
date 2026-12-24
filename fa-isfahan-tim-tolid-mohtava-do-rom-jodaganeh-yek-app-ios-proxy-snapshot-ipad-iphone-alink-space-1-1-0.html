@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>چگونه یک تیم تولید محتوای دوزبانه در اصفهان دو نسخه مستقل از یک اپلیکیشن iOS را در دو ROM جداگانه روی iPad و iPhone با ALink Space 1.1.0 اجرا می‌کند</title>
+<meta name="description" content="تجربه عملی استفاده از ALink Space 1.1.0 روی iPhone و iPad: ساخت ROMهای مستقل با اجرای بومی بدون ماشین مجازی، تنظیمات جداگانه زبان و منطقه و پروکسی، اسنپ‌شات، نصب فایل .ipa و محدودیت‌ها.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/fa-isfahan-tim-tolid-mohtava-do-rom-jodaganeh-yek-app-ios-proxy-snapshot-ipad-iphone-alink-space-1-1-0.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="index.html">&larr; ALinkgram guide</a></nav>
+<article>
+<h1>چگونه یک تیم تولید محتوای دوزبانه در اصفهان دو نسخه مستقل از یک اپلیکیشن iOS را در دو ROM جداگانه روی iPad و iPhone با ALink Space 1.1.0 اجرا می‌کند</h1>
+<p>یک تیم کوچک تولید محتوای دوزبانه و طراحی گرافیک در اصفهان برای مدیریت دو محیط کاری جداگانه از یک اپلیکیشن iOS روی یک iPad و یک iPhone از <a href="https://alinkgram.com/fa/space/">ALink Space</a> نسخه <strong>1.1.0</strong> (نیازمند iOS 15 یا جدیدتر) استفاده می‌کند. این روش به آن‌ها اجازه می‌دهد محیط کار فارسی و محیط کار بین‌المللی خود را بدون نیاز به حمل دو دستگاه جداگانه از هم تفکیک کنند.</p>
+
+<h2>چند ROM مستقل با اجرای بومی روی دستگاه</h2>
+<p>در ALink Space هر <strong>ROM</strong> مانند یک دستگاه جداگانه عمل می‌کند و صفحه اصلی، اپلیکیشن‌ها، داده‌ها، اپلیکیشن Files، مرکز کنترل و اعلان‌های اختصاصی خودش را دارد. این ابزار یک ماشین مجازی نیست و سخت‌افزار را شبیه‌سازی نمی‌کند؛ اپلیکیشن‌های داخل هر ROM به صورت بومی (native) مستقیماً روی iPhone یا iPad اجرا می‌شوند. یک اپلیکیشن واحد می‌تواند در چند ROM مختلف نصب شود و هر نسخه داده‌های خود را کاملاً جدا از بقیه نگه دارد.</p>
+<p>تنظیمات هر ROM فقط روی اپلیکیشن‌های همان ROM اعمال می‌شود و تنظیمات اصلی دستگاه شما را تغییر نمی‌دهد:</p>
+<ul>
+<li>نام ROM و مدل دستگاه نمایش‌داده‌شده؛</li>
+<li>زبان و منطقه مستقل از زبان سیستم؛</li>
+<li>منطقه زمانی، تاریخ و ساعت اختصاصی؛</li>
+<li>موقعیت مکانی مجازی انتخاب‌شده روی نقشه؛</li>
+<li>پروکسی شبکه HTTP یا SOCKS5 برای هر ROM؛</li>
+<li>بازنشانی شناسه‌های دستگاه (Reset device identifiers) در هر ROM.</li>
+</ul>
+<p>روی iPad، اپلیکیشن‌های داخل یک ROM در پنجره‌های قابل تغییر اندازه، کوچک‌کردن و جابه‌جایی باز می‌شوند و با Dock و اپلیکیشن Files اختصاصی کار می‌کنند. پیش از ایجاد تغییرات مهم، تیم از ROM <strong>اسنپ‌شات (Snapshot)</strong> می‌گیرد تا در صورت نیاز به حالت قبلی برگردد، یا کل ROM را به صورت فایل خروجی (Export) می‌گیرد تا پشتیبان تهیه کند یا آن را به دستگاه دیگری منتقل سازد.</p>
+
+<h2>روش نصب، امضا و محدودیت‌های واقعی</h2>
+<p>بسته <a href="https://alinkgram.com/fa/space/">ALink Space 1.1.0</a> مستقیماً از وب‌سایت رسمی دریافت می‌شود و می‌توان آن را با TrollStore نصب کرد یا با Apple ID شخصی یا گواهی توسعه‌دهنده (Developer certificate) امضا نمود. ALink Space هیچ اپلیکیشنی ارائه نمی‌دهد؛ کاربر تنها بسته‌های <code>.ipa</code> رمزگذاری‌نشده‌ای را که حق استفاده از آن‌ها را دارد از طریق اپلیکیشن Files یا از طریق URL وارد و نصب می‌کند و پس از تنظیم روش امضا، امضای اپلیکیشن‌ها در داخل خود برنامه انجام می‌شود.</p>
+<p>طبق توضیحات صفحه رسمی، محدودیت‌های مهمی وجود دارد: اپلیکیشن‌های رمزگذاری‌شده دانلودشده از App Store قابل اجرا نیستند، همه اپلیکیشن‌ها لزوماً بدون اشکال کار نمی‌کنند و مدت اعتبار یا محدودیت‌های امضا تابع روش امضای انتخابی شماست. مجوز استفاده (Licence) به دستگاه شما متصل است و در بخش تنظیمات ALink Space فعال می‌شود.</p>
+</article>
+<footer>
+<p><a href="index.html">ALinkgram guide</a></p>
+</footer>
+</body>
+</html>
