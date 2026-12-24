@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Як інженер телеметрії у Львові запускає Android APK та термінал Linux на iPad і iPhone за допомогою ALink Apps+ 1.3.3</title>
+<meta name="description" content="Практичний приклад використання ALink Apps+ 1.3.3 на iPad та iPhone: запуск власного Android APK для польової діагностики та вбудованого термінала Linux через TrollStore або підпис розробника.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/uk-lviv-inzhener-telemetriyi-vodokanalu-android-apk-linux-terminal-ipad-iphone-alink-apps-plus-1-3-3.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram guide</a></nav>
+<article>
+<h1>Як інженер телеметрії у Львові запускає Android APK та термінал Linux на iPad і iPhone за допомогою ALink Apps+ 1.3.3</h1>
+<p><em>Розкриття інформації: я розробник, Chao Zhang.</em></p>
+
+<p>Інженер, який обслуговує датчики тиску й витратоміри на насосних станціях у Львові, бере на виїзди iPad зі схемами мережі та iPhone для зв'язку. Проте сервісна утиліта для зчитування журналів старого контролера існує лише у вигляді файлу APK для Android. Носити окремий смартфон лише заради однієї діагностичної програми й швидкої перевірки текстових логів виявилося незручно, особливо під час виїздів у холодну погоду.</p>
+
+<h2>Запуск власного APK на iPad і iPhone</h2>
+<p>Для цієї задачі інженер використав <a href="https://alinkgram.com/uk/apps/plus/">ALink Apps+ 1.3.3</a> — версію, що завантажується напряму з офіційного сайту (близько 553 МБ, потрібна iOS 15 або новіша, встановлюється як окремий застосунок із фіолетовою піктограмою). Застосунок дозволяє встановлювати програми Android на iPhone та iPad із наявних у користувача файлів APK, зберігаючи програми, файли й дані локально на пристрої.</p>
+
+<p>На iPad діагностична утиліта розгортається на весь екран і підлаштовується під більшу діагональ із підтримкою автоповороту для широких графіків тиску; на iPhone повноекранний режим акуратно обминає виріз і Dynamic Island. У нижній частині доступні навігаційні кнопки Android (Назад, Додому, Нещодавні), а також жест «назад» від лівого чи правого краю. Спільний буфер обміну між iOS і Android спрощує копіювання серійних номерів датчиків, камера iPhone або iPad доступна прямо з Android-програми для фіксації показників лічильника, а обсяг сховища для середовища Android можна налаштувати в параметрах.</p>
+
+<h2>Вбудований термінал Linux у тому ж застосунку</h2>
+<p>Разом із середовищем Android у <a href="https://alinkgram.com/uk/apps/plus/">ALink Apps+</a> входить термінал Linux. Після збереження вивантаження з контролера інженер відкриває термінал, фільтрує рядки зі стрибками тиску стандартними утилітами командного рядка й формує короткий звіт без перенесення файлів на ноутбук. Оновлення також покращили запуск частини захищених і змінених Android-застосунків.</p>
+
+<h2>Способи встановлення та реальні обмеження</h2>
+<p>Один пакет із сайту підтримує три варіанти встановлення:</p>
+<ul>
+<li><strong>TrollStore:</strong> варіант для сумісних версій iOS. Код транслюється у власний код пристрою під час роботи, тому програми працюють швидше, мають більше пам'яті, а підпис не спливає.</li>
+<li><strong>Власний обліковий запис Apple Developer:</strong> підходить для будь-якого iPhone чи iPad з iOS 15 або новішою, підпис діє рік. Без трансляції коду на льоту робота повільніша, ніж через TrollStore; потрібно заздалегідь додати UDID пристрою в обліковий запис і бажано ввімкнути Extended Virtual Addressing та Increased Memory Limit для App ID на developer.apple.com.</li>
+<li><strong>Особистий Apple ID (режим сумісності):</strong> встановлення через інструмент сайдлоадингу без розширених параметрів пам'яті — застосунки працюють повільніше, мають менше пам'яті для важких програм, а підпис потрібно оновлювати кожні 7 днів.</li>
+</ul>
+
+<p>Чітке розуміння обраного способу підпису допомагає заздалегідь оцінити швидкість і стабільність польових APK на iPad та iPhone.</p>
+</article>
+<footer><p><a href="./">ALinkgram guide</a></p></footer>
+</body>
+</html>
