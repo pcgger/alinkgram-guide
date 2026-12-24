@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo un técnico de telemetría industrial en Querétaro usa ALink Apps+ 1.3.3 en iPad y iPhone para correr su APK de Android y la terminal de Linux</title>
+<meta name="description" content="Caso práctico en Querétaro: instalar un APK de Android y usar la terminal de Linux integrada en iPad y iPhone con ALink Apps+ versión 1.3.3, métodos de instalación y límites reales.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/es-mx-queretaro-tecnico-telemetria-industrial-apk-android-terminal-linux-ipad-iphone-alink-apps-plus-1-3-3.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>Cómo un técnico de telemetría industrial en Querétaro usa ALink Apps+ 1.3.3 en iPad y iPhone para correr su APK de Android y la terminal de Linux</h1>
+<p><strong>Divulgación:</strong> Soy el desarrollador, Chao Zhang.</p>
+
+<p>En parques industriales de Querétaro, un técnico de telemetría y mantenimiento de sensores lleva siempre un iPad para consultar diagramas eléctricos y levantar reportes de campo. El inconveniente surgía cada vez que necesitaba calibrar un módulo cuyo software de configuración solo se distribuye como archivo APK de Android. En lugar de cargar un segundo teléfono exclusivamente para esa utilidad, instaló <a href="https://alinkgram.com/es/apps/plus/">ALink Apps+</a> (versión 1.3.3, alrededor de 553 MB, para iPhone y iPad con iOS 15 o posterior, identificada por su icono morado independiente).</p>
+
+<h2>Instalar un APK propio y operar como en un teléfono Android</h2>
+<p>ALink Apps+ permite instalar aplicaciones de Android en iPhone o iPad a partir de los archivos APK que ya tiene el usuario, todo dentro de una sola aplicación junto con una terminal de Linux. En pantalla completa, la app respeta el recorte superior y el Dynamic Island, y muestra abajo las tres teclas de navegación de Android (Atrás, Inicio y Multitarea) para revisar o cerrar procesos en segundo plano. También incluye el gesto de deslizar desde el borde izquierdo o derecho para volver atrás y un ajuste de capacidad de almacenamiento de Android en configuración, útil cuando las utilidades guardan registros extensos de calibración.</p>
+
+<h2>Terminal de Linux integrada y control de datos locales</h2>
+<p>Cuando termina la calibración por APK, el técnico abre la terminal de Linux dentro del mismo entorno para inspeccionar archivos de registro o formatear lecturas antes de entregarlas. Sus programas, archivos y datos permanecen en el propio dispositivo; las estadísticas de uso y los informes de fallos se pueden desactivar en cualquier momento desde los ajustes. La plataforma Android requiere una licencia (que solo se conecta a <code>license-plus.alinkgram.com</code> al obtenerla, activarla, actualizarla o migrarla, sin necesidad de crear cuenta).</p>
+
+<h2>Métodos de instalación y límites que conviene conocer</h2>
+<p>El paquete IPA se descarga directamente desde la página oficial de <a href="https://alinkgram.com/es/apps/plus/">ALink Apps+</a> y se instala según el dispositivo disponible:</p>
+<ul>
+  <li><strong>Con TrollStore:</strong> ofrece el mayor rendimiento, ya que en dispositivos que permiten generar código en ejecución traduce las apps al código propio del dispositivo.</li>
+  <li><strong>Firmando el IPA con cuenta de Apple Developer:</strong> funciona en cualquier iPhone o iPad con iOS 15 o posterior, con firma válida por un año. Requiere registrar el UDID del dispositivo y activar <em>Extended Virtual Addressing</em> e <em>Increased Memory Limit</em> en el App ID antes de generar el perfil de aprovisionamiento. Sin la aceleración de TrollStore, la ejecución es más lenta.</li>
+  <li><strong>Con Apple ID personal:</strong> al no poder habilitar esas dos capacidades, las apps de Android corren en modo de compatibilidad con menor velocidad y menos memoria disponible (las apps grandes pueden volverse inestables) y es necesario volver a firmar cada 7 días.</li>
+</ul>
+
+<p>Aunque no todas las apps de Android se comportan igual bajo estas restricciones de iOS, contar con su APK de diagnóstico y la terminal de Linux en el mismo iPad simplificó de forma notable las visitas a planta.</p>
+</article>
+<footer><p><a href="./">← ALinkgram guide</a></p></footer>
+</body>
+</html>
