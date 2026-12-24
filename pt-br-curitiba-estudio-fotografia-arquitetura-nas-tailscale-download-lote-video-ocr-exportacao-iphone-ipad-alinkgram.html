@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como um estúdio de fotografia de arquitetura em Curitiba arquiva vídeos e fotos do Telegram no NAS via Tailscale com ALinkgram no iPhone e iPad</title>
+<meta name="description" content="Fluxo real de um estúdio de fotografia de arquitetura em Curitiba usando ALinkgram no iPhone e iPad: NAS com Tailscale embutido, download em lote, reprodutor de vídeo, busca OCR, pastas Salvas e exportação de conversas.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/pt-br-curitiba-estudio-fotografia-arquitetura-nas-tailscale-download-lote-video-ocr-exportacao-iphone-ipad-alinkgram.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.3; }
+h2 { font-size: 1.18rem; margin-top: 1.6rem; }
+.note { padding: .85rem 1rem; border-left: 3px solid #8886; background: #8881; margin: 1rem 0 1.4rem; font-size: .94rem; }
+ul, ol { padding-left: 1.3rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>Como um estúdio de fotografia de arquitetura em Curitiba arquiva vídeos e fotos do Telegram no NAS via Tailscale com ALinkgram no iPhone e iPad</h1>
+
+<div class="note"><strong>Aviso e divulgação:</strong> o ALinkgram é um cliente Telegram de terceiros não oficial e não é afiliado à Telegram FZ-LLC. Divulgação: sou o desenvolvedor, Chao Zhang.</div>
+
+<p>Um estúdio de fotografia de arquitetura e documentação de obras em Curitiba recebe diariamente plantas em PDF, vídeos longos de inspeção de fachada e centenas de fotos de referência por grupos de Telegram com arquitetos e engenheiros. Em campo, a equipe registra observações no iPhone; no escritório, revisa enquadramentos no iPad em layout dividido. O gargalo costumava aparecer no fim da semana: o armazenamento dos aparelhos enchia rápido, achar uma nota escrita dentro de uma imagem antiga tomava tempo e entregar um registro legível das aprovações de obra para o cliente exigia copiar mensagens manualmente.</p>
+
+<h2>NAS com Tailscale embutido e download em lote</h2>
+<p>Para tirar arquivos pesados dos aparelhos sem depender de transferências manuais por cabo, o estúdio usa o <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">ALinkgram para iPhone e iPad</a> conectado diretamente ao NAS do escritório por SMB ou WebDAV. Quando os fotógrafos estão em viagem ou no canteiro de obras fora da rede local, o Tailscale embutido permite alcançar o servidor sem instalar cliente de VPN separado (vários servidores NAS e o Tailscale embutido fazem parte do ALinkgram Pro).</p>
+
+<p>Nos grupos de acompanhamento de obra, a equipe seleciona dezenas de arquivos de mídia de uma só vez com o recurso de download em lote, que mantém uma fila de progresso com opção de pausar e retomar e salva cada grupo em sua própria pasta. Em seguida, os arquivos podem ser enviados para o NAS mantendo o texto original da legenda no arquivo salvo, o que facilita localizar depois a qual pavimento ou ambiente cada imagem pertence.</p>
+
+<h2>Reprodutor de vídeo integrado, OCR e organização em pastas Salvas</h2>
+<p>Quando um engenheiro envia um vídeo longo de vistoria, os recursos de mídia de <a href="https://alinkgram.com/pt-br/#features">ALinkgram</a> permitem reproduzir o vídeo em streaming enquanto o download acontece, ajustar a velocidade de reprodução, carregar legendas externas, usar Picture in Picture enquanto confere a planta no iPad ou enviar o vídeo por DLNA para a TV da sala de reunião. Para encontrar uma medida anotada à mão em um croqui fotografado meses antes, o estúdio recorre à busca OCR em fotos e capturas de tela dentro das conversas.</p>
+
+<p>As referências aprovadas por cada projeto são arquivadas em pastas Salvas de dois níveis (por exemplo, <code>Obras › Residencial Batel</code>) sincronizadas na própria nuvem do Telegram, sem servidor extra. Ao concluir uma etapa, o estúdio utiliza os utilitários de <a href="https://alinkgram.com/pt-br/#more">ALinkgram</a> para exportar o histórico da conversa como página web com as mídias anexas, criando um registro organizado para conferência interna. Dúvidas técnicas e sugestões de outros usuários de iPhone e iPad são trocadas na <a href="https://t.me/ALinkgram_chat">comunidade ALinkgram no Telegram</a>.</p>
+
+</article>
+<footer>
+<p>Published 2026-12-23 · <a href="https://pcgger.github.io/alinkgram-guide/">ALinkgram guide</a></p>
+</footer>
+</body>
+</html>

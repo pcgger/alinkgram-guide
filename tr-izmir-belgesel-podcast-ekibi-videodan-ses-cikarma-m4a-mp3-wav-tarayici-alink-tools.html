@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İzmir'deki bir belgesel ve podcast ekibi MP4/MOV çekimlerinden tarayıcıda dosya yüklemeden nasıl ses çıkarıyor (ALink Tools)</title>
+<meta name="description" content="MP4, MOV, WebM ve MKV kayıtlarından sunucuya yükleme yapmadan tarayıcı içinde M4A (kayıpsız AAC kopya), MP3 veya WAV ses çıkarma akışı, teknik ayrıntılar ve tarayıcı sınırları.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/tr-izmir-belgesel-podcast-ekibi-videodan-ses-cikarma-m4a-mp3-wav-tarayici-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.3; }
+h2 { font-size: 1.18rem; margin-top: 1.6rem; }
+.note { padding: .85rem 1rem; border-left: 3px solid #8886; background: #8881; margin: 1rem 0 1.4rem; font-size: .94rem; }
+ul, ol { padding-left: 1.3rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>İzmir'deki bir belgesel ve podcast ekibi MP4/MOV çekimlerinden tarayıcıda dosya yüklemeden nasıl ses çıkarıyor (ALink Tools)</h1>
+
+<div class="note"><strong>Açıklama:</strong> Geliştiriciyim, Chao Zhang.</div>
+
+<p>İzmir'de yerel zanaatkârlarla kısa belgeseller ve röportaj podcast'leri hazırlayan üç kişilik bir yapım ekibi, sahada çoğunlukla iPhone ve aynasız kamerayla MP4 veya MOV biçiminde video kaydı alıyor. Kurgu aşamasında önce konuşmaların dökümünü çıkarmak ve podcast kurgucusuna yalnızca ses dosyasını göndermek gerekiyor. Ancak röportaj kayıtları henüz yayımlanmadığı için büyük video dosyalarını harici sunuculara yüklemek hem bağlantıyı yavaşlatıyor hem de ekip açısından gizlilik tereddüdü yaratıyordu.</p>
+
+<h2>Video dosyasını yüklemeden tarayıcı içinde ses çıkarma</h2>
+<p>Bu adımı hızlandırmak için ekip, <a href="https://tools.alinkgram.com/tr/extract-audio-from-video/">ALink Tools Videodan Ses Çıkarma</a> aracını kullanıyor. Araç MP4, MOV, WebM ve MKV dosyalarını (aynı anda bir video) doğrudan tarayıcıda açıyor; video dosyası cihazdan dışarı gönderilmiyor ve sunucuya yüklenmiyor. Dosya bırakıldığında araç ses kod çözücüsünü algılayıp ekranda gösteriyor, böylece hangi biçimin daha uygun olduğuna baştan karar verilebiliyor.</p>
+
+<p>Ekip çıktı biçimini iş akışına göre üç seçenek arasından belirliyor:</p>
+<ul>
+  <li><strong>M4A / AAC:</strong> Çoğu MP4 ve MOV videosunda ses zaten AAC olarak saklandığı için bu seçenek ses akışını yeniden kodlamadan bit bit yeni dosyaya kopyalar. Kalite kaybı olmaz ve yalnızca ses kopyalandığı için işlem saniyeler içinde tamamlanır. Kaynak Opus, Vorbis veya MP3 ise M4A çıktısı için yeniden kodlama yapılır.</li>
+  <li><strong>MP3:</strong> Döküm veya hızlı paylaşım için her yerde oynayan bir dosya gerektiğinde 128, 192, 256 veya 320 kbps bit hızlarından biri seçilerek tarayıcı içinde LAME kodlayıcıyla yeniden kodlanır.</li>
+  <li><strong>WAV:</strong> Ses temizliği ve miksaj aşamasında sıkıştırılmamış 16 bit PCM dosya gerektiğinde tercih edilir.</li>
+</ul>
+
+<h2>Teknik altyapı ve dikkat edilmesi gereken sınırlar</h2>
+<p>Tüm işlem tarayıcıda açık kaynak <code>mediabunny</code> kitaplığı, tarayıcının WebCodecs ses kod çözücüsü ve yerel kodlayıcılar üzerinden yürütülür; işlem bittikten sonra ses tarayıcıda dinlenip tek tıkla indirilebilir. Gerçekçi beklentiler için aracın sınırlarını da bilmek gerekir: sıkıştırılmamış PCM dışındaki kaynaklar için WebCodecs ses kod çözme destekleyen güncel bir tarayıcı gerekir (Chrome veya Edge 94+, Safari 26+, Firefox 130+). Ayrıca birden fazla ses kanalı barındıran videolarda yalnızca birincil ses parçası çıkarılır ve çok uzun kayıtlar telefonlarda bellek yetersizliği yaşayabilir; bu nedenle ekip bir saati aşan ham çekimleri masaüstü tarayıcıda işliyor.</p>
+
+<p>Röportaj sonrasında kapak görseli kırpma, PDF birleştirme veya ses kesme gibi diğer tarayıcı içi işlemler için ekip aynı çatının altındaki <a href="https://tools.alinkgram.com/tr/">ALink Tools ana sayfasındaki</a> diğer araçlardan yararlanıyor.</p>
+
+</article>
+<footer>
+<p>Published 2026-12-23 · <a href="https://pcgger.github.io/alinkgram-guide/">ALinkgram guide</a></p>
+</footer>
+</body>
+</html>

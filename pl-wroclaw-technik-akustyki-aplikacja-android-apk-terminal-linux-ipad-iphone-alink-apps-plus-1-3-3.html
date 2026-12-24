@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jak technik pomiarów akustycznych we Wrocławiu uruchamia własny plik APK na Androida i terminal Linux na iPadzie i iPhonie w ALink Apps+ 1.3.3</title>
+<meta name="description" content="Praktyczny przykład wykorzystania ALink Apps+ 1.3.3 na iPadzie i iPhonie: instalacja narzędzia Android z pliku APK, praca w terminalu Linux, dostępne sposoby instalacji oraz realne ograniczenia.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/pl-wroclaw-technik-akustyki-aplikacja-android-apk-terminal-linux-ipad-iphone-alink-apps-plus-1-3-3.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.3; }
+h2 { font-size: 1.18rem; margin-top: 1.6rem; }
+.note { padding: .85rem 1rem; border-left: 3px solid #8886; background: #8881; margin: 1rem 0 1.4rem; font-size: .94rem; }
+ul, ol { padding-left: 1.3rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>Jak technik pomiarów akustycznych we Wrocławiu uruchamia własny plik APK na Androida i terminal Linux na iPadzie i iPhonie w ALink Apps+ 1.3.3</h1>
+
+<div class="note"><strong>Ujawnienie:</strong> jestem autorem aplikacji, Chao Zhang.</div>
+
+<p>Niezależny technik pomiarów akustycznych i konfiguracji nagłośnienia z Wrocławia wozi na sale koncertowe i hale targowe iPada do rysunków rozmieszczenia kolumn oraz iPhone'a do bieżącego kontaktu z realizatorami. Problem pojawia się przy starszych procesorach DSP i miernikach SPL jednego z dostawców: aplikacja serwisowa do odczytu presetów występuje wyłącznie jako plik APK na Androida, a szybka analiza plików tekstowych z pomiarami po próbie wymaga prostych narzędzi wiersza poleceń.</p>
+
+<h2>Własne pliki APK oraz terminal Linux w jednej aplikacji</h2>
+<p>Zamiast pakować dodatkowy telefon na każde zlecenie, technik korzysta z <a href="https://alinkgram.com/pl/apps/plus/">ALink Apps+ 1.3.3</a> — osobnej aplikacji z fioletową ikoną publikowanej bezpośrednio na stronie projektu (około 553 MB, wymagany system iOS 15 lub nowszy). Aplikacja pozwala instalować programy na Androida z posiadanych przez użytkownika plików APK oraz uruchamiać wbudowany terminal Linux w tym samym środowisku. Programy, pliki i dane aplikacji pozostają na urządzeniu, a statystyki użycia i raporty awarii można wyłączyć w Ustawieniach.</p>
+
+<p>Podczas strojenia sali narzędzie z pliku APK otwiera się na pełnym ekranie wokół wycięcia lub Dynamic Island, z dolnymi przyciskami Wstecz, Ekran główny i Ostatnie oraz gestem powrotu od lewej lub prawej krawędzi ekranu. Na iPadzie obraz obraca się automatycznie i dopasowuje do większego wyświetlacza, co ułatwia odczyt wykresów pasma. Gdy trzeba zeskanować etykietę urządzenia, aplikacje Android mogą korzystać z kamery iPhone'a lub iPada, a wspólny schowek pozwala skopiować wyniki z aplikacji Android i wkleić je do notatki w iOS. Przy większych paczkach danych pomiarowych rozmiar pamięci Androida można dostosować w Ustawieniach, a następnie przefiltrować logi w terminalu Linux.</p>
+
+<h2>Metody instalacji i uczciwe ograniczenia</h2>
+<p>Na oficjalnej stronie <a href="https://alinkgram.com/pl/apps/plus/">ALink Apps+</a> opisano trzy sposoby instalacji tego samego pakietu, które różnią się wydajnością i wygodą:</p>
+<ul>
+  <li><strong>TrollStore:</strong> działa najszybciej, ponieważ na obsługiwanych urządzeniach programy i aplikacje są najpierw tłumaczone na kod samego urządzenia; podpis nie wygasa i dostępna jest większa ilość pamięci. Ograniczeniem jest to, że TrollStore działa wyłącznie na obsługiwanych wersjach iOS.</li>
+  <li><strong>Podpis własnym kontem Apple Developer:</strong> działa na każdym iPhonie i iPadzie z iOS 15 lub nowszym, uruchamia zarówno aplikacje Android, jak i terminal Linux, a podpis zachowuje ważność przez rok. Brak tłumaczenia na kod urządzenia oznacza wolniejsze działanie niż w TrollStore, a wcześniej należy dodać UDID urządzenia do konta developera.</li>
+  <li><strong>Osobiste Apple ID (tryb zgodności):</strong> instalacja przez narzędzie do sideloadingu bez możliwości włączenia zalecanych uprawnień; aplikacje Android działają wolniej, mają mniej pamięci, duże aplikacje mogą być mniej stabilne, a podpis wygasa co 7 dni i wymaga odnawiania.</li>
+</ul>
+<p>W pracy terenowej najważniejsze jest przetestowanie konkretnych plików APK przed wyjazdem na realizację i dobranie metody instalacji zgodnej z wersją iOS na posiadanym iPadzie i iPhonie.</p>
+
+</article>
+<footer>
+<p>Published 2026-12-23 · <a href="https://pcgger.github.io/alinkgram-guide/">ALinkgram guide</a></p>
+</footer>
+</body>
+</html>
