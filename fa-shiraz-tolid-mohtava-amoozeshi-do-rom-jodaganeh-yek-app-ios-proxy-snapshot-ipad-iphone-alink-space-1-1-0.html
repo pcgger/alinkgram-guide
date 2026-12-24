@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>چگونه یک تیم تولید محتوای آموزشی در شیراز با ALink Space 1.1.0 یک اپ iOS را در دو ROM مجزا با پروکسی و اسنپ‌شات روی iPad و iPhone اجرا می‌کند</title>
+<meta name="description" content="تجربه یک تیم آموزشی در شیراز با ALink Space 1.1.0 برای اجرای یک اپ iOS در دو ROM جداگانه با پروکسی و اسنپ‌شات روی iPad و iPhone.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/fa-shiraz-tolid-mohtava-amoozeshi-do-rom-jodaganeh-yek-app-ios-proxy-snapshot-ipad-iphone-alink-space-1-1-0.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="index.html">&larr; ALinkgram guide</a></nav>
+<article>
+<h1>چگونه یک تیم تولید محتوای آموزشی در شیراز با ALink Space 1.1.0 یک اپ iOS را در دو ROM مجزا با پروکسی و اسنپ‌شات روی iPad و iPhone اجرا می‌کند</h1>
+<p><em>شفاف‌سازی: من توسعه‌دهنده این برنامه، Chao Zhang، هستم.</em></p>
+
+<p>یک تیم کوچک تولید آموزش‌های نرم‌افزاری و مستندسازی رابط کاربری در شیراز، برای ضبط راهنماهای گام‌به‌گام نیاز دارد یک برنامه iOS را هم‌زمان با دو حساب متفاوت (مثلاً حساب مدرس و حساب کارآموز) و دو تنظیم زبان و منطقه جداگانه روی iPad و iPhone نمایش دهد. استفاده از دستگاه اصلی باعث تداخل اعلان‌های شخصی با ضبط صفحه می‌شود و خروج و ورود مداوم بین حساب‌ها، روند آماده‌سازی هر درس را کند می‌کند.</p>
+
+<h2>دو ROM مستقل روی یک iPhone یا iPad بدون ماشین مجازی</h2>
+<p>برنامه <a href="https://alinkgram.com/fa/space/">ALink Space</a> (نسخه 1.1.0، برای iPhone و iPad با iOS 15 یا جدیدتر) امکان ساخت چند ROM مجزا روی یک دستگاه را فراهم می‌کند. هر ROM مانند یک دستگاه جداگانه عمل می‌کند و صفحه اصلی، پوشه‌ها، کتابخانه برنامه‌ها، مرکز کنترل، اعلان‌ها، برنامه Files و داده‌های اختصاصی خود را دارد. ALink Space ماشین مجازی نیست و سخت‌افزار را شبیه‌سازی نمی‌کند؛ برنامه‌ها به‌صورت بومی روی خود iPhone یا iPad اجرا می‌شوند.</p>
+
+<p>تیم آموزشی می‌تواند یک فایل <code>.ipa</code> رمزنگاری‌نشده را در دو ROM جداگانه نصب کند تا هر نسخه داده و تنظیمات کاملاً مستقلی داشته باشد. روی iPad با iPadOS، برنامه‌های داخل هر ROM در پنجره‌های قابل جابه‌جایی و تغییر اندازه همراه با Dock باز می‌شوند که برای مقایسه دو نما یا مدیریت فایل‌ها در کنار برنامه بسیار کاربردی است.</p>
+
+<h2>تنظیمات اختصاصی هر ROM، اسنپ‌شات و خروجی‌گیری</h2>
+<p>در تنظیمات هر ROM می‌توان نام و مدل دستگاه، زبان و منطقه، منطقه زمانی و تاریخ، موقعیت مکانی مجازی روی نقشه، پروکسی شبکه (HTTP یا SOCKS5) و بازنشانی شناسه‌های دستگاه را بدون تغییر تنظیمات اصلی iPhone یا iPad مشخص کرد. پیش از ضبط هر بخش آموزشی، تیم از ROM یک <strong>اسنپ‌شات</strong> می‌گیرد تا پس از پایان تمرین بتواند محیط را دقیقاً به وضعیت اولیه برگرداند. همچنین می‌توان از کل یک ROM فایل خروجی گرفت تا نسخه پشتیبان تهیه شود یا به دستگاه دیگری منتقل گردد.</p>
+
+<h2>روش نصب و محدودیت‌های واقعی</h2>
+<p>فایل <code>.ipa</code> این برنامه از <a href="https://alinkgram.com/fa/space/">صفحه رسمی ALink Space</a> دریافت می‌شود و با TrollStore، یا با امضای حساب Apple ID شخصی یا گواهی توسعه‌دهنده روی دستگاه نصب می‌گردد. ALink Space خود هیچ برنامه‌ای ارائه نمی‌دهد و کاربر بسته‌های <code>.ipa</code> رمزنگاری‌نشده‌ای را که حق استفاده از آن‌ها را دارد از طریق برنامه Files یا آدرس URL وارد می‌کند.</p>
+
+<p>نکات محدودکننده را باید روشن در نظر گرفت: هر برنامه‌ای لزوماً بدون مشکل اجرا نمی‌شود، برنامه‌های رمزنگاری‌شده دانلودشده از App Store قابل اجرا نیستند و مدت اعتبار امضا تابع روش امضایی است که انتخاب می‌کنید. تمام ROMها، برنامه‌ها، اسنپ‌شات‌ها و داده‌ها روی خود دستگاه باقی می‌مانند و هیچ آمار استفاده‌ای جمع‌آوری نمی‌شود.</p>
+</article>
+<footer><p>Published 2026-12-24 &middot; <a href="index.html">ALinkgram guide</a></p></footer>
+</body>
+</html>
