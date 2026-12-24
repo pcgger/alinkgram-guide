@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كيف يدير مكتب ترجمة في عمّان عدة حسابات Telegram وملخصات الذكاء الاصطناعي وأرشفة NAS على iPhone وiPad باستخدام ALinkgram</title>
+<meta name="description" content="سيناريو عملي لمكتب ترجمة وتدقيق لغوي في عمّان يستخدم ALinkgram على iPhone وiPad لتوحيد الحسابات، التذكير بالرد، البحث داخل الصور OCR، الذكاء الاصطناعي بمفتاح BYOK، وحفظ الملفات على NAS عبر Tailscale.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/ar-amman-maktab-tarjama-hisabat-mutaaddida-ai-byok-ocr-nas-tailscale-qifl-muhadathat-iphone-ipad-alinkgram.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram guide</a></nav>
+<article>
+<h1>كيف يدير مكتب ترجمة في عمّان عدة حسابات Telegram وملخصات الذكاء الاصطناعي وأرشفة NAS على iPhone وiPad باستخدام ALinkgram</h1>
+<p><em>ملاحظة: ALinkgram هو عميل Telegram غير رسمي من طرف ثالث، وغير تابع لـ Telegram. إفصاح: أنا المطور، Chao Zhang.</em></p>
+
+<p>في مكتب ترجمة وتدقيق لغوي صغير في عمّان، يتعامل أربعة مترجمين يومياً مع ملفات PDF وعقود ومستندات مصوّرة تصل عبر Telegram من عملاء في الخليج وأوروبا. يعتمد المكتب على حسابين منفصلين: حساب لاستقبال طلبات الترجمة وتسليم النسخ النهائية، وحساب آخر لمجموعات المترجمين المستقلين والمراجعين. مع تراكم عشرات الرسائل الصوتية والصور الممسوحة ضوئياً، كان التبديل المستمر بين الحسابات يؤدي أحياناً إلى نسيان الرد على عميل أو ضياع صفحة مصورة داخل مجموعة مزدحمة.</p>
+
+<h2>قائمة موحّدة للحسابات وميزة Needs Reply وRemind Me</h2>
+<p>عند استخدام <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">ALinkgram</a> على iPhone وiPad، تظهر محادثات الحسابين في قائمة واحدة موحّدة، ما يسمح لمدير المشاريع بمتابعة الطلبات الجديدة دون تسجيل خروج أو تبديل متكرر. عند وصول مستند يحتاج إلى مراجعة مصطلحات قبل التسعير، يضع الفريق المحادثة تحت علامة Needs Reply، ويضبط تنبيه Remind Me قبل موعد التسليم بساعتين. وعلى شاشة iPad، يسهل تخطيط الشاشة الواسع قراءة ملفات العميل ومراجعة قائمة المحادثات في الوقت نفسه.</p>
+
+<h2>ملخصات الذكاء الاصطناعي بـ BYOK والبحث داخل الصور OCR</h2>
+<p>عند عودة المترجم من جلسة ترجمة فورية ليجد مئات الرسائل غير المقروءة في مجموعة المراجعين، تساعده أدوات الذكاء الاصطناعي في <a href="https://alinkgram.com/ar/#features">ALinkgram</a> على تلخيص الرسائل غير المقروءة والبحث باللغة العادية، مع إمكانية استخدام مفتاح API الخاص بالمكتب (BYOK) وتشغيل وكيل الذكاء الاصطناعي والروبوتات. ومن المهم توضيح أن الاستخدام غير المحدود للذكاء الاصطناعي يندرج ضمن ميزات Pro.</p>
+
+<p>كما يعتمد المكتب بشكل متكرر على ميزة البحث بالنص داخل الصور (OCR): عندما يرسل عميل صورة شهادة أو فاتورة دون كتابة رقم المرجع في النص، يمكن البحث عن الكلمة أو الرقم مباشرة للوصول إلى الصورة الأصلية. وتساعد ميزة تحويل الصوت إلى نص والترجمة الفورية في مراجعة الملاحظات الصوتية السريعة قبل اعتماد الصياغة النهائية.</p>
+
+<h2>أقفال المحادثات وتصدير السجلات وأرشفة NAS عبر Tailscale</h2>
+<p>نظراً لحساسية العقود والوثائق القانونية، يفعّل المكتب أقفال المحادثات (Chat Locks) لحماية محادثات العملاء، ويستخدم تصدير المحادثات عند إغلاق مشروع طويل لحفظ سجل الملاحظات والتعديلات. أما الملفات الكبيرة ومقاطع الفيديو التوضيحية التي يرسلها العملاء، فيجري أرشفتها إلى وحدة التخزين الشبكية NAS في المكتب عبر ميزة NAS وTailscale المدمجة (من ميزات Pro، وتشمل دعم عدة أجهزة NAS أيضاً)، ما يتيح الوصول الآمن إلى الأرشيف من iPhone أو iPad أثناء العمل خارج المكتب.</p>
+
+<p>للاطلاع على بقية الخصائص والتحديثات المتوفرة على iPhone وiPad يمكن زيارة <a href="https://alinkgram.com/ar/#more">صفحة تفاصيل ALinkgram</a>، وللمناقشة أو طرح الأسئلة يمكن الانضمام إلى مجموعة المجتمع <a href="https://t.me/ALinkgram_chat">ALinkgram Chat</a>.</p>
+</article>
+<footer><p>Published 2026-12-24 · <a href="./">ALinkgram guide</a></p></footer>
+</body>
+</html>
