@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新竹硬體測試工作室如何在 iPad 與 iPhone 上用 ALink Space 1.1.0 建立雙 ROM 隔離同一款 iOS App 的資料與代理環境</title>
+<meta name="description" content="新竹硬體與韌體測試團隊使用 ALink Space 1.1.0 的實務筆記：原生 ROM 多開、獨立主畫面與資料隔離、HTTP/SOCKS5 代理、快照匯出與安裝方式說明。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/zh-hant-hsinchu-yingjian-ceshi-shuang-rom-tongyi-ios-app-duli-ziliao-daili-kuaizhao-ipad-iphone-alink-space-1-1-0.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.meta { font-size: .9rem; opacity: .78; margin-bottom: 1.25rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">ALinkgram guide</a></nav>
+<article>
+<h1>新竹硬體測試工作室如何在 iPad 與 iPhone 上用 ALink Space 1.1.0 建立雙 ROM 隔離同一款 iOS App 的資料與代理環境</h1>
+<p class="meta">2026-12-24</p>
+<p>在新竹一間承接物聯網感測器與韌體整合測試的小型工作室裡，工程師經常需要在同一台 iPad 或 iPhone 上驗證同一個內部 iOS 測試 App：一邊以台灣繁體中文與本機網路連線測試正式後端，另一邊則要模擬海外地區語系、不同時區與測試代理伺服器來排查異常。過去反覆登出帳號與清除快取既耗時又容易汙染測試資料，導入 <a href="https://alinkgram.com/zh-hant/space/">ALink Space</a>（版本 1.1.0，支援 iOS 15 或更新版本的 iPhone 與 iPad）後，團隊直接在同一台裝置上建立了兩個獨立的 ROM。</p>
+<h2>原生執行與彼此獨立的 ROM 裝置環境</h2>
+<p>在 ALink Space 中，每個 ROM 都相當於一台獨立裝置，擁有各自的主畫面、App 與資料目錄，互不干擾。它不是虛擬機器，也不做硬體模擬，ROM 內的 iOS App 會直接在裝置上原生執行。工作室把同一個未加密的內部測試 .ipa 同時裝進兩個 ROM，各自登入不同測試帳號並保留獨立資料。針對第二個 ROM，工程師在 ROM 設定裡單獨調整了裝置名稱與顯示機型、語言和地區、時區與時間，並在地圖上指定虛擬定位及設定 HTTP/SOCKS5 代理伺服器；這些調整只對該 ROM 內的 App 生效，完全不會更動實機本身的系統設定，測試完畢也能一鍵重設該 ROM 的裝置識別碼。</p>
+<h2>iPad 視窗化桌面、快照回溯與整包匯出</h2>
+<p>在 iPad 大螢幕上，ROM 內的 App 可以視窗化開啟，自由拖曳、縮放或最小化，搭配 Dock 固定常用工具與 ROM 內建的「檔案」App，一邊比對設定檔一邊操作測試畫面相當順手；編輯主畫面圖示與資料夾時也能逐步還原與重做。每次升級內部測試版前，工程師會先為 ROM 拍一張快照，萬一新版資料庫遷移出錯即可回到快照時間點；需要把完整測試環境交給另一位同事複現問題時，也能將整個 ROM 匯出成檔案備份或帶到另一台裝置。</p>
+<h2>安裝方式、簽署規則與誠實限制</h2>
+<p>ALink Space 並非從 App Store 下載，而是從 <a href="https://alinkgram.com/zh-hant/space/">ALink Space 官方網站</a>取得 .ipa 安裝檔。同一份安裝檔支援三種安裝方式：直接使用 TrollStore 安裝，或以個人 Apple ID、開發者憑證簽署後安裝；簽署的有效期限等限制依所選簽署方式的規則而定。此外，ALink Space 本身不提供任何 App，你只能從「檔案」或網址匯入自己有權使用且未加密的 .ipa，設定好簽署方式後 App 內會自動完成簽署。</p>
+<p>在實務限制方面必須先有心理準備：從 App Store 下載的加密 App 無法執行，且並非每一個 App 都能在 ROM 內保證正常運作。隱私設計上，ROM、App 與內部資料、快照及代理設定全數留在裝置本機，不收集使用統計（為利除錯，ALink Space 自身的執行記錄會傳送至日誌伺服器並於 16 天後自動刪除，內容不含密碼、憑證或 ROM 內 App 資料）。</p>
+</article>
+<footer>
+<p>揭露：我是開發者 Chao Zhang。</p>
+</footer>
+</body>
+</html>
