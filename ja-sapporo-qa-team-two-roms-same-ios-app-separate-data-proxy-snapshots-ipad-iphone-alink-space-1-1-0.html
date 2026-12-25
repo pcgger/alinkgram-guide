@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>札幌のモバイルQAチームが ALink Space 1.1.0 で1台の iPad・iPhone 上に同じ iOS アプリを2つの独立ROMで動かす手順</title>
+<meta name="description" content="ALink Space 1.1.0 の実務デモ：1台の iPhone・iPad 上で複数の独立ROMを作成し、同じ iOS アプリを別々のデータ・言語・タイムゾーン・プロキシでネイティブ実行する方法、スナップショットと書き出し、インストール方式と制約を解説。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/ja-sapporo-qa-team-two-roms-same-ios-app-separate-data-proxy-snapshots-ipad-iphone-alink-space-1-1-0.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; opacity: .8; border-top: 1px solid currentColor; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="index.html">&larr; ALinkgram Guide</a></nav>
+<article>
+<h1>札幌のモバイルQAチームが ALink Space 1.1.0 で1台の iPad・iPhone 上に同じ iOS アプリを2つの独立ROMで動かす手順</h1>
+<p><em>開発者による開示：私はこのアプリの開発者、Chao Zhang です。</em></p>
+
+<p>札幌でモバイルアプリの開発支援と品質保証（QA）を行う小規模チームでは、リリース前の動作確認で同じ iOS アプリを複数のアカウントや地域設定で同時に検証する場面が頻繁にあります。たとえば一般会員と管理者アカウントの挙動差を確認したり、異なるタイムゾーンやプロキシ経由での表示を比べたりするたびに、検証用端末を何台も机に並べるのは管理の負担になります。そこでチームが導入したのが、iPhone と iPad 上で独立した複数の ROM を動かせる <a href="https://alinkgram.com/ja/space/">ALink Space 1.1.0</a> です。</p>
+
+<h2>実践デモ：同じアプリを2つのアカウントで完全に分離して動かす</h2>
+<p>ALink Space では、作成した ROM それぞれが独立した「もう1台のデバイス」として機能します。ホーム画面、インストール済みアプリ、データ、専用の「ファイル」App、コントロールセンター、通知が ROM ごとに分離されており、互いに干渉しません。仮想マシンやハードウェアのエミュレーションではなく、ROM 内のアプリはお使いの iPhone や iPad 上でネイティブに動作します。札幌の QA チームでは次の手順で検証を進めています。</p>
+<ol>
+  <li>iPad 上で検証用の ROM を2つ作成し、それぞれに別のデバイス名、機種設定、言語、タイムゾーン、仮想位置情報、プロキシを割り当てる。</li>
+  <li>チームが利用権を持つ暗号化されていない検証用 <code>.ipa</code> ファイルを、「ファイル」App からの読み込み、または URL 経由で両方の ROM にインストールする。</li>
+  <li>ROM-A にはテストアカウント A、ROM-B にはテストアカウント B でサインインする。同じアプリであってもデータ領域は完全に別管理となるため、キャッシュやログイン状態が混ざることはない。</li>
+  <li>破壊的なテストやデータ初期化を行う前に ROM のスナップショットを保存し、検証後はワンステップで元の状態へ戻す。再現環境を別メンバーへ共有したいときは、ROM 全体をファイルとして書き出してバックアップ・移行する。</li>
+</ol>
+<p>iPadOS ではウインドウ表示などの iPad 向け機能も使え、ホーム画面の自由なアイコン配置、フォルダ、App ライブラリ、さらには <code>.zip</code> 形式のカスタムアイコンパック読み込みにも対応しています。</p>
+
+<h2>インストール方法と正直な制約</h2>
+<p><a href="https://alinkgram.com/ja/space/">ALink Space</a>（バージョン 1.1.0、iOS 15 以降対応）は公式サイトから配布される単一の <code>.ipa</code> パッケージで、TrollStore によるインストール、開発者証明書での署名、または個人の Apple ID での自己署名のいずれかを選んで導入します。署名方法をアプリ内で一度設定しておけば、ROM へアプリを追加する際の署名は自動で行われます。有効期限などの制限は、選択した署名方法のルールに従います。</p>
+<p>利用前に知っておくべき制約も明確です。ALink Space 自体はアプリを一切提供しておらず、インストールできるのは利用権を持つ暗号化されていないパッケージに限られます。App Store からダウンロードした暗号化済みのアプリは実行できず、すべてのアプリが正常に動作するわけではありません。また、デバイスに紐づくライセンスはアプリ内の設定から取得します。</p>
+
+<h2>プライバシーとローカル完結の設計</h2>
+<p>ROM、アプリ、アプリのデータ、スクリーンショット、スナップショット、デバイス設定、プロキシ情報、および読み込んだ署名証明書（システムのキーチェーンに保存）はすべて端末内にとどまります。使用状況の統計収集や広告表示、操作の追跡は行いません。外部通信が発生するのは、ライセンス確認時、URL からのパッケージ取得時、および Apple ID 署名時の Apple サーバとの直接通信のみです。</p>
+</article>
+<footer>
+<p>ALink Space 公式ページ：<a href="https://alinkgram.com/ja/space/">alinkgram.com/ja/space/</a>。お問い合わせ：support@alinkgram.com。</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>苏州工业调试工程师如何在 iPad 与 iPhone 上用 ALink Apps+ 1.3.4 运行安卓 APK 与 Linux 终端</title>
+<meta name="description" content="ALink Apps+ 1.3.4 实操指南：在 iPad 和 iPhone 上安装自有安卓 APK 调试工具并配合内置 Linux 终端使用，完整说明 TrollStore、开发者帐号签名与个人 Apple ID 安装方式及限制。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/zh-hans-suzhou-gongye-tiaoshi-ipad-iphone-android-apk-linux-terminal-alink-apps-plus-1-3-4.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; opacity: .8; border-top: 1px solid currentColor; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="index.html">&larr; ALinkgram Guide</a></nav>
+<article>
+<h1>苏州工业调试工程师如何在 iPad 与 iPhone 上用 ALink Apps+ 1.3.4 运行安卓 APK 与 Linux 终端</h1>
+<p><em>开发者声明：我是这款软件的开发者，Chao Zhang。</em></p>
+
+<p>在苏州工业园区负责产线 PLC 与传感器现场调试的工程师，日常通常随身带一台 iPad 查看图纸和点位表，再用 iPhone 处理联系。但不少仪表和控制器厂商的配套配置工具只有安卓 APK 安装包，现场又经常需要临时跑几条 Linux 命令行脚本核对串口日志或排查局域网连通性。如果不想为了几个工具额外背一台安卓机和笔记本，可以直接在 iPad 和 iPhone 上使用 <a href="https://alinkgram.com/zh/apps/plus/">ALink Apps+ 1.3.4</a>。</p>
+
+<h2>实操演示：在 iPad 上安装安卓调试 APK 并联动 Linux 终端</h2>
+<p>ALink Apps+ 是官网分发版（版本号 1.3.4，安装包约 553 MB，支持 iOS 15 及以上系统的 iPhone 和 iPad，采用独立紫色图标），把安卓应用运行环境和 Linux 终端集成在同一个 App 里。一次典型的现场调试流程如下：</p>
+<ol>
+  <li>在 iPad 上打开 ALink Apps+，导入厂商提供的设备配置 APK 并完成安装。如果现场应用和本地数据包体积较大，可先在设置中按需调整安卓存储容量。</li>
+  <li>运行安卓应用时，iPad 画面会适配大屏并支持随方向自动旋转；在 iPhone 上则会避开刘海与灵动岛实现全屏显示。底部提供返回、主页、多任务三个安卓导航键，也支持从屏幕左右边缘向内滑动返回。</li>
+  <li>扫码录入设备序列号时，安卓应用可直接调用 iPad 或 iPhone 的摄像头；生成参数串后，利用 iOS 与安卓之间的剪贴板同步直接复制到备忘录或工单表。</li>
+  <li>需要核对网络连通性或整理导出的文本日志时，无需切换设备，直接打开同一个 App 内置的 Linux 终端即可完成命令行操作。</li>
+</ol>
+<p>1.3.4 版本对加固过或修改过的安卓应用兼容性也有提升，适合需要在移动设备上运行特定行业工具的场景。</p>
+
+<h2>安装方式与如实说明的限制</h2>
+<p>ALink Apps+ 不经过 App Store，安装包直接从 <a href="https://alinkgram.com/zh/apps/plus/">ALink Apps+ 官网页面</a> 获取。同一个安装包支持三种安装方式，按设备条件选择：</p>
+<ul>
+  <li><strong>TrollStore 安装：</strong>在允许运行时生成代码的设备上，程序和应用会先翻译成设备原生代码再运行，速度明显更快。</li>
+  <li><strong>使用自己的 Apple 开发者帐号签名安装：</strong>适用于无法安装 TrollStore 的设备。建议在 Apple 开发者后台为签名使用的 App ID 勾选 <em>Extended Virtual Addressing</em>（扩展虚拟寻址）和 <em>Increased Memory Limit</em>（提高内存上限），并重新生成描述文件后签名。如果未勾选这两项，安卓应用仍可启动，但会退回兼容模式，运行速度变慢且可用内存更少。</li>
+  <li><strong>个人 Apple ID 签名安装：</strong>无法开启上述两项权限，安卓应用会以兼容方式运行（速度较慢、可用内存较少，大型应用可能不够稳定），且签名每 7 天过期一次，需要定期重新签名。</li>
+</ul>
+
+<h2>本地数据与授权说明</h2>
+<p>所有程序、文件和应用数据都保存在你自己的设备上；使用统计和崩溃报告可在设置里关闭，且不包含输入内容、文件名或命令。安卓平台需要通过设备绑定的授权在 App 内激活，激活过程仅连接授权服务校验设备密钥、签名与激活码，无需注册帐号。</p>
+</article>
+<footer>
+<p>ALink Apps+ 官方页面：<a href="https://alinkgram.com/zh/apps/plus/">alinkgram.com/zh/apps/plus/</a>。反馈邮箱：support@alinkgram.com。</p>
+</footer>
+</body>
+</html>
