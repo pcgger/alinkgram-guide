@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comment un cabinet UX à Nantes exécute la même app iOS dans deux ROM isolées sur iPhone et iPad avec ALink Space 1.1.0</title>
+<meta name="description" content="Retour d’usage à Nantes avec ALink Space 1.1.0 sur iPhone et iPad : deux ROM indépendantes avec données séparées, modèle d’appareil, langue, fuseau horaire, localisation et proxy distincts, plus instantanés et export.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/fr-nantes-cabinet-ux-deux-roms-meme-app-ios-donnees-separees-proxy-instantanes-ipad-iphone-alink-space-1-1-0.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram guide</a></nav>
+<article>
+<h1>Comment un cabinet UX à Nantes exécute la même app iOS dans deux ROM isolées sur iPhone et iPad avec ALink Space 1.1.0</h1>
+<p><em>Transparence : je suis le développeur, Chao Zhang.</em></p>
+
+<p>Dans un petit cabinet de recherche UX à Nantes, deux designers conduisent régulièrement des tests d’utilisabilité sur des applications mobiles pour des clients européens et nord-américains. Lors d’une même journée, ils doivent souvent vérifier le parcours d’un nouvel inscrit avec une langue et un fuseau horaire précis, tout en gardant intact un compte déjà rempli de données de test sur la même application iOS. Déconnecter et reconnecter les comptes sur une seule installation effaçait certains états locaux et ralentissait la comparaison entre scénarios.</p>
+
+<h2>Deux ROM distinctes, exécution native et données isolées</h2>
+<p>Avec <a href="https://alinkgram.com/fr/space/">ALink Space 1.1.0</a> sur iPhone et iPad (iOS 15 ou ultérieur), le cabinet crée deux ROM séparées sur un même appareil. Chaque ROM fonctionne comme un appareil iOS indépendant doté de son propre écran d’accueil, de ses propres applications et de ses propres données. Il ne s’agit pas d’une machine virtuelle ni d’émulation matérielle : les apps s’exécutent de façon native sur l’iPhone ou l’iPad. La même application iOS peut donc tourner dans plusieurs ROM simultanément, chaque copie conservant ses identifiants, ses préférences et son cache sans toucher aux autres ROM.</p>
+
+<h2>Réglages par ROM, instantanés et exportation</h2>
+<p>Chaque ROM accepte ses propres paramètres d’appareil : nom et modèle affiché, langue et région, fuseau horaire, localisation et proxy réseau. Ces réglages s’appliquent uniquement aux applications situées dans cette ROM et laissent les réglages système de l’iPhone ou de l’iPad intacts. Avant un atelier client, le designer enregistre un instantané de la ROM afin de revenir instantanément à l’état de départ entre deux participants, ou exporte la ROM complète sous forme de fichier pour la sauvegarder et la transférer vers un autre iPad de l’équipe. Les caractéristiques détaillées figurent sur la <a href="https://alinkgram.com/fr/space/">page officielle d’ALink Space</a>.</p>
+
+<h2>Installation et limites à connaître</h2>
+<p>ALink Space n’est pas distribué sur l’App Store : le paquet <code>.ipa</code> se télécharge directement depuis le site officiel. Il s’installe via TrollStore sur les appareils compatibles, ou en le signant avec votre propre compte Apple Developer (ou un identifiant Apple personnel). Une fois la méthode de signature configurée dans ALink Space, les applications ajoutées dans les ROM sont signées automatiquement.</p>
+
+<p>Il est important de rester réaliste sur les limites techniques : toutes les applications iOS ne fonctionnent pas parfaitement dans une ROM, et les applications chiffrées téléchargées depuis l’App Store ne peuvent pas être exécutées. Par ailleurs, la durée de validité et les autres contraintes dépendent directement des règles de la méthode de signature choisie. Côté confidentialité, les ROM, applications et données restent sur l’appareil et aucune statistique d’usage n’est collectée ; l’application ne se connecte au réseau que pour vérifier la licence à l’aide d’une clé publique locale, du code de licence et de la version installée.</p>
+</article>
+<footer>
+<p>Published by ALinkgram. Questions: <a href="https://t.me/ALinkgram_chat">t.me/ALinkgram_chat</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
