@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İzmir’deki bir endüstriyel otomasyon teknisyeni iPad ve iPhone’da kendi Android APK dosyalarını ve Linux terminalini ALink Apps+ 1.3.3 ile nasıl çalıştırıyor</title>
+<meta name="description" content="ALink Apps+ 1.3.3 ile iPad ve iPhone üzerinde kendi APK dosyalarını yükleme, dahili Linux terminalini kullanma, ortak pano, ayarlanabilir depolama ve TrollStore veya Apple Developer hesabıyla kurulum ayrıntıları.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/tr-izmir-endustriyel-otomasyon-teknisyeni-ipad-android-apk-linux-terminali-alink-apps-plus-1-3-3.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; opacity: .8; border-top: 1px solid currentColor; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">ALinkgram guide</a></nav>
+<article>
+<h1>İzmir’deki bir endüstriyel otomasyon teknisyeni iPad ve iPhone’da kendi Android APK dosyalarını ve Linux terminalini ALink Apps+ 1.3.3 ile nasıl çalıştırıyor</h1>
+<p><em>Açıklama: Bu uygulamanın geliştiricisi benim, Chao Zhang.</em></p>
+
+<p>İzmir’de fabrika hatlarında PLC ve sensör bakımı yapan bir otomasyon teknisyeni, saha raporlarını ve devre şemalarını iPad üzerinde tutuyor. Ancak bazı saha kalibrasyon yardımcıları yalnızca Android için APK dosyası olarak dağıtılıyor; ayrıca yerel ağdaki cihazların log çıktılarını hızlıca ayrıştırmak için düzenli olarak temel bir Linux terminaline ihtiyaç duyuyor. Çantasında ikinci bir tablet taşımak yerine iPad ve iPhone’una <a href="https://alinkgram.com/tr/apps/plus/">ALink Apps+ 1.3.3</a> sürümünü kurarak her iki ihtiyacı tek uygulamada topladı.</p>
+
+<h2>Kendi APK dosyalarını iPad ve iPhone’da çalıştırma</h2>
+<p>ALink Apps+ (sürüm 1.3.3, yaklaşık 553 MB, iOS 15 veya üzeri, mor simgeli ayrı uygulama), doğrudan resmi web sitesinden indirilen paketle kurulur ve elinizdeki Android APK dosyalarını iPhone ve iPad üzerinde çalıştırır. Saha ziyaretlerinde iPad’in geniş ekranına uyum sağlayan arayüz ve otomatik döndürme sayesinde uzun parametre tabloları rahatça okunur. Tam ekran modu çentik veya Dynamic Island çevresindeki alanı değerlendirirken, alttaki Android gezinme tuşları (Geri, Ana Ekran, Son Uygulamalar) ve kenardan içe kaydırarak geri dönme hareketi Android alışkanlığını korur.</p>
+
+<p>Günlük bakımda öne çıkan pratik özellikler arasında şunlar yer alır:</p>
+<ul>
+<li><strong>Ortak pano</strong>: iOS’taki bakım formundan kopyalanan seri numarası veya IP adresi doğrudan Android uygulamasına yapıştırılabilir, çıktı ters yönde iOS notlarına aktarılabilir.</li>
+<li><strong>Kamera erişimi</strong>: Android uygulamaları, pano üzerindeki etiket ve karekodları okumak için iPhone veya iPad kameralarını kullanabilir.</li>
+<li><strong>Ayarlanabilir Android depolama alanı</strong>: Büyük APK dosyaları ve çevrimdışı cihaz veritabanları için depolama boyutu Ayarlar içinden belirlenebilir.</li>
+<li><strong>Veriler cihazda kalır</strong>: Uygulamalar, dosyalar ve uygulama verileri yerel olarak cihazda saklanır; kullanım istatistikleri ve çökme raporları Ayarlar’dan istenildiği zaman kapatılabilir.</li>
+</ul>
+
+<h2>Aynı uygulama içinde Linux terminali</h2>
+<p>ALink Apps+ paketi dahili bir <strong>Linux terminali</strong> ile gelir. Teknisyen, Android aracıyla dışa aktardığı metin loglarını ayrı bir bilgisayara taşımadan doğrudan Linux terminalinde inceleyebilir, satır filtreleyebilir ve vardiya sonu özetini hazırlayabilir.</p>
+
+<h2>Kurulum yöntemleri ve dürüst sınırlamalar</h2>
+<p>Resmi <a href="https://alinkgram.com/tr/apps/plus/">ALink Apps+ sayfasından</a> indirilen aynı <code>.ipa</code> paketi üç yoldan biriyle kurulabilir:</p>
+<ol>
+<li><strong>TrollStore</strong>: Programlar ve uygulamalar çalıştırılmadan önce cihazın kendi koduna çevrildiği için en yüksek hızı ve daha fazla kullanılabilir belleği sunar; yeniden imzalama veya süre sınırı yoktur. Sınırlama: Yalnızca TrollStore’un desteklediği iOS sürümlerinde kurulabilir.</li>
+<li><strong>Kendi Apple Developer hesabınızla imzalama</strong>: iOS 15 ve üzeri tüm iPhone ve iPad’lerde çalışır, imza bir yıl geçerlidir ve hem Android uygulamaları hem Linux terminali çalışır. Sınırlama: Cihazın kendi koduna çeviri yapılmadığı için TrollStore kurulumuna kıyasla daha yavaş çalışır ve cihazın UDID bilgisinin geliştirici hesabına eklenmesi gerekir.</li>
+<li><strong>Kişisel Apple ID</strong>: Android uygulamalarını uyumluluk modunda çalıştırır ve düzenli aralıklarla yeniden imzalama gerektirir.</li>
+</ol>
+
+<p>ALink Apps+ App Store üzerinden dağıtılmaz; güncel paket ve sürüm notları yalnızca resmi ALink Apps+ web sayfasında yayımlanır.</p>
+</article>
+<footer>
+<p><a href="https://pcgger.github.io/alinkgram-guide/">ALinkgram guide</a></p>
+</footer>
+</body>
+</html>
