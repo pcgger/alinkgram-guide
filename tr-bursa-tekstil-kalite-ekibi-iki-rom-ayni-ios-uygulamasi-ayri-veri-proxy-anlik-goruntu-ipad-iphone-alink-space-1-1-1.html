@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bursa’daki bir tekstil kalite kontrol ekibi ALink Space 1.1.1 ile iPad ve iPhone’da aynı iOS uygulamasını iki ayrı ROM’da nasıl çalıştırıyor</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/tr-bursa-tekstil-kalite-ekibi-iki-rom-ayni-ios-uygulamasi-ayri-veri-proxy-anlik-goruntu-ipad-iphone-alink-space-1-1-1.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>Bursa’daki bir tekstil kalite kontrol ekibi ALink Space 1.1.1 ile iPad ve iPhone’da aynı iOS uygulamasını iki ayrı ROM’da nasıl çalıştırıyor</h1>
+<p class="note"><strong>Açıklama:</strong> Bu uygulamanın geliştiricisi Chao Zhang’ım.</p>
+<p>Bursa’da ihracata yönelik dokuma kumaş üreten bir atölyenin kalite kontrol ekibi, hem iç piyasa siparişlerini hem de Avrupa’daki alıcıların denetim formlarını aynı iOS tabanlı saha uygulamasıyla takip ediyor. Atölye içinde tek bir iPad ve iPhone kullanan uzmanlar, iki farklı müşteri hesabına sürekli giriş çıkış yapmak zorunda kaldığında taslak denetim fotoğraflarının karışması veya yanlış oturuma kayıt yapılması gibi sorunlar yaşıyordu.</p>
+
+<h2>Tek cihazda iki ayrı ROM ve yerel uygulama yürütme</h2>
+<p>Ekip, <a href="https://alinkgram.com/tr/space/">ALink Space 1.1.1</a> (iOS 15 veya üzeri iPhone ve iPad) üzerinde biri iç piyasa, diğeri ihracat denetimleri için iki ayrı ROM oluşturdu. ALink Space’te her ROM kendi Ana Ekranı, uygulamaları, verileri, Denetim Merkezi, bildirimleri ve Dosyalar uygulamasıyla bağımsız bir cihaz gibi davranır. Sanal makine ya da donanım öykünmesi kullanılmaz; ROM içindeki iOS uygulamaları doğrudan cihazınızda yerel olarak çalışır.</p>
+
+<p>Aynı denetim uygulaması her iki ROM’a da ayrı ayrı kurulduğunda, her kopya kendi oturumunu ve belgelerini tamamen izole biçimde saklar. iPad ekranında bir ROM açıldığında uygulamalar taşınabilir, yeniden boyutlandırılabilir ve simge durumuna küçültülebilir pencereler hâlinde çalışır; alttaki Dock sabitlenmiş uygulamalara, son kullanılanlara ve Uygulama Arşivi’ne hızlı erişim sunar. Böylece kalite uzmanı bir pencerede kumaş test raporunu kontrol ederken diğer pencerede ilgili ROM’un Dosyalar uygulamasından parti fotoğraflarını düzenleyebilir.</p>
+
+<h2>Cihaz ayarları, ağ proxy’si ve anlık görüntüler</h2>
+<p>Her ROM için cihaz modeli, dil, saat dilimi, harita üzerinden sanal konum ve HTTP ya da SOCKS5 ağ proxy’si bağımsız olarak ayarlanabilir; gerekirse cihaz tanımlayıcıları da sıfırlanabilir. İhracat denetimleri için Avrupa saat dilimi ve dil ayarını sabit tutarken, iç piyasa ROM’unu yerel ayarlarla kullanmak ekibin rapor zaman damgalarındaki tutarsızlıkları azaltmasına yardımcı olur. Yeni bir uygulama sürümüne geçmeden önce ilgili ROM’un anlık görüntüsü (snapshot) alınarak sorun çıkması hâlinde önceki duruma dönülebilir; ayrıca tüm ROM tek bir dosya olarak dışa aktarılıp yedeklenebilir veya başka bir cihaza taşınabilir.</p>
+
+<h2>Uygulama yükleme, kurulum yöntemleri ve sınırlar</h2>
+<p>ALink Space kendi içinde herhangi bir uygulama sunmaz; kullanıcı yalnızca kullanma hakkına sahip olduğu şifrelenmemiş <code>.ipa</code> paketlerini Dosyalar uygulamasından seçerek ya da doğrudan adres girerek ROM’a yükler. <a href="https://alinkgram.com/tr/space/">ALink Space resmi sayfasındaki</a> tek kurulum paketi TrollStore ile olduğu gibi yüklenebilir ya da kişisel bir Apple ID veya geliştirici sertifikasıyla imzalanarak kurulabilir. Geçerlilik süresi ve imzalama sınırları seçtiğiniz yöntemin kurallarına bağlıdır; iPad pencere özellikleri ise iPadOS gerektirir. Bu teknik çerçeveyi önceden bilmek, ekibin cihaz politikasına en uygun kurulum yolunu net biçimde belirlemesini sağlar.</p>
+</article>
+<footer>ALink Space 1.1.1 · Resmi sayfa: <a href="https://alinkgram.com/tr/space/">alinkgram.com/tr/space/</a> · Geliştirici: Chao Zhang.</footer>
+</body>
+</html>
