@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>چگونه یک تیم بررسی محصول در شیراز یک اپلیکیشن iOS را در دو ROM جداگانه با داده‌های مستقل، پروکسی و اسنپ‌شات روی iPad و iPhone در ALink Space 1.1.2 اجرا می‌کند</title>
+<meta name="description" content="راهنمای عملی استفاده از ALink Space 1.1.2 روی iPhone و iPad برای اجرای هم‌زمان یک اپلیکیشن در چند ROM مجزا با داده‌های مستقل، پروکسی و اسنپ‌شات.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/fa-shiraz-tahlilgar-app-do-rom-jodagane-dade-mostaghel-proxy-snapshot-ipad-iphone-alink-space-1-1-2.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.disclosure { padding: .75rem 1rem; border-inline-start: 3px solid #8886; background: #8881; font-size: .92rem; margin: 1rem 0 1.4rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram guide</a></nav>
+<article>
+<h1>چگونه یک تیم بررسی محصول در شیراز یک اپلیکیشن iOS را در دو ROM جداگانه با داده‌های مستقل، پروکسی و اسنپ‌شات روی iPad و iPhone در ALink Space 1.1.2 اجرا می‌کند</h1>
+<div class="disclosure">شفاف‌سازی: من توسعه‌دهنده ALink Space، Chao Zhang هستم.</div>
+<p>یک تیم کوچک بررسی رابط کاربری در شیراز هنگام آزمودن نسخه‌های داخلی اپلیکیشن‌های iOS اغلب باید یک برنامه واحد را با دو حساب کاربری متفاوت، دو زبان مختلف و تنظیمات شبکه جداگانه بررسی کند. خروج مداوم از حساب‌ها یا جابه‌جایی میان چند گوشی و تبلت زمان بررسی را طولانی می‌کند و بازگشت به وضعیت اولیه پس از هر آزمون دشوار است.</p>
+
+<h2>چند ROM مستقل روی یک iPhone یا iPad بدون ماشین مجازی</h2>
+<p>در <a href="https://alinkgram.com/fa/space/">ALink Space نسخه 1.1.2</a> (سازگار با iOS 15 و جدیدتر روی iPhone و iPad)، هر ROM مانند یک دستگاه مستقل عمل می‌کند و صفحه اصلی، برنامه‌ها، فایل‌ها، مرکز کنترل و اعلان‌های اختصاصی خود را دارد. این محیط ماشین مجازی یا شبیه‌ساز سخت‌افزار نیست؛ برنامه‌ها به‌صورت بومی روی خود دستگاه اجرا می‌شوند.</p>
+
+<p>تیم بررسی می‌تواند یک نسخه از همان اپلیکیشن را در ROM اول با حساب آزمایشی اول و تنظیمات منطقه محلی نصب کند، و نسخه دوم را در ROM دیگر با حساب جداگانه و زبان متفاوت اجرا نماید؛ داده‌های دو ROM کاملاً از یکدیگر جدا می‌مانند. روی iPad (در iPadOS)، برنامه‌های هر ROM در پنجره‌های قابل جابه‌جایی و تغییر اندازه باز می‌شوند و هر ROM اپلیکیشن Files و Dock مستقل خود را دارد.</p>
+
+<h2>تنظیمات دستگاه، پروکسی شبکه‌ای و اسنپ‌شات</h2>
+<p>برای هر ROM می‌توان نام و مدل دستگاه، زبان و منطقه، منطقه زمانی و ساعت، موقعیت جغرافیایی مجازی روی نقشه، پروکسی HTTP یا SOCKS5 و بازنشانی شناسه‌های دستگاه را جداگانه تنظیم کرد؛ بدون آنکه تنظیمات اصلی iPhone یا iPad تغییر کند. پیش از شروع یک سناریوی آزمون، گرفتن <strong>اسنپ‌شات از ROM</strong> امکان بازگشت سریع به همان نقطه را فراهم می‌کند و می‌توان کل ROM را به‌صورت یک فایل خروجی گرفت تا نسخه پشتیبان نگهداری یا به دستگاه دیگری منتقل شود.</p>
+
+<h2>روش نصب و محدودیت‌های واقعی</h2>
+<p>بسته <code>.ipa</code> و راهنمای کامل در <a href="https://alinkgram.com/fa/space/">صفحه رسمی ALink Space</a> در دسترس است. نصب خود برنامه از طریق TrollStore یا با امضای فایل با حساب Apple Developer یا Apple ID شخصی انجام می‌شود و محدودیت‌های اعتبار امضا تابع روش انتخاب‌شده است. ALink Space هیچ برنامه‌ای از پیش ارائه نمی‌دهد؛ کاربر بسته‌های <code>.ipa</code> رمزنگاری‌نشده‌ای را که حق استفاده از آن‌ها را دارد از Files یا از طریق نشانی اینترنتی نصب می‌کند. باید صادقانه توجه داشت که برنامه‌های رمزنگاری‌شده دانلودشده از App Store قابل اجرا نیستند و ممکن است هر برنامه‌ای مطابق انتظار عمل نکند. همه ROMها و داده‌ها روی دستگاه کاربر باقی می‌مانند و آمار استفاده جمع‌آوری نمی‌شود.</p>
+</article>
+<footer>یادداشت‌های فنی · <a href="https://alinkgram.com/fa/space/">alinkgram.com/fa/space/</a></footer>
+</body>
+</html>
