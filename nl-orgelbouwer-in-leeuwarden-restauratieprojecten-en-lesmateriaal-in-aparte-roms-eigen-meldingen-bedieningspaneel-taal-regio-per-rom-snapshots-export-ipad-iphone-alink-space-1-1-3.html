@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Een orgelbouwer in Leeuwarden houdt restauratieprojecten en lesmateriaal uit elkaar in aparte ROM&#x27;s: eigen meldingen en bedieningspaneel per ROM, taal en regio, snapshots en export (ALink Space 1.1.3)</title>
+<meta name="description" content="Hoe een orgelbouwer in Leeuwarden met ALink Space 1.1.3 op de iPad een zelfgeschreven open-source-app in twee ROM&#x27;s gebruikt, voor restauratieprojecten en voor cursussen: eigen meldingen per ROM, taal en regio, snapshots, export, installatie en beperkingen.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/nl-orgelbouwer-in-leeuwarden-restauratieprojecten-en-lesmateriaal-in-aparte-roms-eigen-meldingen-bedieningspaneel-taal-regio-per-rom-snapshots-export-ipad-iphone-alink-space-1-1-3.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">← ALinkgram guide</a></nav>
+<article>
+<h1>Een orgelbouwer in Leeuwarden houdt restauratieprojecten en lesmateriaal uit elkaar in aparte ROM's: eigen meldingen en bedieningspaneel per ROM, taal en regio, snapshots en export (ALink Space 1.1.3)</h1>
+<p class="note"><strong>Ontwikkelaarsverklaring:</strong> ik ben de ontwikkelaar, Chao Zhang.</p>
+
+<p>Een kleine orgelbouwerij in Leeuwarden restaureert kerkorgels en geeft cursussen aan amateurorganisten. Een van de medewerkers heeft zelf een open-source-app voor iOS geschreven waarin per orgel de registers, de staat van het pijpwerk en de planning van de werkzaamheden worden bijgehouden. Op de iPad van de werkplaats werd dezelfde app ook voor de cursusgroepen gebruikt, waardoor projectnotities en lesnotities door elkaar liepen. Beide moesten op één apparaat gescheiden blijven.</p>
+
+<h2>Twee ROM's als twee aparte apparaten</h2>
+<p><a href="https://alinkgram.com/nl/space/">ALink Space 1.1.3</a> draait iOS-apps op iPhone en iPad in ROM's. Elke ROM is een apart apparaat met een eigen beginscherm, eigen apps en gegevens. Het is geen virtuele machine: apps draaien native op het apparaat. Vereist is iOS 15 of nieuwer. Wordt dezelfde app in meerdere ROM's gezet, dan houdt elke kopie zijn eigen gegevens.</p>
+<p>De medewerker maakt daarom twee ROM's en installeert in beide de zelfgeschreven app. In de eerste ROM staan alleen de lopende restauraties, in de tweede de cursusgroepen en het lesmateriaal. Omdat de gegevens gescheiden blijven, verandert een notitie in de cursus-ROM de projectlijst van een restauratie niet. Elke ROM kan een eigen naam en een eigen getoond model krijgen, zodat de twee al aan de naam te herkennen zijn.</p>
+
+<h2>Eigen meldingen, taal en regio per ROM</h2>
+<p>Elke ROM heeft een eigen bedieningspaneel en eigen meldingen. Herinneringen uit de restauratie-ROM lopen zo niet door de meldingen van de cursus-ROM heen.</p>
+<p>Elke ROM gebruikt ook een eigen taal en regio, zelfs als die verschillen van het apparaat zelf. Voor een cursusgroep met deelnemers uit Duitsland zet de medewerker de cursus-ROM op Duits, terwijl de restauratie-ROM in het Nederlands blijft. Ook tijdzone, datum en tijd kunnen per ROM worden ingesteld; de instellingen van het apparaat zelf veranderen daarbij niet.</p>
+<p>Op de iPad openen de apps in een ROM in vensters, zodat bijvoorbeeld de app en de Bestanden-app naast elkaar kunnen staan. Elke ROM heeft een eigen Bestanden-app met dezelfde indeling van de navigatiekolom als de Bestanden-app van het systeem.</p>
+
+<h2>Snapshots en export</h2>
+<p>Van een ROM kan een snapshot worden gemaakt, zodat men later naar die toestand kan terugkeren. Een hele ROM kan ook naar een bestand worden geëxporteerd, als back-up of om hem naar een ander apparaat te verplaatsen. Voor een restauratie die maanden duurt, maakt de medewerker aan het begin van elke fase een snapshot van de restauratie-ROM en exporteert hij de ROM aan het einde van het project.</p>
+
+<h2>Installeren en beperkingen</h2>
+<p>ALink Space levert zelf geen apps. Elk .ipa-bestand moet er een zijn dat men mag gebruiken: zelf gemaakt, toegestaan door de open-sourcelicentie, of door de eigenaar vrijgegeven voor dit gebruik. De eigen app van de werkplaats voldoet daaraan. Installeren kan door een .ipa in Bestanden te kiezen, of via een URL waarvan ALink Space het pakket downloadt.</p>
+<p>Volgens de <a href="https://alinkgram.com/nl/space/">officiële pagina van ALink Space</a> is er één pakket voor elke manier van installeren: installeren met TrollStore zoals het is, of ondertekenen met een persoonlijke Apple ID of een ontwikkelaarscertificaat. De apps in een ROM worden met een van deze drie methoden ondertekend; na de instelling gebeurt het ondertekenen in de app. Beperkingen zoals de geldigheidsduur volgen de regels van de gekozen methode.</p>
+<ul>
+<li>Niet elke app werkt goed. Versleutelde apps die uit de App Store zijn gedownload, kunnen niet draaien.</li>
+<li>Sommige functies vereisen een licentie die aan het apparaat is gekoppeld.</li>
+<li>De iPad-functies, zoals vensters, zijn beschikbaar op iPadOS.</li>
+</ul>
+</article>
+<footer>
+<p>Officiële pagina: <a href="https://alinkgram.com/nl/space/">ALink Space (Nederlands)</a>. Ontwikkelaar: Chao Zhang.</p>
+</footer>
+</body>
+</html>
