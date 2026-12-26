@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>대전의 소규모 재료 분석 연구팀이 iPhone과 iPad에서 ALinkgram으로 다중 계정, AI(BYOK), OCR 검색 및 NAS 아카이브를 운영하는 방법</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/ko-daejeon-hwahak-yeon-guso-daejung-gyejeong-ai-byok-ocr-eumseong-tekseuteu-nas-tailscale-iphone-ipad-alinkgram.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.25rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; 목록으로 돌아가기</a></nav>
+<article>
+<h1>대전의 소규모 재료 분석 연구팀이 iPhone과 iPad에서 ALinkgram으로 다중 계정, AI(BYOK), OCR 검색 및 NAS 아카이브를 운영하는 방법</h1>
+<div class="note"><strong>안내:</strong> ALinkgram은 iPhone과 iPad용 비공식 서드파티 Telegram 클라이언트이며 Telegram 공식과 제휴 관계가 아닙니다. <strong>공개:</strong> 저는 개발자 Chao Zhang입니다.</div>
+
+<p>대전 대덕연구단지 인근에서 시료 분석과 장비 교정을 맡고 있는 5인 규모의 재료 연구팀은 Telegram 계정 세 개를 나누어 사용합니다. 하나는 해외 장비 공급사와 기술 지원 채널용, 하나는 공동 연구 대학원생과의 실험 로그 공유용, 나머지 하나는 내부 시약 발주와 일정 확인용입니다. 실험실에서는 주로 iPhone으로 현장 사진을 올리고, 사무실이나 출장 중에는 iPad에서 데이터를 정리합니다.</p>
+
+<h2>통합 다중 계정 목록과 번역·음성 텍스트 변환</h2>
+<p>본인의 Telegram 계정으로 로그인하면 공식 앱과 채팅이 그대로 동기화되면서, ALinkgram의 통합 다중 계정 목록에서 세 계정의 대화를 한 화면에 모아 볼 수 있습니다. 실험 도중 답장하기 어려운 메시지는 Needs Reply로 표시하거나 Remind Me 알림을 걸어 두어 교대 시간 이후에 누락 없이 처리합니다. 해외 엔지니어와 주고받는 영문·일문 기술 메시지는 채팅 안에서 바로 번역해 확인하고, 장갑을 낀 채 녹음한 짧은 음성 메모는 음성-텍스트 변환(Voice-to-Text)으로 텍스트화해 실험 노트에 옮깁니다. 주요 기능 구성은 <a href="https://alinkgram.com/ko/#features">ALinkgram 기능 안내</a>에서 확인할 수 있습니다.</p>
+
+<h2>AI 요약·자연어 검색(BYOK)과 이미지 OCR 검색</h2>
+<p>주말 사이에 장비 포럼과 공동 연구 방에 수백 개의 메시지가 쌓이면, AI 안 읽은 메시지 요약과 자연어 검색으로 핵심 결론부터 빠르게 파악합니다. ALinkgram은 사용자가 직접 보유한 API 키를 연결하는 BYOK 방식과 AI Agent·봇 연동을 지원하며, 무제한 AI 사용은 Pro 기능에 포함됩니다. 시약 병 라벨이나 오실로스코프 화면 캡처처럼 사진 안에 숫자와 모델명이 적힌 자료는 OCR 검색으로 이미지 속 글자를 바로 찾아낼 수 있어, 파일 이름을 일일이 기억할 필요가 줄어들었습니다.</p>
+
+<h2>채팅 잠금, 다중 NAS와 내장 Tailscale 백업</h2>
+<p>연구 시료 사진과 고해상도 장비 동영상은 용량이 커서 기기 저장 공간을 금방 차지합니다. 연구팀은 ALinkgram의 다중 NAS 연결(Pro 기능)과 내장 Tailscale(Pro 기능)을 함께 설정해, 학회 출장 중에도 연구실 NAS로 대용량 첨부파일을 직접 보관합니다. 민감한 의뢰사 대화방은 채팅 잠금(Chat Locks)으로 보호하고, 프로젝트가 끝날 때는 해당 채팅을 웹 페이지(web page) 형식으로 내보내 내부 아카이브에 합칩니다. iPad의 분할 화면 레이아웃에서는 왼쪽에 저장된 폴더(Saved Folders)를 두고 오른쪽에서 스레드와 첨부 문서를 동시에 대조합니다. 세부 항목은 <a href="https://alinkgram.com/ko/#more">ALinkgram 추가 기능</a> 페이지에 정리되어 있습니다.</p>
+
+<h2>설치 및 커뮤니티</h2>
+<p>ALinkgram은 iPhone과 iPad에서 <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">App Store</a>를 통해 설치할 수 있습니다. Short Video Mode, 무제한 AI, 자동 광고 감지, 키워드 알림, 다중 NAS 및 내장 Tailscale은 Pro 기능으로 구분되어 있습니다. 기능 문의나 피드백은 <a href="https://t.me/ALinkgram_chat">ALinkgram 커뮤니티 채팅</a>에서 나눌 수 있습니다.</p>
+
+</article>
+<footer>ALinkgram Guide 게시물 · 개발자 공개: Chao Zhang · 비공식 서드파티 Telegram 클라이언트(Telegram과 무관).</footer>
+</body>
+</html>
