@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoe een supportteam in Eindhoven twee accounts van dezelfde iOS-app gescheiden draait op één iPhone en iPad met ALink Space 1.1.2</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/nl-eindhoven-gebouwbeheer-supportteam-twee-roms-dezelfde-ios-app-aparte-gegevens-proxy-snapshots-ipad-iphone-alink-space-1-1-2.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+li { margin-bottom: .4rem; }
+a { overflow-wrap: anywhere; }
+.disclosure { font-size: .92rem; opacity: .88; border-left: 3px solid #8886; padding-left: .85rem; margin: 1.25rem 0; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">&larr; ALinkgram guide</a></nav>
+<article>
+<h1>Hoe een supportteam in Eindhoven twee accounts van dezelfde iOS-app gescheiden draait op één iPhone en iPad met ALink Space 1.1.2</h1>
+<p class="disclosure">Transparantie: ik ben de ontwikkelaar van ALink Space, Chao Zhang.</p>
+
+<p>Een supportteam voor slimme gebouwsystemen in Eindhoven moet op locatie regelmatig met twee losse accounts in dezelfde iOS-beheerapp werken: één voor de productieomgeving van een kantoorpand en één voor een geïsoleerde testomgeving met een eigen netwerkproxy en tijdzone. Voortdurend uit- en inloggen kost tijd en geeft kans op vergissingen tussen configuraties.</p>
+
+<h2>Meerdere ROM's op één iPhone of iPad, native uitgevoerd</h2>
+<p><a href="https://alinkgram.com/nl/space/">ALink Space</a> (versie 1.1.2, iOS 15 of nieuwer, voor iPhone en iPad) maakt meerdere ROM's aan op één toestel. Elke ROM gedraagt zich als een apart apparaat met een eigen beginscherm, eigen apps, eigen gegevens, een eigen Bestanden-app, Bedieningspaneel en meldingen. Het is geen virtuele machine en er wordt geen hardware geëmuleerd: de iOS-apps in elke ROM draaien rechtstreeks native op je iPhone of iPad.</p>
+<p>Daardoor kun je dezelfde iOS-app in twee of meer ROM's plaatsen terwijl elke kopie haar eigen sessie en lokale opslag gescheiden houdt. Op een iPad opent een ROM als een bureaublad waarop apps in verplaatsbare en schaalbare vensters naast elkaar draaien, compleet met Dock.</p>
+
+<h2>Apparaatinstellingen per ROM, snapshots en export</h2>
+<ul>
+<li><strong>Eigen model, taal en tijdzone</strong>: per ROM kies je een naam, een weergegeven apparaatmodel, een eigen taal en regio en een afwijkende tijdzone, datum en tijd, zonder de systeeminstellingen van je eigen iPhone of iPad te veranderen.</li>
+<li><strong>Virtuele locatie en netwerkproxy</strong>: wijs een punt op de kaart aan als virtuele locatie voor de apps binnen die ROM, stel een HTTP- of SOCKS5-proxy in en reset desgewenst de apparaat-ID's van de ROM.</li>
+<li><strong>Snapshots en bestands-export</strong>: maak een snapshot voordat je een instelling wijzigt zodat je later direct kunt terugkeren, of exporteer een volledige ROM naar één bestand als back-up of om hem naar een ander toestel over te zetten.</li>
+</ul>
+
+<h2>Installatie, ondertekening en eerlijke beperkingen</h2>
+<p>Het .ipa-pakket van ALink Space 1.1.2 staat op de officiële pagina (<a href="https://alinkgram.com/nl/space/">alinkgram.com/nl/space/</a>). Eén pakket werkt voor alle methoden: direct installeren via TrollStore op ondersteunde iOS-versies, of sideloaden door het pakket te ondertekenen met je eigen ontwikkelaarscertificaat of een persoonlijke Apple ID. De geldigheidsduur en eventuele beperkingen volgen de regels van de gekozen ondertekeningsmethode.</p>
+<p>Belangrijk om vooraf te weten: ALink Space levert zelf geen apps mee. Je importeert eigen, niet-versleutelde .ipa-bestanden die je mag gebruiken (via Bestanden of een URL), waarna ALink Space ze met jouw ingestelde methode ondertekent en in de gekozen ROM installeert. Voor gebruik is een apparaatgebonden licentie nodig die je in de instellingen van ALink Space activeert.</p>
+</article>
+<footer>
+<p>Geschreven door ontwikkelaar Chao Zhang · <a href="https://alinkgram.com/nl/space/">Officiële ALink Space-pagina (Nederlands)</a></p>
+</footer>
+</body>
+</html>
