@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eine Requisitenwerkstatt am Theater in Weimar trennt laufende Produktion und Lager in zwei ROMs: Fenster auf dem iPad, Dock, eigene Dateien-App, Symbole anordnen mit Widerrufen (ALink Space 1.1.3)</title>
+<meta name="description" content="Wie eine Requisitenwerkstatt am Theater in Weimar mit ALink Space 1.1.3 auf dem iPad ihre selbst geschriebene Open-Source-App in zwei ROMs für die laufende Produktion und das Lager nutzt: Fenster, Dock, Dateien-App, Home-Bildschirm bearbeiten und Grenzen.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/de-requisitenwerkstatt-am-theater-in-weimar-zwei-roms-fuer-laufende-produktion-und-lager-fenster-auf-dem-ipad-dock-dateien-app-symbole-anordnen-widerrufen-alink-space-1-1-3.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">← Index</a></nav>
+<article>
+<h1>Eine Requisitenwerkstatt am Theater in Weimar trennt laufende Produktion und Lager in zwei ROMs: Fenster auf dem iPad, Dock, eigene Dateien-App, Symbole anordnen mit Widerrufen (ALink Space 1.1.3)</h1>
+<p class="note"><em>Hinweis: Ich bin der Entwickler, Chao Zhang.</em></p>
+
+<p>In einer Requisitenwerkstatt am Theater in Weimar entstehen Möbel, Gefäße und kleinere Bühnenobjekte für wechselnde Produktionen. Eine Mitarbeiterin hat für die Werkstatt eine eigene Open-Source-App für iOS geschrieben, in der zu jeder Requisite Fotos, Maße, Material und der Stand der Arbeit festgehalten werden. Auf dem iPad der Werkstatt sollen zwei Arbeitsbereiche nebeneinander bestehen: einer für die laufende Produktion und einer für Requisiten, die nach der letzten Spielzeit ins Lager gegangen sind und für eine Wiederaufnahme vorbereitet werden.</p>
+
+<h2>Zwei ROMs, zwei getrennte Arbeitsbereiche</h2>
+<p><a href="https://alinkgram.com/de/space/">ALink Space 1.1.3</a> führt iOS-Apps auf iPhone und iPad in ROMs aus. Jede ROM ist ein eigenes Gerät mit eigenem Home-Bildschirm, eigenen Apps und eigenen Daten. Es handelt sich nicht um eine virtuelle Maschine: Die Apps laufen nativ auf dem Gerät. Voraussetzung ist iOS 15 oder neuer. Wird dieselbe App in mehrere ROMs gelegt, behält jede Kopie ihre eigenen Daten.</p>
+<p>Die Mitarbeiterin legt deshalb zwei ROMs an und installiert in beiden ihre selbst geschriebene App. In der ersten ROM stehen nur die Requisiten der aktuellen Produktion, in der zweiten die Stücke aus dem Lager. Da die Daten getrennt bleiben, kann sie im Lagerbestand Notizen ändern, ohne dass sich die Liste der laufenden Produktion verändert. Jede ROM kann außerdem einen eigenen Namen und ein eigenes angezeigtes Modell erhalten, sodass die beiden Bereiche schon am Namen zu unterscheiden sind.</p>
+
+<h2>Auf dem iPad: Fenster, Dock und eine eigene Dateien-App</h2>
+<p>Auf dem iPad öffnen sich die Apps einer ROM in Fenstern, sodass mehrere gleichzeitig genutzt werden können. Fenster lassen sich verschieben, in der Größe ändern, minimieren und zoomen; die App zeichnet sich neu, wenn sich das Fenster ändert. Im Dock liegen die angehefteten Apps, die zuletzt verwendeten Apps und die App-Mediathek.</p>
+<p>Jede ROM hat ihre eigene Dateien-App mit derselben Seitenleiste wie die Dateien-App des Systems. Dort legt sie Maßskizzen und Fotos der jeweiligen Produktion ab.</p>
+
+<h2>Symbole anordnen, Schritte widerrufen und wiederholen</h2>
+<p>Auf dem Home-Bildschirm einer ROM lassen sich Symbole frei anordnen, auch mit Lücken. Zum Verschieben hält man ein Symbol gedrückt und zieht es. Während der Home-Bildschirm bearbeitet wird, kann jeder Schritt widerrufen und wiederholt werden. Apps lassen sich auch in Ordnern gruppieren oder in der App-Mediathek finden. Zusätzlich kann ein Symbolpaket als .zip importiert werden, um die App-Symbole in einer ROM zu ändern.</p>
+
+<h2>Installation und Grenzen</h2>
+<p>ALink Space stellt selbst keine Apps bereit. Jedes .ipa muss eines sein, das man verwenden darf: selbst erstellt, durch seine Open-Source-Lizenz erlaubt oder vom Eigentümer für diese Nutzung freigegeben. Die eigene App der Werkstatt erfüllt diese Bedingung. Installiert wird entweder über die Dateien-App oder über eine URL, von der ALink Space das Paket lädt.</p>
+<p>Laut der <a href="https://alinkgram.com/de/space/">offiziellen Seite von ALink Space</a> gibt es ein Paket für alle Installationswege: Installation mit TrollStore, Signierung mit der eigenen Apple-ID oder mit einem Entwicklerzertifikat. Die Apps in einer ROM werden mit einer dieser drei Methoden signiert; nach der Einrichtung übernimmt die App das Signieren. Einschränkungen wie die Gültigkeitsdauer richten sich nach der gewählten Signaturmethode.</p>
+<ul>
+<li>Nicht jede App funktioniert einwandfrei. Verschlüsselte Apps aus dem App Store können nicht ausgeführt werden.</li>
+<li>Einige Funktionen benötigen eine Lizenz, die an das Gerät gebunden ist.</li>
+<li>Vor größeren Änderungen lohnt ein Snapshot der ROM oder der Export der ganzen ROM als Datei.</li>
+</ul>
+</article>
+<footer>
+<p>Offizielle Seite: <a href="https://alinkgram.com/de/space/">ALink Space (Deutsch)</a>. Entwickler: Chao Zhang.</p>
+</footer>
+</body>
+</html>
