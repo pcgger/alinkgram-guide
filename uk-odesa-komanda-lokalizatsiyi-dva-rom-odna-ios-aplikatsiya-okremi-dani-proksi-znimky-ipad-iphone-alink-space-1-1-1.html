@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Як команда локалізації в Одесі запускає один iOS-застосунок із двома акаунтами в окремих ROM через ALink Space 1.1.1 на iPad і iPhone</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/uk-odesa-komanda-lokalizatsiyi-dva-rom-odna-ios-aplikatsiya-okremi-dani-proksi-znimky-ipad-iphone-alink-space-1-1-1.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #8884; font-size: .9rem; }
+</style>
+</head>
+<body>
+<nav><a href="index.html">← ALinkgram Guide</a></nav>
+<article>
+<h1>Як команда локалізації в Одесі запускає один iOS-застосунок із двома акаунтами в окремих ROM через ALink Space 1.1.1 на iPad і iPhone</h1>
+
+<p class="note"><strong>Розкриття інформації:</strong> я розробник цього застосунку, Chao Zhang. Усі технічні деталі та обмеження наведені відповідно до офіційної сторінки ALink Space 1.1.1.</p>
+
+<p>Невелика команда локалізації та підтримки мобільних застосунків в Одесі щотижня перевіряє інтерфейси, формати дат і сценарії користувачів для різних країн. Найчастіша практична задача — запустити один і той самий iOS-застосунок під двома різними акаунтами на одному iPad або iPhone так, щоб дані, локаль і мережевий маршрут не перетиналися між перевірками.</p>
+
+<h2>Кілька ізольованих ROM на одному iPhone чи iPad</h2>
+<p><a href="https://alinkgram.com/uk/space/" rel="noopener noreferrer">ALink Space 1.1.1</a> (потребує iOS 15 або новішої версії, підтримує iPhone та iPad) створює на одному пристрої кілька незалежних середовищ — ROM. Кожен ROM має власний домашній екран, окремий набір застосунків, ізольовані дані, власний Пункт керування, сповіщення та окремий застосунок «Файли». Важливо, що це не віртуальна машина і не емуляція апаратного забезпечення: застосунки всередині ROM виконуються нативно на пристрої.</p>
+
+<h2>Практичний приклад: два акаунти, проксі та знімки стану</h2>
+<p>Тестувальник створює два ROM і встановлює в обидва однаковий файл <code>.ipa</code> — через імпорт із застосунку «Файли» або за прямим URL. У першому ROM задаються українська мова, київський часовий пояс і стандартне з’єднання, а в другому — інша мова й регіон, окрема назва та модель пристрою, інший часовий пояс із датою, віртуальна геолокація на мапі та власний HTTP- або SOCKS5-проксі. За потреби для будь-якого ROM можна скинути ідентифікатори пристрою.</p>
+<p>Після входу в акаунти команда робить <strong>знімок (snapshot)</strong> кожного ROM. Якщо тестовий сценарій змінив базу даних або налаштування, до збереженого стану легко повернутися за кілька секунд. Весь ROM також можна експортувати у файл для резервної копії або перенесення на інший пристрій. На iPadOS застосунки в ROM відкриваються у вікнах, які можна переміщувати й масштабувати, а на екрані працює Dock із закріпленими програмами.</p>
+
+<h2>Підпис пакетів і чесні обмеження</h2>
+<p>Завантажити пакет можна зі сторінки <a href="https://alinkgram.com/uk/space/#download" rel="noopener noreferrer">ALink Space 1.1.1</a>. Для підпису підтримуються три варіанти: TrollStore, сертифікат розробника або самопідпис через особистий Apple ID (після початкового налаштування застосунки підписуються безпосередньо всередині ALink Space).</p>
+<p>Перед початком роботи варто враховувати обмеження:</p>
+<ul>
+<li>Не кожен iOS-застосунок працює коректно всередині ROM.</li>
+<li>Зашифровані застосунки, завантажені безпосередньо з App Store, не запускаються.</li>
+<li>Термін дії підпису та ліміти перепідпису визначаються правилами обраного способу підпису.</li>
+</ul>
+
+<p class="note">Розкриття інформації: я розробник цього застосунку, Chao Zhang. Опис відповідає можливостям версії ALink Space 1.1.1.</p>
+
+</article>
+<footer><p>Published 2026-12-25 · <a href="index.html">ALinkgram Guide</a></p></footer>
+</body>
+</html>
