@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как инженер сетей связи в Самаре запускает рабочий Android APK и терминал Linux на iPad и iPhone с помощью ALink Apps+ 1.3.4</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/ru-samara-inzhener-setej-svyazi-android-apk-linux-terminal-ipad-iphone-alink-apps-plus-1-3-4.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>Как инженер сетей связи в Самаре запускает рабочий Android APK и терминал Linux на iPad и iPhone с помощью ALink Apps+ 1.3.4</h1>
+<p class="note"><strong>Раскрытие:</strong> я разработчик, Chao Zhang.</p>
+
+<p>Полевой инженер по обслуживанию радиорелейных и базовых станций в Самаре обычно берёт на выезд iPad для схем размещения антенн и iPhone для отчётов и фотофиксации. При этом служебная утилита настройки одного из поставщиков радиооборудования выпускается только в виде файла Android APK, а для разбора журналов и проверки сетевых маршрутов на месте требуется консоль Linux. Держать в рюкзаке отдельный смартфон на Android и ноутбук ради пары коротких проверок неудобно.</p>
+
+<h2>Android APK и терминал Linux в одном приложении на iPhone и iPad</h2>
+<p>С <a href="https://alinkgram.com/ru/apps/plus/">ALink Apps+ версии 1.3.4</a> (около 553 МБ, iOS 15 или новее, отдельное приложение с фиолетовым значком) инженер устанавливает имеющийся у него файл APK прямо на iPad или iPhone и рядом открывает встроенный терминал Linux для работы с логами и скриптами. Все программы, файлы и данные приложений хранятся локально на устройстве; отправку статистики использования и отчётов о сбоях при желании можно отключить в настройках.</p>
+
+<h2>Что удобно в полевой работе</h2>
+<ul>
+<li><strong>Полноэкранный режим и адаптация под iPad:</strong> приложения Android занимают весь экран с учётом выреза и Dynamic Island; на iPad интерфейс подстраивается под большой дисплей, а автоповорот помогает при просмотре горизонтальных графиков уровня сигнала.</li>
+<li><strong>Привычная навигация Android:</strong> внизу доступны кнопки «Назад», «Домой» и список недавних приложений, а также жест возврата с левого или правого края экрана.</li>
+<li><strong>Хранилище, камера и общий буфер обмена:</strong> размер хранилища Android задаётся в настройках под объём нужных данных; приложения Android могут обращаться к камере iPhone или iPad для сканирования маркировки, а общий буфер обмена позволяет быстро переносить IP-адреса и серийные номера между iOS и Android.</li>
+</ul>
+
+<h2>Способы установки и ограничения</h2>
+<p>Пакет скачивается напрямую с официального сайта — подробная инструкция опубликована на странице <a href="https://alinkgram.com/ru/apps/plus/">ALink Apps+</a>. Все три варианта используют один и тот же пакет:</p>
+<ol>
+<li><strong>TrollStore:</strong> самый быстрый вариант, поскольку на устройствах с разрешением генерации кода на лету программы транслируются в собственный код устройства, доступно больше памяти и не требуется регулярная переподпись. Ограничение: работает только на версиях iOS, которые поддерживает TrollStore.</li>
+<li><strong>Подпись собственным аккаунтом Apple Developer:</strong> подходит для любого iPhone или iPad с iOS 15 или новее, причём работают и приложения Android, и терминал Linux. Ограничения: предварительно нужно добавить UDID устройства в аккаунт разработчика, а из-за отсутствия трансляции кода на лету скорость ниже, чем при установке через TrollStore.</li>
+<li><strong>Личный Apple ID:</strong> приложения Android запускаются в режиме совместимости со стандартными ограничениями персональной подписи.</li>
+</ol>
+<p>Перед выездом на объект стоит заранее установить нужный APK и проверить его работу в выбранном способе подписи.</p>
+</article>
+<footer>Раскрытие: я разработчик, Chao Zhang. Официальная страница продукта: <a href="https://alinkgram.com/ru/apps/plus/">https://alinkgram.com/ru/apps/plus/</a>.</footer>
+</body>
+</html>

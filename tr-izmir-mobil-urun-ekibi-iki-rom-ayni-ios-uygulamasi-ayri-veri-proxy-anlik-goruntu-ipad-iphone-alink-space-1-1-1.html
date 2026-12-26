@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İzmir'de bir mobil ürün ekibi iPhone ve iPad'de ALink Space 1.1.1 ile aynı iOS uygulamasını iki ayrı ROM, farklı proxy ve anlık görüntülerle nasıl doğruluyor</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/tr-izmir-mobil-urun-ekibi-iki-rom-ayni-ios-uygulamasi-ayri-veri-proxy-anlik-goruntu-ipad-iphone-alink-space-1-1-1.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>İzmir'de bir mobil ürün ekibi iPhone ve iPad'de ALink Space 1.1.1 ile aynı iOS uygulamasını iki ayrı ROM, farklı proxy ve anlık görüntülerle nasıl doğruluyor</h1>
+<p class="note"><strong>Açıklama:</strong> Uygulamanın geliştiricisiyim, Chao Zhang.</p>
+
+<p>İzmir'de çalışan küçük bir mobil ürün ve sürüm doğrulama ekibi, aynı iOS uygulamasını hem yerel Türkçe hesapla hem de farklı dil, saat dilimi ve ağ geçidi kullanan bir test hesabıyla kontrol etmek zorunda kalıyor. Tek bir cihazda sürekli hesap değiştirip önbellek temizlemek hata takibini zorlaştırıyor; her senaryo için ayrı test telefonu taşımak ise masa üstünde gereksiz karmaşa yaratıyor.</p>
+
+<h2>Tek bir iPhone veya iPad üzerinde iki ayrı ROM</h2>
+<p><a href="https://alinkgram.com/tr/space/">ALink Space 1.1.1</a> (iOS 15 veya üzeri, iPhone ve iPad uyumlu), aynı cihaz içinde birden fazla ROM oluşturmaya olanak tanır. Her ROM; kendi Ana Ekranı, kendi uygulamaları, kendi bildirimleri, kendi Denetim Merkezi ve kendi Dosyalar uygulamasıyla bağımsız bir cihaz gibi davranır. Sanal makine değildir ve donanım taklidi yapmaz: ROM içindeki iOS uygulamaları cihazda yerel olarak çalışır. Böylece aynı uygulamanın iki kopyası farklı ROM'larda birbirinden tamamen ayrılmış verilerle paralel biçimde kullanılabilir.</p>
+
+<h2>ROM bazlı cihaz ayarları, anlık görüntüler ve iPad pencere düzeni</h2>
+<ul>
+<li><strong>Dil, bölge, saat ve sanal konum:</strong> Her ROM için ayrı cihaz adı ve modeli, dil ve bölge, saat dilimi, tarih/saat ile harita üzerinden sanal konum tanımlanabilir. Ana iPhone veya iPad'in sistem ayarları bundan etkilenmez.</li>
+<li><strong>Ağ proxy'si ve cihaz kimlikleri:</strong> Her ROM'a kendi HTTP veya SOCKS5 proxy'si atanabilir ve temiz kurulum testi gerektiğinde yalnızca o ROM'un cihaz kimlikleri sıfırlanabilir.</li>
+<li><strong>Anlık görüntüler ve dışa aktarma:</strong> Kritik bir testten önce ROM'un anlık görüntüsü alınıp sonradan aynı duruma dönülebilir ya da ROM'un tamamı yedekleme ve başka bir cihaza aktarma amacıyla tek bir dosya olarak dışa aktarılabilir.</li>
+<li><strong>iPad üzerinde masaüstü deneyimi:</strong> iPad'in geniş ekranında ROM içindeki uygulamalar taşınabilen, boyutlandırılabilen, simge durumuna küçültülebilen ve yakınlaştırılabilen pencerelerde açılır; Dock ve serbest Ana Ekran düzeni desteklenir.</li>
+</ul>
+
+<h2>Kurulum yöntemi ve açık sınırlar</h2>
+<p>Kurulum paketi ve güncel ayrıntılar resmi <a href="https://alinkgram.com/tr/space/">ALink Space</a> sayfasında yer alır. Kullanmadan önce şu iki noktayı bilmek gerekir:</p>
+<ol>
+<li>ALink Space herhangi bir uygulama sağlamaz; kullanım hakkına sahip olduğunuz şifrelenmemiş <code>.ipa</code> paketlerini Dosyalar uygulamasından veya bir URL üzerinden kendiniz kurarsınız.</li>
+<li>ALink Space kurulumu için TrollStore, kendi Apple Geliştirici sertifikanızla imzalama (sideloading) veya kişisel Apple ID seçeneklerinden biri kullanılır; seçilen imzalama yöntemine ve iOS sürümüne göre geçerlilik ve yeniden imzalama kuralları değişir.</li>
+</ol>
+</article>
+<footer>Açıklama: Uygulamanın geliştiricisiyim, Chao Zhang. Resmi ürün sayfası: <a href="https://alinkgram.com/tr/space/">https://alinkgram.com/tr/space/</a>.</footer>
+</body>
+</html>
