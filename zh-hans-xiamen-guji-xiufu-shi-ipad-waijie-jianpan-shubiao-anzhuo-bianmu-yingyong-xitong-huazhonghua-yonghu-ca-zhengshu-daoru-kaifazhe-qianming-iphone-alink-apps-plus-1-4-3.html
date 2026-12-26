@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>厦门一家古籍修复室在 iPad 上用外接键盘和鼠标操作自己的安卓编目应用：iPad 键鼠支持、系统级画中画、用户 CA 证书导入，以及用开发者帐号签名安装（ALink Apps+ 1.4.3）</title>
+<meta name="description" content="厦门一家古籍修复室如何用 ALink Apps+ 1.4.3 在 iPad 和 iPhone 上打开自己的安卓编目应用 APK：iPad 键盘与鼠标、系统级画中画、用户 CA 证书导入、应用分身、安装方式与限制。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/zh-hans-xiamen-guji-xiufu-shi-ipad-waijie-jianpan-shubiao-anzhuo-bianmu-yingyong-xitong-huazhonghua-yonghu-ca-zhengshu-daoru-kaifazhe-qianming-iphone-alink-apps-plus-1-4-3.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">← ALinkgram guide</a></nav>
+<article>
+<h1>厦门一家古籍修复室在 iPad 上用外接键盘和鼠标操作自己的安卓编目应用：iPad 键鼠支持、系统级画中画、用户 CA 证书导入，以及用开发者帐号签名安装（ALink Apps+ 1.4.3）</h1>
+<p class="note"><em>开发者声明：我是开发者 Chao Zhang。</em></p>
+
+<p>厦门一家小型古籍修复室，几年前请人写了一个安卓应用，用来登记每一册书的编号、破损情况和修复进度。修复师在工作台前拍照、填写记录，原来都在一台安卓平板上完成。后来修复室在登记台和资料柜旁换成了 iPad，外出取书时则带着 iPhone。原来的安卓平板逐渐停用，但编目应用的数据格式和操作习惯大家都已经熟悉，所以修复室想把已有的 APK 装到 iPad 和 iPhone 上继续使用。</p>
+
+<h2>在一个 App 里运行安卓应用和 Linux 终端</h2>
+<p><a href="https://alinkgram.com/zh/apps/plus/">ALink Apps+ 1.4.3</a> 是 ALink Apps 的官网分发版：在 iPhone 和 iPad 上用自己手上的 APK 安装安卓应用，并附带 Linux 终端。安装包约 553 MB，需要 iOS 15 或更高版本，安装后是一个紫色图标的独立 App。程序、文件和应用数据都只保存在设备上。</p>
+<p>对修复室来说，安卓应用可以直接使用 iPhone 和 iPad 的摄像头，修复师拍下书页的破损处后，就能把照片附在对应的编目记录里。剪贴板在 iOS 和安卓应用之间互通：在邮件里复制的书名，可以粘贴到安卓编目应用中，反过来也可以。在 iPad 上，画面会适配更大的屏幕。</p>
+
+<h2>iPad 键鼠与系统级画中画</h2>
+<p>官网更新日志写明，1.4.0 新增了 iPad 键盘与鼠标支持，以及系统级画中画。登记台的 iPad 接上外接键盘后，修复师可以连续输入书名、年代和编号，不必一直点屏幕键盘；接上鼠标后，也可以用指针在编目列表里逐条查看。修复新手学习编目流程时，可以把教学视频以画中画的小窗口留在屏幕上，同时在编目应用里照着步骤填写。</p>
+<p>同一版本还加入了用户 CA 证书导入。如果修复室内部的资料服务使用自有证书，需要让安卓应用信任它，这项功能提供了一个入口。是否适用于某个具体应用，仍要在自己的设备上确认。</p>
+<p>1.4.0 还带来了可选的原生桌面模式，包括文件夹、拖拽、底栏定制和小组件，并可立即切回经典模式；此外最多可以创建 7 个相互隔离的应用分身。修复室可以为“待修复”和“已修复归档”各准备一个分身，让两边的记录互不影响。更新日志还提到，1.4.3 修复了横屏或视频全屏旋转时退回桌面的问题，以及面容 ID 锁反复弹窗、部分安卓顶栏与 iOS 状态栏重叠的问题。</p>
+
+<h2>安装方式与限制</h2>
+<p><a href="https://alinkgram.com/zh/apps/plus/">ALink Apps+ 官网页面</a>说明，同一个安装包有三种安装方式：</p>
+<ul>
+<li><strong>TrollStore：</strong>适合 TrollStore 支持的 iOS 版本。程序和应用会先翻译成设备自己的代码再运行，因此更快；不用签名，不会过期，也不用定期重装。下载安装包后，在“文件”App 里用 TrollStore 打开并安装。</li>
+<li><strong>用自己的开发者帐号签名：</strong>适合装不了 TrollStore、系统为 iOS 15 或更高版本的 iPhone 和 iPad。安卓应用和 Linux 终端都能使用，签名一年有效。设备要先加入开发者帐号的设备列表（UDID）。这种方式没有代码翻译加速，运行比 TrollStore 慢。签名所用的 App ID 建议开启 Extended Virtual Addressing 和 Increased Memory Limit，否则安卓应用会以兼容方式运行。</li>
+<li><strong>个人 Apple ID：</strong>安卓应用以兼容方式运行，速度更慢、可用内存更少，大型应用可能不够稳定；签名 7 天后过期，需要定期重新签名。</li>
+</ul>
+<p>修复室打算先在登记台的 iPad 上试用这份 APK，确认拍照、键盘输入和记录保存都正常后，再在日常登记中使用。并非每个安卓应用在每台设备上的表现都一样。安卓平台需要在 App 内取得授权，授权与设备绑定。</p>
+</article>
+<footer>
+<p>官方页面：<a href="https://alinkgram.com/zh/apps/plus/">ALink Apps+（简体中文）</a>。开发者：Chao Zhang。</p>
+</footer>
+</body>
+</html>
