@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A stained glass studio in York tests its own iOS survey app in separate ROMs: language and region per ROM, time zone, date and time, device name and model, and snapshots (ALink Space 1.1.3)</title>
+<meta name="description" content="How a stained glass studio in York tests its own iOS survey app for church windows in separate ROMs with ALink Space 1.1.3 on iPhone and iPad: a language and region for each ROM, a time zone, date and time for the ROM alone, device name and model, snapshots and ROM export.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/en-a-stained-glass-studio-in-york-tests-its-own-ios-survey-app-in-separate-roms-language-and-region-time-zone-date-and-time-device-name-and-model-snapshots-iphone-ipad-alink-space-1-1-3.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">← ALinkgram guide</a></nav>
+<article>
+<h1>A stained glass studio in York tests its own iOS survey app in separate ROMs: language and region per ROM, time zone, date and time, device name and model, and snapshots (ALink Space 1.1.3)</h1>
+<p class="note"><strong>Disclosure:</strong> I'm the developer, Chao Zhang.</p>
+
+<p>A small stained glass studio in York surveys and repairs windows in churches across the north of England, and works with a partner workshop abroad. One of the studio's conservators wrote a small iOS app for survey notes: window number, panel condition, glass colours, lead condition and photographs. Before the partner workshop starts using the app, the studio wants to see how dates and labels look with a different language and region, and on a different date.</p>
+
+<h2>Separate ROMs for each test</h2>
+<p><a href="https://alinkgram.com/space/">ALink Space 1.1.3</a> runs iOS apps on iPhone and iPad in ROMs. Each ROM is a separate device with its own Home Screen, apps and data. It is not a virtual machine: the apps in a ROM run directly on the iPhone or iPad, with no emulated hardware.</p>
+<p>The conservator set up one ROM for the studio's usual settings and another for the partner workshop's settings. The same survey app can be installed in both, and each copy keeps its own data, so test notes stay out of the ROM used for real surveys. ALink Space requires iOS 15 or later; the iPad features, such as windows, are on iPadOS.</p>
+
+<h2>Language and region for each ROM</h2>
+<p>Each ROM uses its own language and region, even if they differ from the device's. In the partner ROM, the conservator chose the partner workshop's language and region, then checked how the survey app shows dates and numbers.</p>
+
+<h2>Time zone, date and time</h2>
+<p>A time zone, date and time can be set for the ROM alone. By setting a different date in the test ROM, the conservator can check a survey dated at the end of a month without changing the clock of the iPad.</p>
+
+<h2>Device name and model</h2>
+<p>A ROM can be given a name, and the model it shows can be chosen. The conservator named the test ROM after the partner workshop and picked a model, so that test screenshots are easy to tell apart.</p>
+
+<h2>Snapshots and export</h2>
+<p>You can take a snapshot of a ROM and go back to it when you need to, or export a whole ROM to a file to back it up or move it to another device. Before installing a new build of the survey app, the conservator takes a snapshot of the test ROM. If the new build shows dates incorrectly, the snapshot restores the earlier state.</p>
+
+<h2>Installation and limits</h2>
+<p>Each .ipa must be one you have the right to use, such as the studio's own app. An .ipa can be picked in Files and installed into a ROM, or the address of a package can be entered so that ALink Space downloads and installs it. For signing, you choose one of three ways: self-signing with a personal Apple ID, a developer certificate, or TrollStore. Once it is set up, apps are signed for you inside the app.</p>
+<p>The <a href="https://alinkgram.com/space/">official ALink Space page</a> says ALink Space itself can be installed with TrollStore, or signed with a personal Apple ID or a developer certificate. Expiry and other signing limits follow the rules of the signing method you choose. Not every app works properly, and encrypted apps downloaded from the App Store cannot run. A licence is tied to the device.</p>
+</article>
+<footer>
+<p>Official page: <a href="https://alinkgram.com/space/">ALink Space (English)</a>. Developer: Chao Zhang.</p>
+</footer>
+</body>
+</html>
