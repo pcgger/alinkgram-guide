@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sinop'ta bir denizcilik müzesi gönüllüsü, kendi yazdığı gelgit ve rota uygulamasını ayrı ROM'larda deniyor: her ROM için HTTP veya SOCKS5 proxy, ROM'a özel Denetim Merkezi ve bildirimler, anlık görüntüler ve iPad'de pencereler (ALink Space 1.1.3)</title>
+<meta name="description" content="Sinop'taki bir denizcilik müzesi gönüllüsünün kendi iOS uygulamasını ALink Space 1.1.3 ile ayrı ROM'larda nasıl denediği: ROM başına proxy, Denetim Merkezi ve bildirimler, anlık görüntüler, kurulum ve sınırlar.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/tr-sinopta-bir-denizcilik-muzesi-gonullusu-kendi-yazdigi-gelgit-ve-rota-uygulamasini-ayri-romlarda-deniyor-http-socks5-proxy-denetim-merkezi-bildirimler-anlik-goruntu-ipad-pencereleri-iphone-alink-space-1-1-3.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">← ALinkgram guide</a></nav>
+<article>
+<h1>Sinop'ta bir denizcilik müzesi gönüllüsü, kendi yazdığı gelgit ve rota uygulamasını ayrı ROM'larda deniyor: her ROM için HTTP veya SOCKS5 proxy, ROM'a özel Denetim Merkezi ve bildirimler, anlık görüntüler ve iPad'de pencereler (ALink Space 1.1.3)</h1>
+<p class="note"><em>Açıklama: Geliştirici benim, Chao Zhang.</em></p>
+
+<p>Sinop'taki küçük bir denizcilik müzesinde bir gönüllü, ziyaretçilere limanın geçmişini anlatan bir iOS uygulaması yazdı. Uygulama gelgit saatlerini, eski yelken rotalarını ve iskeledeki sergi noktalarını gösteriyor; bazı verileri de müzenin kendi sunucusundan alıyor. Gönüllü, uygulamanın sunucuya ulaşamadığında ne yaptığını ve bildirimlerin doğru zamanda gelip gelmediğini görmek istiyor. Ancak ağ ayarlarını kendi iPhone'unda değiştirmek, gün içinde kullandığı diğer uygulamaları da etkiler. Bu yüzden denemeleri ayrı bir alanda yapmak istiyor. Elinde bir iPhone ve bir iPad var.</p>
+
+<h2>Denemeler için ayrı ROM'lar</h2>
+<p><a href="https://alinkgram.com/tr/space/">ALink Space 1.1.3</a>, iOS uygulamalarını iPhone ve iPad'de ROM'lar içinde çalıştırır. Her ROM, kendi Ana Ekranı, uygulamaları ve verileriyle ayrı bir cihazdır. Sanal makine değildir: bir ROM'daki uygulamalar doğrudan iPhone veya iPad'de, yerel olarak çalışır; taklit edilen donanım yoktur.</p>
+<p>Gönüllü üç ROM oluşturdu: biri normal bağlantı için, biri proxy üzerinden giden bağlantı için, biri de bildirim denemeleri için. Her ROM'un kendi uygulamaları ve verileri olduğundan, aynı uygulama üç ROM'a da yüklenebilir ve her kopya kendi verisini saklar. Bir ROM'da yapılan deneme, diğer ROM'daki kayıtları değiştirmez. ALink Space iOS 15 veya üzerini gerektirir; pencereler gibi iPad özellikleri iPadOS'tadır.</p>
+
+<h2>Her ROM için ayrı ağ proxy'si</h2>
+<p>Her ROM'un kendi cihaz ayarları vardır ve bu ayarlar yalnızca o ROM'daki uygulamalar için geçerlidir; cihazın kendi ayarları değişmez. ROM için bir HTTP veya SOCKS5 proxy'si ayarlanabilir. Gönüllü, ikinci ROM'u kendi bilgisayarında çalışan bir proxy'ye yönlendiriyor. Böylece uygulamanın hangi adreslere istek gönderdiğini ve sunucu yanıt vermediğinde ekranda ne göründüğünü izleyebiliyor. iPhone'un genel ağ ayarları bu sırada aynı kalıyor.</p>
+<p>ROM'a bir ad verilebilir ve göstereceği model seçilebilir. Gönüllü ROM'ları "Normal", "Proxy" ve "Bildirim" olarak adlandırdı, böylece ROM listesinde hangisinin hangi deneme için olduğunu kolayca görüyor.</p>
+
+<h2>Denetim Merkezi ve bildirimler</h2>
+<p>Her ROM'un kendi Denetim Merkezi ve bildirimleri vardır. Bildirim ROM'unda gönüllü, gelgit saatinden önce gelen hatırlatmanın doğru ROM'da görünüp görünmediğini kontrol ediyor. Bildirimin tam olarak ne zaman geleceği uygulamanın kendi zamanlamasına bağlıdır; ROM ayarları bunu tek başına belirlemez. Yine de bildirimleri ROM bazında görmek, deneme sırasında gelen bir uyarının hangi kopyadan geldiğini ayırt etmeye yardımcı oluyor.</p>
+
+<h2>Anlık görüntüler ve iPad'de pencereler</h2>
+<p>Bir ROM'un anlık görüntüsü alınabilir ve gerektiğinde ona dönülebilir. Gönüllü, uygulamanın yeni bir sürümünü yüklemeden önce anlık görüntü alıyor. Yeni sürümde kayıtlar bozulursa önceki duruma dönebiliyor. ROM'un tamamı bir dosyaya aktarılıp yedeklenebilir veya başka bir cihaza taşınabilir.</p>
+<p>iPad'de bir ROM'daki uygulamalar pencerelerde açılır. Gönüllü, uygulamayı bir pencerede, ROM'un kendi Dosyalar uygulamasını başka bir pencerede açıp dışa aktarılan rota dosyalarını kontrol ediyor. Pencereler taşınabilir, yeniden boyutlandırılabilir, simge durumuna küçültülebilir ve büyütülebilir; pencere değiştikçe uygulama görüntüsünü yeniden çizer.</p>
+
+<h2>Kurulum ve sınırlar</h2>
+<p>ALink Space hiçbir uygulama sunmaz. Kullanma hakkınız olan şifrelenmemiş paketler yüklenir; gönüllünün kendi yazdığı uygulama buna uyar. .ipa dosyası Dosyalar'dan seçilip bir ROM'a yüklenebilir ya da paketin adresi girilerek ALink Space'in indirmesi sağlanabilir. Uygulamaları imzalamak için üç yoldan biri seçilir: kişisel Apple ID ile kendi kendine imzalama, geliştirici sertifikası veya TrollStore. Kurulum bittikten sonra uygulamalar uygulama içinde sizin yerinize imzalanır.</p>
+<p><a href="https://alinkgram.com/tr/space/">ALink Space'in resmi sayfası</a>, ALink Space'in kendisinin TrollStore ile olduğu gibi yüklenebileceğini ya da kişisel bir Apple ID veya geliştirici sertifikasıyla imzalanabileceğini belirtiyor. Geçerlilik süresi ve diğer sınırlar seçilen imzalama yönteminin kurallarına bağlıdır. Bazı uygulamalar düzgün çalışmaz ve App Store'dan indirilen şifreli uygulamalar çalışamaz. Lisans cihaza bağlıdır.</p>
+</article>
+<footer>
+<p>Resmi sayfa: <a href="https://alinkgram.com/tr/space/">ALink Space (Türkçe)</a>. Geliştirici: Chao Zhang.</p>
+</footer>
+</body>
+</html>
