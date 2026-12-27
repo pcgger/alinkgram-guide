@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samsun’daki bir halk kütüphanesi kendi iOS ödünç uygulamasını ayrı ROM’larda denetliyor: her kopyanın ayrı verisi, ROM’a özel dil ve bölge, saat dilimi, sanal konum ve anlık görüntüler (ALink Space 1.1.5)</title>
+<meta name="description" content="Samsun’daki bir halk kütüphanesi kendi iOS ödünç uygulamasını ALink Space içinde ayrı ROM’larda denetliyor: ayrı veriler, dil ve bölge, saat dilimi, sanal konum, proxy ve anlık görüntüler.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/tr-samsun-halk-kutuphanesi-kendi-ios-odunc-uygulamasi-ayri-romlar-ayri-veriler-dil-ve-bolge-saat-dilimi-sanal-konum-anlik-goruntu-ipad-iphone-alink-space-1-1-5.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>Samsun’daki bir halk kütüphanesi kendi iOS ödünç uygulamasını ayrı ROM’larda denetliyor: her kopyanın ayrı verisi, ROM’a özel dil ve bölge, saat dilimi, sanal konum ve anlık görüntüler (ALink Space 1.1.5)</h1>
+<p class="note"><strong>Açıklama:</strong> Bu yazıyı uygulamanın geliştiricisi Chao Zhang yazdı. ALink Space, Apple Inc. ile bağlantılı değildir; Apple, iPhone, iPad, iOS, App Store ve Apple ID, Apple Inc. şirketinin ticari markalarıdır.</p>
+
+<p>Samsun’da küçük bir halk kütüphanesinin dijital hizmetlerinden sorumlu bir görevli, kütüphanenin kendi yazdığı iOS uygulamasını bakım sırasında denetliyor. Uygulama; ödünç alınan kitapları, iade tarihlerini ve şubeler arasındaki aktarımları gösteriyor. Aynı uygulamayı merkez şube görevlisi, gezici kütüphane aracı ve çocuk bölümü farklı hesaplarla kullanıyor. Bakım öncesinde görevli, bir bölümün kayıtlarının diğer bölüme karışmadığını ve uygulamanın farklı dil ayarlarında nasıl göründüğünü aynı iPad üzerinde görmek istiyor.</p>
+
+<h2>Her ROM ayrı bir cihaz</h2>
+<p><a href="https://alinkgram.com/tr/space/">ALink Space</a>, iOS uygulamalarını iPhone ve iPad üzerinde ROM’lar içinde çalıştırır. Her ROM, kendi Ana Ekranı, uygulamaları ve verileriyle ayrı bir cihazdır. Sanal makine değildir ve taklit edilen donanım kullanmaz: bir ROM’daki uygulamalar doğrudan iPhone veya iPad üzerinde yerel olarak çalışır. Resmî sayfada sürüm 1.1.5 ve iOS 15 veya üzeri gereksinimi belirtilir.</p>
+<p>Görevli üç ROM oluşturur: merkez şube, gezici araç ve çocuk bölümü. Aynı uygulama birkaç ROM’a konduğunda her kopya kendi verisini saklar. Böylece merkez şubede açılan ödünç listesi, gezici araçtaki kopyanın kayıtlarıyla karışmaz. Bir uygulamadan birden çok kopya çalıştırmak, her kopyanın kendi verisiyle ayrı durması anlamına gelir.</p>
+
+<h2>ROM’a özel cihaz ayarları</h2>
+<p>Her ROM’un kendi cihaz ayarları vardır ve bu ayarlar yalnızca o ROM’daki uygulamalar için geçerlidir. Cihazın kendi ayarları değişmez. ROM’a bir ad verilebilir ve gösterdiği model seçilebilir. Dil ve bölge, cihazınkinden farklı olsa bile her ROM için ayrı ayarlanır. Çocuk bölümünün ROM’u Türkçe kalırken, uluslararası ziyaretçiler için hazırlanan ROM İngilizce ve farklı bir bölgeyle açılabilir.</p>
+<p>Saat dilimi, tarih ve saat yalnızca o ROM için ayarlanabilir. İade tarihi hesaplayan bir ekranı, ay sonuna yakın bir tarihte denemek için ROM’un tarihini değiştirmek işe yarar. Haritadan bir nokta seçilerek sanal konum belirlenebilir; ROM’daki uygulamalar bu noktayı geçerli konum olarak alır. Gezici aracın ROM’u için HTTP veya SOCKS5 proxy ayarlanabilir. Gerekirse ROM’a yeni bir cihaz kimliği kümesi de verilebilir.</p>
+<p>iPad’de bir ROM’un uygulamaları pencerelerde açılır. Pencereler taşınabilir, boyutlandırılabilir, küçültülebilir ve yakınlaştırılabilir. Dock’ta sabitlenen uygulamalar, son kullanılan uygulamalar ve Uygulama Arşivi bulunur. Her ROM’un kendi Dosyalar uygulaması, kendi Denetim Merkezi ve kendi bildirimleri vardır.</p>
+
+<h2>Anlık görüntü, dışa aktarma ve kurulum</h2>
+<p>Bakım öncesinde görevli ROM’un anlık görüntüsünü alır ve gerekirse o duruma döner. ROM’un tamamı bir dosyaya aktarılarak yedeklenebilir veya başka bir cihaza taşınabilir. ALink Space kendi uygulamasını sağlamaz. Kullanıcının kullanma hakkına sahip olduğu şifrelenmemiş paketler kurulur: Dosyalar’dan bir .ipa seçilir ya da paketin adresi girilerek indirilir. ALink Space’in .ipa dosyası resmî siteden indirilir.</p>
+<p>İmzalama için kişisel Apple ID, geliştirici sertifikası veya TrollStore seçeneklerinden biri kullanılır. Kurulum tamamlandıktan sonra uygulamalar ALink Space içinde imzalanır. Geçerlilik süresi ve diğer imza sınırları, seçilen imzalama yönteminin kurallarına bağlıdır.</p>
+
+<h2>Dikkate alınması gereken sınırlar</h2>
+<ul>
+<li>Her uygulama düzgün çalışmayabilir.</li>
+<li>App Store’dan indirilen şifreli uygulamalar çalıştırılamaz. Kütüphane bu yüzden kendi uygulamasının şifrelenmemiş paketini kullanır.</li>
+<li>Bazı özellikler cihaza bağlı bir lisans gerektirir.</li>
+<li>ROM’lar, uygulamalar ve verileri cihazda kalır. Önemli durumlar için dışa aktarma ve anlık görüntü kullanılabilir.</li>
+</ul>
+<p>İndirme, gereksinimler ve sınırlar <a href="https://alinkgram.com/tr/space/">ALink Space Türkçe ürün sayfasında</a> yer alır.</p>
+</article>
+<footer>
+<p>Geliştirici: Chao Zhang · Ürün sayfası: <a href="https://alinkgram.com/tr/space/">ALink Space (Türkçe)</a> · İletişim: support@alinkgram.com</p>
+</footer>
+</body>
+</html>
