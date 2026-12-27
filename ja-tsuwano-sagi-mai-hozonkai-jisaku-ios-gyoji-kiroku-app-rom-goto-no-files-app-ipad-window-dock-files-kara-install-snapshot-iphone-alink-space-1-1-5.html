@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>津和野の保存会が自作の iOS 行事記録アプリを ROM で使う：ROM ごとの「ファイル」アプリ、iPad のウィンドウと Dock、「ファイル」からのインストール、スナップショット（ALink Space 1.1.5、iPad と iPhone）</title>
+<meta name="description" content="津和野の保存会が自作の iOS 行事記録アプリを ALink Space 1.1.5 の ROM で iPad と iPhone で使う方法：ROM ごとの「ファイル」アプリ、ウィンドウ、Dock、インストールと制限。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/ja-tsuwano-sagi-mai-hozonkai-jisaku-ios-gyoji-kiroku-app-rom-goto-no-files-app-ipad-window-dock-files-kara-install-snapshot-iphone-alink-space-1-1-5.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>津和野の保存会が自作の iOS 行事記録アプリを ROM で使う：ROM ごとの「ファイル」アプリ、iPad のウィンドウと Dock、「ファイル」からのインストール、スナップショット（ALink Space 1.1.5、iPad と iPhone）</h1>
+<p class="note"><strong>開示：</strong>私は開発者の Chao Zhang です。以下の機能、バージョン、制限は、ALink Space の日本語の公式ページに基づいています。</p>
+
+<p>島根県の津和野町には、鷺舞の面や衣装、町並みに関わる資料を整理している小さな保存会があります。保存会は、行事の記録をまとめるための iOS アプリを自分たちで作りました。記録には、日付、場所、担当者、写真のファイル名が入ります。保存会は作業に iPad を使い、現地で確認するときは iPhone を使います。記録用の写真やメモは、アプリの外にあるファイルとして受け取ることもあります。</p>
+
+<p>保存会が知りたいのは、自分たちで作ったアプリを ROM に入れたあと、その ROM の中で記録用のファイルをどう扱えるかです。<a href="https://alinkgram.com/ja/space/">ALink Space</a> の公式ページには、iPad での ROM の使い方が説明されています。</p>
+
+<h2>ROM はそれぞれ独立したデバイス</h2>
+<p>ALink Space は、iPhone と iPad で iOS アプリを ROM の中で動かします。各 ROM は、自分のホーム画面、アプリ、データを持つ独立したデバイスです。これは仮想マシンではありません。仮想マシンもエミュレートされたハードウェアもなく、ROM 内のアプリは iPhone や iPad の上で直接動きます。現在のバージョンは 1.1.5 で、iOS 15 以降の iPhone と iPad に対応しています。</p>
+<p>新しい ROM を作ると、新しいデバイスを手に入れたようになります。保存会は、行事の記録用に ROM をひとつ作り、自分たちのアプリをそこに入れることができます。</p>
+
+<h2>ROM ごとの「ファイル」アプリ</h2>
+<p>各 ROM には、それぞれ専用の「ファイル」アプリがあります。そのサイドバーは、システム標準の「ファイル」アプリと同じように配置されています。保存会は、記録用の写真やメモをこの ROM の「ファイル」アプリで確認し、自分たちの記録アプリと並べて扱えます。</p>
+<p>ROM ごとにデータが分かれているため、この ROM の「ファイル」アプリに置いた資料は、別の ROM の資料とは混ざりません。</p>
+
+<h2>iPad ではウィンドウで開く</h2>
+<p>iPad の大きな画面では、ROM 内のアプリがウィンドウで開くので、複数のアプリを同時に使えます。ウィンドウは移動、サイズ変更、最小化、最大化ができ、ウィンドウが変わるとアプリの表示も描き直されます。</p>
+<p>Dock には、固定したアプリ、最近使ったアプリ、App ライブラリが並びます。記録アプリと「ファイル」アプリを Dock に固定しておけば、ウィンドウを並べて、写真のファイル名を記録と照らし合わせやすくなります。</p>
+
+<h2>自分のアプリをインストールする</h2>
+<p>ALink Space はアプリを提供しません。インストールできるのは、利用する権利のある、暗号化されていないインストールパッケージです。「ファイル」から .ipa ファイルを選んで ROM にインストールするか、パッケージの URL を入力すると、ALink Space がダウンロードしてインストールします。保存会は、自分たちで作ったアプリの .ipa を「ファイル」に保存しておき、記録用の ROM にインストールできます。</p>
+
+<h2>保存会での作業例</h2>
+<ol>
+<li>「行事記録」という名前の ROM を作る。</li>
+<li>自分たちで作った記録アプリの .ipa を「ファイル」から選び、その ROM にインストールする。</li>
+<li>iPad で記録アプリと ROM の「ファイル」アプリをウィンドウで並べて開く。</li>
+<li>「ファイル」アプリにある写真のファイル名を、記録アプリの項目と照らし合わせる。</li>
+<li>作業の区切りで ROM のスナップショットを取り、必要ならその状態に戻す。ROM 全体をファイルに書き出してバックアップすることもできる。</li>
+</ol>
+
+<h2>インストールと署名</h2>
+<p>アプリの署名方法は、個人の Apple ID、開発者証明書、TrollStore のいずれかです。設定が済むと、アプリは ALink Space の中で自動的に署名されます。ALink Space 自体は、TrollStore でそのままインストールするか、個人の Apple ID または開発者証明書で署名します。有効期限などの制限は、選んだ署名方法のルールに従います。</p>
+
+<h2>制限</h2>
+<ul>
+<li>iOS 15 以降の iPhone または iPad が必要です。ウィンドウなど iPad 向けの機能は iPadOS で使えます。</li>
+<li>すべてのアプリが正しく動くとは限りません。App Store からダウンロードした暗号化されたアプリは動きません。</li>
+<li>ライセンスはデバイスに紐づきます。</li>
+</ul>
+<p>詳しくは<a href="https://alinkgram.com/ja/space/">ALink Space の日本語公式ページ</a>をご覧ください。</p>
+
+</article>
+<footer>
+<p>開発者：Chao Zhang · 公式ページ：<a href="https://alinkgram.com/ja/space/">ALink Space（日本語）</a> · 連絡先：support@alinkgram.com</p>
+</footer>
+</body>
+</html>
