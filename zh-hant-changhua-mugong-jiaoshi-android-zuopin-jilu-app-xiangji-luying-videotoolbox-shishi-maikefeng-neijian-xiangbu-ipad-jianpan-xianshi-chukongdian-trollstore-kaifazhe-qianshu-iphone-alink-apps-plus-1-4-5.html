@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>彰化的木工教室在 iPad 上記錄學員作品：自己的 Android 作品紀錄 App、相機錄影與 VideoToolbox 編碼、即時麥克風、內建相簿、iPad 鍵盤、顯示觸控點，TrollStore 或開發者簽署（ALink Apps+ 1.4.5）</title>
+<meta name="description" content="彰化的木工教室如何在 iPad 和 iPhone 上用 ALink Apps+ 1.4.5 執行自己的 Android 作品紀錄 App：相機錄影、麥克風、內建相簿、iPad 鍵盤、安裝方式與限制。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/zh-hant-changhua-mugong-jiaoshi-android-zuopin-jilu-app-xiangji-luying-videotoolbox-shishi-maikefeng-neijian-xiangbu-ipad-jianpan-xianshi-chukongdian-trollstore-kaifazhe-qianshu-iphone-alink-apps-plus-1-4-5.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>彰化的木工教室在 iPad 上記錄學員作品：自己的 Android 作品紀錄 App、相機錄影與 VideoToolbox 編碼、即時麥克風、內建相簿、iPad 鍵盤、顯示觸控點，TrollStore 或開發者簽署（ALink Apps+ 1.4.5）</h1>
+<p class="note"><strong>揭露：</strong>我是開發者 Chao Zhang。以下功能、版本與限制取自 ALink Apps+ 的繁體中文官方頁面。</p>
+
+<p>彰化有一間小型的木工教室，週末開設木湯匙、小木盒和砧板的手作課。教室自己寫了一個 Android 應用程式，用來記錄每位學員的作品：作品名稱、使用的木材、上課日期和完成照片。這個應用程式以 APK 檔保存。老師在教室裡用 iPad 查看紀錄，外出參加市集時則用 iPhone 查詢。</p>
+
+<p>教室有時會在課後錄一段示範影片，也會在作品照片上加註說明，並希望錄影時能同時說話。老師也想在 iPad 上用鍵盤整理紀錄。<a href="https://alinkgram.com/zh-hant/apps/plus/">ALink Apps+</a> 官方頁面關於相機、麥克風和內建相簿的說明如下。</p>
+
+<h2>在 iPad 上執行自己的 Android 應用程式</h2>
+<p>ALink Apps+ 是 ALink Apps 的官網發行版，能用你手上的 APK 在 iPhone 和 iPad 上安裝 Android 應用程式，並附帶 Linux 終端機。目前版本是 1.4.5，安裝檔約 553 MB，需要 iOS 15 或更新版本。Android 應用程式可以直接使用 iPhone 和 iPad 的相機；在 iPad 上，畫面會適應大螢幕。</p>
+
+<h2>相機錄影與即時麥克風</h2>
+<p>1.4.4 新增 VideoToolbox 硬體 H.264 錄影編碼與即時麥克風收音，並修復了相機錄影嚴重卡頓、時長錯誤與黑畫面的問題。教室若在紀錄應用程式裡錄製示範片段，錄影時可以同時收錄老師的說明。</p>
+<p>1.4.5 修復了抖音 ByteVC2 軟體解碼的繞過問題，改用 Apple VideoToolbox 硬體 HEVC 解碼，並消除渲染執行緒阻塞。同一版本也修復了首次開啟相簿時的閃退。</p>
+
+<h2>內建相簿</h2>
+<p>1.4.4 新增內建原生「相簿 / Photos」應用程式。作品照片拍好之後，可以在 Android 這一側的相簿中查看，再加入學員的作品紀錄。1.4.0 也加入了 iOS 原生選圖與分享，因此 iPad 上已有的照片可以透過選圖加入應用程式，應用程式產生的圖片也可以透過分享交給 iPad 上的其他 App。</p>
+
+<h2>iPad 鍵盤與顯示觸控點</h2>
+<p>1.4.0 加入 iPad 鍵盤與滑鼠支援。整理多筆作品名稱和木材種類時，可以接上外接鍵盤輸入。1.4.4 在 ALink 設定中加入「顯示觸控點」，老師在課堂上把操作步驟示範給學員看時，螢幕上會顯示觸控的位置。</p>
+
+<h2>教室裡的一個例子</h2>
+<ol>
+<li>用下列其中一種方式，把 ALink Apps+ 安裝到 iPad。</li>
+<li>安裝作品紀錄應用程式的 APK。</li>
+<li>在應用程式中錄一段示範影片，同時錄下說明。</li>
+<li>在內建相簿中查看作品照片，並加入紀錄。</li>
+<li>接上 iPad 鍵盤，補上學員姓名和木材種類。</li>
+</ol>
+
+<h2>安裝方式</h2>
+<ul>
+<li><strong>TrollStore。</strong>推薦且最快的方式：程式和應用程式會先轉譯成裝置自己的程式碼再執行。不用簽署，不會過期。只有 TrollStore 支援的 iOS 版本才能使用。下載安裝檔後，在「檔案」App 裡用 TrollStore 開啟並安裝。</li>
+<li><strong>用自己的開發者帳號簽署。</strong>適合無法使用 TrollStore 的裝置。iOS 15 或更新版本的 iPhone 和 iPad 都能安裝，Android 應用程式和 Linux 終端機都能使用。簽署一年有效。沒有程式碼轉譯加速，因此比 TrollStore 慢。裝置要先加入開發者帳號的裝置清單（UDID）。</li>
+<li><strong>個人 Apple ID。</strong>Android 應用程式會以相容模式執行：速度較慢、可用記憶體較少，大型應用程式可能不夠穩定。簽署 7 天後過期，需要定期重新簽署。</li>
+</ul>
+<p>官方頁面建議在簽署用的 App ID 開啟 Extended Virtual Addressing 和 Increased Memory Limit；沒有這兩項時，Android 應用程式會以相容模式執行。</p>
+
+<h2>限制</h2>
+<ul>
+<li>需要 iOS 15 或更新版本的 iPhone 或 iPad，以及 TrollStore、Apple 開發者帳號或個人 Apple ID 其中之一。</li>
+<li>Android 平台需要授權，授權僅限本機使用。</li>
+<li>新版本直接在官方頁面發布，不經過 App Store。</li>
+</ul>
+<p>安裝細節請見 <a href="https://alinkgram.com/zh-hant/apps/plus/">ALink Apps+ 繁體中文官方頁面</a>。</p>
+
+</article>
+<footer>
+<p>開發者：Chao Zhang · 官方頁面：<a href="https://alinkgram.com/zh-hant/apps/plus/">ALink Apps+（繁體中文）</a> · 聯絡：support@alinkgram.com</p>
+</footer>
+</body>
+</html>
