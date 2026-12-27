@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Een kwekerij van tomatenrassen bij Westland gebruikt haar eigen Android-app voor rasregistratie op iPad en iPhone: iOS-fotokiezer en bestandskiezer, deelvoorziening, virtuele camera, app-klonen en installatie via ondertekening (ALink Apps+ 1.4.3)</title>
+<meta name="description" content="Hoe een tomatenkwekerij bij Westland het APK-bestand van haar eigen Android-app voor rasregistratie op iPad en iPhone gebruikt met ALink Apps+ 1.4.3: iOS-fotokiezer, deelvoorziening, virtuele camera, klonen, installatie en beperkingen.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/nl-kwekerij-tomatenrassen-westland-android-app-rasregistratie-ios-fotokiezer-bestandskiezer-deelvoorziening-virtuele-camera-app-klonen-ipad-iphone-alink-apps-plus-1-4-3.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">← ALinkgram guide</a></nav>
+<article>
+<h1>Een kwekerij van tomatenrassen bij Westland gebruikt haar eigen Android-app voor rasregistratie op iPad en iPhone: iOS-fotokiezer en bestandskiezer, deelvoorziening, virtuele camera, app-klonen en installatie via ondertekening (ALink Apps+ 1.4.3)</h1>
+<p class="note"><em>Openbaarmaking: ik ben de ontwikkelaar, Chao Zhang.</em></p>
+
+<p>Een kleine kwekerij van bijzondere tomatenrassen bij Westland houdt bij welke rassen in welke kas staan, wanneer er is gezaaid en welke planten ziek lijken. Een oud-medewerker schreef daarvoor jaren geleden een Android-app, die foto's van bladeren en vruchten aan een ras koppelt. In de kwekerij liggen nu een iPad in het kantoor en een iPhone die meegaat langs de rijen. De vraag was of het bestaande APK-bestand op die apparaten te gebruiken is, en of foto's uit de iOS-fotobibliotheek in de Android-app terecht kunnen komen.</p>
+
+<h2>Android-apps en een Linux-terminal in één app</h2>
+<p><a href="https://alinkgram.com/nl/apps/plus/">ALink Apps+ 1.4.3</a> is de editie van ALink Apps van de eigen website. Het installeert Android-apps op de iPhone en iPad vanuit de APK-bestanden die je hebt, met een Linux-terminal erbij. Het pakket is ongeveer 553 MB groot, vraagt iOS 15 of nieuwer en wordt als aparte app met een paars icoon geïnstalleerd. Programma's, bestanden en app-gegevens blijven op het apparaat.</p>
+<p>Android-apps kunnen de camera's van de iPhone of iPad gebruiken, bijvoorbeeld om een blad met vlekken direct in de registratie-app te fotograferen. Via het gedeelde klembord kan een rasnaam uit een bericht in iOS worden gekopieerd en in de Android-app geplakt, of andersom. Op de iPad past het beeld zich aan het grotere scherm aan.</p>
+
+<h2>Foto's, bestanden en de deelvoorziening van iOS</h2>
+<p>Volgens het wijzigingslog op de officiële pagina bracht versie 1.4.0 onder meer de iOS-fotokiezer, de bestandskiezer en de deelvoorziening, plus een virtuele camera. Voor de kwekerij betekent dit dat foto's die eerder met de iPhone zijn gemaakt, vanuit de fotobibliotheek in de Android-app kunnen worden gekozen. Of een bepaalde Android-app de kiezer precies zo gebruikt als op een Android-telefoon, moet per app worden uitgeprobeerd.</p>
+<p>Dezelfde versie voegde een optionele native desktopmodus toe, met mappen, slepen en neerzetten, widgets en direct wisselen naar de klassieke modus, en maximaal 7 van elkaar gescheiden app-klonen. De kwekerij zou één kloon kunnen gebruiken voor de rassen in de kas en een tweede voor proefplanten in de kas ernaast, zodat de registraties gescheiden blijven. Versie 1.4.0 noemde ook Face ID BiometricPrompt met KeyStore-koppeling. Voor 1.4.3 vermeldt het log onder meer oplossingen voor het draaien van video in liggende of volledige weergave en voor een eindeloze Face ID-vraag.</p>
+
+<h2>Installatie en beperkingen</h2>
+<p>De <a href="https://alinkgram.com/nl/apps/plus/">officiële pagina van ALink Apps+</a> beschrijft drie manieren om hetzelfde pakket te installeren:</p>
+<ul>
+<li><strong>TrollStore:</strong> voor apparaten met een iOS-versie die TrollStore ondersteunt. Programma's en apps worden eerst vertaald naar de eigen code van het apparaat en draaien daardoor sneller. Ondertekenen en steeds opnieuw installeren zijn niet nodig. Het pakket wordt vanuit de Bestanden-app met TrollStore geopend.</li>
+<li><strong>Ondertekenen met je eigen ontwikkelaarsaccount:</strong> voor iPhones en iPads met iOS 15 of nieuwer zonder TrollStore. Android-apps en de Linux-terminal werken, en de handtekening is een jaar geldig. Het apparaat moet eerst aan de apparatenlijst van het ontwikkelaarsaccount worden toegevoegd (UDID). Het draait langzamer dan met TrollStore. Voor de App ID moeten Extended Virtual Addressing en Increased Memory Limit aanstaan, anders draaien Android-apps in een compatibiliteitsmodus.</li>
+<li><strong>Persoonlijke Apple ID:</strong> Android-apps draaien in een compatibiliteitsmodus, dus trager en met minder geheugen. Deze handtekening verloopt na 7 dagen en moet regelmatig worden vernieuwd.</li>
+</ul>
+<p>De kwekerij wil het APK-bestand eerst op de iPad in het kantoor proberen en nagaan of foto's uit de bibliotheek goed in de registratie terechtkomen. Voor het Android-platform is een licentie in de app nodig, en die licentie is aan het apparaat gebonden.</p>
+</article>
+<footer>
+<p>Officiële pagina: <a href="https://alinkgram.com/nl/apps/plus/">ALink Apps+ (Nederlands)</a>. Ontwikkelaar: Chao Zhang.</p>
+</footer>
+</body>
+</html>
