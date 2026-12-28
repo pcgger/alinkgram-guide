@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>妻籠宿の古地図学習会で自作 Android アプリを更新前に確認する：ALink Apps+ 1.4.5 の Linux ターミナル、コンテナ VPN、microG を iPhone と iPad で試す</title>
+<meta name="description" content="長野県の妻籠宿で、古い街道地図に載っている地名を整理する学習会を想定してみます。参加者が自分で作った小さな Android アプリには地名と標高のメモが保存されていて、別に Linux のコマンドで集計したいデータもあります。ALink Apps+ 1.4.5 は、手元の APK から Android アプリをインストールでき、Linux…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/ja-tsumago-jizukuri-chimei-data-linux-terminal-container-vpn-microg-trollstore-developer-signing-iphone-ipad-alink-apps-plus-1-4-5.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>妻籠宿の古地図学習会で自作 Android アプリを更新前に確認する：ALink Apps+ 1.4.5 の Linux ターミナル、コンテナ VPN、microG を iPhone と iPad で試す</h1>
+<p class="note">開示：私は開発者の Chao Zhang です。</p>
+
+<p>長野県の妻籠宿で、古い街道地図に載っている地名を整理する学習会を想定してみます。参加者が自分で作った小さな Android アプリには地名と標高のメモが保存されていて、別に Linux のコマンドで集計したいデータもあります。<a href="https://alinkgram.com/ja/apps/plus/">ALink Apps+ 1.4.5</a> は、手元の APK から Android アプリをインストールでき、Linux ターミナルも備えています。ここでは、学習会の前に Linux ターミナルで文字データを確認し、その後で通信機能のある自作アプリを試す手順を紹介します。</p>
+
+<h2>インストールと動作環境</h2>
+
+<p>必要なのは iOS 15 以降の iPhone または iPad です。TrollStore に対応した iOS なら、公式サイトからパッケージをダウンロードし、「ファイル」App から TrollStore で開いてインストールします。TrollStore を使えない場合は、自分の Apple Developer アカウントで ipa に署名してサイドロードします。この場合は、事前にデバイスを UDID で登録してください。</p>
+
+<p>開発者署名では、App ID の Extended Virtual Addressing と Increased Memory Limit を有効にし、新しいプロビジョニングプロファイルを作成します。この二つがないと互換モードになり、動作が遅く、使えるメモリも少なくなります。なお、開発者署名の場合は TrollStore を使った場合よりも動作が遅くなります。署名の有効期間は1年です。Android プラットフォームには、デバイスに紐づくライセンスが必要です。</p>
+
+<h2>Linux ターミナルで地名の表記を確認する</h2>
+
+<p>学習会の前に、Linux ターミナルで練習用のファイルを作ります。たとえば printf コマンドを使い、一行に一つの地名を書いたテキストを用意します。同じ地名を漢字とひらがなで書き分けておくと、表記の違いを見つけやすくなります。</p>
+
+<ul>
+<li>grep で特定の地名を含む行だけを表示し、表記の揺れがないかを確認します。</li>
+<li>cut と sort を使い、タブで区切った地名と標高の列から、地名の列だけを取り出して並べます。</li>
+<li>確認が終わったら、練習用ファイルの名前を見直してから削除します。</li>
+</ul>
+
+<p>ここで使うのは架空の練習データです。公式ページには Linux ターミナルの詳しいコマンド一覧や、Android アプリとターミナル間でファイルを渡す手順までは書かれていないため、両者の間で自動的にデータが共有されるとは考えず、それぞれ別に確認するのが確実です。</p>
+
+<h2>ネットワークを使う自作アプリを確認する</h2>
+
+<p>次に、自分で作った Android の地名メモアプリを開きます。バージョン 1.4.2 では、コンテナの VPN ネットワーク関連コンポーネントが修正され、再び使えるようになりました。1.4.5 では、32 ビットパックなしでの microG の登録に関する問題も修正されています。自分のアプリがこうした仕組みに依存している場合は、更新後に登録や通信の動作を一つずつ試してみてください。ただし、VPN の具体的な設定方法は公式ページに記載されておらず、すべてのアプリが動くことを保証するものでもありません。</p>
+
+<h2>学習会が終わったら</h2>
+
+<p>入力内容、ファイル、アプリのデータはデバイス内に保存されます。使用状況の統計とクラッシュレポートは設定でオフにできます。不具合を報告するときは、ALink Apps+ を使っていることを添えてください。インストール条件と更新履歴は <a href="https://alinkgram.com/ja/apps/plus/">ALink Apps+ の公式ページ</a> にまとめています。</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>

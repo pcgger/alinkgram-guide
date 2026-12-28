@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>À Locronan, un atelier de tissage vérifie ses relevés de métier avec le terminal Linux d’ALink Apps+ 1.4.5 sur iPhone et iPad</title>
+<meta name="description" content="Imaginons un atelier de tissage à Locronan, en Bretagne, qui relève la longueur de tissu produite sur plusieurs métiers. Une personne de l’atelier a écrit un petit script pour…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/fr-locronan-atelier-tissage-releves-metiers-terminal-linux-microg-vpn-trollstore-signature-developpeur-iphone-ipad-alink-apps-plus-1-4-5.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>À Locronan, un atelier de tissage vérifie ses relevés de métier avec le terminal Linux d’ALink Apps+ 1.4.5 sur iPhone et iPad</h1>
+<p class="note">Transparence : je suis le développeur, Chao Zhang.</p>
+
+<p>Imaginons un atelier de tissage à Locronan, en Bretagne, qui relève la longueur de tissu produite sur plusieurs métiers. Une personne de l’atelier a écrit un petit script pour additionner ces relevés et veut l’exécuter pendant une démonstration, sans emporter d’ordinateur. <a href="https://alinkgram.com/fr/apps/plus/">ALink Apps+ 1.4.5</a> réunit des applications Android, installées à partir de fichiers APK, et un terminal Linux. Voici une démonstration centrée sur ce terminal.</p>
+
+<h2>Installer l’application</h2>
+
+<p>Il faut un iPhone ou un iPad sous iOS 15 ou version ultérieure. Le paquet pèse environ 553 Mo. Si l’appareil est compatible avec TrollStore, télécharge le paquet depuis le site officiel, puis ouvre-le avec TrollStore depuis l’app Fichiers. TrollStore ne fonctionne que sur les versions d’iOS qu’il prend en charge.</p>
+
+<p>Autre possibilité : signer l’ipa avec son propre compte Apple Developer et l’installer par sideloading. L’appareil doit d’abord être ajouté à la liste des appareils du compte avec son UDID. Active aussi Extended Virtual Addressing et Increased Memory Limit pour l’App ID, puis crée un nouveau profil de provisionnement. Sans ces deux capacités, les applications Android passent en mode de compatibilité, plus lent et avec moins de mémoire. Même avec elles, l’exécution est plus lente qu’avec TrollStore, et la signature est valable un an.</p>
+
+<h2>Préparer un petit jeu de données</h2>
+
+<p>Ouvre le terminal Linux et crée un fichier d’exercice avec la commande printf. Écris trois ou quatre lignes contenant le nom d’un métier et un nombre de mètres, par exemple « metierA 12 ». Utilise des valeurs inventées pour cette première vérification.</p>
+
+<ul>
+<li>Affiche le contenu du fichier avec cat pour vérifier que chaque ligne est correcte.</li>
+<li>Compte les lignes avec wc -l.</li>
+<li>Trie les lignes avec sort, puis compare le résultat au fichier initial.</li>
+<li>Si ton environnement dispose d’awk, additionne la deuxième colonne et vérifie le total à la main.</li>
+</ul>
+
+<p>La page officielle ne donne pas la liste des outils Linux préinstallés. Si une commande manque, vérifie ce qui est disponible dans ton installation avant de préparer une démonstration plus longue. Les programmes, les fichiers et les données des applications restent sur l’appareil.</p>
+
+<h2>Passer ensuite à l’application Android de l’atelier</h2>
+
+<p>Si l’atelier possède aussi sa propre application Android pour consulter les relevés, installe son APK et saisis quelques-unes des mêmes valeurs. Compare le total affiché avec celui du terminal. La plateforme Android nécessite une licence, liée à l’appareil, que l’on obtient ou active dans l’application.</p>
+
+<p>Pour une application qui dépend de services Google, la version 1.4.5 corrige l’enregistrement de microG sans le paquet 32 bits. La version 1.4.2 avait rétabli les composants réseau VPN du conteneur. Ces corrections peuvent être utiles pour un test précis, mais la page officielle ne garantit pas que toutes les applications fonctionnent.</p>
+
+<h2>Terminer la démonstration</h2>
+
+<p>Supprime les fichiers d’exercice si tu n’en as plus besoin, en vérifiant leur nom avant de lancer la suppression. En cas de problème, indique au support que tu utilises ALink Apps+. Les conditions d’installation et l’historique des versions sont détaillés sur la <a href="https://alinkgram.com/fr/apps/plus/">page officielle d’ALink Apps+</a>.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
