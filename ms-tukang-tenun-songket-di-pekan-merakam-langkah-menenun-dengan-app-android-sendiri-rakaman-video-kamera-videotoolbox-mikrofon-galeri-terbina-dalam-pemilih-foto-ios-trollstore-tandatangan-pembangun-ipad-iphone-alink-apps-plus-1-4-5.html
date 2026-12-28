@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tukang tenun songket di Pekan merakam langkah menenun dengan app Android sendiri pada iPad dan iPhone: rakaman video kamera dengan pengekod VideoToolbox dan mikrofon langsung, Galeri terbina dalam, pemilih foto iOS, melalui TrollStore atau tandatangan pembangun (ALink Apps+ 1.4.5)</title>
+<meta name="description" content="Tukang tenun songket di Pekan merakam langkah menenun dengan app Android sendiri pada iPad melalui ALink Apps+ 1.4.5: rakaman video kamera, Galeri terbina dalam dan pemilih foto iOS. Mengikut halaman Bahasa Melayu laman rasmi.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/ms-tukang-tenun-songket-di-pekan-merakam-langkah-menenun-dengan-app-android-sendiri-rakaman-video-kamera-videotoolbox-mikrofon-galeri-terbina-dalam-pemilih-foto-ios-trollstore-tandatangan-pembangun-ipad-iphone-alink-apps-plus-1-4-5.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>Tukang tenun songket di Pekan merakam langkah menenun dengan app Android sendiri pada iPad dan iPhone: rakaman video kamera dengan pengekod VideoToolbox dan mikrofon langsung, Galeri terbina dalam, pemilih foto iOS, melalui TrollStore atau tandatangan pembangun (ALink Apps+ 1.4.5)</h1>
+<p class="note"><strong>Pendedahan:</strong> teks ini ditulis oleh Chao Zhang, pembangun ALink Apps+. Kandungan mengikut halaman Bahasa Melayu laman rasmi.</p>
+
+<p>Di Pekan, Pahang, sebuah bengkel keluarga menenun songket dengan benang emas dan perak. Bengkel itu membina sendiri sebuah app Android untuk merekod corak: nama corak, warna benang, tempoh menenun dan gambar hasil siap. Untuk mengajar penenun baharu, bengkel juga mahu merakam video pendek tentang cara memasukkan benang dan menukar corak.</p>
+
+<p>Di bengkel ada sebuah iPad di atas meja. Teks ini bukan ulasan pengguna. Pada masa penulisan, halaman rasmi menunjukkan versi 1.4.5.</p>
+
+<h2>App Android sendiri pada iPhone dan iPad</h2>
+<p>ALink Apps+ ialah edisi ALink Apps daripada laman web pembangun sendiri. Ia memasang app Android pada iPhone dan iPad daripada fail APK yang anda ada, dan terminal Linux disertakan, yang boleh digunakan untuk melihat senarai corak yang dieksport sebagai fail teks. Bengkel boleh memasang app rekod coraknya sendiri.</p>
+
+<h2>Merakam video dengan kamera</h2>
+<p>Menurut log perubahan pada halaman rasmi, versi 1.4.4 menambah pengekod perkakasan H.264 Apple VideoToolbox dan tangkapan mikrofon secara langsung. Perubahan ini membetulkan rakaman video Camera2 yang sangat perlahan, tempoh rakaman yang salah dan skrin hitam.</p>
+<p>Bagi bengkel, ini bermakna app Android yang merakam video melalui Camera2 boleh digunakan untuk merakam langkah menenun, dengan suara penerangan penenun. </p>
+<p>Halaman rasmi juga menyatakan bahawa app Android boleh menggunakan kamera iPhone atau iPad, dan pada iPad paparan menyesuaikan diri dengan skrin yang lebih besar.</p>
+
+<h2>Melihat rakaman dalam Galeri terbina dalam</h2>
+<p>Log perubahan 1.4.4 juga menambah app Photos / Galeri asli yang terbina dalam. Selepas merakam, bengkel boleh membuka Galeri ini untuk menyemak rakaman: sama ada tangan penenun kelihatan jelas dan sama ada suara kedengaran.</p>
+
+<h2>Memilih foto dan berkongsi dengan iOS</h2>
+<p>Log perubahan 1.4.0 menyebut pemilih foto dan fail iOS serta helaian kongsi. Gambar corak yang sudah disimpan dalam foto iPad boleh dipilih dari sana untuk dimasukkan ke dalam app rekod corak.</p>
+<p>Papan keratan dikongsi: teks yang disalin dalam iOS boleh ditampal dalam app Android, dan sebaliknya.</p>
+
+<h2>Cara pemasangan dan had</h2>
+<p>ALink Apps+ tidak melalui App Store; versi baharu dikeluarkan di laman web rasmi. Terdapat tiga cara pemasangan, dan semuanya menggunakan pakej yang sama.</p>
+<ul>
+<li><strong>TrollStore.</strong> Muat turun pakej, kemudian buka dengan TrollStore daripada app Files dan pasang. Program dan app diterjemahkan dahulu kepada kod peranti sendiri, jadi ia berjalan lebih pantas. Hanya boleh dilakukan pada versi iOS yang disokong TrollStore.</li>
+<li><strong>Tandatangan pembangun.</strong> Tandatangan dan pasang dengan akaun Apple Developer anda sendiri. Berfungsi pada mana-mana iPhone atau iPad dengan iOS 15 atau lebih baharu, dan app Android serta terminal Linux kedua-duanya berfungsi. Tandatangan sah selama setahun. Tanpa terjemahan kepada kod peranti, ia berjalan lebih perlahan berbanding TrollStore. Peranti perlu ditambah dahulu ke senarai peranti akaun pembangun (UDID). Untuk App ID, dua keupayaan perlu dihidupkan: Extended Virtual Addressing dan Increased Memory Limit.</li>
+<li><strong>Apple ID peribadi.</strong> Dalam kes ini app Android berjalan dalam mod keserasian: lebih perlahan, memori lebih sedikit, dan app besar mungkin kurang stabil. Tandatangan ini tamat selepas 7 hari dan perlu diperbaharui secara berkala.</li>
+</ul>
+<p>Keperluan ialah iPhone atau iPad dengan iOS 15 atau lebih baharu, serta salah satu daripada TrollStore, akaun Apple Developer atau Apple ID peribadi. Tidak semua app Android dijamin berfungsi sama seperti pada telefon Android.</p>
+
+<h2>Pautan</h2>
+<p>Ciri, versi dan cara pemasangan diterangkan pada <a href="https://alinkgram.com/ms/apps/plus/">halaman ALink Apps+ dalam Bahasa Melayu</a>. Cara pemasangan yang sesuai untuk peranti anda juga boleh disemak pada <a href="https://alinkgram.com/ms/apps/plus/">halaman produk ALink Apps+</a> yang sama.</p>
+</article>
+<footer>
+<p>Pembangun: Chao Zhang · Halaman rasmi: <a href="https://alinkgram.com/ms/apps/plus/">ALink Apps+</a> · Hubungi: support@alinkgram.com</p>
+</footer>
+</body>
+</html>
