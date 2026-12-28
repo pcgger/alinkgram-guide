@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koło hafciarskie w Łęczycy sprawdza własną aplikację na Androida z wzorami haftu na iPhonie i iPadzie: wybór zdjęć i plików z iOS, menu udostępniania, aparat oraz obracanie ekranu w ALink Apps+ 1.4.5 przez TrollStore lub podpis deweloperski</title>
+<meta name="description" content="W Łęczycy, w województwie łódzkim, koło hafciarskie zbiera wzory haftu z okolicy. Jedna z członkiń napisała aplikację na Androida, w której zapisuje zdjęcia wzorów, nazwę…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/pl-leczyca-kolo-hafciarskie-wlasna-aplikacja-android-wzory-haftu-wybor-zdjec-ios-menu-udostepniania-aparat-obracanie-ekranu-trollstore-podpis-deweloperski-iphone-ipad-alink-apps-plus-1-4-5.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>Koło hafciarskie w Łęczycy sprawdza własną aplikację na Androida z wzorami haftu na iPhonie i iPadzie: wybór zdjęć i plików z iOS, menu udostępniania, aparat oraz obracanie ekranu w ALink Apps+ 1.4.5 przez TrollStore lub podpis deweloperski</h1>
+<p class="note">Ujawnienie: jestem deweloperem, Chao Zhang. Tekst opiera się na oficjalnej stronie produktu.</p>
+
+<p>W Łęczycy, w województwie łódzkim, koło hafciarskie zbiera wzory haftu z okolicy. Jedna z członkiń napisała aplikację na Androida, w której zapisuje zdjęcia wzorów, nazwę ściegu i kolory nici. Chce sprawdzić tę aplikację na iPhonie i iPadzie, zanim pokaże ją pozostałym osobom. Poniżej opisano możliwy przebieg takiej próby, a nie opinię użytkownika.</p>
+
+<h2>Instalacja ALink Apps+</h2>
+
+<p><a href="https://alinkgram.com/pl/apps/plus/">ALink Apps+</a> to wersja ALink Apps udostępniana na naszej stronie. Instaluje aplikacje na Androida na iPhonie lub iPadzie z posiadanych plików APK i zawiera terminal Linux. Na stronie widnieje obecnie wersja 1.4.5, a pakiet ma około 553 MB. Wymagany jest iOS 15 lub nowszy.</p>
+
+<p>Najszybciej działa po instalacji przez TrollStore: pobierz pakiet, otwórz go przez TrollStore z aplikacji Pliki i zainstaluj. TrollStore działa tylko w wersjach iOS, które obsługuje. Jeśli TrollStore nie jest dostępny, plik ipa można podpisać własnym kontem Apple Developer i zainstalować przez sideloading. Urządzenie trzeba najpierw dodać do listy urządzeń tego konta (UDID), a aplikacje działają wolniej niż z TrollStore, bo nie są tłumaczone na kod samego urządzenia. Przy podpisie deweloperskim strona zaleca włączenie Extended Virtual Addressing i Increased Memory Limit dla App ID. Bez tych dwóch funkcji aplikacje na Androida nadal działają, ale w wolniejszym trybie zgodności z mniejszą ilością pamięci.</p>
+
+<h2>Zdjęcia z iPhone'a w aplikacji</h2>
+
+<p>Wersja 1.4.0 dodała wybór zdjęć i plików z iOS oraz menu udostępniania. Osoba testująca wybiera w aplikacji kilka zdjęć wzorów zapisanych na iPhonie i sprawdza, czy pojawiają się w odpowiednim miejscu. Potem otwiera zdjęcie w aplikacji Zdjęcia w iOS i próbuje przekazać je do aplikacji przez menu udostępniania.</p>
+
+<p>Wersja 1.4.4 dodała wbudowaną aplikację Zdjęcia / Galeria. Można w niej sprawdzić, czy zdjęcia zapisane przez aplikację z wzorami są widoczne i czy otwierają się poprawnie.</p>
+
+<h2>Zdjęcie aparatem</h2>
+
+<p>Aplikacje na Androida mogą korzystać z aparatów iPhone'a lub iPada. Podczas spotkania koła można więc sfotografować wzór bezpośrednio z aplikacji, zamiast najpierw zapisywać zdjęcie w iOS. Warto zrobić zdjęcie przy świetle dziennym i drugie przy lampie, a potem porównać, czy kolory nici są czytelne.</p>
+
+<p>Jeśli aplikacja nagrywa krótkie filmy, na przykład pokazujące ruch igły, przydatna jest informacja z dziennika zmian: wersja 1.4.4 dodała sprzętowy koder H.264 Apple VideoToolbox i przechwytywanie dźwięku z mikrofonu, co naprawiło duże opóźnienia, błędny czas trwania i czarny ekran przy nagrywaniu wideo przez Camera2.</p>
+
+<h2>Obracanie ekranu</h2>
+
+<p>Gry i filmy w poziomie obracają się wraz z urządzeniem, a na iPadzie obraz dopasowuje się do większego ekranu. Osoba testująca obraca iPada i sprawdza, czy zdjęcie wzoru zajmuje ekran w poziomie oraz czy podpisy nie nachodzą na siebie. Na pełnym ekranie aplikacje na Androida wypełniają cały ekran, omijając wycięcie i Dynamic Island.</p>
+
+<p>Do poruszania się służą klawisze Wstecz, Ekran główny i Ostatnie albo gest cofania od lewej lub prawej krawędzi.</p>
+
+<h2>Ograniczenia</h2>
+
+<p>Programy, pliki i dane aplikacji zostają na urządzeniu. Statystyki użycia i raporty o awariach można wyłączyć w Ustawieniach. Platforma Android wymaga licencji powiązanej z urządzeniem. Nie każda aplikacja zachowuje się tak samo, dlatego aplikację z wzorami trzeba sprawdzić na urządzeniu, które będzie używane. Sposoby instalacji i dziennik zmian są na <a href="https://alinkgram.com/pl/apps/plus/">oficjalnej stronie ALink Apps+</a>.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>

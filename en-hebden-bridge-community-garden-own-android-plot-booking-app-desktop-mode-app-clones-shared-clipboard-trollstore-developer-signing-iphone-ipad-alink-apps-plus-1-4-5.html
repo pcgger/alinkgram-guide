@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A community garden in Hebden Bridge tries its own Android plot-booking app on an iPhone and an iPad: desktop mode, app clones and the shared clipboard in ALink Apps+ 1.4.5, installed with TrollStore or developer signing</title>
+<meta name="description" content="At a community garden on the edge of Hebden Bridge in West Yorkshire, volunteers keep a list of who looks after which plot and when the shared shed is booked. One volunteer has…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/en-hebden-bridge-community-garden-own-android-plot-booking-app-desktop-mode-app-clones-shared-clipboard-trollstore-developer-signing-iphone-ipad-alink-apps-plus-1-4-5.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>A community garden in Hebden Bridge tries its own Android plot-booking app on an iPhone and an iPad: desktop mode, app clones and the shared clipboard in ALink Apps+ 1.4.5, installed with TrollStore or developer signing</h1>
+<p class="note">Disclosure: I'm the developer, Chao Zhang. This text follows the official product page.</p>
+
+<p>At a community garden on the edge of Hebden Bridge in West Yorkshire, volunteers keep a list of who looks after which plot and when the shared shed is booked. One volunteer has written a small Android app for that list, because several members already use Android phones. The volunteer also has an iPhone and an iPad and wants to try the app there before the next meeting. What follows is a possible walkthrough, not a user review.</p>
+
+<h2>Installing ALink Apps+</h2>
+
+<p><a href="https://alinkgram.com/apps/plus/">ALink Apps+</a> is the edition of ALink Apps that comes from our own website. It installs Android apps on an iPhone or iPad from APK files you already have, and it includes a Linux terminal. The page currently lists version 1.4.5, and the package is about 553 MB. It needs iOS 15 or later.</p>
+
+<p>It runs fastest when installed with TrollStore: download the package, open it with TrollStore from the Files app and install it. TrollStore only works on iOS versions that it supports. If TrollStore is not an option, the ipa can be signed with your own Apple Developer account and sideloaded. The device has to be added to that account's device list (UDID) first, and apps run slower than with TrollStore because they are not translated into the device's own code. For developer signing, the page says to turn on Extended Virtual Addressing and Increased Memory Limit for the App ID. Without those two, Android apps still run, but in a slower compatibility mode with less memory.</p>
+
+<h2>Trying desktop mode</h2>
+
+<p>Version 1.4.0 added an optional native desktop mode, with folders, drag-and-drop, dock customization, Control, Notification and Spotlight gestures, widgets and a built-in Android App Store.</p>
+
+<p>The volunteer turns desktop mode on and puts the plot-booking app on the dock, next to the Linux terminal. On the iPad, the display fits the larger screen, which makes the dock and folders easier to check. Switching back to Classic Mode shows whether the app opens the same way.</p>
+
+<h2>Two copies of the same app</h2>
+
+<p>The same release added up to 7 isolated app clones. Each clone is separate, so the volunteer can keep one copy signed in with sample data for the spring plots and another copy with sample data for the autumn bookings. Version 1.4.4 added an on-demand Quiet Mode for idle app clones.</p>
+
+<p>A simple check is to change a booking in one clone and open the other to see that the change did not appear there. The clones are described as isolated, but the app decides how it stores data, so this is worth checking.</p>
+
+<h2>Moving text between iOS and Android</h2>
+
+<p>The shared clipboard lets you copy in iOS and paste in an Android app, or the other way round. The volunteer copies a plot number from a note on the iPhone and pastes it into the search field of the Android app. Then the volunteer copies a line from the app back into the iOS note.</p>
+
+<h2>Limits to keep in mind</h2>
+
+<p>Programs, files and the apps' data stay on the device. Usage statistics and crash reports can be turned off in Settings. The Android platform needs a licence that is tied to the device. Not every Android app behaves the same way, so the plot-booking app should be tried on the device that will be used. Installation options and the changelog are on the <a href="https://alinkgram.com/apps/plus/">official ALink Apps+ page</a>.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
