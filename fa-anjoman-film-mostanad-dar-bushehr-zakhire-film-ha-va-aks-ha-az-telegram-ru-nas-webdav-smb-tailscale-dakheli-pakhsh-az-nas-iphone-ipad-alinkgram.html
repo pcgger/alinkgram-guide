@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>انجمن فیلم مستند در بوشهر فیلم‌ها و عکس‌های گروه‌های تلگرام را روی NAS خانه نگه می‌دارد: ذخیره با WebDAV یا SMB، Tailscale داخلی، پخش از NAS و خروجی به‌صورت صفحه وب در ALinkgram روی iPhone و iPad</title>
+<meta name="description" content="انجمن فیلم مستند در بوشهر فیلم‌ها و عکس‌های تلگرام را روی NAS خود با WebDAV یا SMB نگه می‌دارد و با Tailscale داخلی از بیرون به خانه وصل می‌شود. شرح قابلیت‌های ALinkgram.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/fa-anjoman-film-mostanad-dar-bushehr-zakhire-film-ha-va-aks-ha-az-telegram-ru-nas-webdav-smb-tailscale-dakheli-pakhsh-az-nas-iphone-ipad-alinkgram.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>انجمن فیلم مستند در بوشهر فیلم‌ها و عکس‌های گروه‌های تلگرام را روی NAS خانه نگه می‌دارد: ذخیره با WebDAV یا SMB، Tailscale داخلی، پخش از NAS و خروجی به‌صورت صفحه وب در ALinkgram روی iPhone و iPad</h1>
+<p class="note"><strong>توجه:</strong> ALinkgram یک کلاینت غیررسمی شخص ثالث تلگرام برای iPhone و iPad است و با Telegram FZ-LLC وابستگی ندارد. <strong>افشا:</strong> من توسعه‌دهنده هستم، Chao Zhang.</p>
+
+<p>در بوشهر یک انجمن کوچک فیلم مستند، نمایش‌های ماهانه و کارگاه‌های کوتاه فیلم‌سازی را برگزار می‌کند. گفتگو با اعضا بیشتر در تلگرام است: گروه هماهنگی نمایش، گروه کارگاه تدوین، و چند گفتگوی خصوصی با فیلم‌سازانی که فایل می‌فرستند. در این گفتگوها فیلم کوتاه، عکس محل نمایش و فایل زیرنویس جابه‌جا می‌شود. حافظه گوشی زود پر می‌شود، و فایل‌ها بین چند گفتگو پخش می‌مانند.</p>
+
+<p>مسئول بایگانی انجمن می‌خواهد این فایل‌ها روی NAS خود انجمن بماند، نه فقط در حافظه موقت گوشی. متن زیر یک سناریوی ممکن را شرح می‌دهد و نظر کاربر نیست. آنچه درباره قابلیت‌ها آمده، مطابق صفحه فارسی ALinkgram است.</p>
+
+<h2>ذخیره روی NAS خودتان</h2>
+<p>ALinkgram می‌تواند به NAS از طریق WebDAV یا SMB وصل شود و گواهی خودامضا را هم می‌پذیرد. یک پیام، یا کل یک گفتگو، با یک لمس روی NAS ذخیره می‌شود. می‌توان NAS را ذخیره‌ساز پیش‌فرض کرد تا فایل‌ها به تفکیک گفتگو و ماه بایگانی شوند. برای گفتگوهای انتخاب‌شده، عکس‌ها، ویدیوها و فایل‌های تازه به‌صورت خودکار ذخیره می‌شوند.</p>
+<p>ویدیوهای ذخیره‌شده مستقیم از NAS پخش می‌شوند و می‌توان آن‌ها را هم‌زمان با بارگیری دید. Tailscale داخلی از هر جا شما را به خانه وصل می‌کند، بدون برنامه اضافه. چند NAS و Tailscale داخلی جزو قابلیت‌های ALinkgram Pro هستند.</p>
+
+<h2>یک روند ممکن برای بایگانی نمایش</h2>
+<ol>
+<li>NAS انجمن را با WebDAV یا SMB در ALinkgram معرفی کنید. اگر گواهی خودامضا دارد، طبق توضیح سایت همین اتصال پذیرفته می‌شود.</li>
+<li>گفتگوهای گروه نمایش و کارگاه تدوین را برای ذخیره خودکار فایل‌های تازه انتخاب کنید، تا فیلم‌ها و عکس‌های جدید جداگانه در پوشه گفتگو و ماه قرار بگیرند.</li>
+<li>اگر پیامی قدیمی هنوز روی NAS نیست، همان پیام یا کل گفتگو را با یک لمس ذخیره کنید.</li>
+<li>برای بازبینی یک فیلم کوتاه، آن را مستقیم از NAS پخش کنید و در صورت نیاز هم‌زمان با بارگیری ببینید.</li>
+<li>وقتی بیرون از خانه هستید، Tailscale داخلی را روشن کنید تا گوشی به NAS خانه برسد. این قابلیت جزو ALinkgram Pro است.</li>
+<li>اگر لازم است یک گفتگو را با عکس، ویدیو و فایل برای همکار بفرستید، خروجی به‌صورت صفحه وب بگیرید و آن را روی NAS یا جای دیگری که انتخاب می‌کنید بگذارید.</li>
+</ol>
+
+<h2>محدودیت‌ها و نکته‌های اتصال</h2>
+<ul>
+<li>ALinkgram خود NAS را فراهم نمی‌کند؛ فضای ذخیره‌سازی مال خود شماست.</li>
+<li>اگر اتصال برقرار نشد، صفحه پشتیبانی می‌گوید گوشی و NAS باید در یک شبکه باشند و ALinkgram اجازه دسترسی به شبکه محلی داشته باشد. بیرون از خانه، Tailscale داخلی برای رسیدن به خانه به کار می‌رود.</li>
+<li>ذخیره خودکار فقط برای گفتگوهایی است که خودتان انتخاب می‌کنید.</li>
+<li>ورود با حساب تلگرام خودتان انجام می‌شود و گفتگوها با برنامه‌های رسمی همگام می‌مانند.</li>
+<li>برخی قابلیت‌های پیشرفته بخشی از ALinkgram Pro هستند، از جمله Tailscale داخلی و چند NAS. این متن درباره قیمت یا پیشنهاد ویژه چیزی نمی‌گوید.</li>
+</ul>
+
+<h2>پیوندها</h2>
+<p>توضیح ذخیره روی NAS و Tailscale داخلی در <a href="https://alinkgram.com/fa/#features">بخش قابلیت‌های ALinkgram</a> آمده است. خروجی گفتگو به‌صورت صفحه وب و پخش هم‌زمان با بارگیری در <a href="https://alinkgram.com/fa/#more">فهرست قابلیت‌های بیشتر</a> توضیح داده شده است. برنامه در <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">App Store</a> در دسترس است. پرسش‌ها را می‌توان در <a href="https://t.me/ALinkgram_chat">گفتگوی ALinkgram در تلگرام</a> مطرح کرد.</p>
+<p>ما ALinkgram را ساخته‌ایم، بنابراین این نوشته از زبان توسعه‌دهنده است. ALinkgram یک کلاینت غیررسمی شخص ثالث تلگرام است و با Telegram وابستگی ندارد.</p>
+</article>
+<footer>
+<p>توسعه‌دهنده: Chao Zhang · <a href="https://alinkgram.com/fa/">ALinkgram</a> · ALinkgram یک کلاینت غیررسمی شخص ثالث تلگرام است و با Telegram FZ-LLC وابستگی ندارد.</p>
+</footer>
+</body>
+</html>
