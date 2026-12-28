@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beypazarı’ndaki bir el işi atölyesi kendi iOS sipariş uygulamasının yeni derlemesini ayrı ROM’da dener: adresten kurulum, Dosyalar’dan kurulum, ayrı veriler, iPad pencereleri, anlık görüntü (ALink Space 1.1.6, iPad ve iPhone)</title>
+<meta name="description" content="Beypazarı’ndaki bir el işi atölyesinin kendi iOS uygulamasını ALink Space 1.1.6 ROM’larında iPad ve iPhone’da denemesi: ayrı kopyalar, adresten kurulum, pencereler, kurulum ve sınırlar.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/tr-beypazari-el-isi-atolyesi-kendi-ios-siparis-uygulamasi-kararli-ve-deneme-rom-adresten-kurulum-dosyalardan-kurulum-ipad-pencereler-anlik-goruntu-iphone-alink-space-1-1-6.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>Beypazarı’ndaki bir el işi atölyesi kendi iOS sipariş uygulamasının yeni derlemesini ayrı ROM’da dener: adresten kurulum, Dosyalar’dan kurulum, ayrı veriler, iPad pencereleri, anlık görüntü (ALink Space 1.1.6, iPad ve iPhone)</h1>
+<p class="note"><strong>Açıklama:</strong> Geliştirici benim, Chao Zhang. Aşağıdaki özellikler, sürüm ve sınırlar ALink Space’in resmi sayfasından alınmıştır.</p>
+
+<p>Beypazarı’nda küçük bir el işi atölyesi, kendi yazdığı iOS uygulamasıyla siparişleri ve desen notlarını tutuyor. Uygulamanın şifrelenmemiş .ipa dosyası atölyenin kendi bilgisayarında duruyor. Atölye, uygulamanın yeni bir derlemesini denemek istediğinde eski derlemeyi de yanında tutmak istiyor, çünkü yeni derlemede bir sorun çıkarsa eski kayıtlara dönmek gerekiyor. Kayıtlar çalışma masasındaki iPad’de inceleniyor, iPhone ise teslimatlarda kullanılıyor.</p>
+
+<p>ALink Space, iOS uygulamalarını iPhone ve iPad üzerinde ROM’ların içinde çalıştırır. Her ROM kendi Ana Ekranı, uygulamaları ve verileri olan ayrı bir cihazdır. Bu bir sanal makine değildir: uygulamalar cihazda yerel olarak çalışır. Güncel sürüm 1.1.6’dır ve iOS 15 veya üzeri gerekir.</p>
+
+<h2>Aynı uygulamanın ayrı kopyaları</h2>
+<p>Yeni bir ROM oluşturmak yeni bir cihaz almak gibidir. Her ROM’un kendi uygulamaları ve verileri vardır. Aynı uygulama birden fazla ROM’a kurulabilir ve her kopyanın verileri ayrı kalır. Atölye bir ROM’u “Kararlı”, diğerini “Deneme” diye ayırabilir. Deneme ROM’undaki yeni derleme, kararlı ROM’daki kayıtları değiştirmez.</p>
+
+<h2>Adresten veya Dosyalar’dan kurulum</h2>
+<p>ALink Space hiçbir uygulama sunmaz. Kullanım hakkına sahip olunan şifrelenmemiş paketler kurulur. Dosyalar’dan bir .ipa seçilip ROM’a kurulabilir. Paketin adresi de girilebilir; ALink Space paketi kendisi indirir ve kurar. Yeni derleme bir adreste duruyorsa, deneme ROM’una adresten kurulabilir. Eski derleme ise Dosyalar’daki .ipa dosyasından kararlı ROM’a kurulabilir.</p>
+
+<h2>iPad’de pencereler ve Dosyalar uygulaması</h2>
+<p>iPad’in büyük ekranında ROM içindeki uygulamalar pencerelerde açılır, böylece birden fazla uygulamayla aynı anda çalışılabilir. Pencereler taşınabilir, boyutları değiştirilebilir, küçültülüp büyütülebilir; uygulama görüntüsü pencereyle birlikte yeniden çizilir. Her ROM’un, sistemdeki Dosyalar uygulamasıyla aynı kenar çubuğuna sahip kendi Dosyalar uygulaması vardır. Atölye, deneme ROM’undaki uygulamayı bir pencerede, kararlı ROM’daki uygulamayı başka bir pencerede açarak iki derlemenin kayıt ekranını yan yana karşılaştırabilir.</p>
+
+<h2>Anlık görüntü ve ROM dışa aktarma</h2>
+<p>Bir ROM’un anlık görüntüsü alınabilir ve gerekirse o ana dönülebilir. ROM’un tamamı bir dosyaya aktarılarak yedeklenebilir veya başka bir cihaza taşınabilir. Yeni derlemeyi denemeden önce anlık görüntü almak, deneme bittiğinde önceki duruma dönmeyi kolaylaştırır.</p>
+
+<h2>Atölyede örnek bir deneme</h2>
+<ol>
+<li>“Kararlı” ve “Deneme” adlı iki ROM oluşturmak.</li>
+<li>Eski derlemeyi Dosyalar’dan kararlı ROM’a kurmak.</li>
+<li>Yeni derlemeyi adresinden deneme ROM’una kurmak.</li>
+<li>Denemeden önce deneme ROM’unun anlık görüntüsünü almak.</li>
+<li>iPad’de iki uygulamayı pencerelerde açıp kayıt ekranlarını karşılaştırmak.</li>
+</ol>
+
+<h2>Kurulum ve imzalama</h2>
+<p>ROM içindeki uygulamaların imzası kişisel Apple ID, geliştirici sertifikası veya TrollStore ile yapılır. Ayarlandıktan sonra uygulamalar ALink Space içinde otomatik olarak imzalanır. ALink Space’in kendisi TrollStore ile olduğu gibi kurulabilir ya da kişisel Apple ID veya geliştirici sertifikasıyla imzalanarak kurulabilir. Geçerlilik süresi ve diğer sınırlar, seçilen imzalama yönteminin kurallarına bağlıdır.</p>
+
+<h2>Sınırlar</h2>
+<ul>
+<li>iOS 15 veya üzeri yüklü bir iPhone ya da iPad gerekir. Pencereler gibi iPad özellikleri iPadOS’te çalışır.</li>
+<li>Her uygulama düzgün çalışmaz. App Store’dan indirilen şifreli uygulamalar çalıştırılamaz.</li>
+<li>Lisans cihaza bağlıdır.</li>
+</ul>
+<p>Ayrıntılar <a href="https://alinkgram.com/tr/space/">ALink Space Türkçe resmi sayfasında</a> yer alır. Kurulum ve ROM özellikleri aynı <a href="https://alinkgram.com/tr/space/">ALink Space sayfasında</a> anlatılır.</p>
+
+</article>
+<footer>
+<p>Geliştirici: Chao Zhang · Resmi sayfa: <a href="https://alinkgram.com/tr/space/">ALink Space (Türkçe)</a> · İletişim: support@alinkgram.com</p>
+</footer>
+</body>
+</html>
