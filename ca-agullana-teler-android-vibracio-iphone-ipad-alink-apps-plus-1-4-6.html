@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agullana: comprovar la vibració d'una app Android de teixit a l'iPhone i l'iPad amb ALink Apps+</title>
+<meta name="description" content="Imaginem una persona d&#x27;Agullana que ha creat una aplicació Android per comptar les passades d&#x27;un teler manual. Quan la persona que teixeix arriba al nombre de files que ha…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/ca-agullana-teler-android-vibracio-iphone-ipad-alink-apps-plus-1-4-6.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>Agullana: comprovar la vibració d'una app Android de teixit a l'iPhone i l'iPad amb ALink Apps+</h1>
+<p class="note">Declaració: soc el desenvolupador, Chao Zhang.</p>
+
+<p>Imaginem una persona d'Agullana que ha creat una aplicació Android per comptar les passades d'un teler manual. Quan la persona que teixeix arriba al nombre de files que ha marcat, l'app vibra. Així pot continuar mirant el fil sense haver de consultar la pantalla a cada moment. Ara la desenvolupadora vol provar aquesta funció en un iPhone i en un iPad amb ALink Apps+, que instal·la aplicacions Android a partir de fitxers APK. La versió actual del web és la 1.4.6.</p>
+
+<h2>Instal·lació abans de la prova</h2>
+
+<p>ALink Apps+ requereix iOS 15 o posterior. Es pot descarregar el paquet del web i obrir-lo amb TrollStore des de l'app Fitxers, si la versió d'iOS admet TrollStore. L'altra opció és signar l'IPA amb el propi compte d'Apple Developer i instal·lar-la. En aquest cas cal afegir prèviament el dispositiu, mitjançant l'UDID, a la llista del compte. Per a l'App ID s'han d'activar Extended Virtual Addressing i Increased Memory Limit i crear un perfil de proveïment nou. Trobareu els detalls a la secció d'<a href="https://alinkgram.com/ca/apps/plus/#install">instal·lació d'ALink Apps+</a>.</p>
+
+<h2>Una prova amb intervals diferents</h2>
+
+<p>Les notes de la versió 1.4.2 indiquen que es van restaurar els components del vibrador i de la xarxa VPN del contenidor. La desenvolupadora instal·la el seu APK i crea tres seqüències de prova: un avís després de quatre passades, un altre després de deu i un tercer al final d'una mostra. Toca el botó de recompte i anota en un paper si sent la vibració en el moment previst.</p>
+
+<p>Després repeteix la seqüència curta sense mirar la pantalla. L'objectiu és comprovar si la vibració coincideix amb el canvi del comptador i si es produeix una sola vegada per avís. Si l'aplicació també ofereix un avís visual, comprova que tots dos senyals apareguin junts. Aquestes anotacions són només per a la seva prova; el resultat pot variar segons el dispositiu i l'aplicació.</p>
+
+<h2>Canviar entre aplicacions durant el recompte</h2>
+
+<p>A mig recompte, obre les aplicacions recents amb la tecla de la part inferior i passa a una altra app Android on guarda el dibuix del patró. Després torna al comptador. Vol veure si el nombre de passades s'ha conservat i si el pròxim avís arriba quan toca. Les tecles Enrere, Inici i Recents permeten fer aquest recorregut.</p>
+
+<p>Amb el porta-retalls compartit, copia des d'iOS el nom d'una mostra, per exemple «llana blava, mostra 3», i l'enganxa al camp de notes de l'app Android. A continuació gira l'iPad per veure si el botó de recompte continua sent accessible. Podeu consultar aquestes opcions a la pàgina de <a href="https://alinkgram.com/ca/apps/plus/#features">funcions d'ALink Apps+</a>.</p>
+
+<h2>Límits que cal tenir en compte</h2>
+
+<p>La plataforma Android necessita una llicència, que es reclama o s'activa amb un codi dins de l'app i queda vinculada al dispositiu. Sense Extended Virtual Addressing i Increased Memory Limit, o amb un Apple ID personal, les apps funcionen en mode de compatibilitat, més lent i amb menys memòria. La signatura amb un compte de desenvolupador tampoc no tradueix els programes al codi del dispositiu, de manera que l'execució és més lenta que amb TrollStore.</p>
+
+<p>Les dades de les aplicacions es queden al dispositiu. Si la vibració falla, la desenvolupadora pot repetir la mateixa seqüència i enviar els passos i el model del dispositiu a l'adreça de suport, indicant que utilitza ALink Apps+.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
