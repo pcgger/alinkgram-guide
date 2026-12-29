@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Göynük'te bisiklet kiralama uygulamasını iki farklı şube için denemek: ALink Space ile ayrı ROM'lar</title>
+<meta name="description" content="&gt; Bu yazıyı ALink Space&#x27;in geliştiricisi yazdı. Anlatılan senaryo bir örnektir.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/tr-goynuk-bisiklet-kiralama-kendi-ios-uygulamasi-ayri-rom-iphone-ipad-alink-space-1-1-7.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>Göynük'te bisiklet kiralama uygulamasını iki farklı şube için denemek: ALink Space ile ayrı ROM'lar</h1>
+<p>Göynük'te bisiklet kiralayan küçük bir işletme için kendi iOS uygulamanızı geliştirdiğinizi düşünün. Uygulama, hangi bisikletin kirada olduğunu, bakım notlarını ve teslim saatlerini tutuyor. İşletmenin kasaba merkezinde ve göl kenarında iki noktası olsun. Yeni sürümü çalışanlara göstermeden önce, iki noktanın kayıtlarının birbirine karışmadığını ve uygulamanın ağ ayarlarına nasıl tepki verdiğini görmek istiyorsunuz. Aşağıdaki örnek, bu denemenin ALink Space 1.1.7 ile nasıl hazırlanabileceğini anlatıyor.</p>
+
+<p class="note">Bu yazıyı ALink Space'in geliştiricisi yazdı. Anlatılan senaryo bir örnektir.</p>
+
+<h2>Kurulum</h2>
+
+<p>ALink Space'in IPA dosyasını web sitemizden indirirsiniz. iOS 15 veya üzerini çalıştıran bir iPhone ya da iPad gerekir. TrollStore ile yükleyebilir, kişisel Apple ID'nizle veya geliştirici sertifikanızla imzalayabilirsiniz. Geçerlilik süresi ve diğer sınırlar seçtiğiniz imzalama yöntemine bağlıdır. Bazı özellikler, cihaza bağlı bir lisans gerektirir.</p>
+
+<p>ALink Space uygulama sağlamaz. Kullanma hakkınız olan şifrelenmemiş IPA paketlerini Dosyalar'dan içe aktarabilir veya bir adresten yükleyebilirsiniz.</p>
+
+<h2>Her nokta için bir ROM</h2>
+
+<p>Her ROM; kendi Ana Ekranı, uygulamaları ve verileri olan ayrı bir cihazdır. ALink Space bir sanal makine değildir; uygulamalar iPhone veya iPad üzerinde doğrudan çalışır.</p>
+
+<p>"Merkez" ve "Göl" adında iki ROM oluşturun ve aynı bisiklet uygulamasını ikisine de yükleyin. Merkez ROM'una öğleden önce iade edilecek birkaç örnek kiralama girin. Göl ROM'unda ise zinciri değişmesi gereken bir bisiklet ekleyin. Her kopya kendi verisini sakladığı için iki liste ayrı kalır. ROM'ların çalışma şeklini <a href="https://alinkgram.com/tr/space/#roms">ALink Space ürün sayfasında</a> inceleyebilirsiniz.</p>
+
+<h2>Konum, saat ve bağlantı</h2>
+
+<p>Göl ROM'u için haritada göl kenarındaki teslim noktasını seçin. Böylece uygulamanızın konuma göre hangi noktayı önerdiğine bakabilirsiniz. Aynı ROM'a farklı bir saat ayarlayarak kapanış saatine yakın bir teslimi de deneyebilirsiniz. İsterseniz bir ROM'un dilini ve bölgesini değiştirip yabancı ziyaretçilere gösterilecek ekranları kontrol edin. Her ROM için cihaz modelini de seçebilirsiniz.</p>
+
+<p>Uygulamanız test verilerini kendi sunucunuzdan alıyorsa, Merkez ROM'una sizin yönettiğiniz bir HTTP veya SOCKS5 proxy'si tanımlayın. Göl ROM'unu proxy olmadan bırakın ve iki durumda uygulamanın verdiği mesajları karşılaştırın. Bu ayarlar yalnızca ilgili ROM'daki uygulamaları etkiler; cihazınızın kendi ayarları değişmez.</p>
+
+<h2>Denemeyi başa almak</h2>
+
+<p>Örnek kayıtları hazırladıktan sonra her ROM'un anlık görüntüsünü alın. Çalışanlarla yaptığınız denemede kayıtlar değişirse önceki duruma dönüp aynı alıştırmayı tekrarlayabilirsiniz. Hazırladığınız ROM'u yedeklemek veya başka bir cihaza taşımak için ROM'un tamamını bir dosyaya aktarın.</p>
+
+<p>iPad kullanıyorsanız ROM'daki uygulamalar pencerelerde açılır. Gösterim sırasında bisiklet uygulamasının yanına aynı ROM'un Dosyalar uygulamasını açarak pencereleri ihtiyacınıza göre yerleştirebilirsiniz.</p>
+
+<h2>Sınırlar</h2>
+
+<p>Bazı uygulamalar düzgün çalışmayabilir. App Store'dan indirilen şifreli uygulamalar çalışmaz. Konum veya saat değişikliğinin sonucu, uygulamanızın bu bilgileri nasıl kullandığına bağlıdır. Denemelerde gerçek müşteri bilgileri yerine örnek veriler kullanın ve önemli ROM'ları dışa aktararak yedekleyin.</p>
+
+<p>Kurulum seçenekları ve gereksinimler için <a href="https://alinkgram.com/tr/space/#support">ALink Space Türkçe destek bölümüne</a> göz atabilirsiniz.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
