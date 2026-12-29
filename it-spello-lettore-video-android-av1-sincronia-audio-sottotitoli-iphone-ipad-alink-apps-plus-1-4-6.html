@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Spello, provare sottotitoli e sincronia audio nel proprio lettore Android con ALink Apps+ 1.4.6 su iPhone e iPad</title>
+<meta name="description" content="Immaginiamo un piccolo gruppo di Spello che ha sviluppato un&#x27;app Android per guardare brevi filmati sulla preparazione dei tappeti di fiori. Ogni filmato ha una voce narrante e…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/it-spello-lettore-video-android-av1-sincronia-audio-sottotitoli-iphone-ipad-alink-apps-plus-1-4-6.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>A Spello, provare sottotitoli e sincronia audio nel proprio lettore Android con ALink Apps+ 1.4.6 su iPhone e iPad</h1>
+<p class="note">Nota: sono lo sviluppatore, Chao Zhang.</p>
+
+<p>Immaginiamo un piccolo gruppo di Spello che ha sviluppato un'app Android per guardare brevi filmati sulla preparazione dei tappeti di fiori. Ogni filmato ha una voce narrante e dei sottotitoli. Prima di consegnare l'app a chi partecipa alla manifestazione, il gruppo vuole controllare che immagini, voce e testo procedano insieme su iPhone e iPad. Ecco una prova possibile con <a href="https://alinkgram.com/it/apps/plus/">ALink Apps+ 1.4.6</a>, che installa app Android dagli APK che possiedi.</p>
+
+<h2>Preparare i file di prova</h2>
+
+<p>Prepara lo stesso filmato in due versioni: una codificata in AV1 e una in H.264, che ti servirà come confronto. Scegli un video in cui all'inizio si veda una persona battere le mani o chiudere una porta, così è facile accorgersi se il suono arriva prima o dopo l'immagine. Installa poi l'APK della tua app in ALink Apps+.</p>
+
+<p>La versione 1.4.6 aggiunge la decodifica hardware AV1 tramite Apple VideoToolbox, attivata automaticamente su A17 Pro, cioè da iPhone 15 Pro in poi. Annota quindi quale dispositivo usi per la prova: su un modello precedente non devi aspettarti la stessa decodifica hardware AV1. Riproduci entrambe le versioni del filmato e confronta la fluidità.</p>
+
+<h2>Ascoltare e interrompere la riproduzione</h2>
+
+<p>La 1.4.6 corregge anche gli scatti audio che si verificavano periodicamente ogni 500 millisecondi. Per verificarlo, ascolta un tratto in cui c'è musica continua o una narrazione senza pause, prima con gli auricolari e poi con l'altoparlante. Metti in pausa a metà frase, sposta la riproduzione più avanti e controlla che i sottotitoli corrispondano ancora alle parole pronunciate.</p>
+
+<p>Se hai a disposizione un dispositivo con 3 GB di RAM, ripeti la prova con un filmato più lungo. Questa versione corregge lo sfarfallio dei video e le chiusure per memoria esaurita su tali dispositivi. Passa anche alle app recenti e torna al lettore, osservando se il video riprende dal punto corretto.</p>
+
+<h2>Installazione e limiti</h2>
+
+<p>ALink Apps+ richiede iOS 15 o successivo e il pacchetto è di circa 553 MB. Con TrollStore, disponibile solo sulle versioni di iOS che lo supportano, scarichi il pacchetto e lo apri dall'app File. In alternativa puoi firmare l'ipa con il tuo account Apple Developer, dopo aver aggiunto il dispositivo al tuo account tramite UDID. Per evitare la modalità di compatibilità, attiva Extended Virtual Addressing e Increased Memory Limit per l'App ID. Con la firma da sviluppatore l'esecuzione è più lenta rispetto a TrollStore e la firma dura un anno. La piattaforma Android richiede inoltre una licenza.</p>
+
+<p>Se i video occupano molto spazio, puoi modificare nelle impostazioni la dimensione dello spazio di archiviazione di Android. Durante le prove annota dispositivo, metodo di installazione e formato del file, così potrai ripetere lo stesso controllo. Requisiti e cronologia delle versioni sono riportati nella <a href="https://alinkgram.com/it/apps/plus/">pagina di ALink Apps+</a>.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
