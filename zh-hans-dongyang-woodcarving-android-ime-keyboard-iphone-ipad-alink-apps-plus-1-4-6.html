@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>东阳：用 ALink Apps+ 检查自有 Android 木雕术语应用的中文输入</title>
+<meta name="description" content="## 先看这一版修正了什么">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/zh-hans-dongyang-woodcarving-android-ime-keyboard-iphone-ipad-alink-apps-plus-1-4-6.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>东阳：用 ALink Apps+ 检查自有 Android 木雕术语应用的中文输入</h1>
+<p>假设东阳一位做木雕的师傅，和家人一起写了一个 Android 应用，用来记录木雕纹样和工具的名称。每新增一条记录，都要输入纹样名、木材种类和一段说明。他们想在 iPhone 和 iPad 上试用这个应用，尤其想确认点击输入框后键盘能否正常出现。下面是一个假设的演示，介绍怎样在 ALink Apps+ 1.4.6 中检查这类输入流程。</p>
+
+<h2>先看这一版修正了什么</h2>
+
+<p>ALink Apps+ 可以把已有的 APK 安装到 iPhone 上运行，应用内还带有 Linux 终端。官网更新日志显示，1.4.6 修复了输入法键盘激活的问题，也修复了打开应用时短暂出现的白色到灰色过渡画面，以及横屏桌面上图标文字被截断的问题。1.4.4 则修复过克隆应用中的输入法问题。因此，可以把键盘是否弹出、连续切换输入框、横竖屏输入分成几个步骤来检查。</p>
+
+<h2>一轮具体的输入检查</h2>
+
+<p>先安装自己开发的 APK，打开后进入新增记录页面。点一下“纹样名称”输入框，看键盘是否出现，然后输入“荷花”。接着点“木材种类”，输入“香樟木”，确认文字进入的是第二个输入框，第一个输入框的内容没有改变。关掉键盘，再点第三个输入框，补一句说明，例如“花瓣分为两层”。</p>
+
+<p>保存这条记录后返回列表，再打开同一条记录修改。可以在 iOS 的备忘录里写一句修改内容，复制后粘贴到 Android 应用中；反过来，也可以复制应用里的纹样名称，粘贴到 iOS。ALink Apps+ 支持这种双向共享剪贴板。</p>
+
+<p>如果之前创建过这个应用的克隆，可以在克隆里再做一次相同的输入检查。通过底部的最近应用键，查看后台应用并切回原来的页面，确认未保存的文字是否还在。这是应用本身需要处理的情况，检查时可以逐项记下结果。发现问题时，记下设备、iOS 版本和操作顺序，方便之后修改自己的代码。这些功能的说明见 <a href="https://alinkgram.com/zh/apps/plus/#features">ALink Apps+ 功能介绍</a>。</p>
+
+<h2>安装方式和限制</h2>
+
+<p>ALink Apps+ 1.4.6 大小约 553 MB，需要 iOS 15 或更高版本。一种安装方式是从官网下载安装包，在“文件”应用中用 TrollStore 打开并安装；这种方式仅适用于 TrollStore 支持的 iOS 版本。另一种方式是用自己的 Apple 开发者账号签名 IPA 后安装，需要付费的开发者会员，并先把设备的 UDID 添加到开发者账号。开发者签名有效期为一年，运行速度比 TrollStore 方式慢。</p>
+
+<p>使用开发者签名时，还要为 App ID 开启 Extended Virtual Addressing 和 Increased Memory Limit，并重新生成描述文件。没有开启这两项时，Android 应用会以兼容模式运行，速度较慢，可用内存也较少。使用个人 Apple ID 签名同样会进入兼容模式，签名七天后需要续期，大型应用可能不够稳定。具体步骤见 <a href="https://alinkgram.com/zh/apps/plus/#install">ALink Apps+ 安装说明</a>。这轮检查只反映手边设备上的表现，换设备或换输入法后，建议再试一遍。</p>
+
+<p class="note">披露：我是开发者 Chao Zhang。文中的木雕应用和使用情境均为假设示例。</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
