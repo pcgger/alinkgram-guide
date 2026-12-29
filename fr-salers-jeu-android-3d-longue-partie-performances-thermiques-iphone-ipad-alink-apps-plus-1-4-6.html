@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salers : tester une longue partie de son propre jeu Android en 3D sur iPhone et iPad avec ALink Apps+ 1.4.6</title>
+<meta name="description" content="Imaginons une petite équipe à Salers, dans le Cantal, qui développe son propre jeu Android en 3D. Le joueur y conduit un troupeau entre des pâturages, répare des murets de…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/fr-salers-jeu-android-3d-longue-partie-performances-thermiques-iphone-ipad-alink-apps-plus-1-4-6.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>Salers : tester une longue partie de son propre jeu Android en 3D sur iPhone et iPad avec ALink Apps+ 1.4.6</h1>
+<p class="note">Divulgation : je suis le développeur, Chao Zhang.</p>
+
+<p>Imaginons une petite équipe à Salers, dans le Cantal, qui développe son propre jeu Android en 3D. Le joueur y conduit un troupeau entre des pâturages, répare des murets de pierre et cherche un abri avant l’orage. L’équipe veut vérifier comment ce jeu se comporte sur iPhone et sur iPad, non pas pendant quelques secondes, mais au cours d’une partie complète.</p>
+
+<p>Pour cela, elle peut utiliser <a href="https://alinkgram.com/fr/apps/plus/">ALink Apps+</a>, l’édition d’ALink Apps distribuée depuis notre propre site. Elle installe des apps Android à partir des fichiers APK que tu possèdes et comprend un terminal Linux. La version indiquée sur la page officielle est la 1.4.6.</p>
+
+<h2>Ce que change la version 1.4.6</h2>
+
+<p>Le journal des modifications décrit une refonte des performances pour les gros jeux 3D. Elle concerne notamment les appels système et sys_clone, la conversion des images vidéo, les pages de garde JIT et les seuils de limitation thermique. La même version supprime la brève image de transition qui apparaissait à l’ouverture des apps. Les jeux en mode paysage pivotent avec l’appareil, et sur iPad l’affichage s’adapte au grand écran.</p>
+
+<p>Ces changements ne donnent pas de résultat chiffré pour un jeu en particulier. L’équipe doit donc observer son propre jeu.</p>
+
+<h2>Préparer une partie de test</h2>
+
+<ul>
+<li>Installe l’APK du jeu et vérifie la taille du stockage Android. Tu peux la régler dans les paramètres si le jeu contient beaucoup de données.</li>
+<li>Ouvre le jeu depuis l’écran d’accueil et regarde le passage vers le premier écran.</li>
+<li>Commence une partie et suis le même parcours à chaque essai : la montée vers le pâturage, la réparation du muret, puis le retour au village.</li>
+<li>Pendant le parcours, tourne l’appareil et vérifie que l’image suit l’orientation.</li>
+<li>À la fin, ouvre les applications récentes, passe à une autre app, puis reviens au jeu pour voir si la partie reprend correctement.</li>
+</ul>
+
+<p>Si un développeur veut noter un défaut, il peut copier le texte affiché par le jeu et le coller dans une note iOS grâce au presse-papiers partagé entre iOS et Android. Note aussi l’appareil utilisé et la méthode d’installation : sans ces informations, deux essais sont difficiles à comparer.</p>
+
+<h2>Pourquoi noter la méthode d’installation</h2>
+
+<p>Avec TrollStore, les programmes et les apps sont d’abord traduits dans le code propre de l’appareil. TrollStore ne fonctionne que sur les versions d’iOS qu’il prend en charge. Télécharge le paquet, puis ouvre-le avec TrollStore depuis l’app Fichiers.</p>
+
+<p>Tu peux aussi signer l’ipa avec ton propre compte développeur Apple et l’installer par sideloading. Il faut d’abord ajouter l’appareil à la liste des appareils de ce compte. Dans ce cas, l’exécution est plus lente qu’avec TrollStore. Active Extended Virtual Addressing et Increased Memory Limit pour ton App ID ; sinon, les apps Android fonctionnent en mode de compatibilité, plus lent et avec moins de mémoire. Une installation avec un Apple ID personnel fonctionne elle aussi en mode de compatibilité, et sa signature expire au bout de 7 jours.</p>
+
+<h2>Autres limites</h2>
+
+<p>ALink Apps+ demande un iPhone ou un iPad sous iOS 15 ou version ultérieure. Le paquet fait environ 553 Mo. La plateforme Android nécessite une licence liée à l’appareil. Même si la prise en charge des apps Android a été améliorée, vérifie ton jeu sur les appareils que tu comptes utiliser avant de le montrer au public.</p>
+
+<p>Le détail des versions se trouve dans le <a href="https://alinkgram.com/fr/apps/plus/#changelog">journal des modifications d’ALink Apps+</a>.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
