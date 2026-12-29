@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>恐竜模型の自作Androidアプリで設定の保持を確かめる：ALink Apps+ 1.4.6と勝山でのテスト例</title>
+<meta name="description" content="福井県勝山市で、恐竜の骨格模型を組み立てる手順を表示するAndroidアプリを自作しているとします。開発中はAndroidの開発者向けオプションを使って表示の動作を切り替え、変更前と変更後の画面を見比べたい場面があります。ここでは想定例として、ALink Apps+ 1.4.6を使い、iPhoneやiPadで設定が保持されるかを確認する手順を紹介します。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/ja-katsuyama-dinosaur-model-android-developer-options-iphone-ipad-alink-apps-plus-1-4-6.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>恐竜模型の自作Androidアプリで設定の保持を確かめる：ALink Apps+ 1.4.6と勝山でのテスト例</h1>
+<p class="note">開示：私はALink Apps+の開発者、Chao Zhangです。</p>
+
+<p>福井県勝山市で、恐竜の骨格模型を組み立てる手順を表示するAndroidアプリを自作しているとします。開発中はAndroidの開発者向けオプションを使って表示の動作を切り替え、変更前と変更後の画面を見比べたい場面があります。ここでは想定例として、ALink Apps+ 1.4.6を使い、iPhoneやiPadで設定が保持されるかを確認する手順を紹介します。</p>
+
+<h2>設定が保たれているかを確かめる</h2>
+
+<p>ALink Apps+は、手元のAPKからAndroidアプリをiPhoneやiPadにインストールして使うアプリです。ALink Apps+の公式サイトに掲載されている更新履歴には、1.4.6だけでなく、それ以前のバージョンの修正内容も載っています。そのうち1.4.4では、開発者向けオプションがリセットされる問題が修正されました。1.4.6では、標準モードでAndroidのネイティブ設定を使えるようになっています。</p>
+
+<p>最初に、開発者向けオプションを開いて現在の状態をメモし、テストに必要な項目を一つだけ変更します。変更した理由も一緒に書いておくと、後で元に戻すときに迷いません。次に自分のアプリを起動して、模型の部品一覧や組み立て画面を確認します。</p>
+
+<h2>アプリを切り替えながら再確認する</h2>
+
+<p>画面下部には「戻る」「ホーム」「マルチタスク」のキーがあります。マルチタスクから別のアプリに移り、もう一度自分のアプリに戻ってみます。そのあとAndroidの設定を開き直し、先ほど変更した項目がそのままかどうかを記録します。アプリの見た目が変わったとき、アプリ側の修正によるものなのか、設定が変わったことによるものなのかを区別しやすくなります。</p>
+
+<p>自作アプリの画面に、テスト用の部品番号などを入力したい場合は、iOS側のメモからコピーしてAndroidアプリに貼り付けられます。逆方向のコピーにも対応しています。恐竜模型の画像データを追加していく場合は、設定でAndroidのストレージ容量を調整できます。</p>
+
+<h2>インストール方法</h2>
+
+<p><a href="https://alinkgram.com/ja/apps/plus/#install">ALink Apps+のインストール手順</a>によると、現在のバージョンは1.4.6で、ダウンロードサイズは約553 MB、iOS 15以降のiPhoneまたはiPadが必要です。TrollStoreを使えるデバイスでは、パッケージをダウンロードし、「ファイル」AppからTrollStoreで開いてインストールします。TrollStoreは対応するiOSバージョンでのみ利用できます。</p>
+
+<p>TrollStoreを使えない場合は、自分のApple Developerアカウントでipaに署名してサイドロードします。事前にデバイスのUDIDを開発者アカウントに登録してください。App IDでExtended Virtual AddressingとIncreased Memory Limitを有効にし、新しいプロビジョニングプロファイルを作成します。個人のApple IDとサイドロードツールを使う方法もありますが、互換モードになるため動作が遅く、使えるメモリも少なくなります。この方法の署名は7日で期限が切れます。</p>
+
+<h2>テスト前に知っておきたい制限</h2>
+
+<p>Androidプラットフォームの利用にはライセンスが必要で、ライセンスは有効にしたデバイスでのみ使えます。開発者アカウントで署名した場合、デバイス自身のコードへの変換は行われないため、TrollStoreでインストールした場合より動作は遅くなります。ここで紹介した修正も、自作アプリのすべての動作を保証するものではないので、配布前には実際のプロジェクトで確認してください。その他の機能は<a href="https://alinkgram.com/ja/apps/plus/#features">機能一覧</a>にまとめています。</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
