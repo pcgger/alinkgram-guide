@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offida: provare un'app Android per disegnare schemi di merletto con ALink Apps+ 1.4.6</title>
+<meta name="description" content="Immaginiamo che a Offida una sviluppatrice prepari un&#x27;app Android per disegnare schemi di merletto. Chi la usa traccia punti e linee direttamente sullo schermo, con tocchi…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/it-offida-merletto-disegno-android-tocchi-navigazione-iphone-ipad-alink-apps-plus-1-4-6.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>Offida: provare un'app Android per disegnare schemi di merletto con ALink Apps+ 1.4.6</h1>
+<p class="note">Nota: sono lo sviluppatore, Chao Zhang.</p>
+
+<p>Immaginiamo che a Offida una sviluppatrice prepari un'app Android per disegnare schemi di merletto. Chi la usa traccia punti e linee direttamente sullo schermo, con tocchi ripetuti e tratti che spesso partono vicino ai bordi. Un tocco interpretato come comando Indietro interromperebbe il disegno. Per verificare questo comportamento su iPhone o iPad, la sviluppatrice può installare il proprio APK in ALink Apps+, la cui versione attuale è la 1.4.6.</p>
+
+<h2>Distinguere il disegno dai comandi di navigazione</h2>
+
+<p>ALink Apps+ installa app Android a partire dagli APK disponibili e include anche un terminale Linux. La versione 1.4.1 ha corretto un problema per cui i tocchi diretti con il dito all'interno delle app Android attivavano il comando Indietro o l'uscita, su iPhone e iPad. Una prova utile consiste nel toccare singolarmente i punti della griglia, al centro e vicino ai margini, controllando che ogni punto venga aggiunto senza lasciare la schermata del disegno.</p>
+
+<p>In seguito si possono provare i comandi di navigazione veri e propri. I tasti Indietro, Home e Recenti si trovano in basso. È anche possibile scorrere verso l'interno dal bordo sinistro o destro per tornare indietro. La sviluppatrice può annotare quali tratti, partendo dal bordo, finiscono per attivare questo gesto e valutare se spostare più all'interno i comandi più usati.</p>
+
+<p>La versione 1.4.3 ha inoltre corretto il caso in cui lo scorrimento verso l'alto dal bordo inferiore veniva intercettato dal selettore di app di iOS. Se l'app del merletto ha una barra di strumenti in basso, conviene includere quella zona nella prova. Le modifiche delle versioni sono elencate nella <a href="https://alinkgram.com/it/apps/plus/#changelog">cronologia di ALink Apps+</a>.</p>
+
+<h2>Schermo intero e orientamento</h2>
+
+<p>Con la visualizzazione a schermo intero, le app Android occupano lo schermo attorno al notch e alla Dynamic Island, mentre in alto restano visibili l'ora e le icone di stato di iOS. Dalla versione 1.4.4 è disponibile un'opzione Schermo intero separata per ogni app. Ruotando il dispositivo, su iPad la visualizzazione si adatta allo schermo più grande. Per un'app di disegno è utile controllare in entrambe le condizioni che angoli e pulsanti restino raggiungibili.</p>
+
+<h2>Installazione e limiti</h2>
+
+<p>Serve un iPhone o un iPad con iOS 15 o successivo; il pacchetto pesa circa 553 MB. Si può scaricare il pacchetto e aprirlo con TrollStore dall'app File: TrollStore funziona solo sulle versioni di iOS che supporta. In alternativa, si firma l'IPA con il proprio account Apple Developer, che richiede un'iscrizione a pagamento, e lo si installa tramite sideload. Prima bisogna aggiungere il dispositivo, tramite UDID, all'elenco dell'account. Con questa firma l'esecuzione è più lenta rispetto a TrollStore.</p>
+
+<p>Per evitare la modalità di compatibilità, più lenta e con meno memoria, occorre attivare per l'App ID Extended Virtual Addressing e Increased Memory Limit e creare un nuovo profilo di provisioning. La piattaforma Android richiede una licenza, legata al dispositivo. I passaggi sono descritti nella sezione <a href="https://alinkgram.com/it/apps/plus/#install">installazione di ALink Apps+</a>.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
