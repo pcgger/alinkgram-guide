@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colima: probar los accesos a la configuración de Android de una app propia con ALink Apps+ 1.4.6</title>
+<meta name="description" content="Imagina que un pequeño equipo de Colima desarrolla una aplicación de Android para registrar la evaporación en salinas. Como las personas la consultan bajo el sol, la app…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/es-mx-colima-salinas-android-ajustes-nativos-iphone-ipad-alink-apps-plus-1-4-6.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>Colima: probar los accesos a la configuración de Android de una app propia con ALink Apps+ 1.4.6</h1>
+<p class="note">Aviso: soy el desarrollador, Chao Zhang.</p>
+
+<p>Imagina que un pequeño equipo de Colima desarrolla una aplicación de Android para registrar la evaporación en salinas. Como las personas la consultan bajo el sol, la app incluye botones para abrir los ajustes de brillo y otros apartados de la configuración del sistema. Si el equipo quiere revisar esa aplicación en un iPhone o un iPad, puede instalar su propio APK con ALink Apps+, cuya versión actual es la 1.4.6.</p>
+
+<h2>Una prueba centrada en los ajustes</h2>
+
+<p>La versión 1.4.6 incorporó la configuración nativa de Android en el modo estándar. También corrigió un cierre en la opción de actualización del sistema de esa configuración. Conviene separar dos recorridos: abrir la configuración desde el propio entorno de Android y llegar a ella desde un botón de tu aplicación. Así puedes distinguir si un problema pertenece a tu app o al entorno.</p>
+
+<p>Empieza con datos de ejemplo. Abre la lista de registros, toca el botón que lleva a los ajustes y observa qué pantalla aparece. Después regresa con el botón Atrás de Android o deslizando desde el borde izquierdo o derecho. Revisa que la fecha y las anotaciones que habías escrito sigan en el formulario. Repite el recorrido cambiando entre un iPhone y un iPad si tienes ambos, ya que en iPad la imagen se adapta a la pantalla.</p>
+
+<h2>Qué revisar según las versiones anteriores</h2>
+
+<ul>
+<li>La versión 1.4.5 corrigió un cierre relacionado con el brillo de pantalla y breves destellos negros al navegar por la configuración nativa de Android.</li>
+<li>La versión 1.4.3 corrigió cierres de la configuración nativa y el traslape de las barras superiores de Android con la barra de estado de iOS.</li>
+<li>La versión 1.4.1 corrigió un problema por el que tocar directamente dentro de una app de Android podía activar la acción de regresar o salir.</li>
+</ul>
+
+<p>Si encuentras un fallo, anota el botón, la pantalla y el modelo del dispositivo. Esa descripción ayuda más que decir solamente que la aplicación se cerró. En la sección de <a href="https://alinkgram.com/es/apps/plus/#changelog">novedades de ALink Apps+</a> puedes consultar estos cambios.</p>
+
+<h2>Cómo instalarlo</h2>
+
+<p>Descarga el paquete desde el <a href="https://alinkgram.com/es/apps/plus/">sitio oficial de ALink Apps+</a>. Con TrollStore, abre el archivo descargado desde la app Archivos e instálalo. Otra opción es firmar el IPA con tu propia cuenta de Apple Developer e instalarlo por sideloading. Ambos métodos usan el mismo paquete. Se necesita un iPhone o iPad con iOS 15 o posterior.</p>
+
+<h2>Límites que debes considerar</h2>
+
+<p>TrollStore solo funciona en las versiones de iOS que admite. Con la firma de desarrollador necesitas una membresía de pago, agregar el UDID del dispositivo y renovar la firma cada año. Además, esa modalidad funciona más lento que TrollStore. Conviene activar Extended Virtual Addressing y Increased Memory Limit para el App ID; sin esas capacidades, las apps de Android usan un modo de compatibilidad más lento y con menos memoria. La plataforma de Android requiere una licencia vinculada al dispositivo. No todas las aplicaciones se comportan igual, por lo que es recomendable hacer estas pruebas antes de llevar el dispositivo a la salina.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
