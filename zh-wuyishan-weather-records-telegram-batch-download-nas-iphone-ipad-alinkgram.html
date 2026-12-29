@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>武夷山：用 ALinkgram 按类型和日期批量下载旧文件，整理业余气象观测记录</title>
+<meta name="description" content="假设武夷山有一个由成年人组成的业余气象观测小组，成员多年来在 Telegram 群里分享降雨记录、观测表和云层照片。今年年底，负责保管资料的成员想整理上一年的记录。她不需要把整个群的所有内容都下载下来，只想拿到那段时间的文件。下面是一个假想场景，用来说明 ALinkgram 中按类型和日期进行批量下载的用法。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/zh-wuyishan-weather-records-telegram-batch-download-nas-iphone-ipad-alinkgram.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>武夷山：用 ALinkgram 按类型和日期批量下载旧文件，整理业余气象观测记录</h1>
+<p>假设武夷山有一个由成年人组成的业余气象观测小组，成员多年来在 Telegram 群里分享降雨记录、观测表和云层照片。今年年底，负责保管资料的成员想整理上一年的记录。她不需要把整个群的所有内容都下载下来，只想拿到那段时间的文件。下面是一个假想场景，用来说明 ALinkgram 中按类型和日期进行批量下载的用法。</p>
+
+<h2>先确定要整理的范围</h2>
+
+<p>下载前先确定聊天、时间和文件类型。比如，她只需要“山地观测记录”群在去年一月到十二月收到的文档。</p>
+
+<p>ALinkgram 支持按类型和日期批量下载聊天中的历史文件，可以一次下载多年的文件。对于这个小组，负责人可以先选文档类文件和上一年的日期范围，完成后再决定是否需要同一时期的照片。分类型处理只是为了方便核对。</p>
+
+<h2>放到 NAS 上，按月份检查</h2>
+
+<p>如果负责人家里有 NAS，ALinkgram 可以通过 WebDAV 或 SMB 连接，也支持自签名证书。她可以把 NAS 设为默认存储位置，保存的内容会按聊天和月份归档。下载完成后，她打开对应月份的文件夹，检查每个月是否都有记录。</p>
+
+<p>核对时可以保留一份简单清单。例如，三月应有月初和月底各一份表格；若只找到一份，就回原聊天查找。文件缺失也可能是因为当月的成员根本没有上传，不能仅凭文件夹内容断定下载出了问题。</p>
+
+<p>如果在家里连接不上 NAS，先确认手机和 NAS 处于同一网络，并检查 iPhone 或 iPad 是否允许 ALinkgram 访问本地网络。负责人在外面时，可以使用内置 Tailscale 连接家里的 NAS。内置 Tailscale 是 ALinkgram Pro 功能。</p>
+
+<h2>下载之后再整理零散资料</h2>
+
+<p>有些观测数据并不是以文档形式发送的。成员可能拍下一张手写表格，发到群里。ALinkgram 能在手机上识别截图、海报和表格照片中的文字，支持搜索这些图片里的内容。负责人可以搜索观测点的名称，找到相关照片，再决定是否保存。</p>
+
+<p>需要留作参考的单条消息，也可以单独保存到 NAS。对于以后仍会继续产生记录的群，可以只为这个聊天开启自动保存，让新的照片、视频和文件存到 NAS。这样，历史资料和今后的新资料就有了相对固定的存放位置。</p>
+
+<h2>尊重其他成员的内容</h2>
+
+<p>群里的文件可能包含拍摄地点、成员姓名或其他个人信息。批量下载前，建议先和群成员说明用途。整理完成的档案如果要转交给其他成员，应检查其中是否有不适合继续传播的内容。NAS 上的一份副本也不等于完整的备份方案，重要数据仍建议另存一份。</p>
+
+<p>ALinkgram 适用于 iPhone and iPad（iPhone 和 iPad），使用自己的 Telegram 账号登录。批量下载等功能见 <a href="https://alinkgram.com/zh/#more">ALinkgram 更多功能</a>，NAS 连接问题可查看 <a href="https://alinkgram.com/zh/#support">支持与常见问题</a>。你也可以在 <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">App Store</a> 查看 ALinkgram，或到 <a href="https://t.me/ALinkgram_chat">ALinkgram 交流群</a> 提问。</p>
+
+<p class="note">声明：我是开发者 Chao Zhang。ALinkgram 是非官方的第三方 Telegram 客户端，与 Telegram 无关。上文的小组和场景均为虚构示例。</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
