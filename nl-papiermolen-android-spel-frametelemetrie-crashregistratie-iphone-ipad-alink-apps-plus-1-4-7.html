@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Een hapering in je eigen Android-windspel naspelen: frametelemetrie en crashregistratie in ALink Apps+ 1.4.7</title>
+<meta name="description" content="Stel dat je een klein Android-spel hebt gemaakt waarin spelers een papiermolen bouwen en de wieken laten draaien. In het liggende hoofdscherm draait het spel meestal rustig,…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/nl-papiermolen-android-spel-frametelemetrie-crashregistratie-iphone-ipad-alink-apps-plus-1-4-7.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>Een hapering in je eigen Android-windspel naspelen: frametelemetrie en crashregistratie in ALink Apps+ 1.4.7</h1>
+<p class="note">Transparantie: ik ben de ontwikkelaar, Chao Zhang. Het onderstaande scenario is een verzonnen voorbeeld.</p>
+
+<p>Stel dat je een klein Android-spel hebt gemaakt waarin spelers een papiermolen bouwen en de wieken laten draaien. In het liggende hoofdscherm draait het spel meestal rustig, maar tijdens een overgang naar een scherm met veel tekeningen hapert het beeld. Een enkele keer sluit het spel af. Om zo'n probleem te onderzoeken helpt het om dezelfde reeks handelingen steeds opnieuw uit te voeren en de omstandigheden te noteren.</p>
+
+<h2>De app voorbereiden op iPhone of iPad</h2>
+
+<p>ALink Apps+ installeert Android-apps vanaf APK-bestanden die je hebt. De productpagina vermeldt momenteel versie 1.4.7, een pakket van ongeveer 553 MB, voor iPhone en iPad met iOS 15 of nieuwer. Voor het Android-platform is een licentie nodig, die je in de app ophaalt of activeert. Die licentie is aan het apparaat gekoppeld.</p>
+
+<p>Download het pakket van de website en open het vanuit de Bestanden-app met TrollStore om het te installeren. TrollStore werkt alleen op iOS-versies die TrollStore ondersteunen. Je kunt de IPA ook ondertekenen met je eigen Apple-ontwikkelaarsaccount en via sideloading installeren. Voeg dan eerst de UDID van het apparaat toe aan je ontwikkelaarsaccount. Schakel voor je App ID Extended Virtual Addressing en Increased Memory Limit in en maak daarna een nieuw provisioning-profiel. Zonder deze opties draaien Android-apps in een langzamere compatibiliteitsmodus met minder geheugen. De volledige uitleg staat bij de <a href="https://alinkgram.com/nl/apps/plus/#install">installatie van ALink Apps+</a>.</p>
+
+<h2>Wat versie 1.4.7 hieraan toevoegt</h2>
+
+<p>Volgens het <a href="https://alinkgram.com/nl/apps/plus/#changelog">wijzigingslog van ALink Apps+</a> voegt versie 1.4.7 een automatische gamemodus en aanwijzingen voor liggende weergave toe, evenals frametelemetrie en een crash-flightrecorder. Dezelfde versie introduceert LZ4-compressie van weinig gebruikte geheugenpagina's en verhelpt fouten met PROT_NONE op zulke pagina's. Het wijzigingslog beschrijft niet alle schermen waarmee je deze registraties bekijkt, dus controleer op je eigen apparaat welke informatie beschikbaar is.</p>
+
+<h2>Maak een vaste testronde</h2>
+
+<ul>
+<li>Start het spel en noteer de build van je eigen spel, het apparaat en de manier waarop ALink Apps+ is geïnstalleerd.</li>
+<li>Open het hoofdscherm in liggende stand en kijk of het spel in de verwachte richting verschijnt.</li>
+<li>Doorloop daarna drie keer dezelfde schermen, zonder tussendoor andere apps te openen.</li>
+<li>Herhaal de ronde en wissel een keer via de knop Recent naar een andere Android-app en terug.</li>
+<li>Schrijf bij iedere hapering op welk scherm zichtbaar was en welke handeling eraan voorafging.</li>
+</ul>
+
+<p>Met gedeeld klembord kun je een korte foutmelding uit de Android-app kopiëren en in een notitie op iOS plakken. Als je spel extra afbeeldingen of geluiden opslaat, kun je in de instellingen de opslaggrootte van Android aanpassen. Controleer wel hoeveel ruimte het apparaat zelf nog heeft.</p>
+
+<h2>Hoe je de uitkomst leest</h2>
+
+<p>Vergelijk alleen testrondes met dezelfde installatiemethode. Met ontwikkelaarsondertekening wordt code niet vertaald naar de eigen code van het apparaat, waardoor apps langzamer draaien dan met TrollStore. Niet elke Android-app werkt zonder problemen.</p>
+
+<p>Gebruiksstatistieken en crashrapporten van ALink Apps+ kun je uitschakelen in de instellingen. Volgens de productpagina bevatten die niet wat je typt, bestandsnamen of opdrachten. Wil je het probleem melden bij support@alinkgram.com, vermeld dan dat je ALink Apps+ gebruikt en voeg je genoteerde stappen toe. Gebruik voor tests geen echte persoonsgegevens van spelers.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
