@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annecy : retrouver l'inscription à un atelier dans les messages d'un groupe devenu trop bavard</title>
+<meta name="description" content="&gt; Transparence : je suis le développeur, Chao Zhang. ALinkgram est un client Telegram tiers non officiel, sans lien avec Telegram. La situation décrite ici est fictive.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/fr-annecy-reliure-telegram-alertes-codes-atelier-filtres-iphone-ipad-alinkgram.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>Annecy : retrouver l'inscription à un atelier dans les messages d'un groupe devenu trop bavard</h1>
+<p class="note">Transparence : je suis le développeur, Chao Zhang. ALinkgram est un client Telegram tiers non officiel, sans lien avec Telegram. La situation décrite ici est fictive.</p>
+
+<p>Imaginons qu'à Annecy, une association d'adultes organise des ateliers de reliure. Les bénévoles échangent dans plusieurs groupes Telegram. Chaque samedi, un robot publie la liste des livres disponibles, et les discussions sur les horaires se mélangent aux annonces. Vous cherchez à repérer uniquement les messages qui concernent les places restantes pour l'atelier de dorure, identifiés par des codes comme « DOR-12 ». Voici une façon d'organiser ce suivi avec ALinkgram, disponible sur iPhone and iPad.</p>
+
+<h2>Commencer par alléger la lecture</h2>
+
+<p>Avant de créer des alertes, regardez ce qui encombre les groupes. ALinkgram permet de créer des filtres personnalisés avec des mots-clés et des expressions régulières. Vous pouvez choisir de masquer les messages correspondants, de les réduire ou de les atténuer.</p>
+
+<p>Pour les listes répétitives publiées le samedi, vous pourriez commencer par atténuer les messages plutôt que de les masquer. Vous gardez ainsi une trace visible, au cas où une liste contiendrait une information utile. Testez le filtre sur quelques messages existants et vérifiez qu'il ne touche pas les discussions ordinaires. Si le mot choisi est trop général, remplacez-le par le début exact des publications automatiques.</p>
+
+<h2>Définir une alerte précise</h2>
+
+<p>Les alertes par mots-clés font partie d'ALinkgram Pro. Elles couvrent les groupes et les discussions privées, et les canaux peuvent être inclus si vous le souhaitez. Elles acceptent aussi les expressions régulières.</p>
+
+<p>Pour cet atelier, une expression comme DOR-[0-9]+ permet de repérer les codes d'atelier. Demandez à un autre bénévole d'envoyer un message d'essai contenant « DOR-12 », puis un autre contenant seulement « DOR », afin de vérifier le comportement attendu. N'activez pas d'emblée tous les canaux : ajoutez uniquement ceux qui publient réellement des annonces de l'association.</p>
+
+<p>ALinkgram peut transférer les alertes vers un webhook. Si l'association possède son propre service de suivi, vous pouvez y envoyer ces messages après en avoir parlé aux bénévoles. Utilisez au début des messages fictifs, car les conversations peuvent contenir des noms ou des coordonnées. Une alerte trop large risque également d'envoyer des informations inutiles vers ce service.</p>
+
+<h2>Traiter ce qui demande une réponse</h2>
+
+<p>Recevoir une alerte ne signifie pas que tout le travail est terminé. La liste « Needs Reply » rassemble les discussions privées auxquelles vous n'avez pas répondu, ainsi que les messages de groupe qui vous mentionnent ou vous répondent. Si un membre demande s'il reste une place, répondez-lui : la conversation quitte alors cette liste. Si la question a déjà été réglée pendant l'atelier, faites glisser l'élément pour le marquer comme terminé.</p>
+
+<p>Vous pouvez aussi attribuer des étiquettes de couleur aux discussions et filtrer selon ces étiquettes, par exemple une couleur pour la reliure et une autre pour la dorure.</p>
+
+<p>Les détails figurent dans la présentation des <a href="https://alinkgram.com/fr/#features">fonctions d'ALinkgram</a> et des <a href="https://alinkgram.com/fr/#more">autres outils de l'application</a>. Connectez-vous avec votre propre compte Telegram : vos discussions restent synchronisées avec les applications officielles. ALinkgram pour iPhone and iPad se télécharge depuis l'<a href="https://apps.apple.com/us/app/alinkgram/id6834787235">App Store</a>. Pour poser une question, rejoignez le <a href="https://t.me/ALinkgram_chat">groupe ALinkgram</a>.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>

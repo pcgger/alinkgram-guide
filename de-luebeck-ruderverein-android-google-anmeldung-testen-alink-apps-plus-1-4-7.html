@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lübeck: Die Google-Anmeldung einer eigenen Android-App auf iPhone und iPad durchspielen</title>
+<meta name="description" content="&gt; Offenlegung: Ich bin der Entwickler, Chao Zhang. Der Verein und die App in diesem Artikel sind ein frei erfundenes Beispiel.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/de-luebeck-ruderverein-android-google-anmeldung-testen-alink-apps-plus-1-4-7.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>Lübeck: Die Google-Anmeldung einer eigenen Android-App auf iPhone und iPad durchspielen</h1>
+<p class="note">Offenlegung: Ich bin der Entwickler, Chao Zhang. Der Verein und die App in diesem Artikel sind ein frei erfundenes Beispiel.</p>
+
+<p>Angenommen, du entwickelst für einen Lübecker Ruderverein mit erwachsenen Mitgliedern eine Android-App, in der sich die Mitglieder für Pflegeeinsätze an den Booten eintragen. Die Anmeldung läuft über ein Google-Konto. Du möchtest prüfen, wie sich die App auf einem iPhone oder iPad verhält, und zwar sowohl bei einer erfolgreichen Anmeldung als auch dann, wenn jemand den Vorgang abbricht. Im Folgenden zeige ich einen möglichen Test mit ALink Apps+ 1.4.7.</p>
+
+<h2>Installation auf dem Testgerät</h2>
+
+<p>ALink Apps+ benötigt ein iPhone oder iPad mit iOS 15 oder neuer. Läuft auf deinem Gerät TrollStore, lädst du das Paket von der Website herunter, öffnest es in der Dateien-App mit TrollStore und installierst es. Andernfalls signierst du die IPA mit deinem eigenen Apple-Entwicklerkonto und installierst sie per Sideloading. Trage dafür vorher die UDID des Geräts in dein Entwicklerkonto ein. Aktiviere für die verwendete App ID die beiden Capabilities Extended Virtual Addressing und Increased Memory Limit und erstelle anschließend ein neues Provisioning-Profil. Die einzelnen Schritte stehen in der <a href="https://alinkgram.com/de/apps/plus/#install">Installationsanleitung für ALink Apps+</a>. Danach installierst du die APK deiner eigenen App.</p>
+
+<h2>Was die letzten Versionen geändert haben</h2>
+
+<p>Laut <a href="https://alinkgram.com/de/apps/plus/#changelog">Änderungsprotokoll von ALink Apps+</a> wurden mehrere Probleme rund um microG und die Google-Anmeldung behoben. Version 1.4.5 korrigierte die microG-Registrierung ohne das 32-Bit-Paket sowie die Google-Anmeldung in WebView und Browser. In Version 1.4.6 wurden die einheitliche Signierung für microG korrigiert und Sperren bei der Google-Anmeldung behoben. Daraus folgt nicht, dass jede App automatisch funktioniert. Prüfe deshalb genau den Anmeldeweg, den deine eigene App verwendet.</p>
+
+<h2>Drei Testfälle mit einem Testkonto</h2>
+
+<p>Verwende ein separates Testkonto und lege im Verein keine echten Daten der Mitglieder an. Im ersten Durchgang meldest du dich vollständig an. Notiere, ob sich die Anmeldung innerhalb der App oder im Browser öffnet, ob du danach wieder in deiner App landest und ob dort der richtige Testname angezeigt wird.</p>
+
+<p>Im zweiten Durchgang beginnst du die Anmeldung erneut, brichst sie aber mit der Zurück-Taste oder durch Wischen vom Bildschirmrand ab. Sieh nach, ob deine App eine verständliche Meldung zeigt und ob du die Anmeldung noch einmal starten kannst.</p>
+
+<p>Im dritten Durchgang meldest du dich wieder an und wechselst über die Home-Taste zur Android-Startseite. Öffne die App danach über die Übersicht der letzten Apps. Prüfe, ob die Sitzung erhalten bleibt. Melde dich zum Schluss ab und kontrolliere, dass die privaten Bereiche der App nicht mehr sichtbar sind.</p>
+
+<p>Wenn du Beobachtungen festhältst, kannst du Fehlermeldungen über die gemeinsame Zwischenablage von Android nach iOS kopieren. Kopiere dabei keine Passwörter oder Anmeldecodes.</p>
+
+<h2>Grenzen des Tests</h2>
+
+<p>Die Geschwindigkeit hängt von der Installationsart ab: Mit einer Entwicklersignatur läuft Android langsamer als mit TrollStore. TrollStore funktioniert nur mit bestimmten iOS-Versionen. Eine Signatur mit Entwicklerkonto gilt ein Jahr, mit einer persönlichen Apple ID sieben Tage; mit persönlicher Apple ID laufen Android-Apps außerdem im Kompatibilitätsmodus. Für die Android-Plattform brauchst du eine Lizenz, die an das jeweilige Gerät gebunden ist.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
