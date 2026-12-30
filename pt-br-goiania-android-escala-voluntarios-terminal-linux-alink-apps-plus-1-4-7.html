@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Usando o terminal Linux para preparar testes de um app Android próprio de escalas de voluntários</title>
+<meta name="description" content="Imagine que você desenvolveu um app Android para organizar os turnos de adultos voluntários em uma biblioteca comunitária de Goiânia. O app recebe uma lista de turnos e mostra…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/pt-br-goiania-android-escala-voluntarios-terminal-linux-alink-apps-plus-1-4-7.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>Usando o terminal Linux para preparar testes de um app Android próprio de escalas de voluntários</h1>
+<p class="note">Transparência: sou o desenvolvedor, Chao Zhang.</p>
+
+<p>Imagine que você desenvolveu um app Android para organizar os turnos de adultos voluntários em uma biblioteca comunitária de Goiânia. O app recebe uma lista de turnos e mostra quem ficará responsável pela abertura e pelo fechamento em cada dia. Antes de entregar a versão de teste, você quer preparar listas com casos diferentes: uma semana normal, um dia sem voluntários e nomes com acentos. O ALink Apps+ 1.4.7 reúne apps Android e um terminal Linux no mesmo aplicativo, o que permite fazer esse trabalho preparatório no iPhone ou no iPad.</p>
+
+<h2>Preparar os casos no terminal</h2>
+
+<p>No terminal Linux integrado, você pode usar comandos simples do shell para escrever pequenas listas de teste. Por exemplo, crie um arquivo de texto com três linhas, cada uma contendo um dia da semana e um nome fictício. Depois, use comandos para contar as linhas, ordenar o conteúdo ou procurar entradas repetidas. Prepare também um arquivo vazio para representar uma semana ainda sem escala.</p>
+
+<p>Esses arquivos servem como roteiro para a digitação dos dados no aplicativo. Use a mesma sequência de casos a cada nova compilação, para comparar os resultados. O ALink Apps+ também oferece área de transferência compartilhada, permitindo copiar texto entre o iOS e os apps Android.</p>
+
+<h2>Experimentar a escala no app Android</h2>
+
+<p>Instale o APK que você compilou ou que tem direito de usar. Digite primeiro a semana normal e veja se cada dia aparece na ordem correta. Em seguida, teste nomes com acentos, como "João" e "Conceição", e um nome mais comprido. Por fim, deixe a lista vazia e confira se o app mostra uma explicação compreensível em vez de uma tela em branco.</p>
+
+<p>As versões recentes corrigiram problemas relacionados ao teclado: a 1.4.4 corrigiu a entrada de texto em apps clonados, e a 1.4.6 corrigiu a ativação do teclado. Ainda assim, vale tocar em cada campo e confirmar que o teclado aparece. Nos apps recentes, você pode alternar entre os aplicativos abertos ou fechar o app de teste para verificar se os turnos salvos continuam disponíveis ao abri-lo novamente. Conheça os <a href="https://alinkgram.com/pt-br/apps/plus/#features">recursos do ALink Apps+</a>.</p>
+
+<h2>Como instalar</h2>
+
+<p>O ALink Apps+ requer um iPhone ou iPad com iOS 15 ou posterior. O pacote tem aproximadamente 553 MB. Se o dispositivo for compatível com TrollStore, baixe o pacote, abra-o com o TrollStore pelo app Arquivos e instale.</p>
+
+<p>Você também pode assinar o ipa com sua própria conta Apple Developer e instalá-lo por sideload. Adicione o UDID do dispositivo à conta e habilite Extended Virtual Addressing e Increased Memory Limit para o App ID antes de criar um novo perfil de provisionamento. Com essa assinatura, os apps Android rodam mais devagar do que com TrollStore. A assinatura de desenvolvedor dura um ano. Veja as <a href="https://alinkgram.com/pt-br/apps/plus/#install">opções de instalação do ALink Apps+</a>.</p>
+
+<h2>Limites e privacidade</h2>
+
+<p>A plataforma Android precisa de uma licença, ativada dentro do app e vinculada ao dispositivo. Antes de preparar todos os casos, confirme se os comandos de que você precisa estão disponíveis no terminal. Nem todos os apps Android funcionam da mesma maneira, portanto faça também uma verificação em um aparelho Android.</p>
+
+<p>Use nomes fictícios durante os testes, principalmente se outras pessoas participarem da demonstração. Os dados dos apps ficam no dispositivo, e as estatísticas de uso e os relatórios de falhas podem ser desativados nas configurações.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>

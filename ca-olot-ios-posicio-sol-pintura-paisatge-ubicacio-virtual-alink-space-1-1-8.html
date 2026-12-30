@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comprovar les ombres d’un mirador en diferents estacions amb una app pròpia a ALink Space</title>
+<meta name="description" content="Imagina que has creat una app d’iOS per a un grup d’adults que pinten paisatges a Olot. L’app calcula la posició del sol segons la ubicació, la data i l’hora, perquè puguin…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/ca-olot-ios-posicio-sol-pintura-paisatge-ubicacio-virtual-alink-space-1-1-8.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>Comprovar les ombres d’un mirador en diferents estacions amb una app pròpia a ALink Space</h1>
+<p class="note">Avís: soc el desenvolupador, Chao Zhang.</p>
+
+<p>Imagina que has creat una app d’iOS per a un grup d’adults que pinten paisatges a Olot. L’app calcula la posició del sol segons la ubicació, la data i l’hora, perquè puguin triar on es posaran per pintar. A finals de desembre, però, vols saber què mostrarà un matí de primavera o en un mirador d’una altra zona horària. Amb ALink Space 1.1.8 pots preparar aquestes proves en un iPhone o un iPad.</p>
+
+<h2>Crear una ROM per a cada situació</h2>
+
+<p>ALink Space executa apps dins de ROM. Cada ROM té la seva pantalla d’inici, les seves apps i les seves dades. No és una màquina virtual: les apps s’executen de manera nativa al dispositiu.</p>
+
+<p>Crea una ROM anomenada «Olot, hivern» i una altra anomenada «Prova de primavera», i instal·la-hi la teva app. A cada ROM pots triar una ubicació virtual al mapa i definir el fus horari, la data i l’hora. Aquests ajustos afecten les apps d’aquella ROM i no canvien la configuració del teu dispositiu. Pots consultar els <a href="https://alinkgram.com/ca/space/#environment">ajustos de cada ROM a ALink Space</a>.</p>
+
+<p>A la primera ROM, situa el punt a Olot i fixa una data de desembre. A la segona, mantén el mateix punt i canvia la data al març. Anota l’hora de sortida del sol i la direcció que mostra l’app en cada cas. Després compara els resultats amb una font de càlcul independent que ja facis servir. Si canvies un sol valor cada vegada, serà més fàcil saber quin ajust ha provocat una diferència.</p>
+
+<h2>Revisar el canvi d’hora</h2>
+
+<p>A Catalunya, el canvi entre l’horari d’hivern i el d’estiu pot afectar les hores que mostra una app. Fixa la ROM el dia anterior al canvi i després el dia posterior, a la mateixa hora local. Comprova que l’app indiqui correctament el fus horari i que les sessions de pintura desades conservin la data prevista.</p>
+
+<p>Abans de modificar la ubicació, fes una instantània de la ROM. Hi podràs tornar per repetir la prova. Si vols conservar el conjunt de proves o passar-lo a un altre dispositiu, pots exportar la ROM sencera a un fitxer.</p>
+
+<p>En un iPad, les apps s’obren en finestres. Pots posar al costat una altra app pròpia, per exemple un quadern de notes, i ajustar la mida de les finestres.</p>
+
+<h2>Instal·lació i límits</h2>
+
+<p>ALink Space requereix iOS 15 o posterior. Descarrega’l des de la <a href="https://alinkgram.com/ca/space/#download">pàgina de descàrrega d’ALink Space</a> i instal·la’l amb TrollStore, o signa l’ipa amb el teu propi compte de desenvolupador per instal·lar-lo mitjançant sideload. També admet un Apple ID personal. La validesa depèn del mètode de signatura.</p>
+
+<p>ALink Space no proporciona cap app. Has d’importar paquets .ipa sense xifrar que tinguis dret a utilitzar, des de Fitxers o des d’una URL. No totes les apps funcionen correctament, i les apps xifrades baixades de l’App Store no es poden executar. L’app requereix una llicència lligada al dispositiu.</p>
+
+<p>Aquesta prova serveix per revisar els càlculs i la interfície. Els núvols, els arbres i els edificis reals continuen canviant la llum del mirador, així que cal comprovar el resultat sobre el terreny abans d’una sessió de pintura.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
