@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Face ID'li iPhone'da ekranın alt kısmındaki düğmeleri test etmek: ALink Apps+ ile kendi Android uygulamanız</title>
+<meta name="description" content="Kendi geliştirdiğiniz bir Android uygulamasında, ekranın en altında önemli bir düğme olduğunu düşünün. Örneğin Eskişehir&#x27;deki bir yetişkin seramik atölyesi için hazırladığınız…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/tr-eskisehir-android-alt-dugmeler-face-id-alink-apps-plus-1-4-7.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>Face ID'li iPhone'da ekranın alt kısmındaki düğmeleri test etmek: ALink Apps+ ile kendi Android uygulamanız</h1>
+<p>Kendi geliştirdiğiniz bir Android uygulamasında, ekranın en altında önemli bir düğme olduğunu düşünün. Örneğin Eskişehir'deki bir yetişkin seramik atölyesi için hazırladığınız uygulama, fırın kayıtlarını gösteriyor ve alt kısımda "Kaydı tamamla" düğmesi bulunuyor. Android telefonda bu düğmeye rahatça basılabiliyor olabilir. Aynı uygulamayı iPhone'da çalıştırırken düğmenin Android gezinme tuşlarına ve iOS Ana Ekran göstergesine göre nerede durduğunu ayrıca kontrol etmek gerekir.</p>
+
+<p class="note">Açıklama: Geliştirici benim, Chao Zhang.</p>
+
+<h2>Kurulumdan sonra kontrol edilecek alanlar</h2>
+
+<p>ALink Apps+ 1.4.7, elinizdeki APK dosyalarından Android uygulamalarını iPhone veya iPad'e yükler. Uygulamanın alt kısmında Android'in Geri, Ana ekran ve Son uygulamalar tuşları bulunur. 1.4.5 sürümünde, Face ID'li iPhone'larda Android'in üç düğmeli gezinme çubuğu iOS Ana Ekran göstergesinin üzerine taşındı. 1.4.4 sürümünde ise gezinme çubuğu gizlendiğinde 32 pt'lik bir alanda dokunmaların çalışmaması sorunu düzeltildi. Bu değişiklikleri <a href="https://alinkgram.com/tr/apps/plus/#changelog">ALink Apps+ değişiklik günlüğünde</a> görebilirsiniz.</p>
+
+<p>Test için atölye uygulamanıza birkaç örnek kayıt ekleyin. Önce dikey ekranda kayıt ayrıntısını açın. "Kaydı tamamla" düğmesinin tamamen görünüp görünmediğine, düğme yazısının kesilip kesilmediğine bakın. Ardından düğmenin üst, orta ve alt kenarlarına ayrı ayrı dokunun. Her denemeden önce örnek kaydı yeniden açarak dokunmanın gerçekten işlem başlatıp başlatmadığını kontrol edin.</p>
+
+<h2>Tam ekran ve yatay görünüm</h2>
+
+<p>ALink Apps+, her uygulama için ayrı ayrı açılıp kapatılabilen tam ekran seçeneği sunar. Tam ekran etkinken Android uygulamaları çentik ve Dynamic Island çevresini de kullanır; üst ve alt çubuklar yarı saydamdır. Aynı kayıt ekranını bu seçenek açık ve kapalıyken inceleyin. Alttaki düğme çubukların altında kalıyorsa, uygulamanızda alt boşluğu artırmanız gerekebilir.</p>
+
+<p>Cihazı yatay konuma getirerek testi tekrarlayın. ALink Ayarları'ndaki dokunmaları gösterme özelliğini açarsanız, dokunduğunuz yerleri ekranda görebilirsiniz. Bu, yanınızdaki bir çalışma arkadaşına sorunun hangi noktada oluştuğunu anlatmayı kolaylaştırır. Gözlemlerinizi Android ile iOS arasında ortak kullanılan panoyla notlarınıza kopyalayabilirsiniz.</p>
+
+<p>1.4.3 sürümünde alt kenardan yukarı kaydırmanın iOS uygulama değiştiricisi tarafından yakalanması sorunu da giderilmişti. Uygulamanızda alt kenardan başlayan bir hareket varsa, bunu da normal bir düğmeye basmaktan ayrı olarak deneyin.</p>
+
+<h2>Yükleme yöntemleri ve sınırlamalar</h2>
+
+<p>ALink Apps+ için iOS 15 veya üzerini çalıştıran bir iPhone ya da iPad gerekir. Android platformu lisans gerektirir. IPA paketini web sitesinden indirip <a href="https://alinkgram.com/tr/apps/plus/#install">yükleme seçeneklerinden</a> birini kullanın. TrollStore ile yüklemek için paketi Dosyalar uygulamasından TrollStore ile açın. TrollStore yalnızca desteklediği iOS sürümlerinde çalışır.</p>
+
+<p>Diğer bir yöntem, IPA'yı kendi Apple Developer hesabınızla imzalayıp yandan yüklemektir. Önce cihazın UDID'sini hesabınıza ekleyin. App ID için Extended Virtual Addressing ve Increased Memory Limit özelliklerini açıp yeni bir provisioning profile oluşturun; aksi halde Android uygulamaları daha yavaş ve daha az bellekle çalışan uyumluluk modunda kalır. Geliştirici imzasıyla çalışma TrollStore'a göre daha yavaştır ve imza bir yıl geçerlidir. Farklı ekran boyutlarında sonuçlar değişebileceğinden, mümkünse uygulamayı kullanacağınız cihazlarda ayrıca deneyin.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>名前の並び順は言語設定でどう変わる？ ALink Spaceで自作iOSアプリの並べ替えを確かめる</title>
+<meta name="description" content="富山の合唱愛好会のために、参加者の名前を一覧表示するiOSアプリを自分で作ったとします。日本語の名前に加えて、ローマ字やアクセント付きの文字で書かれた名前も登録されています。開発中の端末では自然に見えていた並び順でも、別…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/ja-toyama-ios-name-sorting-language-region-alink-space-1-1-8.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>名前の並び順は言語設定でどう変わる？ ALink Spaceで自作iOSアプリの並べ替えを確かめる</h1>
+<p>富山の合唱愛好会のために、参加者の名前を一覧表示するiOSアプリを自分で作ったとします。日本語の名前に加えて、ローマ字やアクセント付きの文字で書かれた名前も登録されています。開発中の端末では自然に見えていた並び順でも、別の言語や地域の設定で開くと、順番が変わることがあります。ALink Space 1.1.8では、ROMごとに言語と地域を設定できるため、同じデータで表示を比べられます。</p>
+
+<p class="note">開示：私は開発者のChao Zhangです。</p>
+
+<h2>同じサンプルデータを別々のROMに用意する</h2>
+
+<p>ALink Spaceで「並び順・日本語」と「並び順・スウェーデン語」のように、確認したい言語ごとにROMを作ります。それぞれのROMに独立したホーム画面、アプリ、データが用意されます。自分で作ったアプリを各ROMにインストールし、架空の参加者名を同じ内容で入力してください。たとえば「青木」「佐藤」「Anders」「Åsa」「Öberg」「Zoe」のような名前を入れておくと、文字の種類による違いを見つけやすくなります。</p>
+
+<p><a href="https://alinkgram.com/ja/space/#environment">ALink Spaceのデバイス設定</a>では、ROMごとに言語と地域を選べます。設定はそのROM内のアプリにのみ適用され、iPhoneやiPad本体の設定は変わりません。入力が終わったら各ROMのスナップショットを撮っておくと、後から同じ状態に戻して再確認できます。</p>
+
+<h2>並べ替えと検索の結果を記録する</h2>
+
+<p>各ROMで一覧画面を開き、先頭から名前の順番を書き出します。次に、登録日順や名前順など、アプリに用意した並べ替え方法があれば切り替えてみます。スウェーデン語では、ÅやÖがアルファベットの後半に置かれるのが一般的です。アプリが端末本体の言語を参照しているのか、ROMの設定を参照しているのかを考える手がかりになります。</p>
+
+<p>検索欄がある場合は、「A」や「O」など短い文字を入力して、アクセント付きの名前が結果に含まれるかも確認します。並べ替えと検索は別の処理になっていることがあるため、一方が期待どおりでも、もう一方で違いが出る場合があります。</p>
+
+<p>修正版を試すときも、同じ架空のデータを使えば比較しやすくなります。結果を保存しておきたい場合は、ROM全体をファイルに書き出してバックアップできます。</p>
+
+<h2>ネイティブ動作とインストール方法</h2>
+
+<p>ALink Spaceは仮想マシンではありません。ハードウェアをエミュレートせず、ROM内のアプリはiPhoneやiPad上で直接動作します。必要な環境はiOS 15以降です。一部の機能には、デバイスに紐づくライセンスが必要です。</p>
+
+<p><a href="https://alinkgram.com/ja/space/#download">ALink Spaceのダウンロードページ</a>からIPAを入手し、TrollStoreでインストールするか、自分の開発者証明書または個人のApple IDで署名してサイドロードします。有効期限などの制限は署名方法によって異なります。</p>
+
+<p>ALink Space自体はアプリを提供していません。利用する権利のある暗号化されていない.ipaを「ファイル」Appから読み込むか、URLからインストールします。App Storeからダウンロードした暗号化済みアプリは実行できず、すべてのアプリが正常に動作するとは限りません。また、この方法で確認できるのはアプリの表示や処理です。利用者にとって分かりやすい並び順かどうかは、実際に使う言語の話者にも見てもらうと判断しやすくなります。</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
