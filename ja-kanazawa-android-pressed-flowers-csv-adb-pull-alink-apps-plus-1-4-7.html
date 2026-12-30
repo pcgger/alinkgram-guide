@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALink Apps+ で自作 Android アプリの書き出したファイルをパソコンに取り出す</title>
+<meta name="description" content="金沢に住む大人が、押花の記録をつける Android アプリを自作している場面を想像してみましょう。このアプリは、植物の名前と採取した場所を CSV ファイルに書き出します。開発者は、書き出したファイルをパソコンの表計算ソフトで開き、列がずれていないか確かめたいと考えています。これは架空の例です。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/ja-kanazawa-android-pressed-flowers-csv-adb-pull-alink-apps-plus-1-4-7.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>ALink Apps+ で自作 Android アプリの書き出したファイルをパソコンに取り出す</h1>
+<p>金沢に住む大人が、押花の記録をつける Android アプリを自作している場面を想像してみましょう。このアプリは、植物の名前と採取した場所を CSV ファイルに書き出します。開発者は、書き出したファイルをパソコンの表計算ソフトで開き、列がずれていないか確かめたいと考えています。これは架空の例です。</p>
+
+<p class="note">開示事項：私は開発者の Chao Zhang です。</p>
+
+<h2>インストールと準備</h2>
+
+<p>ALink Apps+ 1.4.7 は、iOS 15 以降の iPhone と iPad に、手元の APK から Android アプリをインストールできるアプリです。<a href="https://alinkgram.com/ja/apps/plus/#install">ALink Apps+ のインストール手順</a>に沿って、公式サイトからパッケージをダウンロードします。TrollStore に対応した iOS なら、「ファイル」App から TrollStore で開いてインストールできます。</p>
+
+<p>TrollStore を使えない場合は、自分の Apple Developer アカウントで ipa に署名してサイドロードします。事前にデバイスの UDID を開発者アカウントに登録する必要があります。App ID で Extended Virtual Addressing と Increased Memory Limit を有効にし、プロビジョニングプロファイルを作り直します。この二つがないと、Android アプリは互換モードで動作します。開発者署名では、TrollStore の場合より動作が遅くなります。Android を使うには、デバイスに紐づくライセンスも必要です。</p>
+
+<h2>デバッグ用の接続を一時的に有効にする</h2>
+
+<p>バージョン 1.4.7 では、無線デバッグ用の TCP adbd（ポート 5555）が内蔵されました。初期状態では無効です。Google 公式の adb と互換性があり、shell、push、pull、install などを利用できます。</p>
+
+<p>開発者は、自分の管理する信頼できるネットワークでこの機能を有効にし、パソコンから接続します。自作アプリがまだ入っていなければ、adb install で APK をインストールできます。続いてアプリを開き、「シロツメクサ」「兼六園の近く」のような架空の記録と、読点や引用符を含むメモを登録して、CSV を書き出します。</p>
+
+<h2>ファイルを取り出して確認する</h2>
+
+<p>adb pull を使って、アプリが書き出した CSV をパソコンにコピーします。保存先はアプリ自身の設計によって異なるため、あらかじめコードや設定で確認しておきます。パソコンで開いたら、次の点を見ます。</p>
+
+<ul>
+<li>日本語の植物名が文字化けしていないか。</li>
+<li>メモの中にカンマや改行があっても、別の列に分かれていないか。</li>
+<li>一行目の見出しと、各記録の項目が対応しているか。</li>
+</ul>
+
+<p>アプリの画面上では日本語が正しく表示されていても、書き出したファイルの文字コードに問題が残っていることがあります。実際に出力されたファイルを別のソフトで開くと、こうした違いを見つけられます。</p>
+
+<h2>作業後に無効にする</h2>
+
+<p>アプリ側を修正した場合は、もう一度 CSV を書き出して同じ確認を繰り返します。確認が終わったら、無線デバッグを無効に戻します。デバッグ接続はファイルの転送やアプリのインストールができるため、必要なときだけ使うのが安全です。ルート権限も初期状態では無効になっており、この確認では有効にする必要はありません。</p>
+
+<p>また、すべての Android アプリが同じように動くとは限らないので、配布前には実際の Android 端末でも確認してください。無線デバッグの追加内容は <a href="https://alinkgram.com/ja/apps/plus/#changelog">ALink Apps+ の更新履歴</a>で確認できます。</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>

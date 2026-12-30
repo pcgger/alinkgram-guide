@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checking multiline text between iOS and Android with ALink Apps+</title>
+<meta name="description" content="Imagine an adult developer in Duluth who writes an Android app for a rowing club. The app turns a pasted list of names into a practice roster: one rower per line, with an…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/en-duluth-android-rowing-roster-multiline-clipboard-alink-apps-plus-1-4-7.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>Checking multiline text between iOS and Android with ALink Apps+</h1>
+<p>Imagine an adult developer in Duluth who writes an Android app for a rowing club. The app turns a pasted list of names into a practice roster: one rower per line, with an optional seat number after a tab. The developer keeps drafts of these lists in an iOS notes app and wants to know whether the text arrives in the Android app with the same line breaks. A roster that merges two rowers onto one line would be confusing during practice.</p>
+
+<p class="note">Disclosure: I'm the developer, Chao Zhang. This example is fictional.</p>
+
+<h2>Installing the app and preparing a sample</h2>
+
+<p>ALink Apps+ 1.4.7 installs Android apps from APKs on an iPhone or iPad running iOS 15 or later. The developer downloads the package from the <a href="https://alinkgram.com/apps/plus/#install">ALink Apps+ installation page</a>. On a device that supports TrollStore, the package can be opened with TrollStore from the Files app. Otherwise, it can be signed and sideloaded with the developer's own Apple Developer account. That route requires adding the device's UDID to the account first and runs slower than TrollStore.</p>
+
+<p>For signing, the website recommends enabling Extended Virtual Addressing and Increased Memory Limit for the App ID and creating a new provisioning profile. Without those capabilities, Android apps run in a compatibility mode with less memory. The Android platform also requires a licence that is tied to the device.</p>
+
+<p>The developer then installs the APK of the rowing app and writes a small sample list in an iOS note, using invented names:</p>
+
+<ul>
+<li>Ana Lopez, followed by a tab and seat number 1</li>
+<li>Björn Ek, followed by a tab and seat number 2</li>
+<li>A blank line</li>
+<li>Chen Wu, with no seat number</li>
+</ul>
+
+<p>Using invented names keeps other people's details out of the test.</p>
+
+<h2>Copying in both directions</h2>
+
+<p>ALink Apps+ has a shared clipboard: text copied in iOS can be pasted into an Android app, and text copied in an Android app can be pasted into iOS. The developer copies the sample list, pastes it into the rowing app and checks the roster. Ana and Björn should appear separately, the accent in Björn should remain, the blank line should not create an empty rower, and Chen should be accepted without a seat number.</p>
+
+<p>Next, the developer copies the summary produced by the Android app and pastes it back into the iOS note. Comparing the returned text with the original shows whether a change happened inside the rowing app or while moving text between the two environments. If something differs, it helps to repeat the test with a single line first and then add tabs, blank lines and accented letters one at a time.</p>
+
+<p>The shared clipboard is also a reason for caution. Anything copied for another purpose, such as a private address, could be pasted by mistake. Before copying a test list, the developer can replace sensitive clipboard content with harmless text.</p>
+
+<h2>What this test does not establish</h2>
+
+<p>A successful paste test covers only the samples that were tried. It does not show how the app handles files imported in other ways, and some Android apps may behave differently depending on their own requirements. The developer should still test the final build on an Android device before giving it to the club. More details about the clipboard and other capabilities are listed under <a href="https://alinkgram.com/apps/plus/#features">ALink Apps+ features</a>.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>

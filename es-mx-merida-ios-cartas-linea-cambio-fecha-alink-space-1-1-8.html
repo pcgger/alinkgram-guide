@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probar el cambio de fecha entre dos lados de la línea internacional con ALink Space</title>
+<meta name="description" content="Imagina a una desarrolladora adulta de Mérida que creó una app de iOS para un club de correspondencia entre adultos. Cada persona registra el día en que escribe una carta, y la…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/es-mx-merida-ios-cartas-linea-cambio-fecha-alink-space-1-1-8.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>Probar el cambio de fecha entre dos lados de la línea internacional con ALink Space</h1>
+<p>Imagina a una desarrolladora adulta de Mérida que creó una app de iOS para un club de correspondencia entre adultos. Cada persona registra el día en que escribe una carta, y la app muestra una lista de cartas por fecha. Los integrantes del club viven en distintos países, algunos cerca de la línea internacional de cambio de fecha. La desarrolladora quiere comprobar que la app use la fecha local de cada persona y no una sola fecha para todos. Este ejemplo es ficticio.</p>
+
+<p class="note">Aviso: soy el desarrollador, Chao Zhang.</p>
+
+<h2>Instalar y preparar dos entornos</h2>
+
+<p>ALink Space 1.1.8 funciona en iPhone y iPad con iOS 15 o posterior. Se puede <a href="https://alinkgram.com/es/space/#download">descargar ALink Space desde el sitio oficial</a> e instalar con TrollStore, o firmar el ipa con tu propia cuenta de desarrollador para instalarlo por sideload. La vigencia de la firma depende del método que uses.</p>
+
+<p>ALink Space no incluye apps. La desarrolladora importa desde Archivos el ipa sin cifrar de su propia app, o lo instala desde una URL. ALink Space no es una máquina virtual: las apps se ejecutan de forma nativa en el dispositivo.</p>
+
+<p>Ella crea dos ROM y les pone nombres claros: «Cartas al oeste» y «Cartas al este». Instala la misma app en ambas. Cada ROM tiene sus propios datos, así que las cartas que registre en una no aparecen en la otra.</p>
+
+<h2>Comparar fechas locales</h2>
+
+<p>Cada ROM permite definir su zona horaria, fecha y hora sin cambiar los ajustes del iPhone o del iPad. Estos <a href="https://alinkgram.com/es/space/#environment">ajustes de cada ROM en ALink Space</a> sirven para preparar la prueba.</p>
+
+<p>En la primera ROM, la desarrolladora elige una zona al oeste de la línea, como Kiritimati, donde ya comenzó un día nuevo, por ejemplo el 10 de junio. En la segunda, elige una zona al este de la línea, como Hawái, y pone el 9 de junio. En cada app registra una carta dirigida a una persona inventada y revisa tres cosas:</p>
+
+<ul>
+<li>La fecha que la app propone al crear la carta.</li>
+<li>El día bajo el que aparece la carta en la lista.</li>
+<li>Si al volver a abrir la app, la carta conserva la misma fecha.</li>
+</ul>
+
+<p>Después crea una instantánea de cada ROM. Cambia la hora de una de ellas para acercarla a la medianoche y repite el registro. Si la app guarda las fechas en un formato incorrecto, una carta escrita poco antes de medianoche podría aparecer en el día anterior o en el siguiente. La instantánea permite volver al estado inicial y repetir la prueba después de corregir el problema.</p>
+
+<p>En un iPad, las apps de una ROM se abren en ventanas que se pueden mover y redimensionar. Esto ayuda a tener a la vista notas de la prueba guardadas en otra app dentro de la misma ROM. Las ventanas son una función de iPadOS.</p>
+
+<h2>Límites de esta prueba</h2>
+
+<p>Cambiar manualmente la fecha permite revisar casos concretos, pero no reproduce un viaje real ni todos los cambios automáticos de zona horaria. Si la app sincroniza las cartas con un servidor, también hay que revisar qué fecha registra ese servidor, porque su reloj no cambia con los ajustes de la ROM.</p>
+
+<p>No todas las apps funcionan correctamente en ALink Space, y las apps cifradas descargadas del App Store no se pueden ejecutar. Conviene exportar las ROM que contengan información importante para tener un respaldo. La app requiere una licencia vinculada al dispositivo.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
