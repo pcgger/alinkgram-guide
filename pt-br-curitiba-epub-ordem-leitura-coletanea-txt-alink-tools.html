@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conferindo a ordem de leitura de uma coletânea em EPUB com o ALink Tools</title>
+<meta name="description" content="Em Curitiba, uma associação de escritores adultos preparou uma coletânea de contos em EPUB. O sumário visual mostra os textos na ordem combinada, mas a ordem interna de leitura…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/pt-br-curitiba-epub-ordem-leitura-coletanea-txt-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>Conferindo a ordem de leitura de uma coletânea em EPUB com o ALink Tools</h1>
+<p>Em Curitiba, uma associação de escritores adultos preparou uma coletânea de contos em EPUB. O sumário visual mostra os textos na ordem combinada, mas a ordem interna de leitura do arquivo é definida por outra parte do livro, chamada spine. Se um capítulo estiver fora do lugar nessa estrutura, quem lê o livro de forma contínua pode encontrar um conto antes da hora ou depois do encerramento.</p>
+
+<p class="note">Declaração: eu sou o desenvolvedor, Chao Zhang. A situação descrita é um exemplo fictício.</p>
+
+<h2>Extrair o texto na ordem dos documentos</h2>
+
+<p>A ferramenta <a href="https://tools.alinkgram.com/pt-br/epub-to-txt/">EPUB para TXT do ALink Tools</a> pode ajudar nessa conferência. Ela descompacta o EPUB no navegador, lê os documentos da spine em ordem e permite baixar um arquivo de texto UTF-8. O arquivo permanece na aba durante o processamento.</p>
+
+<p>Adicione uma cópia do EPUB da coletânea, selecione Extrair texto e baixe o TXT. Antes de começar, tenha à mão a lista original dos contos, incluindo prefácio, créditos e agradecimentos. Esses elementos também podem aparecer fora de lugar, mesmo quando os contos principais estão corretos.</p>
+
+<h2>Comparar sem depender da aparência</h2>
+
+<p>Abra o texto extraído e marque onde começa cada parte. Compare essa sequência com a lista original. Se houver dois contos com títulos parecidos, procure também uma frase do início e outra do final de cada um, para perceber se algum trecho foi interrompido ou repetido.</p>
+
+<p>Guarde o EPUB original durante toda a revisão. Se encontrar uma diferença, corrija a ordem no projeto do livro e gere um novo EPUB. Depois, extraia novamente o texto e compare os dois resultados. Nomear os arquivos com a data ou o número da revisão evita analisar uma versão antiga.</p>
+
+<h2>O que essa conferência não mostra</h2>
+
+<p>A ferramenta omite imagens, capas, fontes, estilos, áudio e vídeo. Tabelas, listas e títulos são transformados em texto simples. Notas de rodapé, listas de páginas e documentos de navegação podem ficar incompletos ou ausentes. Por isso, abra também o EPUB em um leitor para conferir o sumário, os links e a apresentação visual. Uma nota que não aparece no TXT não significa, por si só, que ela foi perdida no livro.</p>
+
+<p>A página aceita um arquivo .epub por vez, de até 32 MB e com até 200 documentos da spine. O texto extraído tem limite de 2.000.000 de caracteres. O download usa UTF-8 com quebras de linha LF. Livros protegidos por senha ou DRM não são convertidos. Isso inclui arquivos que contêm META-INF/encryption.xml, mesmo se somente as fontes estiverem criptografadas. Use um livro próprio ou uma cópia que você tenha permissão para utilizar.</p>
+
+<h2>Guardar o resultado</h2>
+
+<p>Se a conversão mostrar um aviso, revise o texto extraído antes de compartilhá-lo com os outros autores. O TXT pode servir como material para uma leitura de revisão, mas não substitui o EPUB que será distribuído.</p>
+
+<p>Outras ferramentas para documentos e arquivos estão na <a href="https://tools.alinkgram.com/pt-br/">página inicial do ALink Tools</a>.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
