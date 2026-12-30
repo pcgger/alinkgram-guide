@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisar los videos AV1 de una app de títeres en iPad y iPhone distintos con ALink Apps+</title>
+<meta name="description" content="Imagina que, en Tlaxcala, una persona desarrolla una app de Android para un grupo de adultos que hacen títeres de madera. La app guarda videos cortos que muestran cómo mover…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/es-mx-tlaxcala-android-marionetas-video-av1-alink-apps-plus-1-4-7.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>Revisar los videos AV1 de una app de títeres en iPad y iPhone distintos con ALink Apps+</h1>
+<p class="note">Aviso: soy el desarrollador, Chao Zhang. La situación que sigue es ficticia.</p>
+
+<p>Imagina que, en Tlaxcala, una persona desarrolla una app de Android para un grupo de adultos que hacen títeres de madera. La app guarda videos cortos que muestran cómo mover las marionetas y cómo reparar sus articulaciones. El grupo convirtió parte de sus videos de muestra a AV1 y quiere saber si esas grabaciones se reproducen cuando la app se ejecuta en un iPhone o un iPad.</p>
+
+<p>ALink Apps+ instala apps de Android a partir de los APK que tengas. La versión actual es la 1.4.7 y requiere iOS 15 o posterior. Según las notas de la versión 1.4.6, se agregó la decodificación AV1 por hardware con Apple VideoToolbox. Esta se activa automáticamente en dispositivos con A17 Pro / iPhone 15 Pro y modelos posteriores. En los equipos más antiguos, esa función se oculta de forma segura.</p>
+
+<h2>Preparar dos versiones de los mismos clips</h2>
+
+<p>Antes de probar, la persona desarrolladora prepara un par de clips de muestra con el mismo contenido: uno en AV1 y otro en un formato que la app ya reproducía. Anota cuál es cuál en una lista de texto. Así puede distinguir si un fallo viene de la app en general o de la reproducción de AV1. Para esta prueba usa solamente videos que el grupo grabó y tiene derecho a utilizar.</p>
+
+<p>Primero abre la app en un dispositivo compatible con la decodificación por hardware y reproduce el clip AV1 completo. Observa si la imagen y el sonido empiezan juntos, si hay parpadeos y qué ocurre al adelantar el video. Las notas de la 1.4.6 también mencionan correcciones de parpadeo de video y de cierres por falta de memoria en dispositivos con 3 GB de RAM, así que conviene anotar el modelo de cada equipo junto con el resultado.</p>
+
+<h2>Qué hacer en un equipo anterior</h2>
+
+<p>Después repite la prueba en un iPad o iPhone más antiguo. La página del producto no explica qué sucede con cada video AV1 cuando no hay decodificación por hardware. Por eso, no conviene dar por hecho que el clip se reproducirá de otra manera. La persona desarrolladora registra lo que ve y comprueba si su app muestra un mensaje comprensible o permite abrir la versión alternativa del video.</p>
+
+<p>También puede girar el dispositivo mientras se reproduce. ALink Apps+ admite rotación automática para juegos y videos horizontales, y en iPad la imagen se adapta a la pantalla grande. En el iPad, la versión 1.4.6 agregó la opción de bloquear la orientación horizontal.</p>
+
+<p>Para llevar las notas de un lado a otro, el portapapeles compartido permite copiar en iOS y pegar en una app de Android, o al revés.</p>
+
+<h2>Instalación y límites</h2>
+
+<p>Consulta los cambios en el <a href="https://alinkgram.com/es/apps/plus/#changelog">historial de versiones de ALink Apps+</a> y los requisitos en la <a href="https://alinkgram.com/es/apps/plus/#install">sección de instalación de ALink Apps+</a>. El paquete ocupa unos 553 MB.</p>
+
+<p>ALink Apps+ se distribuye desde su propio sitio web, no desde el App Store. Se puede instalar con TrollStore, únicamente en las versiones de iOS compatibles con TrollStore, o mediante sideloading: firmar el ipa con tu propia cuenta de Apple Developer. En este último caso hay que registrar antes el dispositivo, la firma dura un año y las apps funcionan más lento que con TrollStore. La plataforma Android necesita una licencia vinculada al dispositivo. Las estadísticas de uso y los informes de fallos se pueden desactivar en Ajustes.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>

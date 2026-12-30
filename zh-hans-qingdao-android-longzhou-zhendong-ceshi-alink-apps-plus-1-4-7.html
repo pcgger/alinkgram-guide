@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>用不同的振动节奏提示划桨：在 ALink Apps+ 中检查自编安卓应用的振动</title>
+<meta name="description" content="设想青岛有一支成年人业余龙舟队。队里一位会写安卓应用的队员，做了一个岸上力量训练用的小工具：使用者把手机放在腿边，应用按照设定的节奏振动，提示开始发力和休息。训练馆里音乐声比较大，队员不一定听得清提示音，所以振动是否能区分不同阶段，对这个应用来说很重要。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/zh-hans-qingdao-android-longzhou-zhendong-ceshi-alink-apps-plus-1-4-7.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>用不同的振动节奏提示划桨：在 ALink Apps+ 中检查自编安卓应用的振动</h1>
+<p class="note">披露：我是开发者 Chao Zhang。以下是虚构的例子。</p>
+
+<p>设想青岛有一支成年人业余龙舟队。队里一位会写安卓应用的队员，做了一个岸上力量训练用的小工具：使用者把手机放在腿边，应用按照设定的节奏振动，提示开始发力和休息。训练馆里音乐声比较大，队员不一定听得清提示音，所以振动是否能区分不同阶段，对这个应用来说很重要。</p>
+
+<p>这款应用只在日常使用的安卓手机上测试过。开发者想在自己的 iPhone 上再装一份，看看它通过 ALink Apps+ 运行时的表现。ALink Apps+ 可以用你手上的 APK 在 iPhone 或 iPad 上安装安卓应用，当前版本为 1.4.7，需要 iOS 15 或更高版本。</p>
+
+<h2>先确认相关更新</h2>
+
+<p>根据官网更新日志，1.4.2 恢复了完整的振动功能。1.4.7 新增了崩溃飞行记录仪等功能。这里只能把这些记录当作测试的起点：某个版本恢复了振动组件，并不代表每种自定义振动写法都会产生相同的效果，实际表现仍要用自己的应用逐项检查。</p>
+
+<h2>分开测试几种节奏</h2>
+
+<p>开发者先用一张纸写下应用里会用到的振动：短促的一下表示计数，较长的一下表示一组结束，连续几下表示休息时间到了。然后他在 ALink Apps+ 中打开应用，把手机拿在手里，逐个触发这些动作，记录有没有振动、几次振动之间能否分辨。</p>
+
+<p>接着，他测试应用自身的开关。应用里关闭振动后，同样的动作不应再触发振动；重新打开后，应恢复原来的设置。他还想知道，用户在休息倒计时中途按下安卓主页键，振动会不会继续。ALink Apps+ 底部有返回、主页和多任务三个键，可以借此切换出去，再从多任务回到应用。至于后台时应该停止还是继续，取决于这个应用自己的设计，测试前要先定好预期结果。</p>
+
+<p>如果两种节奏摸起来差不多，他会调整应用中的设置，而不是直接断定是运行环境的问题。遇到崩溃时，可以记下当时的操作和设备情况。使用统计和崩溃报告可以在设置里关闭；反馈问题时，官网建议说明自己使用的是 ALink Apps+。</p>
+
+<h2>安装方式和限制</h2>
+
+<p>详细的更新内容见 <a href="https://alinkgram.com/zh/apps/plus/#changelog">ALink Apps+ 更新日志</a>，安装步骤见 <a href="https://alinkgram.com/zh/apps/plus/#install">ALink Apps+ 安装说明</a>。安装包约 553 MB。</p>
+
+<p>ALink Apps+ 不经过 App Store 分发。可以用 TrollStore 安装，但只适用于 TrollStore 支持的 iOS 版本；也可以用自己的 Apple 开发者帐号签名 ipa 后侧载。开发者签名需要先把设备加入帐号的设备列表，签名有效期为一年，运行速度比 TrollStore 慢。使用个人 Apple ID 签名时，签名 7 天后过期，需要定期重签，应用以兼容方式运行，可用内存更少。安卓平台需要授权，授权仅限本机使用。部分安卓应用可能无法正常运行，换一种安装方式后，也值得把振动测试再做一遍。</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
