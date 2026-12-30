@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edirne: Kendi Android uygulamanızda birden çok WebView sekmesini ve liste sayfalamayı iPhone'da denemek</title>
+<meta name="description" content="Edirne&#x27;de bir yetişkinler atölyesinin, taş baskı desenlerini incelemek için kendi Android uygulamasını geliştirdiğini düşünelim. Uygulamada birkaç WebView sekmesi var: biri…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/tr-edirne-android-coklu-webview-sekmeleri-sayfalama-iphone-ipad-alink-apps-plus-1-4-7.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>Edirne: Kendi Android uygulamanızda birden çok WebView sekmesini ve liste sayfalamayı iPhone'da denemek</h1>
+<p>Edirne'de bir yetişkinler atölyesinin, taş baskı desenlerini incelemek için kendi Android uygulamasını geliştirdiğini düşünelim. Uygulamada birkaç WebView sekmesi var: biri katalog sayfasını, diğeri atölyenin çevrim içi sözlüğünü gösteriyor. Katalog sayfası aşağı kaydırıldıkça yeni desenler yüklüyor. Böyle bir uygulamada sekmeler arasında geçiş yapmak ve cihazı döndürmek, ayrıca kontrol edilmesi gereken durumlardır.</p>
+
+<h2>Sürüm notlarında hangi düzeltme var?</h2>
+
+<p><a href="https://alinkgram.com/tr/apps/plus/#changelog">ALink Apps+ sürüm notları</a> 1.4.5 için çoklu WebView sekmelerinde döndürme ve alta kaydırınca sayfalama sorunlarının düzeltildiğini belirtiyor. Sürüm notlarında WebView ile ilgili başka düzeltmeler de yer alıyor: 1.4.4'te WebView üçüncü taraf çerezleri, 1.4.6'da WebView JavaBridge çökmeleri düzeltilmiş. Şu anki sürüm 1.4.7. Bu notlar, kendi uygulamanız için bir test planı hazırlarken başlangıç noktası olabilir; uygulamanızın hatasız çalışacağını göstermez.</p>
+
+<h2>Kurulum</h2>
+
+<p>ALink Apps+ için iOS 15 veya üzeri bir iPhone ya da iPad gerekir; paket yaklaşık 553 MB'tır. <a href="https://alinkgram.com/tr/apps/plus/#install">Kurulum seçeneklerine</a> bakarak yöntemi seçin. Cihazınız TrollStore'u destekliyorsa paketi indirin ve Dosyalar uygulamasından TrollStore ile açıp yükleyin. Diğer yol, IPA dosyasını kendi Apple Developer hesabınızla imzalayıp yandan yüklemektir. Bunun için önce cihazın UDID'sini hesabınıza eklemeniz gerekir. Uygulamanızın App ID'sinde Extended Virtual Addressing ve Increased Memory Limit özelliklerini açın ve yeni bir sağlama profili oluşturun; aksi hâlde Android uygulamaları daha yavaş ve daha az bellekli uyumluluk modunda çalışır. Ardından kendi APK'nızı ALink Apps+ içine yükleyin.</p>
+
+<h2>Deneme sırası</h2>
+
+<ul>
+<li>Katalog sekmesini açın ve listenin sonuna doğru yavaşça kaydırın. Yeni öğelerin geldiğini ve önceki öğelerin tekrarlanmadığını kontrol edin.</li>
+<li>Sözlük sekmesine geçin, birkaç sayfa açın ve kataloğa dönün. Kataloğun kaldığı konumu not edin.</li>
+<li>Cihazı yatay konuma getirin, sonra yeniden dikey tutun. Her sekmedeki içeriğin görünür olup olmadığına bakın.</li>
+<li>Son uygulamalar ekranından başka bir uygulamaya geçip geri dönün ve aynı kaydırmayı tekrarlayın.</li>
+<li>Web sayfası ile uygulama arasında JavaBridge kullanıyorsanız, örnek verilerle birkaç mesaj gönderin.</li>
+</ul>
+
+<p>Her test turu için cihazı, kurulum yöntemini ve uygulamanızın derleme numarasını not edin. Bir hata görürseniz, hatayı oluşturan adımları değiştirmeye çalışmadan önce aynı sırayı bir kez daha uygulayın.</p>
+
+<h2>Son kataloğa ulaşınca</h2>
+
+<p>Test kataloğunun son sayfasını da deneyin. Liste artık yeni desen yüklememeli ve ekranda atölyenin belirlediği bitiş mesajı görünmelidir. Ardından boş bir arama sonucu ve yavaş yüklenen bir sayfa hazırlayın. Bu durumlarda uygulamanın ne göstereceği, sizin uygulamanızın tasarımına bağlıdır. iPad kullanıyorsanız aynı adımları daha geniş ekranda tekrarlamak da yararlıdır.</p>
+
+<h2>Sınırlar ve gizlilik</h2>
+
+<p>TrollStore yalnızca desteklediği iOS sürümlerinde kullanılabilir. Geliştirici hesabıyla imzalanan kurulumda kod cihazın kendi koduna çevrilmez ve uygulama TrollStore kurulumuna göre daha yavaş çalışır. Android platformu, yalnızca o cihazda geçerli olan bir lisans gerektirir. Testlerde kişisel bilgiler yerine örnek desenler kullanın. Kullanım istatistiklerini ve çökme raporlarını Ayarlar'dan kapatabilirsiniz. Sorun devam ederse destek bildiriminde ALink Apps+ kullandığınızı belirtin.</p>
+
+<p class="note">Açıklama: Ben geliştiriciyim, Chao Zhang.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
