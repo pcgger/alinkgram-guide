@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kendi Android depo uygulamanızda kısa bildirimleri ve ekran parlaklığını denemek: ALink Apps+</title>
+<meta name="description" content="Konya&#x27;da bir geliştirici, yetişkin gönüllülerin bir tohum değişim deposunda kullandığı Android uygulamasını geliştiriyor. Uygulama, gelen zarfların hangi rafa konduğunu…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/tr-konya-android-tohum-deposu-bildirim-parlaklik-alink-apps-plus-1-4-7.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>Kendi Android depo uygulamanızda kısa bildirimleri ve ekran parlaklığını denemek: ALink Apps+</h1>
+<p class="note">Açıklama: Geliştirici benim, Chao Zhang. Aşağıdaki durum kurgusal bir örnektir.</p>
+
+<p>Konya'da bir geliştirici, yetişkin gönüllülerin bir tohum değişim deposunda kullandığı Android uygulamasını geliştiriyor. Uygulama, gelen zarfların hangi rafa konduğunu kaydediyor. Kullanıcı bir zarfı kaydettiğinde ekranda kısa bir bildirim beliriyor. Gece envanteri sırasında ise uygulama ekranı karartmayı öneriyor. Geliştirici, bu iki davranışı kendi APK dosyasıyla ALink Apps+ içinde inceliyor.</p>
+
+<h2>Uzun ve kısa bildirim metinleri</h2>
+
+<p>ALink Apps+ uygulamasının güncel sürümü 1.4.7 ve iOS 15 veya sonrasını gerektiriyor. Sürüm notlarına göre 1.4.5, kısa bildirimleri (toast) ortalayan bir düzeltme getirdi ve ekran parlaklığıyla ilgili ActivityNotFoundException çökmesini giderdi. Aynı sürümde yerel Android Ayarları'na geçişteki kısa siyah parlamalar da azaltıldı.</p>
+
+<p>Geliştirici, kurgusal tohum adlarıyla birkaç kayıt oluşturuyor. Önce kısa bir onay mesajı, sonra uzun bir raf açıklaması içeren mesaj gösteriyor. Mesajların ekranın hangi bölümünde durduğunu ve önemli bir düğmenin üzerini kapatıp kapatmadığını not alıyor. Test metinlerini iOS'ta hazırlıyor; paylaşılan pano sayesinde bunları kopyalayıp Android uygulamasına yapıştırıyor. Hata mesajlarını da ters yönde kendi notlarına aktarıyor.</p>
+
+<h2>Parlaklık ayarına giden düğme</h2>
+
+<p>Ardından uygulamasındaki, Android ekran ayarlarını açan düğmeye dokunuyor. Beklenen sayfanın açılıp açılmadığını kontrol ediyor ve Android'in Geri tuşuyla kendi uygulamasına dönüyor. Döndüğünde, yarım bıraktığı kayıt formundaki bilgilerin hâlâ durup durmadığına bakıyor. Bu son kontrol, onun kendi uygulamasının durumu nasıl sakladığını gösteriyor.</p>
+
+<p>Aynı adımları cihazı dikey ve yatay tutarak tekrarlıyor. ALink Apps+ içinde her uygulama için ayrı tam ekran seçeneği bulunuyor. Geliştirici iki görünümü de deneyerek alttaki kaydet düğmesinin erişilebilir kaldığını kontrol ediyor. ALink Ayarları'ndaki dokunuşları gösterme seçeneğini açarak bir çalışma arkadaşına hangi sırayla ilerlediğini gösteriyor.</p>
+
+<h2>Testleri aynı koşullarda tekrarlamak</h2>
+
+<p>Bir hatayı düzelttikten sonra aynı tohum kayıtlarını kullanarak senaryonun tamamını yeniden yürütür. Özellikle uzun Türkçe ifadelerde satırların nasıl bölündüğüne dikkat eder. Çalışma arkadaşı da uygulamayı ilk kez kullanıyormuş gibi aynı görevi tamamlar; onun duraksadığı yerleri geliştirici ayrıca kaydeder.</p>
+
+<h2>Kurulum ve sınırlar</h2>
+
+<p>ALink Apps+, TrollStore ile kurulabilir; TrollStore yalnızca desteklediği iOS sürümlerinde çalışır. Diğer bir yol, IPA dosyasını kendi Apple Developer hesabınla imzalayıp yüklemektir. Bunun için ücretli üyelik gerekir ve cihazın geliştirici hesabının cihaz listesine eklenmesi gerekir. Bu yöntemde uygulamalar TrollStore'a göre daha yavaş çalışır ve imza bir yıl geçerlidir. Kişisel Apple ID ile imzalanırsa Android uygulamaları uyumluluk modunda çalışır, daha yavaş olur ve daha az bellek kullanır; bu imzanın yedi günde bir yenilenmesi gerekir.</p>
+
+<p>Android platformu ayrıca cihaza bağlı bir lisans gerektirir. Geliştirici, test notlarına kurulum yöntemini de ekliyor. Böylece depodaki gönüllülerden biri farklı bir davranış bildirirse iki durumu karşılaştırabiliyor.</p>
+
+<p>Ayrıntılar için <a href="https://alinkgram.com/tr/apps/plus/#features">ALink Apps+ özelliklerine</a> ve <a href="https://alinkgram.com/tr/apps/plus/#install">ALink Apps+ kurulum seçeneklerine</a> bakabilirsin.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
