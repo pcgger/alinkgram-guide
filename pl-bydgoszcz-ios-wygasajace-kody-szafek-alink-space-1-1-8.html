@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testowanie wygasających kodów do szafek warsztatowych w ALink Space</title>
+<meta name="description" content="Wyobraźmy sobie programistę z Bydgoszczy, który tworzy własną aplikację na iOS dla warsztatu majsterkowania. Dorośli uczestnicy otrzymują tymczasowy kod do szafki z…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/pl-bydgoszcz-ios-wygasajace-kody-szafek-alink-space-1-1-8.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>Testowanie wygasających kodów do szafek warsztatowych w ALink Space</h1>
+<p>Wyobraźmy sobie programistę z Bydgoszczy, który tworzy własną aplikację na iOS dla warsztatu majsterkowania. Dorośli uczestnicy otrzymują tymczasowy kod do szafki z narzędziami. Kod zaczyna działać o określonej godzinie i traci ważność pod koniec dnia. Sprawdzanie takiego zachowania w czasie rzeczywistym wymagałoby czekania, a zmiana zegara na głównym telefonie mogłaby przeszkadzać w codziennej pracy.</p>
+
+<p class="note">Informacja: jestem twórcą aplikacji, Chao Zhang. Opisana sytuacja jest przykładem fikcyjnym.</p>
+
+<h2>Przygotowanie danych testowych</h2>
+
+<p>ALink Space 1.1.8 uruchamia aplikacje na iOS wewnątrz ROM-ów. Każdy ROM ma własny ekran początkowy, aplikacje i dane. Nie jest to maszyna wirtualna: aplikacje działają natywnie na iPhonie lub iPadzie. Dla każdego ROM-u można ustawić datę, godzinę i strefę czasową. Ustawienia te dotyczą aplikacji w danym ROM-ie i nie zmieniają ustawień samego urządzenia.</p>
+
+<p>Programista może utworzyć ROM o nazwie „Test szafek” i zainstalować w nim swoją aplikację. Następnie dodaje fikcyjny kod, który ma być ważny od godziny 9:00 do 17:00 wybranego dnia. Przed rozpoczęciem testów zapisuje na kartce oczekiwany wynik dla kilku momentów: minuty przed rozpoczęciem ważności, dokładnie godziny rozpoczęcia, godziny zakończenia oraz następnego ranka.</p>
+
+<h2>Sprawdzanie granic czasu</h2>
+
+<p>Po ustawieniu każdej daty i godziny w ROM-ie programista otwiera aplikację i wprowadza ten sam kod. Zapisuje, czy aplikacja przyjmuje kod, czy wyświetla komunikat o jego nieważności. Szczególnie przydatne są momenty dokładnie na granicy przedziału, ponieważ kod programu może traktować godzinę zakończenia jako nadal ważną albo już nieważną.</p>
+
+<p>Można też sprawdzić inną sytuację: aplikacja pozostaje otwarta z wyświetlonym prawidłowym kodem, a potem zmienia się czas. Wtedy warto ustalić, czy ekran odświeża stan od razu, czy dopiero po ponownym otwarciu. Jeśli aplikacja pobiera czas z serwera, lokalne ustawienia ROM-u nie muszą zmienić czasu otrzymywanego z tego serwera. Taki przypadek należy testować oddzielnie.</p>
+
+<p>Przed testem programista może zrobić migawkę ROM-u, aby wrócić do początkowego zestawu danych. Drugi ROM z tą samą aplikacją pozwala zachować niezależne dane, na przykład demonstracyjne. Opis <a href="https://alinkgram.com/pl/space/#environment">ustawień poszczególnych ROM-ów</a> zawiera informacje o dacie, czasie i pozostałych opcjach.</p>
+
+<h2>Instalacja i ograniczenia</h2>
+
+<p>Pobierz ALink Space ze <a href="https://alinkgram.com/pl/space/#download">strony pobierania</a>. Zainstaluj go przez TrollStore albo podpisz plik ipa własnym kontem deweloperskim i zainstaluj metodą sideloadingu. Możliwe jest również podpisanie osobistym Apple ID. Aplikacja wymaga iPhone'a lub iPada z iOS 15 lub nowszym.</p>
+
+<p>ALink Space nie dostarcza żadnych aplikacji. Instalujesz własne lub inne niezaszyfrowane pakiety, do których masz prawo, z aplikacji Pliki albo z adresu URL. Nie każda aplikacja działa prawidłowo, a zaszyfrowane aplikacje pobrane z App Store nie mogą zostać uruchomione. Ważność podpisu zależy od wybranej metody. Niektóre funkcje wymagają licencji powiązanej z urządzeniem.</p>
+
+<p>Test z fikcyjnym kodem nie zastępuje sprawdzenia rzeczywistego zamka i serwera. Przed użyciem aplikacji w warsztacie warto zapisać wyniki, wyeksportować ważne dane i usunąć testowy ROM dopiero wtedy, gdy nie będzie już potrzebny.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
