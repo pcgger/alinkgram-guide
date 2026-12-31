@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menguji utas selari yang membaca dan menulis fail dalam ALink Apps+ 1.4.8</title>
+<meta name="description" content="Katakan anda membina aplikasi Android untuk bengkel sulaman di Kuala Terengganu. Seorang pekerja membuka senarai corak lama sementara aplikasi menyimpan catatan baharu di latar…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/ms-kuala-terengganu-utas-serentak-fail-deskriptor-android-alink-apps-plus-1-4-8.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>Menguji utas selari yang membaca dan menulis fail dalam ALink Apps+ 1.4.8</h1>
+<p class="note">Pendedahan: Saya pemaju aplikasi ini, Chao Zhang. Contoh di bawah adalah rekaan.</p>
+
+<p>Katakan anda membina aplikasi Android untuk bengkel sulaman di Kuala Terengganu. Seorang pekerja membuka senarai corak lama sementara aplikasi menyimpan catatan baharu di latar belakang. Jika kedua-dua tugas berkongsi fail atau deskriptor fail secara tidak sengaja, catatan boleh masuk ke fail yang salah. Anda boleh menggunakan ALink Apps+ 1.4.8 untuk menjalankan ujian awal pada iPhone atau iPad.</p>
+
+<h2>Menyediakan data ujian</h2>
+
+<p>Buat dua set fail dengan kandungan yang mudah dibezakan. Set pertama mengandungi nama corak seperti "corak-ujian-A", manakala set kedua mengandungi catatan seperti "catatan-ujian-B". Jangan gunakan rekod pelanggan. Terminal Linux yang disertakan dalam ALink Apps+ boleh digunakan untuk menyediakan fail teks ringkas atau menyemak kandungan fail yang boleh diakses oleh terminal tersebut.</p>
+
+<p>Dalam versi binaan ujian aplikasi anda, jalankan satu utas yang membaca senarai corak dan satu lagi yang menulis catatan ke fail baharu. Tambahkan operasi ketiga yang menutup fail selepas selesai. Biarkan setiap utas membuka dan menutup failnya sendiri, kemudian catat hasil setiap operasi bersama nama utas.</p>
+
+<h2>Menjalankan ujian pada masa yang sama</h2>
+
+<p>Nota perubahan versi 1.4.8 menyebut penambahan pengasingan deskriptor fail bagi setiap utas. Versi yang sama juga menambah maklumat /proc/fdinfo, sched dan numa_maps. Anda boleh menyemak senarai <a href="https://alinkgram.com/ms/apps/plus/#changelog">perubahan dan ciri ALink Apps+</a> sebelum memulakan ujian.</p>
+
+<p>Jalankan ujian sekali tanpa gangguan, kemudian ulang dengan membuka senarai aplikasi terkini dan kembali ke aplikasi semasa penulisan masih berjalan. Bandingkan fail yang terhasil dengan data asal. Semak tiga perkara:</p>
+
+<ul>
+<li>Setiap fail bacaan memberikan kandungan yang dijangka.</li>
+<li>Fail catatan hanya mengandungi baris yang ditulis oleh utas penulisan.</li>
+<li>Selepas semua utas selesai, aplikasi tidak lagi memegang fail ujian yang telah ditutup.</li>
+</ul>
+
+<p>Jika aplikasi anda merekod diagnostik, tulis hasil dalam bentuk ringkasan tanpa nama fail peribadi. Dengan papan klip kongsi, anda boleh menyalin ringkasan itu daripada Android dan menampalnya dalam nota iOS, atau menyalin data ujian daripada iOS ke aplikasi Android.</p>
+
+<p>Mengubah saiz storan Android boleh dilakukan dalam Tetapan jika aplikasi anda memerlukan lebih banyak ruang untuk data ujian. Namun, ruang tambahan tidak akan membetulkan keadaan apabila dua utas menulis ke fail yang sama. Jika terdapat kandungan yang bercampur, kurangkan ujian kepada dua utas dan tambah satu operasi pada satu masa sehingga anda menemui puncanya.</p>
+
+<h2>Pemasangan dan batasan</h2>
+
+<p>ALink Apps+ memerlukan iPhone atau iPad dengan iOS 15 atau lebih baharu. Ikuti <a href="https://alinkgram.com/ms/apps/plus/#install">panduan pemasangan</a>: muat turun pakej dan bukanya dengan TrollStore melalui aplikasi Fail pada versi iOS yang disokong oleh TrollStore. Pilihan lain ialah menandatangani IPA dengan akaun Apple Developer anda sendiri dan memasangnya secara sideloading. Tambahkan UDID peranti dahulu, aktifkan Extended Virtual Addressing dan Increased Memory Limit untuk App ID anda, kemudian buat profil peruntukan baharu.</p>
+
+<p>Dengan tandatangan pembangun, aplikasi Android berjalan lebih perlahan berbanding TrollStore. Platform Android memerlukan lesen yang terikat pada peranti. Bukan semua aplikasi Android berkelakuan sama, jadi ulang ujian ini pada peranti Android sebenar sebelum mengeluarkan versi baharu kepada pengguna.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
