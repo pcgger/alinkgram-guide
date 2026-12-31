@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار تطبيق أندرويد لعرض نماذج المشربيات: امتدادات Unity OpenGL في ALink Apps+ على iPhone</title>
+<meta name="description" content="تخيّل أن مطوّرًا في القاهرة أنشأ تطبيق Android يعرض نموذجًا ثلاثي الأبعاد لمشربية خشبية. يستطيع المستخدم تدوير النموذج وفتح الأجزاء المتحركة ورؤية الظلال المتغيرة. بنى المطوّر…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/ar-cairo-mashrabiya-android-unity-opengl-alink-apps-plus-1-4-8.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+ul, ol { padding-left: 0; padding-right: 1.25rem; }
+.note { border-left: 0; border-right: 3px solid #8886; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">→ ALinkgram guide</a></nav>
+<article>
+<h1>اختبار تطبيق أندرويد لعرض نماذج المشربيات: امتدادات Unity OpenGL في ALink Apps+ على iPhone</h1>
+<p>تخيّل أن مطوّرًا في القاهرة أنشأ تطبيق Android يعرض نموذجًا ثلاثي الأبعاد لمشربية خشبية. يستطيع المستخدم تدوير النموذج وفتح الأجزاء المتحركة ورؤية الظلال المتغيرة. بنى المطوّر التطبيق باستخدام Unity، ويريد تجربته على iPhone ومعرفة ما إذا كانت التفاصيل الخشبية تظهر كما صمّمها. هذا مثال افتراضي.</p>
+
+<p>إفصاح: أنا المطوّر، Chao Zhang.</p>
+
+<h2>تثبيت ALink Apps+</h2>
+
+<p>يتيح ALink Apps+ تشغيل تطبيقات Android على iPhone وiPad من ملفات APK التي يملكها المستخدم، ويتضمن طرفية Linux. الإصدار الحالي المذكور على الموقع هو 1.4.8، ويتطلب iOS 15 أو أحدث. تذكر ملاحظات هذا الإصدار تحسين الأسماء البديلة لامتدادات Unity OpenGL، إلى جانب تغييرات أخرى.</p>
+
+<p>إذا كان الجهاز يدعم TrollStore، نزّل الحزمة من <a href="https://alinkgram.com/ar/apps/plus/#install">صفحة التنزيل والتثبيت</a> وافتحها باستخدام TrollStore من تطبيق الملفات. مع TrollStore، تُترجم البرامج والتطبيقات أولًا إلى شيفرة الجهاز نفسه، فتعمل بسرعة ملحوظة. تقتصر هذه الطريقة على إصدارات iOS التي يدعمها TrollStore.</p>
+
+<p>إذا لم يتوفر TrollStore، يمكنك توقيع ملف IPA بحساب Apple للمطوّرين الخاص بك وتثبيته جانبيًا. أضف الجهاز أولًا إلى قائمة أجهزة الحساب باستخدام UDID. فعّل لـ App ID الصلاحيتين Extended Virtual Addressing وIncreased Memory Limit، ثم أنشئ ملف تعريف تجهيز جديدًا. هذا التوقيع صالح لمدة سنة، ويكون التشغيل أبطأ من TrollStore. يمكن أيضًا استخدام Apple ID شخصي، لكن التطبيقات تعمل عندها في وضع التوافق مع ذاكرة أقل، وينتهي التوقيع بعد 7 أيام.</p>
+
+<h2>فحص النموذج خطوة بخطوة</h2>
+
+<p>ثبّت ملف APK الخاص بالتطبيق وافتح المشربية. ابدأ بالعرض الأمامي، ثم دوّر النموذج ببطء وافتح إحدى النوافذ. دوّن في ملاحظاتك أي سطح مفقود أو لون غير متوقع أو ظل متقطع. بعد ذلك أدر الجهاز إلى الوضع الأفقي، لأن الألعاب ومقاطع الفيديو الأفقية تدور مع الجهاز، وعلى iPad تتكيف الشاشة مع المساحة الأكبر. تفاصيل هذه الإمكانات موجودة في <a href="https://alinkgram.com/ar/apps/plus/#features">ميزات ALink Apps+</a>.</p>
+
+<p>إذا أضاف المطوّر إلى تطبيقه قائمة توضح الامتدادات الرسومية التي يراها، فيمكنه نسخ هذه القائمة إلى الحافظة ونقلها إلى ملاحظات iOS باستخدام الحافظة المشتركة. قارن القوائم بين إصدارين من تطبيقه بدل الاكتفاء بالنظر إلى صورة واحدة.</p>
+
+<h2>مراجعة ملفات النموذج في طرفية Linux</h2>
+
+<p>يمكن استخدام طرفية Linux المدمجة لفحص نسخ من ملفات النموذج المتاحة فيها. على سبيل المثال، يعرض الأمر ls -l أحجام الملفات، ويحسب sha256sum بصمة كل ملف للتأكد من أن نسختين متطابقتان. هذا الفحص يوضح اختلاف الملفات فقط، ولا يثبت أن العرض الرسومي صحيح.</p>
+
+<p>إذا استخدمت الجهاز مع مجموعة من المهتمين بالعمارة، فاعرض النموذج على الشاشة وقارن منظره عند فتح النافذة وإغلاقها. احتفظ بنسخة من سجل الملاحظات لكل تجربة، واذكر فيه طريقة تثبيت ALink Apps+ وإصدار تطبيقك، حتى تتمكن من فهم سبب اختلاف النتائج لاحقًا.</p>
+
+<p>تختلف النتائج من تطبيق إلى آخر، وتحسين الامتدادات لا يعني أن كل مشروع Unity سيعمل دون مشكلات. تختبر المتطلبات البصرية لتطبيقك بنفسك، وقد تحتاج إلى مقارنة النتيجة على جهاز Android. تحتاج منصة Android إلى ترخيص يُفعّل داخل التطبيق. يمكنك إيقاف إحصاءات الاستخدام وتقارير الأعطال من الإعدادات.</p>
+
+<p class="note">إفصاح: أنا المطوّر، Chao Zhang.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
