@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALink Apps+ 1.4.8: revisar el trabajo de varios hilos de una app Android con /proc/self/sched</title>
+<meta name="description" content="Imagina que desarrollaste una app Android para un club de rompecabezas en Puebla. La app divide una fotografía en piezas y, mientras lo hace, debe mantener disponible el botón…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/es-mx-puebla-rompecabezas-android-hilos-proc-sched-alink-apps-plus-1-4-8.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>ALink Apps+ 1.4.8: revisar el trabajo de varios hilos de una app Android con /proc/self/sched</h1>
+<p class="note">Declaración: soy el desarrollador, Chao Zhang. El siguiente ejercicio es un escenario de ejemplo.</p>
+
+<p>Imagina que desarrollaste una app Android para un club de rompecabezas en Puebla. La app divide una fotografía en piezas y, mientras lo hace, debe mantener disponible el botón para cancelar. Durante una prueba notas que la barra de progreso avanza de forma irregular. Antes de cambiar el diseño, conviene observar por separado el hilo de la interfaz y los hilos que procesan la imagen.</p>
+
+<p><a href="https://alinkgram.com/es/apps/plus/#changelog">ALink Apps+ 1.4.8</a> permite ejecutar apps de Android a partir de tus APK en iPhone y iPad. Esa versión agregó /proc/fdinfo, sched y numa_maps, además de la resolución de rutas relativas para /proc, /sys y /dev. Estos archivos sirven como fuente de información para un diagnóstico que la propia app muestre en pantalla.</p>
+
+<h2>Preparar una prueba repetible</h2>
+
+<p>Elige una fotografía de tu propiedad y guarda dos copias de prueba: una pequeña y otra grande. En una compilación de desarrollo, haz que cada tarea registre su nombre, su identificador de hilo y el momento en que empieza y termina. Puedes leer /proc/self/sched para consultar datos del hilo actual y, si tu app lo necesita, recorrer los identificadores de sus propios hilos en /proc/self/task para leer el archivo sched de cada uno.</p>
+
+<p>Reúne esas lecturas antes de iniciar el procesamiento, a mitad del trabajo y después de terminarlo. Presenta también el resultado junto con el tiempo que midió tu app. Los valores de un archivo del sistema pueden variar entre entornos; no los interpretes como una medición exacta del rendimiento ni supongas que cada campo disponible en un teléfono Android aparecerá aquí.</p>
+
+<h2>Comparar cancelación y cierre</h2>
+
+<p>Repite el ejercicio con la imagen grande y pulsa cancelar cuando la barra llegue aproximadamente a la mitad. Comprueba que la app regrese a la pantalla anterior y que una nueva tarea pueda comenzar. Como cada lectura ocurre en un momento distinto, anota en el registro a qué prueba corresponde, en lugar de mezclar los datos de varias ejecuciones.</p>
+
+<p>Si todavía ves incoherencias, agrega una lectura opcional de /proc/self/numa_maps. Trátala como información complementaria: el registro de cambios menciona que el archivo existe, pero no define un comportamiento concreto de memoria NUMA. Para usos normales, oculta este panel de diagnóstico y no incluyas fotografías ni nombres de archivos personales en los registros.</p>
+
+<p>La terminal de Linux incluida puede ayudarte a preparar archivos de prueba o revisar textos que hayas copiado. Con el portapapeles compartido también puedes copiar un resumen breve desde Android y pegarlo en una nota de iOS.</p>
+
+<h2>Instalación y límites</h2>
+
+<p>Necesitas iOS 15 o posterior. Según la <a href="https://alinkgram.com/es/apps/plus/#install">guía de instalación</a>, puedes descargar el paquete y abrirlo con TrollStore desde Archivos, en las versiones de iOS compatibles con TrollStore. La otra opción es firmar el IPA con tu propia cuenta de Apple Developer para instalarlo por sideloading. En ese caso, agrega antes el UDID del dispositivo y activa Extended Virtual Addressing e Increased Memory Limit en tu App ID; después genera un nuevo perfil de aprovisionamiento.</p>
+
+<p>Con firma de desarrollador, las apps funcionan más lento que con TrollStore. La plataforma Android requiere una licencia vinculada al dispositivo, y no todas las apps se comportan igual. Por eso, si corriges el procesamiento de imágenes, repite la prueba en un dispositivo Android antes de dar por terminado el cambio.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
