@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alternar entre tus apps de Android con menos movimiento en ALink Apps+ 1.4.8</title>
+<meta name="description" content="Imagina que desarrollaste dos apps de Android para un taller de tejido en telar en Teotitlán del Valle. Una muestra los patrones de colores y la otra registra cuántos…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/es-mx-oaxaca-telar-android-reducir-transiciones-alink-apps-plus-1-4-8.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>Alternar entre tus apps de Android con menos movimiento en ALink Apps+ 1.4.8</h1>
+<p>Imagina que desarrollaste dos apps de Android para un taller de tejido en telar en Teotitlán del Valle. Una muestra los patrones de colores y la otra registra cuántos centímetros lleva cada pieza. Durante una demostración para adultos, pasas continuamente de una a otra. Si al cambiar aparece por un instante la pantalla anterior o un cuadro negro, resulta difícil saber si la app correcta ya está lista. Además, algunas personas prefieren animaciones más discretas.</p>
+
+<p class="note">Declaración: soy el desarrollador, Chao Zhang. El taller y las apps de este ejemplo son imaginarios.</p>
+
+<h2>Qué revisar después de la versión 1.4.8</h2>
+
+<p>El sitio oficial muestra actualmente ALink Apps+ 1.4.8. <a href="https://alinkgram.com/es/apps/plus/#changelog">Las notas de cambios</a> indican que esta versión eliminó los fotogramas residuales de la app anterior, la marca del icono central y los cuadros negros al abrir una app en frío durante el cambio entre apps. También agregó la opción Reducir transiciones, que sigue el ajuste de reducir movimiento de iOS, y un botón para cerrar (×) en las tarjetas de apps recientes.</p>
+
+<p>Para preparar la prueba, usa datos de muestra y dale a cada app una pantalla inicial fácil de distinguir: por ejemplo, un patrón con fondo claro y un registro con fondo oscuro. Anota qué iPhone o iPad utilizas y cómo instalaste ALink Apps+.</p>
+
+<h2>Una secuencia de prueba sencilla</h2>
+
+<ul>
+<li>Abre la app de patrones desde cero y observa la primera pantalla que aparece.</li>
+<li>Pasa a la app de registro y fíjate si queda algún resto visible de la anterior.</li>
+<li>Regresa a patrones y repite el cambio varias veces, alternando el orden.</li>
+<li>Activa reducir movimiento en iOS y comprueba cómo se comportan las transiciones con la nueva opción.</li>
+<li>En apps recientes, cierra solo una tarjeta con su botón × y vuelve a abrir esa app para revisar que tus datos guardados sigan ahí.</li>
+</ul>
+
+<p>Conviene repetir la misma secuencia con y sin el ajuste de movimiento, cambiando una sola cosa a la vez. Si encuentras un problema, guarda una descripción breve e indica entre qué apps ocurrió. Puedes copiar el texto de un registro en la app de Android y pegarlo en iOS mediante el portapapeles compartido.</p>
+
+<h2>Instalación y límites</h2>
+
+<p>ALink Apps+ requiere un iPhone o iPad con iOS 15 o posterior. Descarga el paquete desde el sitio y ábrelo con TrollStore desde la app Archivos, si tu versión de iOS es compatible con TrollStore. Si no puedes usarlo, firma e instala el mismo archivo ipa con tu propia cuenta de Apple Developer. En ese caso, debes agregar antes el UDID del dispositivo a tu cuenta y activar Extended Virtual Addressing e Increased Memory Limit para tu App ID. Sin esas dos capacidades, las apps funcionan en modo de compatibilidad, con menor velocidad y menos memoria. Consulta los <a href="https://alinkgram.com/es/apps/plus/#install">pasos de instalación de ALink Apps+</a>.</p>
+
+<p>Con la firma de desarrollador, la ejecución es más lenta que con TrollStore y la firma tiene una vigencia limitada. La plataforma Android necesita una licencia vinculada al dispositivo. Usa APK que tengas derecho a utilizar y repite las pruebas en los dispositivos donde vayas a presentar tus apps: el comportamiento puede variar según el equipo y el método de instalación.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
