@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ombordagi urug‘lar hisobi: o‘z Android ilovasini iPad’da ALink Apps+ orqali tekshirish</title>
+<meta name="description" content="Xivadagi kattalar bog‘dorchilik to‘garagi uchun Android ilova yaratgan dasturchini tasavvur qiling. Ilovada urug‘ turlari, saqlash qutilari va mavsum davomida berilgan urug‘lar…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/uz-xiva-uruglar-hisobi-android-linux-alink-apps-plus-1-4-8.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>Ombordagi urug‘lar hisobi: o‘z Android ilovasini iPad’da ALink Apps+ orqali tekshirish</h1>
+<p>Xivadagi kattalar bog‘dorchilik to‘garagi uchun Android ilova yaratgan dasturchini tasavvur qiling. Ilovada urug‘ turlari, saqlash qutilari va mavsum davomida berilgan urug‘lar qayd etiladi. Dasturchi ilovaning yangi APK faylini tayyorlagan va uni to‘garak yig‘ilishida iPad orqali ko‘rsatmoqchi. Uning maqsadi — ro‘yxatga yangi yozuv qo‘shish, eski yozuvni topish va hisobot matnini ko‘chirish jarayonini o‘zi tekshirib ko‘rish.</p>
+
+<h2>Namoyishni boshlash</h2>
+
+<p>ALink Apps+ 1.4.8 foydalanuvchining o‘zidagi APK fayllardan Android ilovalarini iPhone yoki iPad’da ishga tushiradi. Uning ichida Linux terminali ham bor. Dasturchi o‘z APK faylini o‘rnatadi va namoyish uchun haqiqiy a’zolar ma’lumotlarini emas, sinov yozuvlarini kiritadi. Masalan, bir qutiga sabzi, boshqasiga piyoz urug‘i yozilganini bildiruvchi namunaviy qatorlar yaratadi.</p>
+
+<p>Ilova ochilgach, u ekran iPad o‘lchamiga moslashganini ko‘radi. Har bir ilova uchun to‘liq ekran rejimini alohida yoqish mumkin. Orqaga qaytish uchun Android’ning orqaga qaytish tugmasi yoki ekranning chap yoki o‘ng chetidan surish harakati ishlatiladi. Dasturchi tafsilotlar sahifasidan ro‘yxatga qaytib, tanlangan quti va kiritilgan ma’lumotlar joyida qolganini tekshiradi.</p>
+
+<h2>Bir nechta ilova va terminal bilan ishlash</h2>
+
+<p>Dasturchining yana bir o‘z ilovasi bor: unda ekish taqvimi ko‘rsatiladi. U ikki ilova o‘rtasida almashib, har safar to‘g‘ri ekran chiqishini kuzatadi. 1.4.8 versiyasida ilovalar almashganda oldingi ilovaning eski kadrlari va ishga tushishdagi qora kadrlar bilan bog‘liq muammolar tuzatilgan. O‘tish animatsiyalarini kamaytirish sozlamasi ham qo‘shilgan bo‘lib, u iOS’dagi harakatni kamaytirish sozlamasiga mos ishlaydi.</p>
+
+<p>Keyin dasturchi hisobotdagi namunaviy matnni Android ilovasidan nusxalab, iOS’dagi qaydga joylaydi. Bufer iOS va Android ilovalari o‘rtasida umumiy. Linux terminalida esa o‘zi tayyorlagan matnli sinov fayllarini odatiy buyruqlar bilan ko‘rib chiqishi mumkin. Agar ilova katta ma’lumotlar to‘plami bilan ishlasa, Sozlamalarda Android xotirasi hajmini o‘zgartirish mumkin. Batafsil ma’lumot <a href="https://alinkgram.com/uz/apps/plus/#features">ALink Apps+ imkoniyatlari</a> sahifasida berilgan.</p>
+
+<h2>O‘rnatish usullari va cheklovlar</h2>
+
+<p>ALink Apps+ iOS 15 yoki undan yangi versiyadagi iPhone va iPad’ni talab qiladi. Paket hajmi taxminan 554 MB. O‘rnatishdan oldin <a href="https://alinkgram.com/uz/apps/plus/#install">rasmiy o‘rnatish yo‘riqnomasini</a> o‘qing.</p>
+
+<ul>
+<li>TrollStore: paketni rasmiy saytdan yuklab oling, “Fayllar” ilovasida TrollStore bilan oching va o‘rnating. Bu usul TrollStore qo‘llab-quvvatlaydigan iOS versiyalarida ishlaydi. Imzolash talab qilinmaydi, muddati tugamaydi va dasturlar qurilmaning o‘z kodiga o‘giriladi.</li>
+<li>Apple Developer hisobi: avval qurilmani dasturchi hisobidagi qurilmalar ro‘yxatiga (UDID) qo‘shing, so‘ng paketni o‘z hisobingiz bilan imzolab o‘rnating. Imzo bir yil amal qiladi. Bu usulda kod qurilma kodiga o‘girilmaydi, shuning uchun TrollStore’dagidan sekinroq ishlaydi. App ID uchun Extended Virtual Addressing va Increased Memory Limit imkoniyatlarini yoqing va yangi provisioning profile yarating.</li>
+<li>Shaxsiy Apple ID: paketni sideload vositasi orqali imzolab o‘rnatish mumkin. Android ilovalari sekinroq, kamroq xotiraga ega moslik rejimida ishlaydi va katta ilovalar kamroq barqaror bo‘lishi mumkin. Imzo 7 kundan keyin tugaydi, uni yangilab turish kerak.</li>
+</ul>
+
+<p>Developer hisobida yuqoridagi ikki imkoniyat yoqilmasa ham, ilovalar moslik rejimida ishlaydi. Android platformasi uchun ilova ichida olinadigan yoki faollashtiriladigan litsenziya kerak; u bitta qurilmaga bog‘lanadi. Faqat foydalanish huquqingiz bor APK fayllarni o‘rnating.</p>
+
+<p class="note">Men ALink Apps+ dasturchisiman. Ushbu maqoladagi to‘garak va namoyish misol tariqasida keltirilgan.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
