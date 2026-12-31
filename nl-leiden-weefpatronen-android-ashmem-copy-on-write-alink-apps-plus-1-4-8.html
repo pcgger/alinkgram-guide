@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ongedaan maken testen in een eigen Android-weefpatroon-app op ALink Apps+</title>
+<meta name="description" content="Toelichting: ik ben de ontwikkelaar, Chao Zhang.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/nl-leiden-weefpatronen-android-ashmem-copy-on-write-alink-apps-plus-1-4-8.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>Ongedaan maken testen in een eigen Android-weefpatroon-app op ALink Apps+</h1>
+<p>Toelichting: ik ben de ontwikkelaar, Chao Zhang.</p>
+
+<p>Stel dat je in Leiden een Android-app ontwikkelt waarmee volwassenen weefpatronen ontwerpen. Je tekent een raster met kleurcodes, kopieert het basispatroon naar een werkkopie en verandert daarna enkele vakjes. Druk je op Ongedaan maken, dan moet het oorspronkelijke rooster weer verschijnen. Een fout in gedeeld geheugen kan ervoor zorgen dat ook het basispatroon verandert, zelfs als het scherm er eerst goed uitziet. Hieronder staat een beschrijving van hoe je zo'n test op een iPhone of iPad kunt opzetten.</p>
+
+<h2>Wat versie 1.4.8 hierover vermeldt</h2>
+
+<p>ALink Apps+ 1.4.8 voert Android-apps uit op je iPhone of iPad vanuit APK-bestanden die je hebt. In de wijzigingen van deze versie staat dat private copy-on-write voor Ashmem en MemoryIntArray is hersteld. Ook zijn lekken in SA_ONSTACK-signaalmaskers opgelost. De update voegt daarnaast isolatie van bestandsdescriptors per thread toe. Als je eigen app zulke geheugenbuffers gebruikt, is dit een geschikt moment om het kopieergedrag opnieuw te controleren. De <a href="https://alinkgram.com/nl/apps/plus/#changelog">Nederlandse productpagina van ALink Apps+</a> bevat de volledige lijst met wijzigingen.</p>
+
+<h2>Een kleine, herhaalbare test</h2>
+
+<p>Maak in je testversie een buffer met de waarden 1, 1, 2 en 3. Laat een tweede deel van de app een kopie hiervan gebruiken en verander in die kopie de derde waarde in 4. Laat de app vervolgens beide reeksen tonen. Verwacht je een onafhankelijke kopie, dan hoort de eerste reeks nog steeds 1, 1, 2, 3 te zijn. Gebruiken beide delen bewust hetzelfde gedeelde geheugen, dan noteer je juist dat ze dezelfde wijziging moeten zien. Schrijf die verwachting vooraf op, zodat je niet achteraf een andere uitleg kiest.</p>
+
+<p>Herhaal de test nadat je de app naar de achtergrond hebt gebracht en weer hebt geopend via Recente apps. Test ook een patroon dat je opslaat en opnieuw laadt. Via het gedeelde klembord kun je de uitvoer uit de Android-app kopiëren en in een notitie op iOS plakken. In de ingebouwde Linux-terminal kun je testbestanden voorbereiden of resultaten naast elkaar bekijken.</p>
+
+<p>Noteer bij elke afwijking de gebruikte buffer, de actie en het verschil tussen beide reeksen. Het changelog noemt een specifieke geheugencorrectie; dat betekent niet dat elke fout met ongedaan maken in je eigen code daarmee verdwijnt. Controleer daarom ook of je app zelf niet per ongeluk dezelfde referentie aan twee objecten geeft.</p>
+
+<h2>Installeren en beperkingen</h2>
+
+<p>ALink Apps+ 1.4.8 vereist een iPhone of iPad met iOS 15 of nieuwer en het pakket is ongeveer 554 MB. Met TrollStore download je het pakket en open je het vanuit de Bestanden-app. TrollStore werkt op de iOS-versies die TrollStore ondersteunt. Zonder TrollStore kun je de IPA met je eigen Apple-ontwikkelaarsaccount ondertekenen en sideloaden. Voeg eerst het apparaat toe aan de apparatenlijst en schakel Extended Virtual Addressing en Increased Memory Limit in voor je App ID. Zonder die mogelijkheden draaien Android-apps in een langzamere compatibiliteitsmodus met minder geheugen. Ook met ontwikkelaarsondertekening draait de app langzamer dan met TrollStore.</p>
+
+<p>Voor het Android-platform is een licentie nodig, die aan het apparaat is gekoppeld. Gebruiksstatistieken en crashrapporten kun je uitschakelen in Instellingen. De <a href="https://alinkgram.com/nl/apps/plus/#install">installatie-instructies</a> beschrijven de benodigde stappen.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
