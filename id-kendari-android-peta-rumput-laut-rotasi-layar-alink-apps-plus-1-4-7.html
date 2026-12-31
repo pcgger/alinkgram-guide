@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menguji tampilan potret dan lanskap aplikasi Android peta kebun rumput laut di Kendari</title>
+<meta name="description" content="Seorang pengembang di Kendari membuat aplikasi Android untuk membantu orang dewasa mencatat lokasi petak budidaya rumput laut. Saat pengguna mengisi catatan singkat, aplikasi…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/id-kendari-android-peta-rumput-laut-rotasi-layar-alink-apps-plus-1-4-7.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>Menguji tampilan potret dan lanskap aplikasi Android peta kebun rumput laut di Kendari</h1>
+<p>Seorang pengembang di Kendari membuat aplikasi Android untuk membantu orang dewasa mencatat lokasi petak budidaya rumput laut. Saat pengguna mengisi catatan singkat, aplikasi biasanya dipegang tegak. Ketika membuka peta, pengguna sering memutar perangkat agar melihat wilayah yang lebih luas. Pengembang ingin memeriksa apakah perubahan orientasi mempertahankan isi formulir dan posisi peta.</p>
+
+<p>ALink Apps+ menjalankan aplikasi Android dari file APK di iPhone dan iPad. Di ALink Apps+, game dan video lanskap ikut berputar mengikuti perangkat, sedangkan di iPad tampilannya menyesuaikan layar yang lebih besar. Pengembang tetap perlu menguji sendiri bagaimana aplikasi buatannya menangani perubahan tersebut.</p>
+
+<h2>Menyiapkan satu rangkaian pengujian</h2>
+
+<p>Pengembang memasang APK miliknya dan mengisi formulir dengan data contoh. Ia menulis nama petak, memindahkan peta ke suatu bagian, lalu memutar iPhone ke posisi lanskap. Setelah itu, ia memeriksa apakah teks masih ada dan apakah peta tetap menampilkan bagian yang sama. Pengujian diulang dengan kembali ke posisi tegak.</p>
+
+<p>Ia mencatat setiap masalah secara terpisah. Misalnya, jika tombol simpan tertutup atau teks menjadi terlalu panjang untuk ruang yang tersedia, ia memperbaiki tata letak aplikasi sebelum mengulangi langkah yang sama. Catatan dari iOS dapat disalin ke aplikasi Android melalui papan klip bersama, dan sebaliknya.</p>
+
+<h2>Membandingkan layar penuh dan layar yang lebih besar</h2>
+
+<p>Sejak versi 1.4.4, ALink Settings menyediakan pengaturan layar penuh untuk setiap aplikasi. Pengembang mencoba aplikasi peta dengan kedua pilihan layar penuh, tanpa mengubah aplikasi Android lain yang terpasang. Dalam setiap percobaan, ia melihat bagian atas dan bawah layar, terutama di sekitar takik dan bilah navigasi.</p>
+
+<p>Berikutnya, ia membuka aplikasi yang sama di iPad untuk melihat penyesuaian pada layar besar. Versi 1.4.6 menambahkan Kunci Lanskap untuk iPad. Ia dapat mengaktifkannya setelah membuka peta, lalu memeriksa apakah formulir yang dirancang untuk posisi tegak masih nyaman digunakan. Rincian versi tersedia di <a href="https://alinkgram.com/id/apps/plus/#changelog">catatan perubahan ALink Apps+</a>.</p>
+
+<h2>Cara memasang dan batasannya</h2>
+
+<p>ALink Apps+ versi 1.4.7 membutuhkan iPhone atau iPad dengan iOS 15 atau lebih baru dan didistribusikan melalui situs pengembang, bukan App Store. Lihat <a href="https://alinkgram.com/id/apps/plus/#install">petunjuk instalasi ALink Apps+</a> untuk memilih cara pemasangan.</p>
+
+<p>Paket dapat dipasang melalui TrollStore pada versi iOS yang didukungnya. Cara lainnya adalah menandatangani IPA dengan akun Apple Developer sendiri lalu memasangnya. Perangkat harus terlebih dahulu didaftarkan berdasarkan UDID. Tanda tangan ini berlaku selama setahun, dan aplikasi berjalan lebih lambat dibandingkan dengan TrollStore. Untuk App ID tersebut, aktifkan Extended Virtual Addressing dan Increased Memory Limit agar tidak masuk mode kompatibilitas yang lebih lambat dan memiliki lebih sedikit memori.</p>
+
+<p>Pemasangan dengan Apple ID pribadi juga menggunakan mode kompatibilitas, dengan tanda tangan yang berlaku tujuh hari. Platform Android memerlukan lisensi yang terikat pada perangkat.</p>
+
+<p class="note">Pengungkapan: saya pengembangnya, Chao Zhang. Contoh di atas bersifat hipotetis.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
