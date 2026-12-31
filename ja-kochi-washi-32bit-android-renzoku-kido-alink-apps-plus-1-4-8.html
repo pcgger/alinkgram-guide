@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高知の和紙記録アプリで試すALink Apps+：32ビットAndroidアプリを続けて起動する</title>
+<meta name="description" content="高知で和紙を作っている大人向けの工房が、以前自作したAndroidアプリを今も使っている場面を考えてみます。一つは紙の種類と寸法を記録する32ビットのアプリ、もう一つは乾燥棚の番号を記録する32ビットのアプリです。どちら…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/ja-kochi-washi-32bit-android-renzoku-kido-alink-apps-plus-1-4-8.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>高知の和紙記録アプリで試すALink Apps+：32ビットAndroidアプリを続けて起動する</h1>
+<p>高知で和紙を作っている大人向けの工房が、以前自作したAndroidアプリを今も使っている場面を考えてみます。一つは紙の種類と寸法を記録する32ビットのアプリ、もう一つは乾燥棚の番号を記録する32ビットのアプリです。どちらも自分たちで開発したもので、手元にAPKがあります。iPhoneやiPadで二つのアプリを続けて開き、データが正しく表示されるかを確かめたい、という架空の例です。</p>
+
+<p>開示：私は開発者のChao Zhangです。</p>
+
+<h2>インストール方法を選ぶ</h2>
+
+<p><a href="https://alinkgram.com/ja/apps/plus/#install">ALink Apps+ のインストール方法</a>では、同じパッケージをTrollStoreで入れる方法と、自分のApple Developerアカウントで署名してサイドロードする方法が案内されています。現在のバージョンは1.4.8で、動作にはiOS 15以降のiPhoneまたはiPadが必要です。</p>
+
+<p>TrollStoreに対応したiOSなら、パッケージをダウンロードし、「ファイル」AppからTrollStoreで開いてインストールします。TrollStoreを使えない端末では、自分のApple Developerアカウントに端末のUDIDを登録し、App IDでExtended Virtual AddressingとIncreased Memory Limitを有効にしてから、IPAに署名してインストールします。開発者アカウントで署名した場合は、TrollStoreで入れた場合より動作が遅くなります。この二つの機能を有効にしないと互換モードになり、使えるメモリも少なくなります。Androidアプリの利用にはライセンスが必要です。</p>
+
+<h2>連続起動を確かめる手順</h2>
+
+<p>1.4.8では、複数の32ビットアプリを続けて起動したときの32ビットZygoteの競合状態と、マルチスレッドでのforkによるデッドロックが修正されています。</p>
+
+<p>まずALink Apps+に、手元の紙の記録用APKと乾燥棚用APKをインストールします。最初に紙の記録用アプリを開き、試しに「楮」という紙の種類と寸法を一件だけ保存します。次に両方のアプリを閉じ、紙の記録用アプリ、乾燥棚用アプリの順に、間をあまり空けずに起動します。乾燥棚用アプリで棚番号を一件保存したら、もう一度紙の記録用アプリに戻り、保存した内容が残っているかを見ます。個人名や工房の実際の注文情報ではなく、確認用のデータを使うと安全です。</p>
+
+<p>画面下部には「戻る」「ホーム」「マルチタスク」のキーがあります。マルチタスク画面から各アプリを個別に閉じることもできます。その他の機能については <a href="https://alinkgram.com/ja/apps/plus/#features">ALink Apps+ の機能紹介</a>をご覧ください。</p>
+
+<h2>Linuxターミナルで確認用データを用意する</h2>
+
+<p>付属のLinuxターミナルでは、確認用の文字列を作っておけます。たとえば、紙の種類と寸法を並べた短いテキストを作っておけば、確認のたびに同じデータを使えます。入力時には、iOS側で用意した確認用の文字列をコピーしてAndroidアプリに貼り付ける方法もあります。iOSでコピーした内容をAndroidアプリに貼り付けることも、その逆も可能です。</p>
+
+<p>片方のアプリが開かない場合は、起動した順番と、どの画面で止まったかをメモしておきます。修正が入っていても、すべてのAndroidアプリが同じように動くとは限りません。特に古いアプリは、実機のAndroidでも動作を確認しておくと、原因を切り分けやすくなります。使用状況の統計とクラッシュレポートを送りたくない場合は、設定からオフにできます。</p>
+
+<p class="note">開示：私は開発者のChao Zhangです。</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
