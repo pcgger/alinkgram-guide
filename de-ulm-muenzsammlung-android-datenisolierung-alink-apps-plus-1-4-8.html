@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privater Speicher oder gemeinsamer Austausch: zwei eigene Android-Apps mit ALink Apps+ testen</title>
+<meta name="description" content="Angenommen, du entwickelst für eine Gruppe erwachsener Münzsammler in Ulm zwei Android-Apps. Die erste verwaltet die persönliche Sammlung und enthält private Notizen zu den…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/de-ulm-muenzsammlung-android-datenisolierung-alink-apps-plus-1-4-8.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>Privater Speicher oder gemeinsamer Austausch: zwei eigene Android-Apps mit ALink Apps+ testen</h1>
+<p>Angenommen, du entwickelst für eine Gruppe erwachsener Münzsammler in Ulm zwei Android-Apps. Die erste verwaltet die persönliche Sammlung und enthält private Notizen zu den Fundorten. Die zweite dient als Katalog für gemeinsame Tauschabende. Beide sollen nur die Informationen teilen, die der Nutzer bewusst weitergibt. Mit ALink Apps+ kannst du dieses Verhalten auf einem iPhone oder iPad überprüfen. Das folgende Szenario ist ein vorgeschlagenes Testverfahren.</p>
+
+<h2>ALink Apps+ installieren</h2>
+
+<p>ALink Apps+ 1.4.8 installiert Android-Apps aus vorhandenen APK-Dateien und benötigt iOS 15 oder neuer. Wenn dein Gerät TrollStore unterstützt, lädst du das Paket von der Website herunter, öffnest es in der Dateien-App mit TrollStore und installierst es. Andernfalls signierst du die IPA mit deinem eigenen Apple-Entwicklerkonto und installierst sie selbst. Das Gerät muss dafür vorher in der Geräteliste deines Kontos stehen.</p>
+
+<p>Aktiviere für deine App ID die Fähigkeiten „Extended Virtual Addressing“ und „Increased Memory Limit“ und erstelle danach ein neues Provisioning-Profil. Fehlen diese, läuft Android im Kompatibilitätsmodus. Auch mit diesen Fähigkeiten ist die selbst signierte Version langsamer als die Installation über TrollStore. Für die Android-Plattform ist eine an das Gerät gebundene Lizenz nötig. Weitere Angaben findest du unter <a href="https://alinkgram.com/de/apps/plus/#install">ALink Apps+ installieren</a>.</p>
+
+<h2>Den Zugriff mit Testdaten prüfen</h2>
+
+<p>Version 1.4.8 bringt eine engere Trennung der Berechtigungen für /system und /data. Für deinen Test legst du in der Bestands-App einen erfundenen Eintrag im privaten Speicher ab, den du als MODE_PRIVATE öffnest. Zeige in einem Testbildschirm an, an welchem Pfad die Datei liegt.</p>
+
+<p>Die zweite App erhält in ihrem Test-Build eine Schaltfläche, mit der sie versucht, genau diesen Pfad zu lesen. Erwartet wird, dass der Zugriff scheitert und keine Notiz angezeigt wird. Ergänze dieselbe Prüfung für einen Schreibversuch. Danach öffnest du die erste App erneut und kontrollierst, ob der ursprüngliche Eintrag unverändert ist. Notiere nicht nur Erfolg oder Fehlschlag, sondern auch die Art der Ausnahme. Eine falsch kopierte Pfadangabe führt nämlich ebenfalls zu einem Fehler und beweist keine wirksame Trennung.</p>
+
+<h2>Bewusstes Weitergeben testen</h2>
+
+<p>Nun soll der Nutzer eine ausgewählte Münzbezeichnung an den Katalog übergeben. Baue in die erste App eine Schaltfläche ein, die diese Bezeichnung in die Zwischenablage kopiert. Füge den Inhalt anschließend in der zweiten App ein. Prüfe, ob die privaten Notizen dabei nicht mitkopiert werden. ALink Apps+ teilt die Zwischenablage auch mit iOS. Verwende deshalb für den Test keine echten persönlichen Daten.</p>
+
+<p>Mit einem weiteren Test kannst du feststellen, wie deine App reagiert, wenn sie versucht, eine Datei unter /system zu verändern. Sie sollte den Fehler abfangen und eine verständliche Meldung anzeigen, statt abzustürzen.</p>
+
+<h2>Grenzen des Tests</h2>
+
+<p>Wiederhole die Prüfung auf echten Android-Geräten, bevor du deine Apps weitergibst. Ein erfolgreicher Test mit zwei Apps ist kein vollständiger Sicherheitsnachweis. Das integrierte Linux-Terminal hat einen eigenen Kontext; die Ergebnisse dort ersetzen daher nicht die Zugriffsversuche aus der zweiten App heraus. Die Änderungen findest du im <a href="https://alinkgram.com/de/apps/plus/#changelog">Änderungsprotokoll von ALink Apps+</a>.</p>
+
+<p class="note">Offenlegung: Ich bin der Entwickler, Chao Zhang.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
