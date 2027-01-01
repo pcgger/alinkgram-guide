@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testen of je Android-app een afgebroken video-opname correct verwerkt</title>
+<meta name="description" content="Een ontwikkelaar in Dokkum bouwt een eigen Android-app waarmee volwassenen in een carillonvereniging korte opnamen maken van repetities. Bij iedere opname hoort een titel van…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/nl-dokkum-carillon-onderbroken-video-opname-alink-apps-plus-1-4-8.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>Testen of je Android-app een afgebroken video-opname correct verwerkt</h1>
+<p class="note">Vermelding: ik ben de ontwikkelaar, Chao Zhang. Het onderstaande is een fictief voorbeeld.</p>
+
+<p>Een ontwikkelaar in Dokkum bouwt een eigen Android-app waarmee volwassenen in een carillonvereniging korte opnamen maken van repetities. Bij iedere opname hoort een titel van het muziekstuk. Een normale opname werkt: je start, stopt en speelt de video terug. In de praktijk wordt een opname echter soms onderbroken. Iemand gaat naar het beginscherm, schakelt naar een andere app of sluit de app. Dan moet duidelijk zijn of er een bruikbaar bestand bestaat en of de titel nog bij het juiste bestand hoort.</p>
+
+<p>Met <a href="https://alinkgram.com/nl/apps/plus/#features">ALink Apps+ 1.4.8</a> kun je je eigen APK op een iPhone of iPad installeren. ALink Apps+ vereist iOS 15 of nieuwer en het pakket is ongeveer 554 MB. Voor het Android-platform is een licentie nodig die aan het apparaat is gekoppeld.</p>
+
+<h2>Maak eerst een opname zonder onderbreking</h2>
+
+<p>Begin met een korte referentieopname. Zeg aan het begin de naam van het testbestand, wacht een paar seconden en stop de opname zelf. Android-apps kunnen de camera van je iPhone of iPad gebruiken. Sinds versie 1.4.4 ondersteunt ALink Apps+ hardwarecodering van H.264 via Apple VideoToolbox en live microfoonopname.</p>
+
+<p>Bewaar de video en controleer hem in de ingebouwde app Foto's / Galerie. Noteer de duur en de titel. Je kunt de identificatie van het testbestand via het gedeelde klembord van Android naar iOS kopiëren, zodat je waarnemingen in je iOS-notities bij de juiste opname blijven staan.</p>
+
+<h2>Onderbreek daarna één opname per test</h2>
+
+<p>Start een nieuwe opname en tik op Home. Wacht even en keer terug via de recente apps. Noteer wat je eigen app laat zien: loopt de opname nog, is deze gestopt, of staat er een melding? Begin vervolgens een andere test en open een tweede Android-app. Houd de onderbrekingen apart, anders weet je achteraf niet welke handeling het gedrag veroorzaakte.</p>
+
+<p>Sluit bij een derde test alleen de opname-app via de sluitknop op de kaart in recente apps. Deze knop is toegevoegd in 1.4.8. Open de app opnieuw en kijk of eerder voltooide opnamen nog aanwezig zijn. Als je app na een onderbreking een onvolledig bestand toont, moet dat bestand herkenbaar zijn en mag het niet dezelfde status krijgen als een afgeronde opname.</p>
+
+<p>Controleer ook of je na elke onderbreking een nieuwe opname kunt starten. Een app kan oude bestanden behouden en toch de camera of microfoon vasthouden, waardoor de volgende opname mislukt. Gebruik hiervoor steeds verschillende titels, zodat dubbele of verwisselde bestanden opvallen.</p>
+
+<h2>Wat deze test wel en niet laat zien</h2>
+
+<p>Op een iPad past de weergave zich aan het grotere scherm aan. Herhaal desgewenst de test met Home daar, maar vergelijk de resultaten afzonderlijk en noteer welk apparaat en welke installatiemethode je gebruikte. Het gedrag van je app hangt af van de manier waarop je zelf de levenscyclus en het opslaan hebt geprogrammeerd. Niet iedere Android-app werkt noodzakelijk hetzelfde.</p>
+
+<h2>Installeren</h2>
+
+<p>Op de <a href="https://alinkgram.com/nl/apps/plus/#install">installatiepagina</a> staan de mogelijkheden. Download het pakket en open het vanuit Bestanden met TrollStore, als je iOS-versie TrollStore ondersteunt. Je kunt de IPA ook ondertekenen met je eigen Apple-ontwikkelaarsaccount en via sideloading installeren. Voeg het apparaat eerst met zijn UDID toe aan dat account. Deze handtekening is een jaar geldig; apps draaien hiermee langzamer dan met TrollStore. ALink Apps+ wordt via onze eigen website verspreid.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
