@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testando os rótulos "hoje", "ontem" e "amanhã" quando a data muda</title>
+<meta name="description" content="Uma desenvolvedora de Recife criou um app de iOS para uma banda adulta de frevo organizar seus ensaios. Na lista de ensaios, o app substitui algumas datas por rótulos como…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/pt-br-recife-frevo-rotulos-hoje-ontem-amanha-meia-noite-alink-space-1-1-9.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>Testando os rótulos "hoje", "ontem" e "amanhã" quando a data muda</h1>
+<p class="note">Aviso de transparência: eu sou o desenvolvedor, Chao Zhang. A situação abaixo é um exemplo fictício.</p>
+
+<p>Uma desenvolvedora de Recife criou um app de iOS para uma banda adulta de frevo organizar seus ensaios. Na lista de ensaios, o app substitui algumas datas por rótulos como "hoje", "ontem" e "amanhã". Ela quer saber se os rótulos continuam certos perto da meia-noite e quando o ensaio foi cadastrado em outro fuso horário.</p>
+
+<h2>Crie ensaios em horários estratégicos</h2>
+
+<p>Ela usa o ALink Space 1.1.9. Cada ROM tem sua própria Tela de Início, apps e dados. Não é uma máquina virtual: os apps rodam de forma nativa no iPhone ou iPad. Em cada ROM, é possível definir fuso horário, data e hora, sem alterar os ajustes do dispositivo. Veja os <a href="https://alinkgram.com/pt-br/space/#environment">ajustes de ambiente do ALink Space</a>.</p>
+
+<p>Ela instala o próprio app em duas ROMs. Na primeira, define o fuso de Recife e a data de 10 de março de 2027, às 23:50. Cadastra três ensaios fictícios: um em 9 de março, outro em 10 de março às 23:55 e um terceiro em 11 de março às 00:10. Antes de mudar qualquer ajuste, tira um snapshot dessa ROM.</p>
+
+<h2>Avance poucos minutos e atravesse a meia-noite</h2>
+
+<p>Com o relógio inicial, os rótulos esperados são "ontem", "hoje" e "amanhã". A desenvolvedora anota o resultado e muda a hora da ROM para 11 de março, às 00:05. A diferença é de apenas quinze minutos, mas os três rótulos devem mudar. Se o app calcular os rótulos somente pela quantidade de horas decorridas, poderá continuar mostrando "hoje" para um ensaio do dia anterior.</p>
+
+<p>Ela faz a verificação de duas maneiras. Na primeira, deixa o app aberto na lista enquanto altera o horário. Na segunda, restaura o snapshot, altera o horário e só então abre o app. Assim, consegue diferenciar um erro no cálculo inicial de um erro na atualização da tela que já estava visível.</p>
+
+<h2>Compare com outro fuso</h2>
+
+<p>Na segunda ROM, a desenvolvedora usa o mesmo app com dados separados e define o fuso de Lisboa. Ela cadastra um ensaio correspondente ao mesmo instante de um dos ensaios de Recife, quando esse instante cai em datas diferentes nos dois lugares. O objetivo é verificar se o app apresenta a data local esperada e se não altera o instante armazenado.</p>
+
+<p>Para evitar confusão, ela mantém uma tabela com o instante cadastrado, o fuso da ROM, a data e hora atuais, o rótulo esperado e o rótulo exibido. Também inclui um ensaio marcado para dali a vários dias, que deve continuar aparecendo com a data completa.</p>
+
+<h2>Corrija e repita</h2>
+
+<p>Se encontrar uma divergência, ela corrige o próprio app e repete os mesmos casos a partir do snapshot. Todos os testes usam dados fictícios.</p>
+
+<h2>Instalação e limites</h2>
+
+<p>O ALink Space requer um iPhone ou iPad com iOS 15 ou posterior. É possível instalá-lo com o TrollStore ou assinar o arquivo IPA com sua própria conta de desenvolvedor e fazer a instalação por sideload. A assinatura com um Apple ID pessoal também é aceita. A validade segue as regras do método de assinatura escolhido; veja a <a href="https://alinkgram.com/pt-br/space/#download">seção de download do ALink Space</a>.</p>
+
+<p>O ALink Space não fornece apps. Você instala pacotes não criptografados que tem o direito de usar, e apps criptografados baixados da App Store não funcionam. Nem todo app roda corretamente, e alguns recursos exigem uma licença vinculada ao dispositivo.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
