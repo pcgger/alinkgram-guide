@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>西螺康普茶發酵紀錄：用 ALink Apps+ 測試 Android 相機拍攝小字標籤</title>
+<meta name="description" content="假設你在西螺開發一款 Android 應用程式，讓成年人記錄康普茶的發酵過程。每個玻璃罐上貼著手寫標籤，內容包括批次代號和開始日期。使用者想拍下整罐的狀態，也想讓照片上的小字清楚可讀。這時需要確認的，不只是相機能否開啟，還包括取景畫面、儲存後的照片，以及同一批紀錄能否對應到正確的圖片。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/zh-hant-xiluo-kombucha-camera-small-labels-alink-apps-plus-1-4-8.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>西螺康普茶發酵紀錄：用 ALink Apps+ 測試 Android 相機拍攝小字標籤</h1>
+<p class="note">揭露：我是開發者 Chao Zhang。以下是虛構的示範情境。</p>
+
+<p>假設你在西螺開發一款 Android 應用程式，讓成年人記錄康普茶的發酵過程。每個玻璃罐上貼著手寫標籤，內容包括批次代號和開始日期。使用者想拍下整罐的狀態，也想讓照片上的小字清楚可讀。這時需要確認的，不只是相機能否開啟，還包括取景畫面、儲存後的照片，以及同一批紀錄能否對應到正確的圖片。</p>
+
+<p>ALink Apps+ 1.4.8 可以用手邊的 APK，在 iPhone 或 iPad 上安裝 Android 應用程式，並內建 Linux 終端機。它需要 iOS 15 或更新版本，安裝檔約 554 MB。Android 平台需要授權，授權與裝置綁定。</p>
+
+<h2>用測試標籤檢查取景與儲存</h2>
+
+<p>先準備三張測試標籤，只寫虛構的批次代號，不要拍到姓名或其他個人資料。分別把標籤放在畫面中央、靠近左右邊緣，以及靠近上下邊緣的位置。每次拍照後，在自己的 Android 應用程式裡打開照片，比較取景時看到的範圍和實際儲存的內容。ALink Apps+ 讓 Android 應用程式使用 iPhone 或 iPad 的相機。</p>
+
+<p>接著把手機轉成橫向，重複同樣的步驟。ALink Apps+ 支援自動旋轉，在 iPad 上會配合較大的螢幕顯示。若照片方向或裁切範圍不對，記下是哪個方向、哪個位置發生問題，方便回到程式裡檢查。這是測試自己應用程式的方法，不代表每個 Android 相機功能都會有相同結果。</p>
+
+<p>1.4.4 版加入了內建的相片圖庫。儲存測試照片後，可以到圖庫裡確認檔案是否存在，再回到應用程式核對批次代號。你也可以把 iOS 備忘錄中的測試代號複製到 Android 應用程式；剪貼簿支援兩個方向的複製與貼上。若之後要保存較多照片，可以在設定中調整 Android 的儲存空間大小。</p>
+
+<p>測試前，也可以到 ALink Apps+ 的設定關閉使用統計和當機報告。程式、檔案和應用程式資料會留在裝置上。</p>
+
+<h2>兩種安裝方式</h2>
+
+<p><a href="https://alinkgram.com/zh-hant/apps/plus/#install">繁體中文版的安裝說明</a>列出各方式的條件。如果裝置的 iOS 版本支援 TrollStore，下載安裝檔後，可在「檔案」App 裡用 TrollStore 開啟並安裝。這種方式不需要簽署，也不會因簽署到期而必須重新安裝。</p>
+
+<p>無法使用 TrollStore 時，可以用自己的 Apple 開發者帳號簽署 IPA 再側載。簽署前要先把裝置加入開發者帳號的裝置清單，簽署有效期為一年。這種方式執行速度比 TrollStore 慢。簽署用的 App ID 需要開啟 Extended Virtual Addressing 和 Increased Memory Limit，並重新建立佈建描述檔；否則 Android 應用程式會以相容模式執行，速度較慢，可用記憶體也較少。</p>
+
+<p>請先用自己的 APK 完成上述測試，確認拍攝與儲存流程符合需求後再正式使用。其他功能可參考<a href="https://alinkgram.com/zh-hant/apps/plus/#features">繁體中文版功能介紹</a>。</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
