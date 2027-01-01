@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dua fail dengan nama yang sama: menguji import corak mengait dalam ROM ALink Space</title>
+<meta name="description" content="Bayangkan anda di Kuching sedang membangunkan aplikasi iOS untuk orang dewasa yang berkongsi corak mengait. Pengguna memilih fail corak daripada aplikasi Files, kemudian…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/ms-kuching-corak-mengait-import-fail-nama-sama-ios-alink-space-1-1-9.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>Dua fail dengan nama yang sama: menguji import corak mengait dalam ROM ALink Space</h1>
+<p class="note">Pendedahan: saya ialah pembangun, Chao Zhang. Kisah ini ialah contoh rekaan.</p>
+
+<p>Bayangkan anda di Kuching sedang membangunkan aplikasi iOS untuk orang dewasa yang berkongsi corak mengait. Pengguna memilih fail corak daripada aplikasi Files, kemudian melihat pratonton sebelum menyimpannya. Untuk satu ujian, anda mahu mengetahui sama ada aplikasi membaca kandungan fail yang dipilih atau sekadar menganggap dua fail sebagai fail yang sama apabila namanya serupa.</p>
+
+<h2>Sediakan dua ROM dengan fail yang berbeza</h2>
+
+<p><a href="https://alinkgram.com/ms/space/#roms">ALink Space</a> 1.1.9 menjalankan aplikasi iOS dalam ROM pada iPhone dan iPad dengan iOS 15 atau lebih baharu. Setiap ROM mempunyai skrin utama, aplikasi dan datanya sendiri. Aplikasi berjalan secara natif pada peranti; ALink Space bukan mesin maya.</p>
+
+<p>Cipta ROM bernama "Corak A" dan satu lagi bernama "Corak B". Pasang versi ujian aplikasi anda dalam kedua-duanya melalui aplikasi Files atau melalui URL pakej. Setiap ROM turut mempunyai aplikasi Files sendiri. Sediakan dua fail teks contoh, kedua-duanya bernama corak.txt. Dalam ROM pertama, simpan corak enam baris dengan label "biru"; dalam ROM kedua, simpan corak empat baris dengan label "hijau".</p>
+
+<h2>Perhatikan proses import dan penyimpanan</h2>
+
+<p>Buka aplikasi dalam ROM pertama, pilih corak.txt dan sahkan pratonton. Kemudian lakukan perkara yang sama dalam ROM kedua. Bandingkan bilangan baris dan label yang dipaparkan. Jika kedua-dua aplikasi menunjukkan kandungan yang sama, periksa sama ada kod anda menyimpan hasil import dalam cache berdasarkan nama fail sahaja.</p>
+
+<p>Seterusnya, batalkan satu import sebelum menyimpan. Uji juga fail kosong dan fail yang mengandungi baris yang tidak dapat dibaca. Gunakan fail rekaan sahaja supaya mudah mengulangi ujian. Jika aplikasi anda membenarkan pengguna mengeksport corak, eksport satu corak yang telah diubah dan periksa di mana fail itu disimpan dalam ROM tersebut.</p>
+
+<p>Pada iPad, aplikasi dalam ROM dibuka dalam tetingkap. Anda boleh menyusun tetingkap aplikasi Files dan aplikasi mengait secara bersebelahan, lalu mengubah saiznya jika perlu. Ciri tetingkap ini hanya tersedia pada iPadOS.</p>
+
+<h2>Kembali kepada keadaan asal untuk mengulang ujian</h2>
+
+<p>Ambil snapshot kedua-dua ROM sebelum anda mengimport sebarang fail. Selepas selesai, anda boleh kembali kepada snapshot tersebut dan mengulangi urutan yang sama dengan fail yang lain. Jika anda mahu membandingkan paparan bahasa, setiap ROM juga boleh menggunakan bahasa dan wilayah sendiri tanpa mengubah tetapan peranti anda.</p>
+
+<p>Apabila satu urutan ujian menghasilkan ralat, eksport ROM itu sebagai fail sebelum mencuba perubahan lain. Eksport boleh digunakan untuk sandaran atau untuk memindahkan keseluruhan ROM ke peranti lain. Tulis nama ROM dan langkah yang menyebabkan ralat dalam nota ujian anda.</p>
+
+<h2>Pemasangan dan batasan</h2>
+
+<p>Muat turun pakej daripada <a href="https://alinkgram.com/ms/space/#download">halaman muat turun ALink Space</a>. Pasang ALink Space menggunakan TrollStore, atau tandatangani ipa dengan akaun pembangun anda sendiri untuk memasangnya secara sideload. Tempoh sah dan had lain bergantung pada kaedah tandatangan yang digunakan.</p>
+
+<p>ALink Space tidak menyediakan sebarang aplikasi. Anda perlu membawa pakej ipa tidak disulitkan yang anda berhak gunakan, seperti aplikasi yang anda bina sendiri. Aplikasi disulitkan yang dimuat turun daripada App Store tidak boleh dijalankan, dan bukan semua aplikasi berfungsi dengan betul. ALink Space juga memerlukan lesen yang terikat pada peranti. Eksport ROM untuk membuat sandaran data penting, kerana pembangun tidak dapat menjamin bahawa data tidak akan hilang.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
