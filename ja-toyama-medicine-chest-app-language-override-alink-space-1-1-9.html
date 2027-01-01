@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>アプリ内で選んだ表示言語がROMの言語設定より優先されるかをALink Spaceで確かめる</title>
+<meta name="description" content="富山で活動する大人向けの薬箱修復グループのために、作業記録を残すiOSアプリを作ったとします。このアプリは初回起動時にデバイスの言語を使い、その後はアプリ内の設定でも表示言語を選べます。開発中に確認したいのは、利用者がア…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/ja-toyama-medicine-chest-app-language-override-alink-space-1-1-9.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>アプリ内で選んだ表示言語がROMの言語設定より優先されるかをALink Spaceで確かめる</h1>
+<p class="note">開示：私は開発者のChao Zhangです。以下は架空の使用例です。</p>
+
+<p>富山で活動する大人向けの薬箱修復グループのために、作業記録を残すiOSアプリを作ったとします。このアプリは初回起動時にデバイスの言語を使い、その後はアプリ内の設定でも表示言語を選べます。開発中に確認したいのは、利用者がアプリ内で選んだ言語が、再起動後も保持されるかどうかです。また、設定を「デバイスに合わせる」に戻したとき、正しく元の動作に戻るかも見ておく必要があります。</p>
+
+<h2>二つのROMに同じアプリを入れる</h2>
+
+<p><a href="https://alinkgram.com/ja/space/#environment">ALink Space</a>では、iPhoneやiPad上のROMでiOSアプリを実行します。ROMごとにホーム画面、アプリ、データが分かれており、言語と地域も個別に設定できます。仮想マシンではなく、アプリはデバイス上で直接動作します。ROM内の設定を変えても、デバイス本体の設定は変わりません。</p>
+
+<p>まず「修復記録・日本語」と「修復記録・英語」という二つのROMを作ります。前者の言語を日本語、後者を英語に設定し、地域はどちらも日本にそろえます。両方に自分で作ったアプリをインストールしてください。こうすると、言語以外の条件をできるだけ同じにして比較できます。</p>
+
+<h2>初回表示とアプリ内の選択を分けて確認する</h2>
+
+<p>最初に両方のアプリを起動し、日本語のROMでは日本語、英語のROMでは英語で表示されることを確認します。それぞれに区別しやすいテスト記録を一件ずつ保存しておきます。たとえば日本語側には「引き出し一番」、英語側には「Drawer two」と入力します。</p>
+
+<p>次に、日本語のROMでアプリ内の表示言語を英語に変更します。画面が切り替わったら、アプリを閉じて再度開き、英語のままかどうかを確認します。続いてアプリ内の設定を「デバイスに合わせる」に戻し、日本語の表示に戻るかを見ます。英語のROMでも反対の組み合わせで同じ操作をします。</p>
+
+<p>確認の途中では、次の点をメモしておくと原因を探しやすくなります。</p>
+
+<ul>
+<li>変更直後のメニューと、再起動後のメニューの言語。</li>
+<li>日付や数値の表示が、言語だけでなく地域設定にも従っているか。</li>
+<li>保存したテスト記録の内容が、表示言語を変えても元の文字のまま残っているか。</li>
+<li>もう一方のROMの設定と記録が変わっていないか。</li>
+</ul>
+
+<p>どの状態からでも試し直せるように、初回設定を終えた時点で各ROMのスナップショットを撮っておくと便利です。スナップショットを使えば、その時点に戻れます。別のデバイスに移す場合やバックアップが必要な場合は、ROM全体をファイルに書き出せます。</p>
+
+<h2>インストール方法と注意点</h2>
+
+<p>ALink Space 1.1.9は、iOS 15以降のiPhoneまたはiPadで利用できます。<a href="https://alinkgram.com/ja/space/#download">ダウンロードページ</a>からパッケージを入手し、TrollStoreでインストールするか、自分の開発者証明書または個人のApple IDで署名してサイドロードします。有効期限などの制限は署名方法によって異なります。一部の機能には、デバイスに紐づくライセンスが必要です。</p>
+
+<p>ALink Space自体はアプリを提供していません。「ファイル」またはURLから、使用する権利のある暗号化されていない.ipaを追加してください。App Storeからダウンロードした暗号化済みアプリは実行できず、すべてのアプリが正常に動作するとは限りません。大切なデータは事前にバックアップしてから試してください。</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>

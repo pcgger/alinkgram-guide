@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nur Werkstattmeldungen mit eindeutigem Code an einen Webhook weiterleiten</title>
+<meta name="description" content="In Passau betreibt eine Gruppe erwachsener Freiwilliger einen kleinen Reparaturtreff für mechanische Musikspieluhren. Zweimal im Monat bringen Mitglieder Instrumente vorbei.…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/de-passau-spieluhren-abholcode-webhook-alinkgram.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>Nur Werkstattmeldungen mit eindeutigem Code an einen Webhook weiterleiten</h1>
+<p class="note">Offenlegung: Ich bin der Entwickler, Chao Zhang. ALinkgram ist ein inoffizieller Telegram-Client eines Drittanbieters und steht in keiner Verbindung zu Telegram. Die folgende Situation ist ein erfundenes Beispiel.</p>
+
+<p>In Passau betreibt eine Gruppe erwachsener Freiwilliger einen kleinen Reparaturtreff für mechanische Musikspieluhren. Zweimal im Monat bringen Mitglieder Instrumente vorbei. Zwischen den Treffen schreiben sie in mehreren Telegram-Gruppen, welche Spieluhr abgeholt werden kann. Die Person, die das Werkstattprotokoll pflegt, möchte diese Abholmeldungen zusätzlich an ein eigenes System senden lassen. Dafür kann sie in ALinkgram auf iPhone und iPad Stichwort-Alarme mit Weiterleitung an einen Webhook verwenden.</p>
+
+<h2>Erst eine gemeinsame Schreibweise vereinbaren</h2>
+
+<p>Wörter wie „fertig“ oder „abholen“ kommen in vielen Zusammenhängen vor. Jemand schreibt vielleicht: „Ist meine Spieluhr schon fertig?“ Eine andere Person fragt, ob sie das Werkzeug morgen abholen kann. Ein Alarm auf ein solches allgemeines Wort würde daher viele Fragen mitschicken.</p>
+
+<p>Deshalb einigt sich die Gruppe auf einen festen Code am Anfang jeder Abholmeldung, zum Beispiel „ABHOLUNG-041“. Die Zahl entspricht der Nummer auf dem Werkstattzettel. Die Nachricht selbst enthält nur diese Nummer und den Hinweis, an welchem Trefftag das Instrument bereitliegt. Namen, Telefonnummern oder Fotos privater Gegenstände gehören nicht in eine Meldung, die an ein weiteres System weitergeleitet wird.</p>
+
+<p>Bevor ihr den Webhook einschaltet, erklärt allen Beteiligten, welche Nachrichten weitergeleitet werden und wer das empfangende System betreut. Wer eine ausführlichere Rückfrage hat, schreibt sie in einer separaten Nachricht ohne diesen Code.</p>
+
+<h2>Den Alarm eingrenzen</h2>
+
+<p>Stichwort-Alarme sind eine Funktion von ALinkgram Pro. Sie erfassen alle Gruppen und privaten Chats; Kanäle lassen sich optional einbeziehen. Für das Muster könnt ihr einen regulären Ausdruck verwenden, beispielsweise ABHOLUNG-[0-9]{3}. Passende Nachrichten können an einen Webhook weitergeleitet werden.</p>
+
+<p>Beginnt ohne Kanäle und prüft zunächst, ob das Protokoll im empfangenden System die vereinbarten Meldungen erhält. Schickt dazu einige Testnachrichten mit künstlichen Nummern, etwa ABHOLUNG-001, sowie eine normale Frage ohne Code. Denkt daran, dass auch private Chats erfasst werden. Verwendet das Muster deshalb nicht beiläufig in anderen Unterhaltungen.</p>
+
+<p>Wenn eine Abholmeldung später korrigiert werden muss, sollte die Gruppe auch dafür eine verständliche Regel haben. Verlasst euch nicht darauf, dass das empfangende System einen früheren Eintrag selbstständig ersetzt. Prüft im eigenen System, wie es mit mehreren Meldungen zu derselben Nummer umgeht, und schreibt eine Korrektur eindeutig als neue Meldung.</p>
+
+<h2>Alarme und sichtbare Nachrichten unterscheiden</h2>
+
+<p>Ein Stichwort-Alarm ist etwas anderes als ein eigener Filter. Eigene Filter können Nachrichten anhand von Stichwörtern oder regulären Ausdrücken ausblenden, einklappen oder abdunkeln. Für die Abholmeldungen ist das meist nicht nötig, weil die Mitglieder sie im Chat weiterhin sehen sollen. Automatische Werbungserkennung ist ebenfalls separat und gehört zu ALinkgram Pro.</p>
+
+<p>Kontrolliert nach dem ersten Treffen gemeinsam mit der betreuenden Person, ob nur die gewünschten Meldungen angekommen sind. Wenn sich die Codes ändern, passt den regulären Ausdruck an und wiederholt den kurzen Test. So bleibt nachvollziehbar, warum eine Nachricht das Werkstattprotokoll erreicht.</p>
+
+<p>Weitere Einzelheiten findet ihr bei den <a href="https://alinkgram.com/de/#features">Funktionen von ALinkgram</a>. Andere Hilfen für die tägliche Arbeit mit Chats stehen unter <a href="https://alinkgram.com/de/#more">Weitere Funktionen</a>. ALinkgram für iPhone und iPad gibt es im <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">App Store</a>. Fragen könnt ihr in der <a href="https://t.me/ALinkgram_chat">ALinkgram-Diskussionsgruppe</a> stellen.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
