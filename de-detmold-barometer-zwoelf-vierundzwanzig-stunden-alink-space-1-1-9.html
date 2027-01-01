@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zwölf- und Vierundzwanzig-Stunden-Anzeige mit ALink Space 1.1.9 prüfen</title>
+<meta name="description" content="Ein Entwickler in Detmold schreibt eine eigene iOS-App, mit der Erwachsene die Anzeige mechanischer Barometer festhalten. Zu jedem Messwert speichert die App die Uhrzeit.…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/de-detmold-barometer-zwoelf-vierundzwanzig-stunden-alink-space-1-1-9.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>Zwölf- und Vierundzwanzig-Stunden-Anzeige mit ALink Space 1.1.9 prüfen</h1>
+<p class="note">Offenlegung: Ich bin der Entwickler, Chao Zhang. Das folgende Szenario ist ein angenommenes Beispiel.</p>
+
+<p>Ein Entwickler in Detmold schreibt eine eigene iOS-App, mit der Erwachsene die Anzeige mechanischer Barometer festhalten. Zu jedem Messwert speichert die App die Uhrzeit. Manche Einträge entstehen kurz nach Mitternacht, andere um die Mittagszeit. Der Entwickler möchte wissen, ob seine App diese Zeitpunkte in unterschiedlichen Regionen verständlich anzeigt und ob eingegebene Uhrzeiten richtig gespeichert werden.</p>
+
+<h2>Gleiche Sprache, unterschiedliche Regionen</h2>
+
+<p><a href="https://alinkgram.com/de/space/">ALink Space</a> 1.1.9 führt iOS-Apps auf dem iPhone und iPad in ROMs aus. Jedes ROM hat einen eigenen Home-Bildschirm, eigene Apps und eigene Daten. ALink Space ist keine virtuelle Maschine; die Apps laufen nativ auf dem Gerät.</p>
+
+<p>Der Entwickler erstellt zwei ROMs. In beiden stellt er Englisch als Sprache ein. Als Region wählt er im ersten ROM die Vereinigten Staaten und im zweiten das Vereinigte Königreich. So kann er die Ausgabe bei gleicher Sprache vergleichen und muss nicht gleichzeitig eine Übersetzung prüfen. In beiden ROMs verwendet er dieselbe Zeitzone und installiert dieselbe eigene App.</p>
+
+<h2>Grenzfälle rund um Mittag und Mitternacht</h2>
+
+<p>Er setzt Datum und Uhrzeit jedes ROM zunächst auf 00:05 Uhr und legt einen Beispielmesswert an. Danach wiederholt er den Test mit 12:00 Uhr und 18:30 Uhr. Für jeden Fall notiert er, wie die App die Uhrzeit anzeigt und welcher Wert nach dem erneuten Öffnen gespeichert ist. Besonders achtet er darauf, ob Mitternacht und Mittag verwechselt werden oder ob eine Bezeichnung wie AM beziehungsweise PM fehlt.</p>
+
+<p>Die Einstellungen eines ROM gelten nur für die Apps in diesem ROM. Die Einstellungen des iPhone oder iPad selbst bleiben unverändert. Beide Kopien der App speichern ihre Daten getrennt, sodass sich die Testeinträge nicht vermischen.</p>
+
+<h2>Eigene Eingaben mit der Anzeige vergleichen</h2>
+
+<p>Anschließend gibt der Entwickler in der App manuell eine Uhrzeit ein und prüft, ob die angezeigte Form mit dem gespeicherten Messwert übereinstimmt. Zeigt die App eine unerwartete Uhrzeit an, ändert er nur eine Einstellung und wiederholt diesen Einzelfall. Das Ergebnis hängt auch davon ab, wie seine App regionale Vorgaben verarbeitet. Vor einer Korrektur erstellt er einen Schnappschuss des ROM, um später zum ursprünglichen Zustand zurückkehren zu können. Wichtige Teststände kann er durch den Export des gesamten ROM in eine Datei sichern.</p>
+
+<h2>Installation und Grenzen</h2>
+
+<p>ALink Space benötigt ein iPhone oder iPad mit iOS 15 oder neuer. Das Paket ist auf der <a href="https://alinkgram.com/de/space/#download">Download-Seite</a> verfügbar. Du kannst es mit TrollStore installieren oder die ipa-Datei mit deinem eigenen Entwicklerkonto beziehungsweise deiner persönlichen Apple ID signieren und per Sideloading installieren. Die Gültigkeitsdauer richtet sich nach der gewählten Signiermethode.</p>
+
+<p>ALink Space liefert keine Apps mit. Du kannst unverschlüsselte Pakete installieren, die du verwenden darfst, entweder aus der Dateien-App oder über eine URL. Verschlüsselte Apps aus dem App Store laufen nicht. Nicht jede App funktioniert einwandfrei, und einige Funktionen benötigen eine an das Gerät gebundene Lizenz. Sichere wichtige Daten zusätzlich, da Datenverlust nicht vollständig ausgeschlossen werden kann.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
