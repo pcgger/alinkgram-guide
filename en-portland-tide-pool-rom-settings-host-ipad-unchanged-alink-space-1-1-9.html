@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checking that a test ROM leaves your own iPad settings unchanged in ALink Space 1.1.9</title>
+<meta name="description" content="Imagine you maintain an iOS app that adult volunteers in Portland, Maine use to record tide-pool observations. You are going to show a different regional setup to a colleague,…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/en-portland-tide-pool-rom-settings-host-ipad-unchanged-alink-space-1-1-9.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>Checking that a test ROM leaves your own iPad settings unchanged in ALink Space 1.1.9</h1>
+<p class="note">Disclosure: I'm the developer, Chao Zhang. The following is a hypothetical example.</p>
+
+<p>Imagine you maintain an iOS app that adult volunteers in Portland, Maine use to record tide-pool observations. You are going to show a different regional setup to a colleague, but the only iPad available is your personal one. You want the test app to display another language and time zone without changing the device you use for your own work the rest of the day. ALink Space lets you prepare that demonstration in a separate ROM.</p>
+
+<h2>Install and record a starting point</h2>
+
+<p><a href="https://alinkgram.com/space/">ALink Space 1.1.9</a> runs on iPhone and iPad with iOS 15 or later. Each ROM has its own Home Screen, apps and data. ALink Space is not a virtual machine: the apps run natively on your device.</p>
+
+<p>Download the package from the official website and install it with TrollStore, or sign the IPA with your own developer account and sideload it. A personal Apple ID is another supported signing option. How long the installation remains valid depends on the signing method.</p>
+
+<p>Before creating the ROM, write down the iPad's current language, region and time zone. Create two ROMs named "Demo" and "Reference". Import your own unencrypted IPA from Files into both. ALink Space does not provide apps, and you need the right to use every package you install.</p>
+
+<h2>Change settings in one ROM</h2>
+
+<p>In Demo, choose French as the language, a different region, and a time zone that differs from your iPad. You can also pick a coastal location on the map as the ROM's virtual location. Leave Reference on the same settings as the iPad itself. Take these down as a simple table so that another tester can reproduce the setup.</p>
+
+<p>Open your tide-pool app in Demo and add a sample observation. Check whether the date, the location and the displayed language correspond to the ROM's settings. Then open the same app in Reference. It should have its own separate data, so the sample observation from Demo should not appear there.</p>
+
+<h2>Return to the host device</h2>
+
+<p>Leave ALink Space and open the iPad's Settings app. Compare the language, region and time zone with your initial notes. ROM device settings apply only to the apps in that ROM; the website states that your device's own settings are not changed. This check gives you a recorded result for the particular combination you plan to demonstrate.</p>
+
+<p>Next, go back into Demo, change its time zone again, and see whether your app picks up the change immediately or only after you reopen it. Record what you observe rather than assuming either behaviour.</p>
+
+<h2>Limits to keep in mind</h2>
+
+<p>Take a snapshot once the demonstration is ready, and export the ROM if you want a separate backup. Not every app works properly, and encrypted apps downloaded from the App Store cannot run. A ROM also cannot tell you how your app behaves on every physical device model, so keep testing important location features on real hardware.</p>
+
+<p>See the <a href="https://alinkgram.com/space/#environment">ALink Space documentation on ROM settings</a> for details about the settings each ROM can change.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
