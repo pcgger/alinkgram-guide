@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testing the top of an Android screen: tide charts, status bars and full-screen mode in ALink Apps+</title>
+<meta name="description" content="Imagine you are developing an Android app in Portland, Maine, that shows tide charts to adults planning a day by the harbor. The top of your screen contains a location name, a…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/en-portland-tide-chart-top-screen-status-bar-android-alink-apps-plus-1-4-8.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>Testing the top of an Android screen: tide charts, status bars and full-screen mode in ALink Apps+</h1>
+<p class="note">Disclosure: I'm the developer, Chao Zhang.</p>
+
+<p>Imagine you are developing an Android app in Portland, Maine, that shows tide charts to adults planning a day by the harbor. The top of your screen contains a location name, a search button and a small indicator showing when the chart was updated. If any of these sits underneath the iOS status icons or beside the notch, the app becomes harder to use. This example describes a way to check that upper area in ALink Apps+ 1.4.8.</p>
+
+<h2>Prepare recognizable reference screens</h2>
+
+<p>ALink Apps+ installs Android apps from APK files you provide. Version 1.4.8 requires iOS 15 or later. Build a test version with a distinct background color behind the top toolbar, and add a second screen whose chart extends all the way to the top edge. Use a short location name on one screen and a deliberately long one on another. This makes clipping easier to spot.</p>
+
+<p>Open the app in its normal display and inspect the toolbar. Check whether the search button responds on the first tap and whether the update indicator is readable. Version 1.4.3 fixed Android top bars overlapping the iOS status bar. If you still find an overlap, note which part of the screen is affected.</p>
+
+<h2>Switch full-screen display for this app</h2>
+
+<p>In full screen, Android apps use the area around the notch and Dynamic Island. The iOS time and status icons remain at the top, and the top and bottom bars are translucent. Version 1.4.4 added a Full Screen toggle for each app, so you can change this setting for your tide app without changing another test app.</p>
+
+<p>Repeat the inspection with full screen enabled. Try both a light chart and a dark chart to see whether the surrounding status information remains easy to distinguish. Then turn the device sideways. Landscape content and videos can rotate with the device, and the position of the notch relative to your controls will change.</p>
+
+<h2>Compare with another screen and an iPad</h2>
+
+<p>Open a second test app, then use Recents to return to the tide app. Version 1.4.8 fixed stale frames from the previous app during switching. Check that the screen you return to belongs to the tide app and that its toolbar is drawn correctly. You can enable Show Taps in ALink Settings while checking small controls. If you also have an iPad, inspect the same screens there, where the display adapts to the larger screen.</p>
+
+<p>Record the device, orientation, display mode and screen name for each issue. Copy notes through the shared clipboard into an iOS note. See the <a href="https://alinkgram.com/apps/plus/#changelog">ALink Apps+ changelog</a>.</p>
+
+<h2>Installing the app</h2>
+
+<p>Follow the <a href="https://alinkgram.com/apps/plus/#install">installation guide</a> to download the package. On a supported iOS version, open it with TrollStore from the Files app and install it. Otherwise, sign the IPA using your own Apple Developer account and sideload it. Add your device to that account first, and enable Extended Virtual Addressing and Increased Memory Limit for the App ID before creating a provisioning profile.</p>
+
+<p>Developer-signed installations run without translation into the device's native code and are slower than TrollStore installations. Without the two capabilities, or when sideloading with a personal Apple ID, the app uses a slower compatibility mode with less memory. Personal Apple ID signatures expire after seven days. The Android platform requires a licence associated with the device.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
