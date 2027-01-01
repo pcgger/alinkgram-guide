@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probar un afinador de Android en el iPad: entrada de micrófono en vivo y cambios entre notas</title>
+<meta name="description" content="En Toluca, una desarrolladora participa en un grupo de adultos que repara marimbas y xilófonos. Está creando una app de Android que escucha una nota y muestra en pantalla la…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/es-mx-toluca-marimba-afinador-microfono-en-vivo-alink-apps-plus-1-4-8.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>Probar un afinador de Android en el iPad: entrada de micrófono en vivo y cambios entre notas</h1>
+<p class="note">Aviso: soy el desarrollador, Chao Zhang. Lo que sigue es un ejemplo hipotético.</p>
+
+<p>En Toluca, una desarrolladora participa en un grupo de adultos que repara marimbas y xilófonos. Está creando una app de Android que escucha una nota y muestra en pantalla la frecuencia aproximada y si el sonido está por encima o por debajo del tono esperado. A diferencia de una grabadora, esta app no necesita guardar un archivo de audio: tiene que reaccionar mientras la nota suena y dejar de mostrar movimiento cuando hay silencio.</p>
+
+<p><a href="https://alinkgram.com/es/apps/plus/#features">ALink Apps+ 1.4.8</a> ejecuta apps de Android en iPhone y iPad a partir de archivos APK. Desde la versión 1.4.4 incorpora captura de micrófono en vivo. Eso permite revisar el comportamiento de este tipo de app directamente en el dispositivo, sin confundir la prueba con la grabación de video.</p>
+
+<h2>Preparar una secuencia que se pueda repetir</h2>
+
+<p>La desarrolladora puede usar un diapasón o una fuente de sonido externa que reproduzca tonos conocidos. Conviene anotar una secuencia sencilla: tres segundos de silencio, una nota grave, otra pausa, una nota aguda y una pausa final. Durante cada paso observa si el indicador cambia y si conserva algún valor después de que el sonido termina. Si la app debe mostrar la última nota detectada, la pantalla tiene que indicarlo; si debe volver a un estado de espera, no debería seguir presentando la nota anterior como si todavía sonara.</p>
+
+<p>Después repite la secuencia en una habitación con otro nivel de ruido. No hace falta sacar conclusiones sobre la precisión absoluta del micrófono en esta primera revisión. El objetivo es detectar errores de la propia app, como un indicador que salta entre dos valores, una lectura que se congela o un mensaje de error que no explica qué ocurrió.</p>
+
+<h2>Revisar qué pasa al salir de la pantalla</h2>
+
+<p>La captura en vivo también exige revisar las pausas. Con la app escuchando, presiona el botón de inicio de Android y luego vuelve a abrirla desde las apps recientes. La barra inferior de ALink Apps+ incluye los botones de atrás, inicio y apps recientes. Al regresar, comprueba si la app retoma la lectura una sola vez o si muestra indicadores duplicados. En otra prueba, cierra la app desde recientes y ábrela de nuevo.</p>
+
+<p>La versión 1.4.4 añadió la opción de mostrar toques en los ajustes de ALink. Activarla ayuda a otra persona del taller a seguir qué botón se presionó durante una demostración. Si la desarrolladora copia una lectura de diagnóstico desde su app de Android, el portapapeles compartido permite pegarla en una nota de iOS para comparar resultados entre compilaciones. Anota el método de instalación junto con cada resultado.</p>
+
+<h2>Instalación y límites</h2>
+
+<p>ALink Apps+ se distribuye desde su sitio oficial y requiere iOS 15 o posterior. El paquete ocupa unos 554 MB. Según la <a href="https://alinkgram.com/es/apps/plus/#install">guía de instalación</a>, puedes descargarlo y abrirlo con TrollStore desde la app Archivos, en las versiones de iOS compatibles con TrollStore. También puedes firmar el ipa con tu propia cuenta de desarrollador de Apple e instalarlo por sideloading; antes debes agregar el UDID del dispositivo a esa cuenta. Con firma de desarrollador, la ejecución es más lenta que con TrollStore y la firma dura un año.</p>
+
+<p>La plataforma Android necesita una licencia que se activa dentro de la app y queda vinculada al dispositivo. Estas pruebas sirven para revisar una app propia en condiciones concretas; no demuestran que todos los micrófonos externos o todas las apps de audio funcionen de la misma manera.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>

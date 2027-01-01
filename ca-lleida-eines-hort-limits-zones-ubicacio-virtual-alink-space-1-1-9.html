@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comprovar els límits d’una zona de recollida amb ubicacions virtuals a banda i banda</title>
+<meta name="description" content="A Lleida, una associació d’adults organitza la recollida d’eines d’hort que es comparteixen entre diversos jardins comunitaris. Un dels membres ha desenvolupat una app d’iOS…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/ca-lleida-eines-hort-limits-zones-ubicacio-virtual-alink-space-1-1-9.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>Comprovar els límits d’una zona de recollida amb ubicacions virtuals a banda i banda</h1>
+<p class="note">Declaració: soc el desenvolupador, Chao Zhang. La situació següent és un exemple fictici.</p>
+
+<p>A Lleida, una associació d’adults organitza la recollida d’eines d’hort que es comparteixen entre diversos jardins comunitaris. Un dels membres ha desenvolupat una app d’iOS que, segons la ubicació, indica quin punt de recollida correspon a la persona usuària. El mapa està dividit en zones rectangulars. Durant les proves amb dades internes tot sembla correcte, però cal veure què passa quan el dispositiu es troba molt a prop de la línia que separa dues zones o fora de totes.</p>
+
+<p>Amb <a href="https://alinkgram.com/ca/space/#environment">ALink Space 1.1.9</a>, cada ROM pot tenir una ubicació virtual pròpia. Es tria un punt al mapa i les apps d’aquella ROM el prenen com a ubicació actual. L’ajust només afecta les apps de la ROM i no canvia la configuració de l’iPhone o de l’iPad. ALink Space no és una màquina virtual: les apps s’executen de manera nativa al dispositiu.</p>
+
+<h2>Definir els casos abans de moure el punt</h2>
+
+<p>El desenvolupador prepara quatre casos: un punt clarament dins de la zona nord, un punt clarament dins de la zona sud, un punt proper a la frontera i un punt exterior. Per a cadascun escriu el resultat esperat. Si dues zones comparteixen una frontera, l’app ha de seguir una regla definida pel mateix desenvolupador, com ara assignar la frontera a una sola zona. Si el punt és exterior, hauria de mostrar que no hi ha cap punt de recollida assignat, en lloc de triar-ne un arbitràriament.</p>
+
+<p>Es poden crear dues ROM, una per a la zona nord i una altra per a la sud, i instal·lar-hi la mateixa app. Cada còpia conserva les seves dades. Això és útil perquè l’app desa l’últim punt de recollida seleccionat: si es fes tot en una sola instal·lació, una selecció anterior podria amagar un error. Abans de començar les proves de frontera, es fa una instantània de cada ROM per poder tornar a l’estat inicial.</p>
+
+<p>Després, en una de les ROM, es canvia la ubicació virtual al punt proper a la frontera. Cal comprovar tant el que mostra l’app en obrir-la de nou com el que mostra si ja estava oberta, perquè l’app pot llegir la ubicació en moments diferents. No cal donar per fet que l’app actualitza la pantalla automàticament; aquesta és precisament una de les coses que s’han d’observar. Si dues ROM mostren resultats diferents, s’anota la ubicació, l’estat inicial i l’acció feta.</p>
+
+<p>En un iPad, les apps d’una ROM s’obren en finestres. Es pot mantenir una finestra amb l’app de recollida i una altra amb una app pròpia de notes de prova, ajustant-ne la mida per comparar els resultats esperats.</p>
+
+<h2>Instal·lació i limitacions</h2>
+
+<p>ALink Space funciona en iPhone i iPad amb iOS 15 o posterior; les finestres són una funció de l’iPad. A la <a href="https://alinkgram.com/ca/space/#download">pàgina de descàrrega d’ALink Space</a> hi ha el paquet, que es pot instal·lar amb TrollStore o signant l’ipa amb el teu propi compte de desenvolupador per instal·lar-lo lateralment. També admet la signatura amb un Apple ID personal. La validesa depèn del mètode de signatura.</p>
+
+<p>ALink Space no proporciona cap app. Només s’hi poden instal·lar paquets sense xifrar que tinguis dret a utilitzar, i les apps xifrades baixades de l’App Store no funcionen. No totes les apps s’executen correctament. La llicència està vinculada al dispositiu. Aquesta prova comprova la lògica de les zones amb punts fixos; per saber com respon l’app a la precisió real del GPS o al moviment, cal fer també una prova sobre el terreny.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
