@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karaman'da kum saati uygulamasında onay penceresinden geri dönmeyi test etmek</title>
+<meta name="description" content="Karaman&#x27;da kum saatleri yapan yetişkinler için bir Android uygulaması geliştirdiğinizi düşünelim. Kullanıcı, daha önce kaydettiği bir ölçümün yerine yeni bir süre yazmak…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/tr-karaman-kum-saati-onay-penceresi-geri-tuslari-alink-apps-plus-1-4-8.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>Karaman'da kum saati uygulamasında onay penceresinden geri dönmeyi test etmek</h1>
+<p class="note">Açıklama: Ben geliştiriciyim, Chao Zhang.</p>
+
+<p>Karaman'da kum saatleri yapan yetişkinler için bir Android uygulaması geliştirdiğinizi düşünelim. Kullanıcı, daha önce kaydettiği bir ölçümün yerine yeni bir süre yazmak istediğinde uygulama bir onay penceresi gösteriyor: eski değer değiştirilsin mi, yoksa olduğu gibi mi kalsın? Kullanıcının bu pencereden yanlışlıkla çıkması eski kaydı değiştirmemeli. Bu örnekte, kendi uygulamanızdaki bu davranışı ALink Apps+ 1.4.8 ile farklı geri dönüş yolları üzerinden kontrol edeceğiz.</p>
+
+<h2>Test için üç farklı geri dönüş</h2>
+
+<p>ALink Apps+, sahip olduğunuz APK dosyalarından iPhone ve iPad üzerinde Android uygulamalarını çalıştırır. Ekranın altında Android'in Geri, Ana ekran ve Son uygulamalar tuşları bulunur. Ayrıca ekranın sol veya sağ kenarından içeri doğru kaydırarak geri gidebilirsiniz. Bu gezinme seçenekleri <a href="https://alinkgram.com/tr/apps/plus/#features">ALink Apps+ Türkçe özellik sayfasında</a> açıklanıyor.</p>
+
+<p>Önce üç örnek kum saati kaydı oluşturun ve her birine farklı bir ölçüm süresi verin. İlk kaydı açın, yeni bir değer girin ve onay penceresini açın. Bu kez onay düğmesine basmak yerine Android'in Geri tuşunu kullanın. Kaydın eski değerini koruyup korumadığını not edin. Ardından aynı işlemi ikinci kayıtta sol kenardan, üçüncü kayıtta sağ kenardan kaydırarak tekrarlayın.</p>
+
+<p>Test tablosuna dört bilgi yazmanız yeterli: kullanılan geri dönüş yolu, onay penceresinin kapanıp kapanmadığı, ardından hangi ekranın açıldığı ve kayıtta kalan değer. Beklenen sonuç önceden belirlenirse, farklı davranışları fark etmek kolaylaşır. Örneğin bir yöntem yalnızca onay penceresini kapatırken diğerinin doğrudan kayıt listesine dönmesi, uygulamanızda ayrıca incelemeniz gereken bir tutarsızlık olabilir.</p>
+
+<h2>Onaylama ve iptal düğmeleriyle karşılaştırma</h2>
+
+<p>Geri dönüş testlerinden sonra, aynı türde bir değişikliği onay penceresindeki iptal düğmesiyle sonlandırın. Son olarak ayrı bir örnek kayıtta değişikliği onaylayın. Böylece yalnızca değişiklik yapılmayan durumları değil, değişikliğin gerçekten kaydedildiği durumu da kontrol etmiş olursunuz.</p>
+
+<p>Son uygulamalar ekranından uygulamayı kapatıp yeniden açın ve bütün örnek kayıtların son durumunu okuyun. Bir hata görürseniz, kısa bir açıklamayı ortak pano üzerinden Android uygulamasından iOS'taki notlarınıza aktarabilirsiniz. Test sırasında tam ekran ayarını değiştirmeyin; böylece karşılaştırdığınız denemeler aynı görüntü koşullarında yapılmış olur.</p>
+
+<h2>Kurulum ve sınırlamalar</h2>
+
+<p>ALink Apps+ 1.4.8, iOS 15 veya üzerini çalıştıran bir iPhone ya da iPad gerektirir ve paket yaklaşık 554 MB'tır. <a href="https://alinkgram.com/tr/apps/plus/#install">Kurulum bölümünde</a> anlatıldığı gibi paketi indirip Dosyalar uygulamasından TrollStore ile açabilirsiniz. TrollStore yalnızca desteklediği iOS sürümlerinde çalışır.</p>
+
+<p>Diğer yöntem, IPA dosyasını kendi Apple Developer hesabınızla imzalayıp yüklemektir. Cihazınızı önce geliştirici hesabınızın cihaz listesine eklemeniz gerekir ve imza bir yıl geçerlidir. Bu yöntemde kod cihazın kendi koduna çevrilmediği için uygulamalar TrollStore'a göre daha yavaş çalışır. App ID için Extended Virtual Addressing ve Increased Memory Limit yetenekleri açılmazsa Android uygulamaları, daha yavaş olan ve daha az bellek kullanan uyumluluk modunda çalışır.</p>
+
+<p>Android platformu, etkinleştirildiği cihaza bağlı bir lisans gerektirir. Uygulamalarınızın verileri cihazınızda kalır. Testte yalnızca örnek kayıtlar kullanın ve gerçek kayıtları dışa aktarmadan önce önemli dosyaların ayrı bir kopyasını saklayın.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>

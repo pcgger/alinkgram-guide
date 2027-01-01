@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menguji koordinat nol pada aplikasi pengamatan ubur-ubur dengan ALink Space</title>
+<meta name="description" content="Bayangkan seorang pengembang di Biak membuat aplikasi iOS sendiri untuk mencatat pengamatan ubur-ubur bersama kelompok orang dewasa. Setiap catatan menyimpan lintang dan bujur.…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/id-biak-ubur-ubur-koordinat-nol-alink-space-1-1-9.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>Menguji koordinat nol pada aplikasi pengamatan ubur-ubur dengan ALink Space</h1>
+<p class="note">Keterangan: Saya adalah pengembangnya, Chao Zhang.</p>
+
+<p>Bayangkan seorang pengembang di Biak membuat aplikasi iOS sendiri untuk mencatat pengamatan ubur-ubur bersama kelompok orang dewasa. Setiap catatan menyimpan lintang dan bujur. Saat menulis kode, pengembang mengetahui bahwa koordinat nol bukan berarti lokasi tidak tersedia. Namun, beberapa pemeriksaan sederhana dapat keliru menganggap angka nol sebagai nilai kosong. ALink Space 1.1.9 dapat digunakan untuk mencoba kondisi seperti ini tanpa harus bepergian ke lokasi tersebut.</p>
+
+<h2>Menyiapkan lokasi uji</h2>
+
+<p>ALink Space menjalankan aplikasi iOS di iPhone dan iPad dalam ROM yang terpisah. Setiap ROM memiliki Layar Utama, aplikasi, dan datanya sendiri. ALink Space bukan mesin virtual; aplikasi berjalan secara native di perangkat. Setiap ROM juga dapat diberi lokasi virtual dengan memilih titik di peta. Penjelasan pengaturan ini tersedia di <a href="https://alinkgram.com/id/space/#environment">halaman lingkungan ROM ALink Space</a>.</p>
+
+<p>Buat tiga ROM dan pasang aplikasi yang sama di masing-masing ROM. Pada ROM pertama, pilih titik ekuator, yaitu lintang nol, dengan bujur selain nol. Pada ROM kedua, pilih titik di sekitar Biak sebagai pembanding. Untuk ROM ketiga, pilih titik di selatan ekuator agar lintangnya bernilai negatif. Peta mungkin tidak selalu memungkinkan Anda memilih koordinat yang benar-benar tepat, jadi catat koordinat yang benar-benar dibaca oleh aplikasi saat pengujian.</p>
+
+<p>Pengaturan lokasi hanya berlaku bagi aplikasi di dalam ROM tersebut dan tidak mengubah pengaturan perangkat Anda. Beri nama ROM sesuai tujuannya, misalnya «Ekuator», «Biak», dan «Selatan», supaya catatan pengujian mudah dibedakan.</p>
+
+<h2>Membandingkan catatan yang tersimpan</h2>
+
+<p>Di setiap ROM, simpan satu pengamatan contoh dan gunakan nama yang sama, misalnya «Uji 1». Kemudian tutup layar formulir dan buka kembali daftar pengamatan. Periksa apakah catatan muncul, apakah koordinatnya sesuai dengan lokasi yang dibaca sebelumnya, dan apakah aplikasi menampilkan pesan bahwa lokasi tidak tersedia.</p>
+
+<p>Karena setiap salinan aplikasi menyimpan datanya sendiri, Anda dapat membandingkan hasil tanpa menghapus data ROM lain. Sebelum mengubah kode dan memasang versi berikutnya, buat snapshot ROM yang memperlihatkan masalah. Snapshot memungkinkan Anda kembali ke kondisi sebelumnya. Jika perlu menyimpan seluruh ROM sebagai cadangan atau memindahkannya ke perangkat lain, ekspor ROM tersebut ke sebuah file.</p>
+
+<p>Pengujian ini hanya mencakup lokasi virtual. Kondisi ketika pengguna menolak izin lokasi tetap perlu diuji secara terpisah melalui cara lain yang sesuai dengan aplikasi Anda.</p>
+
+<h2>Cara memasang dan batasannya</h2>
+
+<p>ALink Space 1.1.9 memerlukan iPhone atau iPad dengan iOS 15 atau lebih baru. Anda dapat memasangnya dengan TrollStore, atau menandatangani IPA menggunakan sertifikat developer milik sendiri atau Apple ID pribadi lalu melakukan sideload. Masa berlaku dan batasan lainnya mengikuti aturan cara penandatanganan. Lihat <a href="https://alinkgram.com/id/space/#download">halaman unduhan ALink Space</a> untuk pilihannya.</p>
+
+<p>ALink Space tidak menyediakan aplikasi. Anda perlu memasang paket tanpa enkripsi yang berhak Anda gunakan melalui app File atau URL. Aplikasi terenkripsi yang diunduh dari App Store tidak dapat dijalankan, dan tidak semua aplikasi bekerja dengan baik. Beberapa fitur memerlukan lisensi yang terikat pada perangkat.</p>
+
+<p>Gunakan data pengamatan buatan selama pengujian. Data ROM tersimpan di perangkat, tetapi ALink Space mengirimkan log berjalan secara otomatis untuk membantu menemukan masalah. Menghapus ROM akan menghapus seluruh datanya di perangkat, jadi ekspor ROM terlebih dahulu jika hasil pengujian masih diperlukan.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
