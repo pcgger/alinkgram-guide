@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Konya: iki Android uygulamasında tam ekran ayarını ayrı ayrı denemek</title>
+<meta name="description" content="Konya&#x27;de yetişkinler için bir çizim atölyesi yürüten bir kişinin, kendi geliştirdiği iki Android uygulaması olduğunu düşünelim. Birincisi çizim yapmak için geniş bir alan…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/tr-konya-uygulama-basina-tam-ekran-cizim-alink-apps-plus-1-4-8.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>Konya: iki Android uygulamasında tam ekran ayarını ayrı ayrı denemek</h1>
+<p class="note">Açıklama: Bu uygulamanın geliştiricisiyim, Chao Zhang. Aşağıdaki örnek kurgusaldır.</p>
+
+<p>Konya'de yetişkinler için bir çizim atölyesi yürüten bir kişinin, kendi geliştirdiği iki Android uygulaması olduğunu düşünelim. Birincisi çizim yapmak için geniş bir alan sunuyor, ikincisi ise atölyede kullanılan malzemelerin listesini tutuyor. Geliştirici, çizim uygulamasını tam ekranda kullanmak, malzeme listesini ise farklı bir görüntü ayarıyla denemek istiyor. Bu denemeyi ALink Apps+ içinde kendi APK dosyalarıyla yapabilir.</p>
+
+<h2>Kurulum ve başlangıç kontrolü</h2>
+
+<p><a href="https://alinkgram.com/tr/apps/plus/">ALink Apps+ 1.4.8</a>, kullanıcının APK dosyalarındaki Android uygulamalarını iPhone ve iPad üzerinde çalıştırır ve bir Linux terminali içerir. iOS 15 veya sonrası gerekir; paket yaklaşık 554 MB büyüklüğündedir. Paket, desteklenen iOS sürümlerinde Dosyalar uygulamasından TrollStore ile açılarak kurulabilir. Diğer bir yöntem, paketi kendi Apple geliştirici hesabıyla imzalamaktır. Bunun için cihazın UDID değeri hesaba eklenmeli, App ID için Extended Virtual Addressing ve Increased Memory Limit özellikleri açılmalı ve yeni bir sağlama profili oluşturulmalıdır. Android platformu için lisans gerekir.</p>
+
+<p>Geliştirici iki uygulamayı da kurduktan sonra önce aynı ekranları açar. Çizim uygulamasında üst kenara yakın araç çubuğuna, malzeme uygulamasında ise listenin ilk ve son satırına bakar. Tam ekran modunda Android uygulamaları çentik ve Dynamic Island çevresini de kapsayacak şekilde ekranı doldurur; üst ve alt çubuklar yarı saydamdır. Bu nedenle önemli bir düğmenin kenara çok yakın olup olmadığını kontrol etmek gerekir.</p>
+
+<h2>Her uygulama için ayrı ayar</h2>
+
+<p>ALink Apps+ 1.4.4 ile uygulama başına tam ekran menüsü seçeneği eklendi. Geliştirici çizim uygulamasında tam ekranı açar ve malzeme uygulamasında kapatır. Ardından iki uygulamada da aynı ekranlara dönerek değişikliği karşılaştırır. Ayarlar bölümündeki dokunuşları gösterme seçeneğini de açarak parmağının hangi noktaya dokunduğunu izler.</p>
+
+<p>Sonra cihazı yatay konuma çevirir. ALink Apps+ ekran döndürmeyi destekler ve iPad üzerinde ekranı daha geniş alana uyarlar. Geliştirici yatay konumda birkaç çizgi çizer, sonra malzeme uygulamasına geçip bir kayıt seçer. Android'in Geri, Ana ekran ve Son uygulamalar tuşları, uygulamalar arasında geçerken veya ana ekrana dönerken kullanılabilir. Son uygulamalardan çizim uygulamasına döndüğünde görüntü ayarını ve çizimin durumunu yeniden kontrol eder.</p>
+
+<h2>Sonucu kaydetmek</h2>
+
+<p>Bir düğmeye ulaşmak zor olursa, hangi uygulamanın hangi yönde açık olduğunu ve tam ekran ayarını not eder. Notu iOS tarafında yazıp paylaşılan pano üzerinden kendi Android uygulamasına yapıştırabilir. Böylece bir uygulamadaki sorunu diğer uygulamaya bağlamadan düzeltebilir. Bu deneme yalnızca kendi uygulamalarının davranışını gösterir; diğer APK dosyalarının da aynı şekilde çalışacağı varsayılmamalıdır.</p>
+
+<p>Kurulum seçenekleri ve sınırlamalar <a href="https://alinkgram.com/tr/apps/plus/#install">ALink Apps+ kurulum bölümünde</a> açıklanıyor. TrollStore kullanılamayan cihazlarda geliştirici hesabıyla imzalanan sürüm daha yavaş çalışır. Kişisel Apple ID ile kurulumda ise Android uygulamaları daha az bellek kullanan uyumluluk modunda çalışır ve imzanın düzenli olarak yenilenmesi gerekir.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
