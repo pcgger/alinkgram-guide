@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uitzoeken welke uitleenmaterialen nog ontbreken met comm in de Linux-terminal van ALink Apps+</title>
+<meta name="description" content="Stel dat je voor een vereniging van volwassen muzikanten in Utrecht een lijst bijhoudt van uitgeleende bladmuziek. Eén bestand bevat de nummers van alles wat is uitgeleend, een…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/nl-utrecht-uitgeleende-bladmuziek-linux-comm-alink-apps-plus-1-4-9.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>Uitzoeken welke uitleenmaterialen nog ontbreken met comm in de Linux-terminal van ALink Apps+</h1>
+<p>Stel dat je voor een vereniging van volwassen muzikanten in Utrecht een lijst bijhoudt van uitgeleende bladmuziek. Eén bestand bevat de nummers van alles wat is uitgeleend, een tweede de nummers van de ingeleverde stukken. Je wilt weten welke nummers alleen in de eerste lijst staan. Met het Linux-commando comm kun je twee gesorteerde tekstbestanden regel voor regel vergelijken.</p>
+
+<p>Mededeling: ik ben de ontwikkelaar, Chao Zhang. <a href="https://alinkgram.com/nl/apps/plus/#features">ALink Apps+</a> 1.4.9 draait Android-apps vanuit je eigen APK-bestanden op iPhone en iPad en bevat een Linux-terminal.</p>
+
+<h2>Maak twee eenvoudige oefenbestanden</h2>
+
+<p>Begin in de terminal in een aparte map, bijvoorbeeld na mkdir uitleenoefening en cd uitleenoefening. Controleer eerst of comm en sort beschikbaar zijn door comm --help of sort --help te proberen; de uitvoer kan per geïnstalleerde versie verschillen.</p>
+
+<pre><code>printf 'M01\nM02\nM03\nM04\n' &gt; uitgeleend.txt
+printf 'M04\nM01\nM05\n' &gt; terug.txt
+LC_ALL=C sort -u uitgeleend.txt &gt; uitgeleend-sorted.txt
+LC_ALL=C sort -u terug.txt &gt; terug-sorted.txt
+LC_ALL=C comm -23 uitgeleend-sorted.txt terug-sorted.txt</code></pre>
+
+<p>In dit voorbeeld verwacht je M02 en M03. De eerste kolom van comm bevat regels die alleen in het eerste bestand staan, de tweede kolom regels die alleen in het tweede bestand staan en de derde kolom regels die in beide staan. Met -23 onderdruk je de tweede en derde kolom. Met comm -13 krijg je juist M05: een nummer dat als teruggebracht is genoteerd, maar niet op de uitleenlijst staat.</p>
+
+<h2>Waarom sorteren en unieke regels nodig zijn</h2>
+
+<p>comm gaat ervan uit dat beide invoerbestanden gesorteerd zijn. Gebruik voor het sorteren en vergelijken dezelfde instelling, zoals LC_ALL=C in het voorbeeld. De optie -u van sort maakt van herhaalde identieke regels één regel. Dat is handig als je alleen wilt weten welke nummers ontbreken. Wil je ook weten hoe vaak iets is uitgeleend, bewaar dan de oorspronkelijke bestanden, want die aantallen verdwijnen uit de ontdubbelde kopieën.</p>
+
+<p>Een hoofdletter, een spatie aan het einde of een voorloopnul kan ervoor zorgen dat twee ogenschijnlijk gelijke regels verschillend zijn. Controleer daarom een onverwachte uitkomst in het oorspronkelijke bestand voordat je iemand vraagt een muziekstuk terug te brengen.</p>
+
+<h2>Combineer de oefening met je eigen app</h2>
+
+<p>Als je zelf een Android-app voor deze uitleenadministratie ontwikkelt, kun je een kleine testexport als vergelijkingsmateriaal gebruiken. Bestanden wissel je in beide richtingen uit tussen /sdcard/Shared en de Bestanden-app op iOS. Korte lijsten kun je via het gedeelde klembord kopiëren tussen iOS en een Android-app. Werk met voorbeeldgegevens of verwijder persoonsgegevens voordat je bestanden deelt.</p>
+
+<h2>Installeren en beperkingen</h2>
+
+<p>Je hebt een iPhone of iPad met iOS 15 of later nodig. Download het pakket via de <a href="https://alinkgram.com/nl/apps/plus/#install">installatiepagina</a>. Op een iOS-versie die TrollStore ondersteunt, open je het pakket vanuit Bestanden met TrollStore. Je kunt de ipa ook ondertekenen en installeren met je eigen Apple-ontwikkelaarsaccount. Voeg daarvoor eerst het apparaat toe via de UDID. Zet Extended Virtual Addressing en Increased Memory Limit aan voor je App ID en maak een nieuw provisioningprofiel. Zonder TrollStore werkt de app langzamer.</p>
+
+<p>Het Android-gedeelte vereist een licentie die je in de app activeert. Gebruik APK's die je zelf hebt gemaakt of mag gebruiken. Niet iedere Android-app hoeft zich hetzelfde te gedragen; controleer je eigen app afzonderlijk op het apparaat.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
