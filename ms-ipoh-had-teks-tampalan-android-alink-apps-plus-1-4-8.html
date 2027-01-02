@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menguji had panjang teks tampalan dalam aplikasi Android sendiri dengan ALink Apps+</title>
+<meta name="description" content="Seorang pembangun di Ipoh sedang menyiapkan aplikasi Android untuk kelab dewasa yang merekodkan nama tumbuhan di taman komuniti. Setiap rekod mempunyai ruangan nama pendek dan…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/ms-ipoh-had-teks-tampalan-android-alink-apps-plus-1-4-8.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>Menguji had panjang teks tampalan dalam aplikasi Android sendiri dengan ALink Apps+</h1>
+<p class="note">Pendedahan: Saya pembangunnya, Chao Zhang. Situasi berikut ialah contoh rekaan.</p>
+
+<p>Seorang pembangun di Ipoh sedang menyiapkan aplikasi Android untuk kelab dewasa yang merekodkan nama tumbuhan di taman komuniti. Setiap rekod mempunyai ruangan nama pendek dan ruangan catatan. Dia mahu memastikan aplikasi tidak memotong nama secara senyap apabila pengguna menampal teks yang terlalu panjang. Untuk ujian ini, dia menggunakan <a href="https://alinkgram.com/ms/apps/plus/#features">ALink Apps+</a> pada iPhone dan iPad.</p>
+
+<h2>Menyediakan contoh teks yang mudah dibezakan</h2>
+
+<p>Dalam aplikasi ujian itu, pembangun menetapkan had 20 aksara untuk ruangan nama. Had ini ialah peraturan aplikasi binaannya sendiri, bukan had ALink Apps+. Dia menyediakan tiga contoh dalam aplikasi nota pada iOS: nama yang terdiri daripada 19 aksara, nama yang terdiri daripada 20 aksara dan nama yang terdiri daripada 21 aksara. Setiap contoh berakhir dengan huruf yang berbeza supaya bahagian yang hilang mudah kelihatan.</p>
+
+<p>Papan klip dikongsi antara iOS dan Android. Dia menyalin contoh pertama pada iOS, beralih ke aplikasi Android dan menampalnya ke dalam ruangan nama. Aplikasi sepatutnya menerima nama itu. Dia kemudian mengulangi langkah yang sama untuk contoh kedua.</p>
+
+<p>Bagi contoh ketiga, dia mahu aplikasi memaparkan mesej yang menerangkan had tersebut dan membiarkan pengguna membetulkan teks. Jika aplikasi menyimpan nama yang telah dipotong tanpa sebarang amaran, dia mencatat keadaan itu untuk diperbaiki. Dia tidak menganggap ujian ini telah membuktikan bahawa semua jenis papan kekunci atau semua aplikasi lain berkelakuan sama.</p>
+
+<h2>Memeriksa papan klip ke arah yang bertentangan</h2>
+
+<p>Selepas menyimpan rekod yang diterima, dia menyalin nama daripada aplikasi Android dan menampalnya semula ke nota iOS. Dia membandingkan teks asal dengan teks yang kembali, termasuk huruf besar dan ruang. Kemudian dia mencuba nama yang mengandungi tanda diakritik, kerana cara aplikasi mengira aksara mungkin berbeza daripada cara pengguna melihat sesuatu aksara.</p>
+
+<p>Dia mengulangi sebahagian ujian pada iPad untuk melihat sama ada mesej amaran masih jelas pada skrin yang lebih besar. Jika aplikasi menyokong pemutaran skrin, dia memutarkan peranti semasa mesej amaran dipaparkan dan melihat sama ada teks yang belum disimpan kekal. Ini ialah pemeriksaan terhadap aplikasi binaannya sendiri.</p>
+
+<h2>Menggunakan terminal untuk merekod hasil</h2>
+
+<p>ALink Apps+ turut menyertakan terminal Linux. Dalam folder ujian, dia boleh merekodkan hasil ringkas dengan arahan seperti printf '%s\n' '19: diterima' &gt;&gt; ujian.txt. Dia menulis hasil secara manual selepas setiap cubaan; terminal tidak membaca ruangan aplikasi Android secara automatik untuk menghasilkan laporan ini. Selepas itu, dia menggunakan cat ujian.txt untuk membaca semula catatannya.</p>
+
+<p>Jika memerlukan lebih banyak ruang untuk aplikasi dan data ujian, saiz storan Android boleh diubah dalam Settings. Data aplikasi dan fail pengguna kekal pada peranti. Statistik penggunaan dan laporan ranap boleh dimatikan dalam Settings.</p>
+
+<h2>Pemasangan dan batasan</h2>
+
+<p>Versi yang dipaparkan di laman rasmi ialah ALink Apps+ 1.4.8, dengan saiz pakej kira-kira 554 MB. Ia memerlukan iOS 15 atau lebih baharu. Pengguna menjalankan aplikasi Android daripada fail APK miliknya sendiri. Menurut <a href="https://alinkgram.com/ms/apps/plus/#install">panduan pemasangan ALink Apps+</a>, pakej boleh dipasang melalui TrollStore pada versi iOS yang disokong, atau IPA ditandatangani dengan akaun pembangun sendiri. Untuk akaun pembangun, peranti perlu didaftarkan terlebih dahulu. Aktifkan Extended Virtual Addressing dan Increased Memory Limit serta buat profil baharu; tanpa kedua-duanya, aplikasi berjalan dalam mod keserasian. Pemasangan melalui akaun pembangun lebih perlahan berbanding TrollStore. Alternatif dengan Apple ID peribadi menggunakan mod keserasian dan memerlukan pembaharuan tandatangan selepas tujuh hari. Platform Android memerlukan lesen yang terikat pada peranti.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>

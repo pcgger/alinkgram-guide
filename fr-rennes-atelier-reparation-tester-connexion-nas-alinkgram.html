@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>À Rennes, tester l’accès à un NAS avant d’y archiver les échanges d’un atelier de réparation</title>
+<meta name="description" content="À Rennes, un bénévole adulte coordonne un atelier où les habitants viennent réparer de petits appareils électriques. Les participants partagent dans Telegram des photos de…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/fr-rennes-atelier-reparation-tester-connexion-nas-alinkgram.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>À Rennes, tester l’accès à un NAS avant d’y archiver les échanges d’un atelier de réparation</h1>
+<p class="note">Transparence : je suis Chao Zhang, le développeur. ALinkgram est un client Telegram tiers non officiel, sans lien avec Telegram. La situation décrite est un exemple fictif.</p>
+
+<p>À Rennes, un bénévole adulte coordonne un atelier où les habitants viennent réparer de petits appareils électriques. Les participants partagent dans Telegram des photos de pièces, des notices et des vidéos de démonstration. Le bénévole souhaite archiver une partie de ces documents sur un NAS installé chez lui. Avant de configurer plusieurs conversations, il commence par un essai avec un seul message sans information personnelle.</p>
+
+<h2>Commencer sur le réseau domestique</h2>
+
+<p>ALinkgram, disponible sur iPhone et iPad, prend en charge les NAS accessibles par WebDAV ou SMB, y compris ceux qui utilisent des certificats autosignés. Le bénévole choisit la méthode de connexion configurée sur son NAS et vérifie dans ses paramètres que l’adresse correspond bien à ce serveur.</p>
+
+<p>Il connecte son iPhone au même réseau que le NAS, puis enregistre un message de test. Si le NAS reste inaccessible, il vérifie deux points indiqués dans l’aide du site : le téléphone et le NAS doivent être sur le même réseau pour cette connexion locale, et ALinkgram doit être autorisé à accéder au réseau local. Il modifie un seul réglage à la fois afin de comprendre ce qui empêchait la connexion.</p>
+
+<p>La prise en charge des certificats autosignés ne dispense pas de vérifier l’identité du serveur. Le bénévole ne saisit donc pas une adresse trouvée dans un ancien message sans la vérifier.</p>
+
+<h2>Choisir ce qui sera enregistré ensuite</h2>
+
+<p>Une fois le premier message retrouvé sur le NAS, le bénévole demande l’accord des membres pour l’archivage. Il choisit la conversation dédiée aux documents techniques et active l’enregistrement automatique de ses nouvelles photos, vidéos et fichiers. Il laisse de côté les conversations privées et le groupe où les clients communiquent leurs coordonnées.</p>
+
+<p>L’enregistrement automatique concerne les nouveaux contenus des conversations choisies. Pour une ancienne notice encore utile, il enregistre directement le message concerné. S’il définit le NAS comme stockage par défaut, les contenus sont classés par conversation et par mois. Cette distinction lui permet de retrouver la vidéo d’une séance sans avoir à fouiller tous les échanges.</p>
+
+<h2>Revenir aux documents pendant l’atelier</h2>
+
+<p>Quelques jours plus tard, pendant une séance à l’atelier, le bénévole veut consulter une vidéo. Il utilise Tailscale, intégré à ALinkgram. Cette fonctionnalité Pro permet d’accéder à distance à son réseau domestique sans installer une application supplémentaire. Les vidéos enregistrées peuvent être lues directement depuis le NAS, en streaming.</p>
+
+<p>L’atelier possède aussi un second NAS réservé aux formations. L’utilisation de plusieurs NAS fait également partie d’ALinkgram Pro. Le bénévole commence néanmoins avec un seul serveur, le temps de vérifier que le classement choisi convient aux autres bénévoles. Les fonctionnalités décrites ici figurent sur la <a href="https://alinkgram.com/fr/#features">page des fonctionnalités d’ALinkgram</a>.</p>
+
+<p>Avant d’élargir l’archivage, il fait un petit contrôle : ouvrir le message de test, retrouver sa place sur le NAS et demander à un autre bénévole s’il comprend le classement. Ce contrôle porte sur leur organisation de travail ; il ne remplace pas une sauvegarde séparée du NAS.</p>
+
+<p>Pour essayer ALinkgram sur iPhone et iPad, consultez <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">ALinkgram sur l’App Store</a>. Les questions peuvent être posées dans le <a href="https://t.me/ALinkgram_chat">groupe d’échange ALinkgram</a>.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
