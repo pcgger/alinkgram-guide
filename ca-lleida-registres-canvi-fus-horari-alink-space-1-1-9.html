@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lleida: comprovar com una app pròpia mostra un registre en canviar el fus horari amb ALink Space</title>
+<meta name="description" content="Una desenvolupadora de Lleida ha fet una app per a iOS en què els adults d&#x27;un club de vela anoten les sortides d&#x27;entrenament. Cada registre guarda el moment en què comença…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/ca-lleida-registres-canvi-fus-horari-alink-space-1-1-9.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>Lleida: comprovar com una app pròpia mostra un registre en canviar el fus horari amb ALink Space</h1>
+<p class="note">Declaració: soc el desenvolupador, Chao Zhang. La situació següent és un exemple fictici.</p>
+
+<p>Una desenvolupadora de Lleida ha fet una app per a iOS en què els adults d'un club de vela anoten les sortides d'entrenament. Cada registre guarda el moment en què comença l'activitat. La desenvolupadora vol saber què passa amb un registre ja desat quan el dispositiu passa a mostrar un altre fus horari. Per provar-ho sense canviar la configuració del seu iPhone, utilitza <a href="https://alinkgram.com/ca/space/#environment">ALink Space 1.1.9</a>.</p>
+
+<h2>Crear un registre de partida</h2>
+
+<p>Crea dues ROM, una anomenada «Prova» i una altra anomenada «Referència», i hi instal·la el seu fitxer .ipa sense xifrar des de l'app Fitxers. ALink Space no és una màquina virtual: les apps s'executen directament a l'iPhone o a l'iPad. Cada ROM, però, té la seva pròpia pantalla d'inici, les seves apps i les seves dades.</p>
+
+<p>Configura totes dues ROM amb el fus horari de Madrid, el dia 15 de gener de 2027 a les 10.00, i amb el mateix idioma i la mateixa regió. Aquesta data d'hivern evita barrejar la prova amb un canvi d'hora estacional. Desa una sortida de prova anomenada «Sortida A» a cada ROM i anota l'hora que mostra l'app. Abans de continuar, fa una instantània de la ROM de prova.</p>
+
+<h2>Canviar només el fus horari</h2>
+
+<p>A la ROM de prova, canvia el fus horari al de Londres i torna a obrir l'app. La ROM de referència continua amb el fus de Madrid. Al gener, Londres va una hora enrere respecte de Madrid, de manera que les 10.00 de Madrid corresponen a les 9.00 de Londres.</p>
+
+<p>Si l'app ha desat un instant concret i el mostra segons l'hora local, la desenvolupadora espera veure les 9.00. Si, en canvi, continua mostrant les 10.00, ha de revisar si l'app conserva el fus original o si desa una hora sense informació de zona. Totes dues presentacions poden ser adequades, sempre que el comportament sigui coherent amb el que l'app pretén fer i sigui clar per a qui la llegeix.</p>
+
+<h2>Afegir un registre nou i tornar enrere</h2>
+
+<p>Després afegeix una «Sortida B» a la ROM de prova. Comprova l'ordre dels dos registres i si cadascun indica el fus horari. Edita només el nom de la «Sortida A» i verifica que aquesta edició no n'alteri l'hora. Tot seguit, retorna la ROM al fus de Madrid i compara de nou els registres amb les seves anotacions inicials.</p>
+
+<p>Si necessita repetir la prova des del principi, pot restaurar la instantània anterior. També pot exportar tota la ROM a un fitxer per conservar una còpia de les dades. L'iPhone manté els seus propis ajustos durant tot el procés, perquè la configuració de cada ROM només afecta les apps que conté.</p>
+
+<h2>Instal·lació i límits</h2>
+
+<p>ALink Space requereix un iPhone o un iPad amb iOS 15 o posterior. D'acord amb la <a href="https://alinkgram.com/ca/space/#download">pàgina de descàrrega d'ALink Space</a>, s'instal·la amb TrollStore o signant-lo amb un Apple ID personal o un certificat de desenvolupador. La validesa i altres restriccions depenen del mètode de signatura. Algunes funcions necessiten una llicència vinculada al dispositiu.</p>
+
+<p>ALink Space no proporciona apps: cal aportar paquets sense xifrar que es tinguin dret a utilitzar. No totes les apps funcionen correctament, i convé fer una còpia de seguretat de les dades importants. Aquesta prova comprova la presentació dels registres dins de l'app; no verifica cap servidor extern ni la precisió del rellotge del dispositiu.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>

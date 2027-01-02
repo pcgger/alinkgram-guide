@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yogyakarta: mencari baris tertentu dengan grep di terminal Linux ALink Apps+</title>
+<meta name="description" content="Seorang peserta kelompok belajar dewasa di Yogyakarta sedang menyusun daftar contoh motif batik untuk aplikasi Android yang ia buat sendiri. Ia ingin berlatih mencari baris…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/id-yogyakarta-linux-grep-motif-batik-alink-apps-plus-1-4-8.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>Yogyakarta: mencari baris tertentu dengan grep di terminal Linux ALink Apps+</h1>
+<p class="note">Keterangan: Saya adalah pengembangnya, Chao Zhang. Situasi berikut adalah contoh fiktif.</p>
+
+<p>Seorang peserta kelompok belajar dewasa di Yogyakarta sedang menyusun daftar contoh motif batik untuk aplikasi Android yang ia buat sendiri. Ia ingin berlatih mencari baris dalam sebuah file teks sebelum memasukkan data ke aplikasinya. Untuk latihan ini, ia memakai terminal Linux yang tersedia di <a href="https://alinkgram.com/id/apps/plus/#features">ALink Apps+</a> pada iPad.</p>
+
+<h2>Menyiapkan daftar percobaan</h2>
+
+<p>Pertama, ia membuat folder sementara dengan mktemp -d dan masuk ke folder tersebut. Dengan begitu, file latihan tidak tercampur dengan catatan lain. Ia kemudian membuat file kecil:</p>
+
+<p>printf 'Parang\nKawung\nparang rusak\nMega Mendung\n\n' &gt; motif.txt</p>
+
+<p>Perintah cat motif.txt menampilkan seluruh isi file. Daftar ini sengaja berisi huruf besar dan kecil serta dua baris yang memuat kata serupa, karena perbedaan seperti itulah yang ingin ia pelajari.</p>
+
+<h2>Membandingkan beberapa cara mencari</h2>
+
+<p>Perintah grep 'Parang' motif.txt hanya menampilkan baris yang mengandung Parang dengan huruf P besar. Jika ia menjalankan grep -i 'parang' motif.txt, hasilnya mencakup Parang dan parang rusak. Ia mencatat kedua hasil tersebut agar memahami bahwa pilihan -i membuat pencarian tidak membedakan huruf besar dan kecil.</p>
+
+<p>Berikutnya, grep -n 'Kawung' motif.txt menampilkan nomor baris bersama isinya. Nomor ini berguna ketika daftar menjadi lebih panjang dan ia ingin menemukan kembali posisi sebuah catatan. Sementara itu, grep -c 'Kawung' motif.txt menghitung jumlah baris yang cocok, bukan jumlah kemunculan kata di dalam satu baris. Jika satu baris menulis Kawung dua kali, baris itu tetap dihitung satu.</p>
+
+<p>Ia juga mencoba grep -v 'Parang' motif.txt untuk menampilkan baris yang tidak cocok. Baris kosong ikut muncul dalam hasil ini. Untuk menyaring baris kosong, ia dapat memakai grep -v 'Parang' motif.txt | grep '.' agar hanya baris yang memiliki isi tetap ditampilkan. Tersedianya variasi opsi perlu diperiksa di terminal yang digunakan; jika suatu perintah berbeda, ia menyesuaikan latihan.</p>
+
+<h2>Menghubungkan latihan dengan aplikasi sendiri</h2>
+
+<p>Setelah selesai, ia membuka aplikasi Android yang diinstal dari file APK miliknya. Di aplikasi itu, ia mengetik kata yang sama ke kolom pencarian dan membandingkan hasil pencarian dengan catatan dari terminal. Perbandingan ini hanya membantu menemukan perbedaan; aplikasi tersebut boleh memiliki aturan pencariannya sendiri selama aturan itu konsisten.</p>
+
+<p>Papan klip bersama memungkinkan ia menyalin teks di iOS lalu menempelkannya di aplikasi Android, atau sebaliknya. Ia memakai fitur ini untuk memindahkan contoh teks dari catatan iOS. Latihan ini tidak mengharuskan aplikasi Android membaca langsung folder sementara di terminal Linux.</p>
+
+<h2>Instalasi dan batasan</h2>
+
+<p>ALink Apps+ 1.4.8 memerlukan iPhone atau iPad dengan iOS 15 atau lebih baru, dan ukuran paketnya sekitar 554 MB. Seperti dijelaskan di <a href="https://alinkgram.com/id/apps/plus/#install">bagian instalasi ALink Apps+</a>, paket dapat diinstal melalui TrollStore pada versi iOS yang didukung TrollStore. Cara lainnya adalah menandatangani IPA dengan akun Apple Developer sendiri. Perangkat harus ditambahkan ke daftar perangkat akun tersebut, dan aplikasi Android berjalan lebih lambat dibandingkan dengan TrollStore.</p>
+
+<p>Apple ID pribadi juga dapat digunakan, tetapi Android berjalan dalam mode kompatibilitas dan tanda tangannya perlu diperbarui setelah tujuh hari. Platform Android memerlukan lisensi yang terikat pada perangkat. Berhasilnya latihan kecil ini tidak menjamin bahwa setiap aplikasi Android akan berjalan dengan baik.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
