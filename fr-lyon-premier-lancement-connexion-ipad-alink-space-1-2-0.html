@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Répéter le premier lancement d’une app iOS avec ALink Space : vérifier l’écran de connexion sur iPad</title>
+<meta name="description" content="Transparence : je suis le développeur, Chao Zhang. L’exemple ci-dessous est fictif.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/fr-lyon-premier-lancement-connexion-ipad-alink-space-1-2-0.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>Répéter le premier lancement d’une app iOS avec ALink Space : vérifier l’écran de connexion sur iPad</h1>
+<p>Transparence : je suis le développeur, Chao Zhang. L’exemple ci-dessous est fictif.</p>
+
+<p>Imagine que tu développes une app iOS pour une association de lecture à Lyon. Lors du premier lancement, elle affiche immédiatement une fenêtre de connexion pour les membres adultes. Si cette fenêtre apparaît derrière une autre ou reste vide, la personne ne peut pas aller plus loin. Pour vérifier une correction, il faut pouvoir recommencer depuis un état initial, y compris sur un iPad où plusieurs fenêtres sont ouvertes.</p>
+
+<h2>Préparer un état de départ</h2>
+
+<p>ALink Space 1.2.0 fonctionne sur iPhone et iPad sous iOS 15 ou une version ultérieure. Chaque ROM possède son propre écran d’accueil, ses apps et ses données. Ce n’est pas une machine virtuelle : les apps s’exécutent en natif sur l’appareil.</p>
+
+<p>Crée une ROM destinée à cet essai et installe-y une deuxième app que tu as développée, par exemple un catalogue de livres. Ouvre cette deuxième app sur l’iPad. Les apps d’une ROM s’affichent dans des fenêtres sur iPad, et tu peux les déplacer ou les redimensionner. Prends ensuite un instantané de la ROM afin de conserver cet environnement de départ.</p>
+
+<p>Installe ensuite l’app de connexion depuis Fichiers en choisissant son paquet .ipa. Tu peux aussi utiliser l’installation depuis une adresse. ALink Space ne fournit aucune app : utilise uniquement des paquets non chiffrés que tu as le droit d’utiliser.</p>
+
+<h2>Observer le premier affichage</h2>
+
+<p>Au premier lancement, regarde si la fenêtre de connexion se trouve au premier plan et si ses champs sont visibles. Essaie de saisir les identifiants d’un compte de test, puis annule la connexion et rouvre l’app. Note séparément ce qui se passe au premier lancement et lors des ouvertures suivantes.</p>
+
+<p>La version 1.2.0 renforce l’ordre des fenêtres pour les fenêtres de connexion au premier plan. Elle corrige des cas où l’écran de connexion initial était masqué par une autre fenêtre ou apparaissait vide. Cela ne garantit pas que chaque app affichera correctement son propre écran : le comportement dépend aussi de la manière dont tu as conçu l’app.</p>
+
+<h2>Recommencer dans des conditions comparables</h2>
+
+<p>Si tu dois modifier ton app, reviens à l’instantané pris avant son installation, puis installe le nouveau paquet. Tu retrouves ainsi un environnement sans les données de connexion créées pendant l’essai précédent. Conserve une copie du paquet précédent en dehors de la ROM si tu veux pouvoir comparer les deux versions.</p>
+
+<p>Tu peux également exporter la ROM entière dans un fichier pour la sauvegarder. Pense au contenu de cet instantané avant de restaurer : les données ajoutées ensuite dans cette ROM ne font pas partie de l’état enregistré. Utilise donc des comptes de test et ne fais pas ces essais dans une ROM qui contient des données importantes.</p>
+
+<h2>Installation et limites</h2>
+
+<p>Installe ALink Space avec TrollStore, ou signe-le avec ton Apple ID personnel ou un certificat de développeur. Choisis ensuite une méthode de signature pour les apps installées dans les ROM. Certaines fonctions nécessitent une licence, et la durée de validité dépend de la méthode de signature. Toutes les apps ne fonctionnent pas correctement ; les apps chiffrées téléchargées depuis l’App Store ne peuvent pas être exécutées. Les fenêtres multiples sont une fonction réservée à l’iPad.</p>
+
+<p>Consulte la présentation des <a href="https://alinkgram.com/fr/space/#roms">ROM et des instantanés dans ALink Space</a> ainsi que la page de <a href="https://alinkgram.com/fr/space/#download">téléchargement et d’installation d’ALink Space</a>.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>

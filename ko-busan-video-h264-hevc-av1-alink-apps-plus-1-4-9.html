@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALink Apps+에서 같은 영상의 H.264, HEVC, AV1 파일로 자체 Android 앱의 재생 화면 점검하기</title>
+<meta name="description" content="공개: 저는 개발자 Chao Zhang입니다. 아래 내용은 설명을 위한 가상의 사용 사례입니다.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/ko-busan-video-h264-hevc-av1-alink-apps-plus-1-4-9.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>ALink Apps+에서 같은 영상의 H.264, HEVC, AV1 파일로 자체 Android 앱의 재생 화면 점검하기</h1>
+<p>공개: 저는 개발자 Chao Zhang입니다. 아래 내용은 설명을 위한 가상의 사용 사례입니다.</p>
+
+<p>부산의 성인 영상 동아리가 항구에서 촬영한 짧은 기록을 보여주는 Android 앱을 직접 만들었다고 생각해 보겠습니다. 같은 장면을 여러 형식으로 저장해 두었는데, 어떤 파일은 화면이 바로 나오고 어떤 파일은 앱이 오류 메시지를 표시합니다. 원인을 좁히려면 앱을 바꾸기 전에 영상의 형식과 기기를 구분해서 확인하는 것이 좋습니다.</p>
+
+<h2>비교할 영상 준비하기</h2>
+
+<p>ALink Apps+ 1.4.9는 가지고 있는 APK로 iPhone과 iPad에 Android 앱을 설치할 수 있으며 Linux 터미널도 포함합니다. iOS 15 이상이 필요하고 Android 플랫폼에는 라이선스가 필요합니다.</p>
+
+<p>미리 컴퓨터에서 같은 원본 영상으로 H.264, HEVC, AV1 파일을 각각 만들어 둡니다. 영상 첫 부분에는 알아보기 쉬운 화면을, 중간에는 박수처럼 화면과 소리를 함께 확인할 수 있는 장면을 넣으면 비교하기 쉽습니다. 파일 이름에 형식을 적고, 가능하면 길이와 해상도를 같게 맞추세요.</p>
+
+<p>준비한 파일은 iOS 파일 앱에서 /sdcard/Shared로 옮길 수 있습니다. 이 폴더는 iOS 파일 앱과 양방향으로 파일을 공유합니다. 직접 만든 앱의 APK를 설치한 뒤 공유 폴더에서 세 파일을 차례로 열어 봅니다.</p>
+
+<h2>파일별로 확인할 항목</h2>
+
+<p>ALink Apps+는 Apple VideoToolbox를 이용해 HEVC, H.264, AV1의 하드웨어 디코딩을 지원합니다. AV1 하드웨어 디코딩은 A17 Pro 또는 iPhone 15 Pro 이상 기기에서 자동으로 켜집니다. 따라서 서로 다른 기기에서 결과가 다르다면 먼저 테스트에 사용한 기기와 파일 형식을 기록해야 합니다.</p>
+
+<ul>
+<li>첫 화면이 나타나는지, 검은 화면이나 오류 메시지가 나오는지 확인합니다.</li>
+<li>중간 지점으로 이동했을 때 원하는 장면이 표시되는지 살펴봅니다.</li>
+<li>화면과 소리가 어긋나는 지점이 있으면 재생 시간을 적습니다.</li>
+<li>기기를 가로로 돌려 화면이 방향을 따라가는지, 화면 가장자리의 버튼이 가려지지 않는지 확인합니다.</li>
+</ul>
+
+<p>한 파일에서만 문제가 생기면 같은 형식의 더 짧은 파일이나 다른 해상도의 파일로 다시 시험해 보세요. 세 파일 모두에서 같은 문제가 발생하면 앱이 파일을 불러오는 경로나 재생 화면을 먼저 점검할 수 있습니다. 가로 모드가 지원된다고 해서 모든 영상 파일이나 앱이 동일하게 작동하는 것은 아닙니다. 이 방법으로 관찰한 결과는 사용 중 나타나는 차이이며, 실제 디코더가 어떤 방식으로 처리했는지를 직접 증명하지는 않습니다.</p>
+
+<h2>결과를 기록하고 다음 테스트 준비하기</h2>
+
+<p>테스트가 끝나면 파일마다 재생 여부, 문제가 발생한 시간, 화면 방향을 한 줄씩 적어 보세요. 예를 들어 H.264 파일은 끝까지 재생되었고 HEVC 파일은 중간으로 이동한 직후 소리가 늦었다는 식으로 관찰한 내용만 기록합니다. 앱을 수정한 뒤에는 새로 만든 APK로 같은 파일을 다시 열어 이전 기록과 비교하세요. 영상 파일까지 동시에 바꾸면 어떤 변경이 결과에 영향을 주었는지 판단하기 어렵습니다. 문제가 발생한 파일은 삭제하지 말고 별도로 보관하면 다른 참가자와 같은 조건에서 확인할 수 있습니다.</p>
+
+<h2>설치 방법</h2>
+
+<p>공식 웹사이트에서 설치 파일을 받은 뒤 iOS의 파일 앱에서 TrollStore로 열어 설치할 수 있습니다. TrollStore를 지원하는 iOS 버전에서만 가능한 방법입니다. 자신의 Apple 개발자 계정으로 IPA에 서명해 설치해도 Android 앱과 Linux 터미널을 사용할 수 있습니다.</p>
+
+<p>개인 Apple ID로 서명하면 Android 앱이 호환 방식으로 실행되어 더 느리고 사용할 수 있는 메모리가 적으며, 7일마다 다시 서명해야 합니다. 재생 결과를 비교할 때는 설치 방식도 함께 기록해 두세요.</p>
+
+<p>자세한 내용은 <a href="https://alinkgram.com/ko/apps/plus/#features">ALink Apps+ 기능 안내</a>와 <a href="https://alinkgram.com/ko/apps/plus/#install">ALink Apps+ 설치 방법</a>에서 확인할 수 있습니다.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
