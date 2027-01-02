@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mengirim beberapa pengaturan lampu sekaligus: menguji penulisan andal BLE dengan ALink Apps+</title>
+<meta name="description" content="Bayangkan Anda membuat aplikasi Android untuk anggota dewasa sebuah komunitas di Yogyakarta yang merawat akuarium tanaman. Aplikasi itu mengatur pengendali lampu buatan Anda…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/id-yogyakarta-akuarium-ble-reliable-write-alink-apps-plus-1-4-9.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>Mengirim beberapa pengaturan lampu sekaligus: menguji penulisan andal BLE dengan ALink Apps+</h1>
+<p class="note">Pengungkapan: saya pengembangnya, Chao Zhang. Situasi berikut adalah contoh fiktif.</p>
+
+<p>Bayangkan Anda membuat aplikasi Android untuk anggota dewasa sebuah komunitas di Yogyakarta yang merawat akuarium tanaman. Aplikasi itu mengatur pengendali lampu buatan Anda sendiri. Pengguna dapat memilih tingkat kecerahan, lama lampu menyala, dan waktu dimulainya penyalaan. Anda ingin ketiga pengaturan tersebut diterapkan bersama. Jika hanya dua yang berubah, pengendali bisa menyala pada waktu yang salah.</p>
+
+<h2>Menyiapkan aplikasi dan perangkat uji</h2>
+
+<p>ALink Apps+ 1.4.9 menjalankan aplikasi Android dari file APK yang Anda miliki di iPhone dan iPad, serta menyertakan terminal Linux. Versi ini melengkapi API penulisan andal dan pembaruan parameter koneksi GATT Android 16. ALink Apps+ mendukung pemindaian, koneksi, pembacaan, penulisan, dan notifikasi karakteristik BLE GATT melalui CoreBluetooth iOS.</p>
+
+<p>Gunakan pengendali uji yang memang mendukung fitur penulisan andal BLE. Jangan menganggap semua perangkat BLE menyediakan kemampuan yang sama. Siapkan juga nilai awal yang mudah dikenali, misalnya kecerahan 30 persen, durasi enam jam, dan mulai pukul 08.00. Catat nilai awal dengan membaca kembali karakteristik dari pengendali.</p>
+
+<p>Pindahkan file konfigurasi contoh antara aplikasi File di iOS dan /sdcard/Shared bila aplikasi Android Anda dapat mengimpornya. Untuk catatan pengujian, terminal Linux dapat dipakai menyimpan urutan langkah dalam file teks. Papan klip bersama memungkinkan Anda menyalin hasil dari aplikasi Android ke iOS atau sebaliknya.</p>
+
+<h2>Tiga percobaan yang berbeda</h2>
+
+<p>Percobaan pertama adalah pengiriman lengkap. Masukkan kecerahan 50 persen, durasi lima jam, dan mulai pukul 09.00. Pada aplikasi Anda, siapkan ketiga penulisan, lalu jalankan transaksi sesuai protokol pengendali. Baca kembali ketiga nilai dan bandingkan dengan masukan. Catat pula waktu dan hasil setiap tahap, sehingga Anda dapat membedakan kegagalan saat penyiapan dari kegagalan saat penerapan.</p>
+
+<p>Percobaan kedua adalah pembatalan. Kembalikan nilai awal jika perlu, siapkan sekumpulan nilai baru, lalu batalkan sebelum menerapkannya. Periksa apakah pengendali masih menggunakan nilai sebelumnya. Hasilnya bergantung pada perilaku firmware pengendali, jadi catat apa yang benar-benar terbaca.</p>
+
+<p>Percobaan ketiga adalah koneksi terputus di tengah proses. Matikan pengendali uji setelah sebagian data disiapkan. Sambungkan kembali dan baca semua pengaturan sebelum mengirim ulang. Aplikasi Anda sebaiknya menampilkan keadaan yang belum pasti ketika tidak dapat memastikan hasilnya, alih-alih langsung menyatakan bahwa semua perubahan tersimpan.</p>
+
+<h2>Batas yang perlu dicatat</h2>
+
+<p>Perbarui parameter koneksi hanya jika pengujian Anda memang memerlukannya, dan lakukan sebagai percobaan terpisah agar penyebab perubahan mudah ditelusuri. Bluetooth klasik (BR/EDR) tidak didukung karena keterbatasan iOS. Jika pengendali lain memakai Bluetooth klasik, pengujian BLE ini tidak berlaku untuknya.</p>
+
+<p>ALink Apps+ membutuhkan iPhone atau iPad dengan iOS 15 atau lebih baru. Paketnya berukuran sekitar 553 MB, dan platform Android memerlukan lisensi yang berlaku untuk perangkat tersebut. Untuk memasangnya, unduh paket dari situs resmi lalu buka dengan TrollStore dari aplikasi File. TrollStore hanya tersedia pada versi iOS tertentu. Alternatifnya, tanda tangani dan instal dengan akun Apple Developer Anda sendiri setelah menambahkan UDID perangkat. Instalasi dengan cara ini lebih lambat daripada TrollStore.</p>
+
+<p>Lihat <a href="https://alinkgram.com/id/apps/plus/#features">fitur ALink Apps+ dalam bahasa Indonesia</a> dan <a href="https://alinkgram.com/id/apps/plus/#install">cara instalasi ALink Apps+</a> sebelum mencoba dengan perangkat Anda.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
