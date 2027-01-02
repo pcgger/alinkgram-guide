@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Takrorlanuvchi yozuvlarni sanash: ALink Apps+ ichidagi Linux terminali va Android ilovasi</title>
+<meta name="description" content="Samarqandlik dasturchi kattalar uchun tashkil etilgan hunarmandchilik ustaxonasida qayta ishlatiladigan materiallarni yozib boradigan Android ilovasini yaratgan deb tasavvur…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/uz-samarqand-materiallar-sort-uniq-linux-alink-apps-plus-1-4-9.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>Takrorlanuvchi yozuvlarni sanash: ALink Apps+ ichidagi Linux terminali va Android ilovasi</h1>
+<p class="note">Ushbu maqolani ALink Apps+ dasturchisi o‘z ilovasi haqida e’lon qilmoqda. Quyidagi vaziyat taxminiy misol.</p>
+
+<p>Samarqandlik dasturchi kattalar uchun tashkil etilgan hunarmandchilik ustaxonasida qayta ishlatiladigan materiallarni yozib boradigan Android ilovasini yaratgan deb tasavvur qilaylik. Ilova qog‘oz, mato va yog‘och kabi toifalarni alohida sanaydi. Dasturchi iPhone’da o‘z APK faylini namoyish qilmoqchi va ilovadagi hisobni kichik sinov ma’lumotlari bilan solishtirmoqchi. <a href="https://alinkgram.com/uz/apps/plus/#features">ALink Apps+ 1.4.9</a> foydalanuvchining o‘zidagi APK fayllaridan iPhone va iPad’da Android ilovalarini ishga tushiradi. Uning ichida Linux terminali ham bor.</p>
+
+<h2>Alohida sinov ro‘yxatini tayyorlash</h2>
+
+<p>Terminalda yangi ish papkasini yarating va shu papkaga o‘ting. Keyin quyidagi buyruq bilan sinov faylini yozing:</p>
+
+<p>printf 'qogoz\nmato\nqogoz\nyogoch\nmato\nqogoz\n' &gt; materiallar.txt</p>
+
+<p>Bu faylda haqiqiy ustaxona ma’lumotlari yo‘q. Shuning uchun uni boshqalarga ko‘rsatish yoki qayta yaratish oson. Yangi fayl nomini tanlang, chunki bitta &gt; belgisi mavjud fayl tarkibini almashtirib yuboradi.</p>
+
+<p>Endi toifalarni hisoblash uchun quyidagi buyruqdan foydalaning:</p>
+
+<p>sort materiallar.txt | uniq -c</p>
+
+<p>sort qatorlarni tartiblaydi, uniq -c esa ketma-ket kelgan bir xil qatorlarni sanaydi. Agar sort ishlatilmasa, faylning turli joylaridagi bir xil toifalar alohida guruh bo‘lib qolishi mumkin. Natijada mato ikki marta, qog‘oz uch marta va yog‘och bir marta chiqishi kerak.</p>
+
+<h2>O‘z ilovangiz bilan taqqoslash</h2>
+
+<p>Android ilovasiga xuddi shu toifalarni o‘sha tartibda kiriting. Ilova ko‘rsatgan sonlarni terminal natijasi bilan solishtiring. Bu usul dasturchiga kichik va tekshirish oson bo‘lgan namunani beradi. Terminal Android ilovasining ichki ma’lumotlarini avtomatik ravishda o‘qimaydi: ikkala joyga bir xil sinov qiymatlarini o‘zingiz kiritasiz.</p>
+
+<p>Keyingi tajribada ro‘yxatga Qogoz kabi bosh harf bilan yozilgan qiymat yoki oxirida bo‘sh joy bo‘lgan qator qo‘shib ko‘ring. Bunday qatorlar alohida hisoblanishi mumkin. Ilovangiz ularni bitta toifaga birlashtirsa yoki xato haqida xabar bersa, bu uning o‘z qoidalariga bog‘liq. Sinovdan oldin kutilgan natijani yozib qo‘ying.</p>
+
+<p>Namoyish paytida matnni iOS’dan nusxalab, Android ilovasiga joylashtirishingiz mumkin, chunki almashish buferi ikki tomonlama ishlaydi. Android ilovalari o‘rtasida Home va Recents tugmalari orqali o‘tish mumkin. Sinov tugagach, terminaldagi natijani alohida saqlash uchun buyruqni sort materiallar.txt | uniq -c &gt; natija.txt ko‘rinishida yozing. /sdcard/Shared papkasi orqali Android va iOS Files o‘rtasida fayl almashish mumkin.</p>
+
+<h2>O‘rnatish va cheklovlar</h2>
+
+<p>ALink Apps+ uchun iOS 15 yoki undan yangi versiyadagi iPhone yoki iPad kerak. <a href="https://alinkgram.com/uz/apps/plus/#install">Rasmiy o‘rnatish ko‘rsatmalarini</a> o‘qib, paketni veb-saytdan yuklab oling. TrollStore qo‘llaydigan iOS versiyasida paketni Files ilovasidan TrollStore orqali ochib o‘rnating.</p>
+
+<p>Boshqa usul — o‘z Apple Developer hisobingiz bilan imzolash. Avval qurilmaning UDID raqamini hisobingizga qo‘shing. App ID uchun Extended Virtual Addressing va Increased Memory Limit imkoniyatlarini yoqib, yangi provisioning profile yarating. Bu usulda ilovalar TrollStore’dagiga qaraganda sekinroq ishlaydi, imzo esa bir yil amal qiladi. Shaxsiy Apple ID bilan o‘rnatilganda Android ilovalari moslik rejimida ishlaydi va imzo 7 kundan keyin tugaydi. Android platformasi uchun ilova ichida olinadigan yoki faollashtiriladigan litsenziya talab qilinadi.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
