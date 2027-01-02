@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>在 iPad 上用 wc 檢查中文字數：ALink Apps+ 的 Linux 終端機與 Android 表單</title>
+<meta name="description" content="假設你為花蓮一個成人地方文史團體開發了 Android 應用程式，用來記錄老街店家的簡介。每筆簡介最多能輸入一段固定長度的文字。有些成員習慣先在 iPhone 或 iPad 的筆記裡寫好，再貼到應用程式中。你想知道，應用程式限制的究竟是字元數、位元組數，還是其他單位。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/zh-hant-hualien-wenshi-wc-zhongwen-zishu-alink-apps-plus-1-4-9.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>在 iPad 上用 wc 檢查中文字數：ALink Apps+ 的 Linux 終端機與 Android 表單</h1>
+<p class="note">聲明：我是開發者 Chao Zhang。以下是虛構的使用範例。</p>
+
+<p>假設你為花蓮一個成人地方文史團體開發了 Android 應用程式，用來記錄老街店家的簡介。每筆簡介最多能輸入一段固定長度的文字。有些成員習慣先在 iPhone 或 iPad 的筆記裡寫好，再貼到應用程式中。你想知道，應用程式限制的究竟是字元數、位元組數，還是其他單位。</p>
+
+<h2>準備幾份測試文字</h2>
+
+<p>ALink Apps+ 1.4.9 可以用你手上的 APK 檔，在 iPhone 和 iPad 上執行 Android 應用程式，並內建 Linux 終端機。安裝你自己開發的 APK 後，準備三份 UTF-8 文字檔，分別放入純英文字、繁體中文，以及中英文混合內容。第四份可以加入一個表情符號，觀察它如何被計算。</p>
+
+<p>透過 iOS「檔案」與 /sdcard/Shared，可以把檔案在 iOS 和 Android 之間雙向傳送。先保留原始檔，並讓每份測試檔都使用相同的結尾換行。</p>
+
+<h2>在 Linux 終端機比較不同計數</h2>
+
+<p>假設目前位於存放測試檔的目錄，可以對同一份檔案執行以下指令。</p>
+
+<pre><code>wc -c sample.txt
+wc -m sample.txt
+wc -l sample.txt</code></pre>
+
+<p>wc -c 計算位元組，wc -m 計算字元，wc -l 計算換行的數量。字元的判讀會受到目前終端機語系設定影響，可以先用 locale 查看。如果中文內容得到的結果不如預期，先確認檔案編碼和語系，不要立刻修改應用程式。</p>
+
+<p>例如，「花蓮」在 UTF-8 中占六個位元組。若你的 Android 表單直接用位元組數限制輸入，中文使用者能寫的字就會比英文使用者少。表情符號還可能由多個編碼單位組成，因此不同程式顯示的長度不一定相同。</p>
+
+<h2>把同一段文字貼回 Android 應用程式</h2>
+
+<p>從 iOS 複製測試文字，再貼到 Android 應用程式的表單中。ALink Apps+ 支援 iOS 和 Android 應用程式之間的剪貼簿互通。複製時注意是否多帶了最後的換行，並讓表單和終端機使用相同內容。</p>
+
+<p>儲存後重新開啟那筆紀錄，檢查文字有沒有被截斷，特別留意結尾是否出現不完整的字元。接著超過設定的上限再試一次，確認應用程式是顯示清楚的錯誤訊息，還是直接刪掉多出的內容。若終端機能讀取應用程式匯出的紀錄，也可以對匯出檔再次執行 wc，與原稿比較。</p>
+
+<h2>安裝方式與限制</h2>
+
+<p>ALink Apps+ 需要 iOS 15 或更新版本的 iPhone 或 iPad，安裝檔約 553 MB。Android 平台需要綁定裝置的授權。從官網下載後，可在「檔案」中用 TrollStore 開啟並安裝；TrollStore 僅支援特定 iOS 版本。也可以先將裝置的 UDID 加入自己的 Apple 開發者帳號，再用該帳號簽署安裝。後者執行速度較慢；若未開啟所需的兩項記憶體權限，會以相容模式執行。這個測試只能反映你自己的表單如何處理文字，計算規則仍需由應用程式本身決定。</p>
+
+<p>可參閱 <a href="https://alinkgram.com/zh-hant/apps/plus/#features">ALink Apps+ 功能介紹</a>與 <a href="https://alinkgram.com/zh-hant/apps/plus/#install">ALink Apps+ 安裝說明</a>。</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>週の始まりが違うと予定はどう見える？ALink Space の地域設定でカレンダーを確かめる</title>
+<meta name="description" content="金沢の大人向け木工教室で使う、iOSの予約アプリを自分で開発しているとします。講師は一週間分の予約を確認し、受講者は参加したい日を選びます。アプリの表示言語を英語に統一しても、利用する地域によって、カレンダーが日曜日から始まる場合と月曜日から始まる場合があります。同じ予約が別の週に表示されると、確認漏れにつながります。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/ja-kanazawa-mokkou-calendar-week-start-region-alink-space-1-2-0.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>週の始まりが違うと予定はどう見える？ALink Space の地域設定でカレンダーを確かめる</h1>
+<p class="note">開示：私は開発者のChao Zhangです。以下は説明のための架空の例です。</p>
+
+<p>金沢の大人向け木工教室で使う、iOSの予約アプリを自分で開発しているとします。講師は一週間分の予約を確認し、受講者は参加したい日を選びます。アプリの表示言語を英語に統一しても、利用する地域によって、カレンダーが日曜日から始まる場合と月曜日から始まる場合があります。同じ予約が別の週に表示されると、確認漏れにつながります。</p>
+
+<h2>言語をそろえて、地域だけを変える</h2>
+
+<p>ALink Space 1.2.0 は、iPhoneとiPad上のROMでiOSアプリを実行します。ROMごとにホーム画面、アプリ、データが分かれており、仮想マシンではなく、アプリはデバイス上でネイティブに動作します。ROMの言語と地域は個別に設定でき、本体の設定は変わりません。</p>
+
+<p>「週表示・米国」と「週表示・英国」という二つのROMを作り、どちらも英語に設定します。地域はそれぞれ米国と英国にします。タイムゾーン、日付、時刻は同じ値にそろえ、確認する週の途中に設定してください。両方のROMに、自分で作成した暗号化されていない .ipaを「ファイル」からインストールします。</p>
+
+<h2>同じ予約データを入れて比べる</h2>
+
+<p>アプリがテスト用ファイルの読み込みに対応していれば、同じファイルを両方に取り込みます。日曜日、月曜日、土曜日の予約を一件ずつ用意し、それぞれの講座名を分かりやすくしておきます。たとえば日曜日は「棚の修理」、月曜日は「木箱作り」とします。</p>
+
+<p>両方のROMで、同じ日付が含まれる週を開きます。最初の列と最後の列が何曜日か、各予約がどの週に入るかを記録してください。月の表示と週の表示を切り替えられるアプリなら、両方を確認します。次の週へ進んでから前の週に戻り、予約が重複したり消えたりしないかも見ておきます。</p>
+
+<h2>表示の違いとデータの違いを分ける</h2>
+
+<p>週の区切りが変わっても、予約そのものの日付まで変わってはいけません。各予約の詳細画面を開き、保存されている日付を比較します。片方のROMで一件だけ予約を変更し、もう片方のROMでは変更されていないことも確認できます。同じアプリを複数のROMに入れても、データはそれぞれ独立して保存されます。</p>
+
+<p>設定を変える前にスナップショットを撮っておくと、必要になったときに元の状態へ戻せます。月末や年末を含む週でも、同じ確認をしてみてください。アプリ独自の設定で週の開始曜日を固定している場合は、ROMの地域を変えても表示が変わらないことがあります。その場合はアプリ側の設定も確認しましょう。</p>
+
+<h2>インストール方法と注意点</h2>
+
+<p>ALink Space は iOS 15 以降の iPhone と iPad に対応し、デバイスに紐づくライセンスが必要です。公式サイトからダウンロードし、TrollStore でインストールするか、個人の Apple ID または開発者証明書で署名してインストールします。有効期限などの制限は署名方法によって異なります。</p>
+
+<p>ALink Space 自体はアプリを提供していません。使用する権利のある、暗号化されていないパッケージを用意してください。すべてのアプリが正常に動作するとは限らず、App Store からダウンロードした暗号化済みのアプリは実行できません。大切なデータは、ROM の書き出しやスナップショットでバックアップしておきましょう。</p>
+
+<p>詳しくは <a href="https://alinkgram.com/ja/space/#environment">ALink Space の ROM ごとの設定</a>と <a href="https://alinkgram.com/ja/space/#download">ALink Space のダウンロード</a>をご覧ください。</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
