@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuando el gesto de regresar se cruza con un trazo: probar una app de bordado en iPad con ALink Apps+</title>
+<meta name="description" content="Está preparando una app de Android propia para diseñar patrones de bordado, que usará en un taller para personas adultas en Oaxaca. Quienes la usan dibujan puntadas arrastrando…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-guide/es-mx-oaxaca-bordado-gestos-regreso-ipad-alink-apps-plus-1-4-9.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-guide/">← ALinkgram guide</a></nav>
+<article>
+<h1>Cuando el gesto de regresar se cruza con un trazo: probar una app de bordado en iPad con ALink Apps+</h1>
+<p class="note">Aviso: soy el desarrollador, Chao Zhang. Lo que sigue es un ejemplo hipotético.</p>
+
+<p>Está preparando una app de Android propia para diseñar patrones de bordado, que usará en un taller para personas adultas en Oaxaca. Quienes la usan dibujan puntadas arrastrando el dedo de un lado a otro del lienzo. Algunos trazos empiezan muy cerca de los bordes de la pantalla, y ahí es donde conviene revisar si la app interpreta el movimiento como un dibujo o si el sistema lo toma como una orden para regresar a la pantalla anterior.</p>
+
+<h2>Instalar ALink Apps+ en iPhone o iPad</h2>
+
+<p>ALink Apps+ 1.4.9 ejecuta apps de Android a partir de sus propios archivos APK e incluye una terminal de Linux. Requiere iOS 15 o posterior. Descargue el paquete desde el sitio web. Si su dispositivo admite TrollStore, abra el paquete con TrollStore desde la app Archivos e instálelo. Si no puede usar TrollStore, firme e instale el paquete con su propia cuenta de desarrollador de Apple. Antes, agregue el dispositivo a la lista de su cuenta mediante su UDID, active Extended Virtual Addressing e Increased Memory Limit para el App ID y genere un nuevo perfil de aprovisionamiento. Los detalles están en la sección de <a href="https://alinkgram.com/es-mx/apps/plus/#install">instalación de ALink Apps+</a>.</p>
+
+<p>También se puede firmar con una cuenta personal de Apple, pero en ese caso las apps de Android funcionan en modo de compatibilidad y la firma debe renovarse cada siete días. La plataforma de Android requiere una licencia.</p>
+
+<h2>Preparar una prueba con trazos distintos</h2>
+
+<p>Instale su APK y abra un patrón vacío. Haga tres tipos de trazos: uno vertical cerca del borde izquierdo, uno horizontal que empiece en el borde y avance hacia el centro, y otro horizontal que empiece unos centímetros más adentro. Repita la prueba en el borde derecho. ALink Apps+ permite regresar deslizando desde el borde izquierdo o desde el derecho, con una curva que sigue el dedo.</p>
+
+<p>Anote qué ocurre en cada caso: si se conserva el trazo, si la app vuelve a la pantalla anterior o si se pierde parte del patrón. Para que otra persona entienda sus observaciones, active Show Taps en ALink Settings, una opción que muestra dónde se toca la pantalla. Si el gesto interrumpe el dibujo, puede ajustar su propia app para guardar el progreso o dejar un margen de trabajo, y volver a probar con la nueva APK.</p>
+
+<h2>Comparar con los botones de navegación</h2>
+
+<p>En la parte inferior también están los botones de Android para regresar, ir a inicio y abrir las apps recientes. Use el botón de regresar después de guardar un patrón y compare el resultado con el gesto lateral. Luego alterne entre la pantalla completa y la vista normal con el ajuste de pantalla completa por app, y revise si los bordes del lienzo cambian de posición. En iPad, la visualización se adapta a la pantalla más grande; gire el dispositivo para revisar también la orientación horizontal.</p>
+
+<p>Al terminar, copie sus notas en iOS y péguelas en una nota de prueba dentro de Android, o al contrario, mediante el portapapeles compartido. Tenga en cuenta que no todas las apps se comportan igual y que, con firma de desarrollador, la ejecución es más lenta que con TrollStore. Consulte otras opciones en las <a href="https://alinkgram.com/es-mx/apps/plus/#features">funciones de ALink Apps+</a>.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
